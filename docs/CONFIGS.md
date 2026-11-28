@@ -45,6 +45,18 @@ assignments and upstream values, and records uncertainty rather than treating an
   for name (124 and 985 names, flags equal), so it adds no evidence beyond the
   [blocked-ConVar list](BLOCKED-CONVARS.md) and the pinned audit. Both configs' 15 active flagged lines are on it, as
   that list already records; they stay as preserved inherited entries.
+- **Upstream check (2026-11-28):** `main` moved to
+  [`ef73b68`](https://github.com/Sqooky/OptimizationLock/tree/ef73b6848607e29200e038346b39822a00877178) (November 27),
+  which only refreshes upstream's root `convars.txt`. The upstream `gameinfo.gi` is still byte-identical to the 4.0 pin,
+  so neither config changed and the pin stays `48f2ed1`. That `convars.txt` is Valve build 6880's dump
+  ([GameTracking 38f122b](https://github.com/SteamTracking/GameTracking-Deadlock/tree/38f122b60950338aacba5d62fabfd83a7d5bc3fb))
+  apart from a leading blank line and one trailing help line. Valve has shipped builds 6865 to 6883
+  ([GameTracking 2a1c8ea](https://github.com/SteamTracking/GameTracking-Deadlock/tree/2a1c8eab9ccf60b13a602cce3b1299b4880cc586),
+  November 28) since the pin below. The stock `gameinfo.gi` is unchanged at every one, and the dump changes (30 added,
+  11 changed, 2 absent) touch one name these configs set: from build 6882 `citadel_hud_objective_health_debug_show_midboss`
+  is flagged `gameinfo_cannot_override`. Both configs write `false`, its default, so the flag changes nothing either
+  way. Against build 6883, `convars.py audit` rises from 19 to 20 errors per config for that name and `stock_diff` is
+  unchanged. The pin stays build 6864 until a repin is requested.
 - **Valve-data baseline (repinned 2026-11-20):** build **6864**, source revision **11254827**, third-party
   [SteamTracking mirror commit 8e7a86aac3fc547d33b02169b352e812702e1d4c](https://github.com/SteamTracking/GameTracking-Deadlock/tree/8e7a86aac3fc547d33b02169b352e812702e1d4c)
   (November 20). Matching `PGIVersion` is observed. Since the previous pin, build 6814
