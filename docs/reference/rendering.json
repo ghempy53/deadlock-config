@@ -3725,7 +3725,7 @@
   },
   "SceneSystem/ShadowmapMaxFilterRadius": {
     "purpose": "Candidate SceneSystem option named ShadowmapMaxFilterRadius. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.",
-    "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. It is absent from current stock; a string or a CS2-derived comment does not establish a supported Deadlock override. OptimizationLock 3.7 writes it twice, 0 then 8 (upstream's claimed default 32 is unverified); both configs preserve both (experimental since its 2026-10-27 reset to stable).",
+    "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. It is absent from current stock; a string or a CS2-derived comment does not establish a supported Deadlock override. OptimizationLock 3.7 through 4.0 wrote it twice, 0 then 8 (upstream's claimed default 32 is unverified), and both configs carried both. OptimizationLock 4.1 (ff494a9) drops the 8 and both configs followed on 2026-11-30, so only 0 remains. Which duplicate the engine read before is unverified, so whether the removal changes anything is unknown.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
     "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully.",
     "confidence": "Medium for exact captured key-path presence; low for semantics and effect.",
@@ -3733,7 +3733,9 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/Sqooky/OptimizationLock/commit/ff494a9732b94ec84a1228ddfe1f475d93cb9aaf"
     ],
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },

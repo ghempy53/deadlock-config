@@ -1,8 +1,9 @@
 # Complete setting reference
 
-Reviewed **2026-11-20**, against captured Valve build **6864**, source revision **11254827** (GameTracking `8e7a86a`;
-repinned from build 6814: the stock file changed only in the tail's `rate/min` and `sv_minrate`, now 133120 in both
-configs, and the dump changes touch nothing either config sets), and OptimizationLock **4.0** (`48f2ed1`).
+Reviewed **2026-11-30**, against captured Valve build **6864**, source revision **11254827** (GameTracking `8e7a86a`,
+repinned 2026-11-20 from build 6814: the stock file changed only in the tail's `rate/min` and `sv_minrate`, now 133120
+in both configs, and the dump changes touch nothing either config sets), and OptimizationLock **4.1** (`895b7d4`,
+synced 2026-11-30).
 This covers both current configs: every scalar assignment, disabled tweak, repeated assignment, nested ConVar
 metadata field and the empty render-pipeline alias section. Parent sections and locations are inventoried in
 [coverage.json](reference/coverage.json).

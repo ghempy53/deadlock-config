@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths.
+Research date 2026-11-30; Valve-data mirror build 6864. 133 unique setting paths.
 
 ## Contents
 
@@ -23,14 +23,6 @@ Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths
 - [`ConVars/animgraph_enable_dirty_netvar_optimization`](#setting-convars-animgraph_enable_dirty_netvar_optimization)
 - [`ConVars/animgraph_enable_parallel_op_evaluation`](#setting-convars-animgraph_enable_parallel_op_evaluation)
 - [`ConVars/animgraph_enable_parallel_preupdate`](#setting-convars-animgraph_enable_parallel_preupdate)
-- [`ConVars/animgraph_footlock_calculate_tilt`](#setting-convars-animgraph_footlock_calculate_tilt)
-- [`ConVars/animgraph_footlock_enabled`](#setting-convars-animgraph_footlock_enabled)
-- [`ConVars/animgraph_footlock_ground_roll`](#setting-convars-animgraph_footlock_ground_roll)
-- [`ConVars/animgraph_footlock_hip_offset_enable`](#setting-convars-animgraph_footlock_hip_offset_enable)
-- [`ConVars/animgraph_footlock_ik_enable`](#setting-convars-animgraph_footlock_ik_enable)
-- [`ConVars/animgraph_footlock_trace_ground_enabled`](#setting-convars-animgraph_footlock_trace_ground_enabled)
-- [`ConVars/animgraph_footlock_use_hip_shift`](#setting-convars-animgraph_footlock_use_hip_shift)
-- [`ConVars/animgraph_slowdownonslopes_enabled`](#setting-convars-animgraph_slowdownonslopes_enabled)
 - [`ConVars/battery_saver`](#setting-convars-battery_saver)
 - [`ConVars/cam_idealdelta`](#setting-convars-cam_idealdelta)
 - [`ConVars/cam_idealdist`](#setting-convars-cam_idealdist)
@@ -51,7 +43,6 @@ Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths
 - [`ConVars/cl_interp_parallel`](#setting-convars-cl_interp_parallel)
 - [`ConVars/cl_interp_ratio`](#setting-convars-cl_interp_ratio)
 - [`ConVars/cl_max_particle_pvs_aabb_edge_length`](#setting-convars-cl_max_particle_pvs_aabb_edge_length)
-- [`ConVars/cl_modifier_parallel_gather_status_effect_updates`](#setting-convars-cl_modifier_parallel_gather_status_effect_updates)
 - [`ConVars/cl_particle_batch_mode`](#setting-convars-cl_particle_batch_mode)
 - [`ConVars/cl_particle_fallback_base`](#setting-convars-cl_particle_fallback_base)
 - [`ConVars/cl_particle_fallback_multiplier`](#setting-convars-cl_particle_fallback_multiplier)
@@ -93,16 +84,8 @@ Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths
 - [`ConVars/fx_drawmetalspark`](#setting-convars-fx_drawmetalspark)
 - [`ConVars/gpu_level`](#setting-convars-gpu_level)
 - [`ConVars/gpu_mem_level`](#setting-convars-gpu_mem_level)
-- [`ConVars/ik_constraints_enabled`](#setting-convars-ik_constraints_enabled)
-- [`ConVars/ik_debug_dogleg3bone_enabled`](#setting-convars-ik_debug_dogleg3bone_enabled)
-- [`ConVars/ik_debug_fabrik_backwards_enabled`](#setting-convars-ik_debug_fabrik_backwards_enabled)
-- [`ConVars/ik_debug_fabrik_forwards_enabled`](#setting-convars-ik_debug_fabrik_forwards_enabled)
-- [`ConVars/ik_enable`](#setting-convars-ik_enable)
 - [`ConVars/ik_fabrik_align_chain`](#setting-convars-ik_fabrik_align_chain)
-- [`ConVars/ik_fabrik_backwards_enabled`](#setting-convars-ik_fabrik_backwards_enabled)
-- [`ConVars/ik_fabrik_forwards_enabled`](#setting-convars-ik_fabrik_forwards_enabled)
 - [`ConVars/ik_final_fixup_enable`](#setting-convars-ik_final_fixup_enable)
-- [`ConVars/ik_planetilt_enable`](#setting-convars-ik_planetilt_enable)
 - [`ConVars/instant_replay`](#setting-convars-instant_replay)
 - [`ConVars/iv_parallel_restore`](#setting-convars-iv_parallel_restore)
 - [`ConVars/minimap_trooper_update_rate_hz`](#setting-convars-minimap_trooper_update_rate_hz)
@@ -119,7 +102,6 @@ Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths
 - [`ConVars/particle_cluster_use_collision_hulls`](#setting-convars-particle_cluster_use_collision_hulls)
 - [`ConVars/phys_agg_world_compounds`](#setting-convars-phys_agg_world_compounds)
 - [`ConVars/phys_batch_ray_test`](#setting-convars-phys_batch_ray_test)
-- [`ConVars/phys_cull_internal_mesh_contacts`](#setting-convars-phys_cull_internal_mesh_contacts)
 - [`ConVars/phys_dynamic_scaling`](#setting-convars-phys_dynamic_scaling)
 - [`ConVars/phys_threaded_cloth_bone_update`](#setting-convars-phys_threaded_cloth_bone_update)
 - [`ConVars/phys_threaded_kinematic_bone_update`](#setting-convars-phys_threaded_kinematic_bone_update)
@@ -137,7 +119,6 @@ Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths
 - [`ConVars/rope_smooth_minwidth`](#setting-convars-rope_smooth_minwidth)
 - [`ConVars/rope_subdiv`](#setting-convars-rope_subdiv)
 - [`ConVars/rope_wind_dist`](#setting-convars-rope_wind_dist)
-- [`ConVars/rpg_camera_yaw`](#setting-convars-rpg_camera_yaw)
 - [`ConVars/rtx_dynamic_blas`](#setting-convars-rtx_dynamic_blas)
 - [`ConVars/rtx_dynamic_blas_caching`](#setting-convars-rtx_dynamic_blas_caching)
 - [`ConVars/rtx_force_default_hitgroup`](#setting-convars-rtx_force_default_hitgroup)
@@ -151,7 +132,6 @@ Research date 2026-11-20; Valve-data mirror build 6864. 153 unique setting paths
 - [`ConVars/sv_minrate`](#setting-convars-sv_minrate)
 - [`ConVars/sv_parallel_checktransmit`](#setting-convars-sv_parallel_checktransmit)
 - [`ConVars/sv_remove_ent_from_pvs`](#setting-convars-sv_remove_ent_from_pvs)
-- [`ConVars/sv_waterdist`](#setting-convars-sv_waterdist)
 - [`ConVars/thread_pool_option`](#setting-convars-thread_pool_option)
 - [`ConVars/tv_enable_delta_frames`](#setting-convars-tv_enable_delta_frames)
 - [`ConVars/update_all_keyframed_in_spatial_partition_update`](#setting-convars-update_all_keyframed_in_spatial_partition_update)
@@ -167,10 +147,10 @@ Caps AI jobs executed serially within a frame; Valve help declares -1 unlimited.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1067](../../../stable-config/gameinfo.gi#L1067)) |
-| Experimental | `1` (active, [L1067](../../../experimental-config/gameinfo.gi#L1067)) |
+| Stable | `1` (active, [L1036](../../../stable-config/gameinfo.gi#L1036)) |
+| Experimental | `1` (active, [L1036](../../../experimental-config/gameinfo.gi#L1036)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1243](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1243)) |
+| OptimizationLock pinned upstream | `1` (active, [L1211](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1211)) |
 
 **Valve registration:** default `-1`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -195,10 +175,10 @@ Commented example absent from the pinned dump. ai_disabled exists, but that does
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L980](../../../stable-config/gameinfo.gi#L980)) |
-| Experimental | `1` (disabled, [L980](../../../experimental-config/gameinfo.gi#L980)) |
+| Stable | `1` (disabled, [L949](../../../stable-config/gameinfo.gi#L949)) |
+| Experimental | `1` (disabled, [L949](../../../experimental-config/gameinfo.gi#L949)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1156](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1156)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1124](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1124)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -219,10 +199,10 @@ Registered AI-disable switch with no detailed help. Upstream reports that its te
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L981](../../../stable-config/gameinfo.gi#L981)) |
-| Experimental | `1` (disabled, [L981](../../../experimental-config/gameinfo.gi#L981)) |
+| Stable | `1` (disabled, [L950](../../../stable-config/gameinfo.gi#L950)) |
+| Experimental | `1` (disabled, [L950](../../../experimental-config/gameinfo.gi#L950)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1157](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1157)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1125](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1125)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat clientdll gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -247,10 +227,10 @@ The name suggests AI foot-sweep processing; Valve supplies no explanatory help i
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L1069](../../../stable-config/gameinfo.gi#L1069)) |
-| Experimental | `false` (active, [L1069](../../../experimental-config/gameinfo.gi#L1069)) |
+| Stable | `false` (active, [L1038](../../../stable-config/gameinfo.gi#L1038)) |
+| Experimental | `false` (active, [L1038](../../../experimental-config/gameinfo.gi#L1038)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1245](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1245)) |
+| OptimizationLock pinned upstream | `false` (active, [L1213](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1213)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -275,10 +255,10 @@ Valve console help: Allow gathering of conditions to be done asynchronously.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1070](../../../stable-config/gameinfo.gi#L1070)) |
-| Experimental | `true` (active, [L1070](../../../experimental-config/gameinfo.gi#L1070)) |
+| Stable | `true` (active, [L1039](../../../stable-config/gameinfo.gi#L1039)) |
+| Experimental | `true` (active, [L1039](../../../experimental-config/gameinfo.gi#L1039)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1246](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1246)) |
+| OptimizationLock pinned upstream | `true` (active, [L1214](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1214)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -303,10 +283,10 @@ The name suggests automatic AI level-of-detail selection; Valve supplies no expl
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1071](../../../stable-config/gameinfo.gi#L1071)) |
-| Experimental | `true` (active, [L1071](../../../experimental-config/gameinfo.gi#L1071)) |
+| Stable | `true` (active, [L1040](../../../stable-config/gameinfo.gi#L1040)) |
+| Experimental | `true` (active, [L1040](../../../experimental-config/gameinfo.gi#L1040)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1247](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1247)) |
+| OptimizationLock pinned upstream | `true` (active, [L1215](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1215)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -331,10 +311,10 @@ Undocumented AI motor state timer registered in the game/server module with a ch
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1078](../../../stable-config/gameinfo.gi#L1078)) |
-| Experimental | `0` (active, [L1078](../../../experimental-config/gameinfo.gi#L1078)) |
+| Stable | `0` (active, [L1047](../../../stable-config/gameinfo.gi#L1047)) |
+| Experimental | `0` (active, [L1047](../../../experimental-config/gameinfo.gi#L1047)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1254](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1254)) |
+| OptimizationLock pinned upstream | `0` (active, [L1222](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1222)) |
 
 **Valve registration:** default `6`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -359,10 +339,10 @@ The name suggests an AI check-stand optimization; Valve supplies no explanatory 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1072](../../../stable-config/gameinfo.gi#L1072)) |
-| Experimental | `1` (active, [L1072](../../../experimental-config/gameinfo.gi#L1072)) |
+| Stable | `1` (active, [L1041](../../../stable-config/gameinfo.gi#L1041)) |
+| Experimental | `1` (active, [L1041](../../../experimental-config/gameinfo.gi#L1041)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1248](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1248)) |
+| OptimizationLock pinned upstream | `1` (active, [L1216](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1216)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -387,10 +367,10 @@ Controls the interval between NPC think updates at normal AI detail. The dump gi
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.3` (active, [L1073](../../../stable-config/gameinfo.gi#L1073)) |
-| Experimental | `0.3` (active, [L1073](../../../experimental-config/gameinfo.gi#L1073)) |
+| Stable | `0.3` (active, [L1042](../../../stable-config/gameinfo.gi#L1042)) |
+| Experimental | `0.3` (active, [L1042](../../../experimental-config/gameinfo.gi#L1042)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0.3` (active, [L1249](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1249)) |
+| OptimizationLock pinned upstream | `0.3` (active, [L1217](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1217)) |
 
 **Valve registration:** default `0.1`; bounds `0.01 … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -415,10 +395,10 @@ Controls the interval between NPC think updates at low AI detail. The dump gives
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1074](../../../stable-config/gameinfo.gi#L1074)) |
-| Experimental | `1` (active, [L1074](../../../experimental-config/gameinfo.gi#L1074)) |
+| Stable | `1` (active, [L1043](../../../stable-config/gameinfo.gi#L1043)) |
+| Experimental | `1` (active, [L1043](../../../experimental-config/gameinfo.gi#L1043)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1250](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1250)) |
+| OptimizationLock pinned upstream | `1` (active, [L1218](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1218)) |
 
 **Valve registration:** default `0.5`; bounds `0.01 … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -443,10 +423,10 @@ Controls the interval between NPC think updates at medium AI detail. The dump gi
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.4` (active, [L1075](../../../stable-config/gameinfo.gi#L1075)) |
-| Experimental | `0.4` (active, [L1075](../../../experimental-config/gameinfo.gi#L1075)) |
+| Stable | `0.4` (active, [L1044](../../../stable-config/gameinfo.gi#L1044)) |
+| Experimental | `0.4` (active, [L1044](../../../experimental-config/gameinfo.gi#L1044)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0.4` (active, [L1251](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1251)) |
+| OptimizationLock pinned upstream | `0.4` (active, [L1219](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1219)) |
 
 **Valve registration:** default `0.25`; bounds `0.01 … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -471,10 +451,10 @@ Controls the interval between NPC think updates at very low AI detail. The dump 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `2` (active, [L1076](../../../stable-config/gameinfo.gi#L1076)) |
-| Experimental | `2` (active, [L1076](../../../experimental-config/gameinfo.gi#L1076)) |
+| Stable | `2` (active, [L1045](../../../stable-config/gameinfo.gi#L1045)) |
+| Experimental | `2` (active, [L1045](../../../experimental-config/gameinfo.gi#L1045)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `2` (active, [L1252](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1252)) |
+| OptimizationLock pinned upstream | `2` (active, [L1220](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1220)) |
 
 **Valve registration:** default `1`; bounds `0.01 … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -499,10 +479,10 @@ The name suggests asynchronous AI ragdoll correction; Valve supplies no explanat
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1077](../../../stable-config/gameinfo.gi#L1077)) |
-| Experimental | `true` (active, [L1077](../../../experimental-config/gameinfo.gi#L1077)) |
+| Stable | `true` (active, [L1046](../../../stable-config/gameinfo.gi#L1046)) |
+| Experimental | `true` (active, [L1046](../../../experimental-config/gameinfo.gi#L1046)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1253](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1253)) |
+| OptimizationLock pinned upstream | `true` (active, [L1221](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1221)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -527,10 +507,10 @@ Name suggests always doing a full spatial partition update; no detailed help is 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1344](../../../stable-config/gameinfo.gi#L1344)) |
-| Experimental | `1` (active, [L1344](../../../experimental-config/gameinfo.gi#L1344)) |
+| Stable | `1` (active, [L1308](../../../stable-config/gameinfo.gi#L1308)) |
+| Experimental | `1` (active, [L1308](../../../experimental-config/gameinfo.gi#L1308)) |
 | Stock gameinfo override | `1` (active, [L660](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L660)) |
-| OptimizationLock pinned upstream | `1` (active, [L1520](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1520)) |
+| OptimizationLock pinned upstream | `1` (active, [L1483](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1483)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -555,10 +535,10 @@ Name suggests avoiding redundant animation-graph network-variable work. The pinn
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1175](../../../stable-config/gameinfo.gi#L1175)) |
-| Experimental | `true` (active, [L1175](../../../experimental-config/gameinfo.gi#L1175)) |
+| Stable | `true` (active, [L1143](../../../stable-config/gameinfo.gi#L1143)) |
+| Experimental | `true` (active, [L1143](../../../experimental-config/gameinfo.gi#L1143)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1351](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1351)) |
+| OptimizationLock pinned upstream | `true` (active, [L1318](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1318)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -583,10 +563,10 @@ Commented parallel-animation example absent from this dump. Current name, regist
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1050](../../../stable-config/gameinfo.gi#L1050)) |
-| Experimental | `1` (disabled, [L1050](../../../experimental-config/gameinfo.gi#L1050)) |
+| Stable | `1` (disabled, [L1019](../../../stable-config/gameinfo.gi#L1019)) |
+| Experimental | `1` (disabled, [L1019](../../../experimental-config/gameinfo.gi#L1019)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1226](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1226)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1194](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1194)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -607,10 +587,10 @@ Commented parallel-animation example absent from this dump. Current name, regist
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1051](../../../stable-config/gameinfo.gi#L1051)) |
-| Experimental | `1` (disabled, [L1051](../../../experimental-config/gameinfo.gi#L1051)) |
+| Stable | `1` (disabled, [L1020](../../../stable-config/gameinfo.gi#L1020)) |
+| Experimental | `1` (disabled, [L1020](../../../experimental-config/gameinfo.gi#L1020)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1227](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1227)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1195](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1195)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -624,230 +604,6 @@ Commented parallel-animation example absent from this dump. Current name, regist
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
-<a id="setting-convars-animgraph_footlock_calculate_tilt"></a>
-## `ConVars/animgraph_footlock_calculate_tilt`
-
-Name suggests controlling foot-lock tilt calculation; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L965](../../../stable-config/gameinfo.gi#L965)) |
-| Experimental | `false` (active, [L965](../../../experimental-config/gameinfo.gi#L965)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1141](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1141)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_footlock_enabled"></a>
-## `ConVars/animgraph_footlock_enabled`
-
-Valve console help: A master convar that effectively disables the entire footlock node.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L966](../../../stable-config/gameinfo.gi#L966)) |
-| Experimental | `false` (active, [L966](../../../experimental-config/gameinfo.gi#L966)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1142](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1142)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** A master convar that effectively disables the entire footlock node.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_footlock_ground_roll"></a>
-## `ConVars/animgraph_footlock_ground_roll`
-
-Name suggests controlling foot-lock ground-roll adjustment; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L967](../../../stable-config/gameinfo.gi#L967)) |
-| Experimental | `false` (active, [L967](../../../experimental-config/gameinfo.gi#L967)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1143](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1143)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_footlock_hip_offset_enable"></a>
-## `ConVars/animgraph_footlock_hip_offset_enable`
-
-Name suggests controlling foot-lock hip-offset adjustment; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L968](../../../stable-config/gameinfo.gi#L968)) |
-| Experimental | `false` (active, [L968](../../../experimental-config/gameinfo.gi#L968)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1144](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1144)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_footlock_ik_enable"></a>
-## `ConVars/animgraph_footlock_ik_enable`
-
-Valve console help: Enable IK.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L969](../../../stable-config/gameinfo.gi#L969)) |
-| Experimental | `false` (active, [L969](../../../experimental-config/gameinfo.gi#L969)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1145](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1145)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** Enable IK.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_footlock_trace_ground_enabled"></a>
-## `ConVars/animgraph_footlock_trace_ground_enabled`
-
-Valve console help: Convar for toggling foot lock ground tracking.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L970](../../../stable-config/gameinfo.gi#L970)) |
-| Experimental | `false` (active, [L970](../../../experimental-config/gameinfo.gi#L970)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1146](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1146)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** Convar for toggling foot lock ground tracking.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_footlock_use_hip_shift"></a>
-## `ConVars/animgraph_footlock_use_hip_shift`
-
-Name suggests controlling foot-lock hip shifting; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L971](../../../stable-config/gameinfo.gi#L971)) |
-| Experimental | `false` (active, [L971](../../../experimental-config/gameinfo.gi#L971)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1147](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1147)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-animgraph_slowdownonslopes_enabled"></a>
-## `ConVars/animgraph_slowdownonslopes_enabled`
-
-Name suggests controlling animation-graph slowdown on slopes; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L972](../../../stable-config/gameinfo.gi#L972)) |
-| Experimental | `false` (active, [L972](../../../experimental-config/gameinfo.gi#L972)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1148](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1148)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
 <a id="setting-convars-battery_saver"></a>
 ## `ConVars/battery_saver`
 
@@ -855,10 +611,10 @@ Not present in the pinned dump; the old name/comment suggests a system-performan
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (disabled, [L807](../../../stable-config/gameinfo.gi#L807)) |
-| Experimental | `0` (disabled, [L807](../../../experimental-config/gameinfo.gi#L807)) |
+| Stable | `0` (disabled, [L803](../../../stable-config/gameinfo.gi#L803)) |
+| Experimental | `0` (disabled, [L803](../../../experimental-config/gameinfo.gi#L803)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (disabled, [L983](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L983)) |
+| OptimizationLock pinned upstream | `0` (disabled, [L978](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L978)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -879,10 +635,10 @@ Controls how quickly third-person camera offsets move toward ideal angles.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L694](../../../stable-config/gameinfo.gi#L694)) |
-| Experimental | `0` (active, [L694](../../../experimental-config/gameinfo.gi#L694)) |
+| Stable | `0` (active, [L693](../../../stable-config/gameinfo.gi#L693)) |
+| Experimental | `0` (active, [L693](../../../experimental-config/gameinfo.gi#L693)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L870](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L870)) |
+| OptimizationLock pinned upstream | `0` (active, [L868](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L868)) |
 
 **Valve registration:** default `4`; bounds `not declared … not declared`; flags `archive clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -907,10 +663,10 @@ Name suggests ideal third-person camera distance; no explanatory Valve help is p
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (disabled, [L982](../../../stable-config/gameinfo.gi#L982)) |
-| Experimental | `0` (disabled, [L982](../../../experimental-config/gameinfo.gi#L982)) |
+| Stable | `0` (disabled, [L951](../../../stable-config/gameinfo.gi#L951)) |
+| Experimental | `0` (disabled, [L951](../../../experimental-config/gameinfo.gi#L951)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (disabled, [L1158](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1158)) |
+| OptimizationLock pinned upstream | `0` (disabled, [L1126](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1126)) |
 
 **Valve registration:** default `150`; bounds `not declared … not declared`; flags `archive clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -935,10 +691,10 @@ Controls lag while the third-person offset follows ideal angles.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L695](../../../stable-config/gameinfo.gi#L695)) |
-| Experimental | `0` (active, [L695](../../../experimental-config/gameinfo.gi#L695)) |
+| Stable | `0` (active, [L694](../../../stable-config/gameinfo.gi#L694)) |
+| Experimental | `0` (active, [L694](../../../experimental-config/gameinfo.gi#L694)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L871](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L871)) |
+| OptimizationLock pinned upstream | `0` (active, [L869](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L869)) |
 
 **Valve registration:** default `4`; bounds `not declared … not declared`; flags `archive clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -963,10 +719,10 @@ Reports missing captions: 0 none, 1 console, 2 HUD.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L874](../../../stable-config/gameinfo.gi#L874)) |
-| Experimental | `0` (active, [L874](../../../experimental-config/gameinfo.gi#L874)) |
+| Stable | `0` (active, [L869](../../../stable-config/gameinfo.gi#L869)) |
+| Experimental | `0` (active, [L869](../../../experimental-config/gameinfo.gi#L869)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1050](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1050)) |
+| OptimizationLock pinned upstream | `0` (active, [L1044](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1044)) |
 
 **Valve registration:** default `1`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -991,10 +747,10 @@ Selects particle aggregation. The dump registers the switch without explaining i
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L815](../../../stable-config/gameinfo.gi#L815)); `true` (active, [L1332](../../../stable-config/gameinfo.gi#L1332)) |
-| Experimental | `true` (active, [L815](../../../experimental-config/gameinfo.gi#L815)); `true` (active, [L1332](../../../experimental-config/gameinfo.gi#L1332)) |
+| Stable | `true` (active, [L811](../../../stable-config/gameinfo.gi#L811)); `true` (active, [L1296](../../../stable-config/gameinfo.gi#L1296)) |
+| Experimental | `true` (active, [L811](../../../experimental-config/gameinfo.gi#L811)); `true` (active, [L1296](../../../experimental-config/gameinfo.gi#L1296)) |
 | Stock gameinfo override | `true` (active, [L648](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L648)) |
-| OptimizationLock pinned upstream | `true` (active, [L991](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L991)); `true` (active, [L1508](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1508)) |
+| OptimizationLock pinned upstream | `true` (active, [L986](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L986)); `true` (active, [L1471](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1471)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1019,10 +775,10 @@ Asynchronous user-command send switch inferred from its name; the pinned dump su
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L798](../../../stable-config/gameinfo.gi#L798)); `false` (active, [L1226](../../../stable-config/gameinfo.gi#L1226)) |
-| Experimental | `true` (disabled, [L798](../../../experimental-config/gameinfo.gi#L798)); `false` (active, [L1226](../../../experimental-config/gameinfo.gi#L1226)) |
+| Stable | `true` (disabled, [L794](../../../stable-config/gameinfo.gi#L794)); `false` (active, [L1190](../../../stable-config/gameinfo.gi#L1190)) |
+| Experimental | `true` (disabled, [L794](../../../experimental-config/gameinfo.gi#L794)); `false` (active, [L1190](../../../experimental-config/gameinfo.gi#L1190)) |
 | Stock gameinfo override | `false` (active, [L542](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L542)) |
-| OptimizationLock pinned upstream | `true` (disabled, [L974](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L974)); `false` (active, [L1402](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1402)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L969](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L969)); `false` (active, [L1365](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1365)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1047,10 +803,10 @@ Absent from the dump but present in Valve stock. The stock comment describes ext
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.5` (active, [L1223](../../../stable-config/gameinfo.gi#L1223)) |
-| Experimental | `0.5` (active, [L1223](../../../experimental-config/gameinfo.gi#L1223)) |
+| Stable | `0.5` (active, [L1187](../../../stable-config/gameinfo.gi#L1187)) |
+| Experimental | `0.5` (active, [L1187](../../../experimental-config/gameinfo.gi#L1187)) |
 | Stock gameinfo override | `0.5` (active, [L539](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L539)) |
-| OptimizationLock pinned upstream | `0.5` (active, [L1399](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1399)) |
+| OptimizationLock pinned upstream | `0.5` (active, [L1362](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1362)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -1071,10 +827,10 @@ Batches entity-list insertions/removals during interpolation latching; Valve ide
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L878](../../../stable-config/gameinfo.gi#L878)) |
-| Experimental | `true` (active, [L878](../../../experimental-config/gameinfo.gi#L878)) |
+| Stable | `true` (active, [L873](../../../stable-config/gameinfo.gi#L873)) |
+| Experimental | `true` (active, [L873](../../../experimental-config/gameinfo.gi#L873)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1054](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1054)) |
+| OptimizationLock pinned upstream | `true` (active, [L1048](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1048)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1099,10 +855,10 @@ Name suggests enabling a client bone-cache optimization; Valve provides no furth
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1092](../../../stable-config/gameinfo.gi#L1092)) |
-| Experimental | `1` (active, [L1092](../../../experimental-config/gameinfo.gi#L1092)) |
+| Stable | `1` (active, [L1060](../../../stable-config/gameinfo.gi#L1060)) |
+| Experimental | `1` (active, [L1060](../../../experimental-config/gameinfo.gi#L1060)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1268](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1268)) |
+| OptimizationLock pinned upstream | `1` (active, [L1235](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1235)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1127,10 +883,10 @@ Adds ticks of clock-synchronization receive margin to smooth packet loss. Valve 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1224](../../../stable-config/gameinfo.gi#L1224)) |
-| Experimental | `1` (active, [L1224](../../../experimental-config/gameinfo.gi#L1224)) |
+| Stable | `1` (active, [L1188](../../../stable-config/gameinfo.gi#L1188)) |
+| Experimental | `1` (active, [L1188](../../../experimental-config/gameinfo.gi#L1188)) |
 | Stock gameinfo override | `1` (active, [L540](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L540)) |
-| OptimizationLock pinned upstream | `1` (active, [L1400](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1400)) |
+| OptimizationLock pinned upstream | `1` (active, [L1363](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1363)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1155,10 +911,10 @@ Ragdoll-disable toggle with no descriptive Valve help; requested 0 retains its f
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L770](../../../stable-config/gameinfo.gi#L770)) |
-| Experimental | `0` (active, [L770](../../../experimental-config/gameinfo.gi#L770)) |
+| Stable | `0` (active, [L766](../../../stable-config/gameinfo.gi#L766)) |
+| Experimental | `0` (active, [L766](../../../experimental-config/gameinfo.gi#L766)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L946](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L946)) |
+| OptimizationLock pinned upstream | `0` (active, [L941](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L941)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1183,10 +939,10 @@ Absent from the dump; the name suggests an eye occlusion feature, but current re
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L879](../../../stable-config/gameinfo.gi#L879)) |
-| Experimental | `false` (active, [L879](../../../experimental-config/gameinfo.gi#L879)) |
+| Stable | `false` (active, [L874](../../../stable-config/gameinfo.gi#L874)) |
+| Experimental | `false` (active, [L874](../../../experimental-config/gameinfo.gi#L874)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1055](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1055)) |
+| OptimizationLock pinned upstream | `false` (active, [L1049](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1049)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -1207,10 +963,10 @@ Registered temporary-entity collision-related setting; the dump gives no help de
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1000` (active, [L774](../../../stable-config/gameinfo.gi#L774)) |
-| Experimental | `1000` (active, [L774](../../../experimental-config/gameinfo.gi#L774)) |
+| Stable | `1000` (active, [L770](../../../stable-config/gameinfo.gi#L770)) |
+| Experimental | `1000` (active, [L770](../../../experimental-config/gameinfo.gi#L770)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1000` (active, [L950](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L950)) |
+| OptimizationLock pinned upstream | `1000` (active, [L945](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L945)) |
 
 **Valve registration:** default `5`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1235,10 +991,10 @@ Valve help: whether PostDataUpdatePreserved callbacks run for entities that had 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L880](../../../stable-config/gameinfo.gi#L880)) |
-| Experimental | `false` (active, [L880](../../../experimental-config/gameinfo.gi#L880)) |
+| Stable | `false` (active, [L875](../../../stable-config/gameinfo.gi#L875)) |
+| Experimental | `false` (active, [L875](../../../experimental-config/gameinfo.gi#L875)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1056](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1056)) |
+| OptimizationLock pinned upstream | `false` (active, [L1050](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1050)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1263,10 +1019,10 @@ Enables raw keyboard input.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L992](../../../stable-config/gameinfo.gi#L992)) |
-| Experimental | `1` (disabled, [L992](../../../experimental-config/gameinfo.gi#L992)) |
+| Stable | `1` (disabled, [L961](../../../stable-config/gameinfo.gi#L961)) |
+| Experimental | `1` (disabled, [L961](../../../experimental-config/gameinfo.gi#L961)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1168](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1168)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1136](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1136)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1291,10 +1047,10 @@ Commented interpolation-time example absent from the pinned dump.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.01` (disabled, [L800](../../../stable-config/gameinfo.gi#L800)) |
-| Experimental | `0.01` (disabled, [L800](../../../experimental-config/gameinfo.gi#L800)) |
+| Stable | `0.01` (disabled, [L796](../../../stable-config/gameinfo.gi#L796)) |
+| Experimental | `0.01` (disabled, [L796](../../../experimental-config/gameinfo.gi#L796)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0.01` (disabled, [L976](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L976)) |
+| OptimizationLock pinned upstream | `0.01` (disabled, [L971](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L971)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -1315,10 +1071,10 @@ Runs interpolation concurrently for entities without children.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L881](../../../stable-config/gameinfo.gi#L881)); `1` (active, [L1345](../../../stable-config/gameinfo.gi#L1345)) |
-| Experimental | `true` (active, [L881](../../../experimental-config/gameinfo.gi#L881)); `1` (active, [L1345](../../../experimental-config/gameinfo.gi#L1345)) |
+| Stable | `true` (active, [L876](../../../stable-config/gameinfo.gi#L876)); `1` (active, [L1309](../../../stable-config/gameinfo.gi#L1309)) |
+| Experimental | `true` (active, [L876](../../../experimental-config/gameinfo.gi#L876)); `1` (active, [L1309](../../../experimental-config/gameinfo.gi#L1309)) |
 | Stock gameinfo override | `1` (active, [L661](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L661)) |
-| OptimizationLock pinned upstream | `true` (active, [L1057](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1057)); `1` (active, [L1521](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1521)) |
+| OptimizationLock pinned upstream | `true` (active, [L1051](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1051)); `1` (active, [L1484](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1484)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1343,10 +1099,10 @@ Valve’s legacy-style help describes interpolation as this ratio divided by cl_
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L801](../../../stable-config/gameinfo.gi#L801)); `0` (active, [L1225](../../../stable-config/gameinfo.gi#L1225)) |
-| Experimental | `1` (disabled, [L801](../../../experimental-config/gameinfo.gi#L801)); `0` (active, [L1225](../../../experimental-config/gameinfo.gi#L1225)) |
+| Stable | `1` (disabled, [L797](../../../stable-config/gameinfo.gi#L797)); `0` (active, [L1189](../../../stable-config/gameinfo.gi#L1189)) |
+| Experimental | `1` (disabled, [L797](../../../experimental-config/gameinfo.gi#L797)); `0` (active, [L1189](../../../experimental-config/gameinfo.gi#L1189)) |
 | Stock gameinfo override | `0` (active, [L541](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L541)) |
-| OptimizationLock pinned upstream | `1` (disabled, [L977](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L977)); `0` (active, [L1401](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1401)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L972](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L972)); `0` (active, [L1364](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1364)) |
 
 **Valve registration:** default `2`; bounds `not declared … not declared`; flags `clientdll userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1371,10 +1127,10 @@ Appears to bound particle visibility volumes; the dump does not describe the alg
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `100` (active, [L1329](../../../stable-config/gameinfo.gi#L1329)) |
-| Experimental | `100` (active, [L1329](../../../experimental-config/gameinfo.gi#L1329)) |
+| Stable | `100` (active, [L1293](../../../stable-config/gameinfo.gi#L1293)) |
+| Experimental | `100` (active, [L1293](../../../experimental-config/gameinfo.gi#L1293)) |
 | Stock gameinfo override | `100` (active, [L645](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L645)) |
-| OptimizationLock pinned upstream | `100` (active, [L1505](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1505)) |
+| OptimizationLock pinned upstream | `100` (active, [L1468](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1468)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1392,34 +1148,6 @@ Appears to bound particle visibility volumes; the dump does not describe the alg
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi).
 
-<a id="setting-convars-cl_modifier_parallel_gather_status_effect_updates"></a>
-## `ConVars/cl_modifier_parallel_gather_status_effect_updates`
-
-Name suggests concurrently gathering modifier/status-effect updates; Valve supplies no detailed help.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L882](../../../stable-config/gameinfo.gi#L882)) |
-| Experimental | `false` (active, [L882](../../../experimental-config/gameinfo.gi#L882)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1058](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1058)) |
-
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
-
-**Benefits and trade-offs:** Requested false matches the declared default. No incremental benefit is established, and replicated online state may differ.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
-
 <a id="setting-convars-cl_particle_batch_mode"></a>
 ## `ConVars/cl_particle_batch_mode`
 
@@ -1427,10 +1155,10 @@ Selects a particle batch mode. The current dump supplies no enum documentation; 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L816](../../../stable-config/gameinfo.gi#L816)) |
-| Experimental | `1` (active, [L816](../../../experimental-config/gameinfo.gi#L816)) |
+| Stable | `1` (active, [L812](../../../stable-config/gameinfo.gi#L812)) |
+| Experimental | `1` (active, [L812](../../../experimental-config/gameinfo.gi#L812)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L992](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L992)) |
+| OptimizationLock pinned upstream | `1` (active, [L987](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L987)) |
 
 **Valve registration:** default `1`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1455,10 +1183,10 @@ Sets the base contribution to choosing cheaper particle effects under load.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `5` (active, [L817](../../../stable-config/gameinfo.gi#L817)) |
-| Experimental | `5` (active, [L817](../../../experimental-config/gameinfo.gi#L817)) |
+| Stable | `5` (active, [L813](../../../stable-config/gameinfo.gi#L813)) |
+| Experimental | `5` (active, [L813](../../../experimental-config/gameinfo.gi#L813)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `5` (active, [L993](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L993)) |
+| OptimizationLock pinned upstream | `5` (active, [L988](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L988)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1483,10 +1211,10 @@ Scales the choice of cheaper particle fallback effects under load.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `10` (active, [L818](../../../stable-config/gameinfo.gi#L818)) |
-| Experimental | `10` (active, [L818](../../../experimental-config/gameinfo.gi#L818)) |
+| Stable | `10` (active, [L814](../../../stable-config/gameinfo.gi#L814)) |
+| Experimental | `10` (active, [L814](../../../experimental-config/gameinfo.gi#L814)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `10` (active, [L994](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L994)) |
+| OptimizationLock pinned upstream | `10` (active, [L989](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L989)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1511,10 +1239,10 @@ Appears to cap particle count; exact scope and the meaning of zero are not descr
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1500` (disabled, [L993](../../../stable-config/gameinfo.gi#L993)) |
-| Experimental | `1500` (disabled, [L993](../../../experimental-config/gameinfo.gi#L993)) |
+| Stable | `1500` (disabled, [L962](../../../stable-config/gameinfo.gi#L962)) |
+| Experimental | `1500` (disabled, [L962](../../../experimental-config/gameinfo.gi#L962)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1500` (disabled, [L1169](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1169)) |
+| OptimizationLock pinned upstream | `1500` (disabled, [L1137](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1137)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1539,10 +1267,10 @@ Controls how aggressively newly created particle systems fall back after their s
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `100` (active, [L819](../../../stable-config/gameinfo.gi#L819)) |
-| Experimental | `100` (active, [L819](../../../experimental-config/gameinfo.gi#L819)) |
+| Stable | `100` (active, [L815](../../../stable-config/gameinfo.gi#L815)) |
+| Experimental | `100` (active, [L815](../../../experimental-config/gameinfo.gi#L815)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `100` (active, [L995](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L995)) |
+| OptimizationLock pinned upstream | `100` (active, [L990](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L990)) |
 
 **Valve registration:** default `5`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1567,10 +1295,10 @@ Sets the particle simulation time threshold before newly created systems begin u
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L820](../../../stable-config/gameinfo.gi#L820)); `0.3` (disabled, [L994](../../../stable-config/gameinfo.gi#L994)) |
-| Experimental | `1` (active, [L820](../../../experimental-config/gameinfo.gi#L820)); `0.3` (disabled, [L994](../../../experimental-config/gameinfo.gi#L994)) |
+| Stable | `1` (active, [L816](../../../stable-config/gameinfo.gi#L816)); `0.3` (disabled, [L963](../../../stable-config/gameinfo.gi#L963)) |
+| Experimental | `1` (active, [L816](../../../experimental-config/gameinfo.gi#L816)); `0.3` (disabled, [L963](../../../experimental-config/gameinfo.gi#L963)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L996](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L996)); `0.3` (disabled, [L1170](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1170)) |
+| OptimizationLock pinned upstream | `1` (active, [L991](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L991)); `0.3` (disabled, [L1138](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1138)) |
 
 **Valve registration:** default `6`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1595,10 +1323,10 @@ Name suggests animated physics hierarchy handling; the dump has no descriptive h
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L1093](../../../stable-config/gameinfo.gi#L1093)) |
-| Experimental | `false` (active, [L1093](../../../experimental-config/gameinfo.gi#L1093)) |
+| Stable | `false` (active, [L1061](../../../stable-config/gameinfo.gi#L1061)) |
+| Experimental | `false` (active, [L1061](../../../experimental-config/gameinfo.gi#L1061)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1269](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1269)) |
+| OptimizationLock pinned upstream | `false` (active, [L1236](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1236)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1623,10 +1351,10 @@ Chooses fixed client tick interval assumptions for physics substeps; false recal
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L883](../../../stable-config/gameinfo.gi#L883)) |
-| Experimental | `true` (active, [L883](../../../experimental-config/gameinfo.gi#L883)) |
+| Stable | `true` (active, [L877](../../../stable-config/gameinfo.gi#L877)) |
+| Experimental | `true` (active, [L877](../../../experimental-config/gameinfo.gi#L877)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1059](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1059)) |
+| OptimizationLock pinned upstream | `true` (active, [L1052](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1052)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1651,10 +1379,10 @@ Master enable for client physics simulation, per Valve help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L613](../../../stable-config/gameinfo.gi#L613)); `false` (disabled, [L995](../../../stable-config/gameinfo.gi#L995)) |
-| Experimental | `true` (active, [L613](../../../experimental-config/gameinfo.gi#L613)); `false` (disabled, [L995](../../../experimental-config/gameinfo.gi#L995)) |
+| Stable | `true` (active, [L612](../../../stable-config/gameinfo.gi#L612)); `false` (disabled, [L964](../../../stable-config/gameinfo.gi#L964)) |
+| Experimental | `true` (active, [L612](../../../experimental-config/gameinfo.gi#L612)); `false` (disabled, [L964](../../../experimental-config/gameinfo.gi#L964)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L801](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L801)); `false` (disabled, [L1171](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1171)) |
+| OptimizationLock pinned upstream | `true` (active, [L799](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L799)); `false` (disabled, [L1139](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1139)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1679,10 +1407,10 @@ Name suggests starting networked physics bodies asleep; the dump has no descript
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1094](../../../stable-config/gameinfo.gi#L1094)) |
-| Experimental | `true` (active, [L1094](../../../experimental-config/gameinfo.gi#L1094)) |
+| Stable | `true` (active, [L1062](../../../stable-config/gameinfo.gi#L1062)) |
+| Experimental | `true` (active, [L1062](../../../experimental-config/gameinfo.gi#L1062)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1270](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1270)) |
+| OptimizationLock pinned upstream | `true` (active, [L1237](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1237)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1707,10 +1435,10 @@ Allows dynamic physics bodies to sleep when eligible.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1095](../../../stable-config/gameinfo.gi#L1095)) |
-| Experimental | `true` (active, [L1095](../../../experimental-config/gameinfo.gi#L1095)) |
+| Stable | `true` (active, [L1063](../../../stable-config/gameinfo.gi#L1063)) |
+| Experimental | `true` (active, [L1063](../../../experimental-config/gameinfo.gi#L1063)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1271](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1271)) |
+| OptimizationLock pinned upstream | `true` (active, [L1238](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1238)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1735,10 +1463,10 @@ When true, polls network messages every frame rather than every tick.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1217](../../../stable-config/gameinfo.gi#L1217)) |
-| Experimental | `0` (active, [L1217](../../../experimental-config/gameinfo.gi#L1217)) |
+| Stable | `0` (active, [L1181](../../../stable-config/gameinfo.gi#L1181)) |
+| Experimental | `0` (active, [L1181](../../../experimental-config/gameinfo.gi#L1181)) |
 | Stock gameinfo override | `0` (active, [L533](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L533)) |
-| OptimizationLock pinned upstream | `0` (active, [L1393](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1393)) |
+| OptimizationLock pinned upstream | `0` (active, [L1356](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1356)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1763,10 +1491,10 @@ Name suggests the default ragdoll scale, but the dump does not define units, app
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1096](../../../stable-config/gameinfo.gi#L1096)) |
-| Experimental | `0` (active, [L1096](../../../experimental-config/gameinfo.gi#L1096)) |
+| Stable | `0` (active, [L1064](../../../stable-config/gameinfo.gi#L1064)) |
+| Experimental | `0` (active, [L1064](../../../experimental-config/gameinfo.gi#L1064)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1272](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1272)) |
+| OptimizationLock pinned upstream | `0` (active, [L1239](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1239)) |
 
 **Valve registration:** default `1`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1791,10 +1519,10 @@ Caps the number of displayed ragdolls; Valve documents -1 as unlimited.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L771](../../../stable-config/gameinfo.gi#L771)) |
-| Experimental | `0` (active, [L771](../../../experimental-config/gameinfo.gi#L771)) |
+| Stable | `0` (active, [L767](../../../stable-config/gameinfo.gi#L767)) |
+| Experimental | `0` (active, [L767](../../../experimental-config/gameinfo.gi#L767)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L947](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L947)) |
+| OptimizationLock pinned upstream | `0` (active, [L942](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L942)) |
 
 **Valve registration:** default `20`; bounds `not declared … not declared`; flags `archive clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1819,10 +1547,10 @@ Delay in seconds before resending a connection attempt.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `15` (disabled, [L803](../../../stable-config/gameinfo.gi#L803)) |
-| Experimental | `15` (disabled, [L803](../../../experimental-config/gameinfo.gi#L803)) |
+| Stable | `15` (disabled, [L799](../../../stable-config/gameinfo.gi#L799)) |
+| Experimental | `15` (disabled, [L799](../../../experimental-config/gameinfo.gi#L799)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `15` (disabled, [L979](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L979)) |
+| OptimizationLock pinned upstream | `15` (disabled, [L974](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L974)) |
 
 **Valve registration:** default `0.5`; bounds `0.1 … 2`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1847,10 +1575,10 @@ Allows higher-priority dynamic lights to replace lower-priority ones.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L754](../../../stable-config/gameinfo.gi#L754)) |
-| Experimental | `1` (active, [L754](../../../experimental-config/gameinfo.gi#L754)) |
+| Stable | `1` (active, [L750](../../../stable-config/gameinfo.gi#L750)) |
+| Experimental | `1` (active, [L750](../../../experimental-config/gameinfo.gi#L750)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L930](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L930)) |
+| OptimizationLock pinned upstream | `1` (active, [L925](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L925)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1875,10 +1603,10 @@ Name/upstream comments identify drawing splash effects; no detailed Valve help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L782](../../../stable-config/gameinfo.gi#L782)) |
-| Experimental | `0` (active, [L782](../../../experimental-config/gameinfo.gi#L782)) |
+| Stable | `0` (active, [L778](../../../stable-config/gameinfo.gi#L778)) |
+| Experimental | `0` (active, [L778](../../../experimental-config/gameinfo.gi#L778)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L958](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L958)) |
+| OptimizationLock pinned upstream | `0` (active, [L953](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L953)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1903,10 +1631,10 @@ Name suggests simulating dormant client entities; exact dormancy conditions and 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L918](../../../stable-config/gameinfo.gi#L918)) |
-| Experimental | `false` (active, [L918](../../../experimental-config/gameinfo.gi#L918)) |
+| Stable | `false` (active, [L912](../../../stable-config/gameinfo.gi#L912)) |
+| Experimental | `false` (active, [L912](../../../experimental-config/gameinfo.gi#L912)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1094](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1094)) |
+| OptimizationLock pinned upstream | `false` (active, [L1087](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1087)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1931,10 +1659,10 @@ Skips game animations when enabled, according to Valve help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L996](../../../stable-config/gameinfo.gi#L996)) |
-| Experimental | `true` (disabled, [L996](../../../experimental-config/gameinfo.gi#L996)) |
+| Stable | `true` (disabled, [L965](../../../stable-config/gameinfo.gi#L965)) |
+| Experimental | `true` (disabled, [L965](../../../experimental-config/gameinfo.gi#L965)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (disabled, [L1172](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1172)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L1140](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1140)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1959,10 +1687,10 @@ Time in seconds for smoothing the client view after a prediction error.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.01` (disabled, [L802](../../../stable-config/gameinfo.gi#L802)) |
-| Experimental | `0.01` (disabled, [L802](../../../experimental-config/gameinfo.gi#L802)) |
+| Stable | `0.01` (disabled, [L798](../../../stable-config/gameinfo.gi#L798)) |
+| Experimental | `0.01` (disabled, [L798](../../../experimental-config/gameinfo.gi#L798)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0.01` (disabled, [L978](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L978)) |
+| OptimizationLock pinned upstream | `0.01` (disabled, [L973](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L973)) |
 
 **Valve registration:** default `0.2`; bounds `0.01 … 2`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -1987,10 +1715,10 @@ Multiplied by the tick interval and added to cl_tickpacket_recvmargin_desired to
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1222](../../../stable-config/gameinfo.gi#L1222)) |
-| Experimental | `1` (active, [L1222](../../../experimental-config/gameinfo.gi#L1222)) |
+| Stable | `1` (active, [L1186](../../../stable-config/gameinfo.gi#L1186)) |
+| Experimental | `1` (active, [L1186](../../../experimental-config/gameinfo.gi#L1186)) |
 | Stock gameinfo override | `1` (active, [L538](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L538)) |
-| OptimizationLock pinned upstream | `1` (active, [L1398](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1398)) |
+| OptimizationLock pinned upstream | `1` (active, [L1361](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1361)) |
 
 **Valve registration:** default `0`; bounds `0 … 5`; flags `userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2015,10 +1743,10 @@ Target user-command arrival margin in milliseconds before the server needs the c
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `5` (active, [L1221](../../../stable-config/gameinfo.gi#L1221)) |
-| Experimental | `5` (active, [L1221](../../../experimental-config/gameinfo.gi#L1221)) |
+| Stable | `5` (active, [L1185](../../../stable-config/gameinfo.gi#L1185)) |
+| Experimental | `5` (active, [L1185](../../../experimental-config/gameinfo.gi#L1185)) |
 | Stock gameinfo override | `5` (active, [L537](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L537)) |
-| OptimizationLock pinned upstream | `5` (active, [L1397](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1397)) |
+| OptimizationLock pinned upstream | `5` (active, [L1360](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1360)) |
 
 **Valve registration:** default `5`; bounds `not declared … not declared`; flags `developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2043,10 +1771,10 @@ Number of update packets per second requested from the server; a request is not 
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `128` (disabled, [L799](../../../stable-config/gameinfo.gi#L799)); `128` (active, [L1349](../../../stable-config/gameinfo.gi#L1349)) |
-| Experimental | `128` (disabled, [L799](../../../experimental-config/gameinfo.gi#L799)); `128` (active, [L1349](../../../experimental-config/gameinfo.gi#L1349)) |
+| Stable | `128` (disabled, [L795](../../../stable-config/gameinfo.gi#L795)); `128` (active, [L1313](../../../stable-config/gameinfo.gi#L1313)) |
+| Experimental | `128` (disabled, [L795](../../../experimental-config/gameinfo.gi#L795)); `128` (active, [L1313](../../../experimental-config/gameinfo.gi#L1313)) |
 | Stock gameinfo override | `128` (active, [L665](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L665)) |
-| OptimizationLock pinned upstream | `128` (disabled, [L975](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L975)); `128` (active, [L1525](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1525)) |
+| OptimizationLock pinned upstream | `128` (disabled, [L970](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L970)); `128` (active, [L1488](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1488)) |
 
 **Valve registration:** default `20`; bounds `not declared … not declared`; flags `archive clientdll userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2071,10 +1799,10 @@ For local listen-server connections, uses the network stack and 127.0.0.1 instea
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1216](../../../stable-config/gameinfo.gi#L1216)) |
-| Experimental | `1` (active, [L1216](../../../experimental-config/gameinfo.gi#L1216)) |
+| Stable | `1` (active, [L1180](../../../stable-config/gameinfo.gi#L1180)) |
+| Experimental | `1` (active, [L1180](../../../experimental-config/gameinfo.gi#L1180)) |
 | Stock gameinfo override | `1` (active, [L532](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L532)) |
-| OptimizationLock pinned upstream | `1` (active, [L1392](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1392)) |
+| OptimizationLock pinned upstream | `1` (active, [L1355](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1355)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2099,10 +1827,10 @@ Enables closed captions; requested false matches the declared default.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L730](../../../stable-config/gameinfo.gi#L730)) |
-| Experimental | `false` (active, [L730](../../../experimental-config/gameinfo.gi#L730)) |
+| Stable | `false` (active, [L726](../../../stable-config/gameinfo.gi#L726)) |
+| Experimental | `false` (active, [L726](../../../experimental-config/gameinfo.gi#L726)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L906](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L906)) |
+| OptimizationLock pinned upstream | `false` (active, [L901](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L901)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `archive clientdll per_user userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2127,10 +1855,10 @@ Selects the stateless FilterTransform variant for cloth; the stock value 0 keeps
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1322](../../../stable-config/gameinfo.gi#L1322)) |
-| Experimental | `0` (active, [L1322](../../../experimental-config/gameinfo.gi#L1322)) |
+| Stable | `0` (active, [L1286](../../../stable-config/gameinfo.gi#L1286)) |
+| Experimental | `0` (active, [L1286](../../../experimental-config/gameinfo.gi#L1286)) |
 | Stock gameinfo override | `0` (active, [L638](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L638)) |
-| OptimizationLock pinned upstream | `0` (active, [L1498](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1498)) |
+| OptimizationLock pinned upstream | `0` (active, [L1461](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1461)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2155,10 +1883,10 @@ Name suggests choosing tick-based cloth updates; Valve’s dump does not describ
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L775](../../../stable-config/gameinfo.gi#L775)) |
-| Experimental | `0` (active, [L775](../../../experimental-config/gameinfo.gi#L775)) |
+| Stable | `0` (active, [L771](../../../stable-config/gameinfo.gi#L771)) |
+| Experimental | `0` (active, [L771](../../../experimental-config/gameinfo.gi#L771)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L951](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L951)) |
+| OptimizationLock pinned upstream | `0` (active, [L946](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L946)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2183,10 +1911,10 @@ Valve console help: CPU Level - Default: High
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L808](../../../stable-config/gameinfo.gi#L808)) |
-| Experimental | `1` (disabled, [L808](../../../experimental-config/gameinfo.gi#L808)) |
+| Stable | `1` (disabled, [L804](../../../stable-config/gameinfo.gi#L804)) |
+| Experimental | `1` (disabled, [L804](../../../experimental-config/gameinfo.gi#L804)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L984](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L984)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L979](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L979)) |
 
 **Valve registration:** default `2`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2211,10 +1939,10 @@ Maximum milliseconds of user commands the server allows a client to buffer.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `120` (active, [L1218](../../../stable-config/gameinfo.gi#L1218)) |
-| Experimental | `120` (active, [L1218](../../../experimental-config/gameinfo.gi#L1218)) |
+| Stable | `120` (active, [L1182](../../../stable-config/gameinfo.gi#L1182)) |
+| Experimental | `120` (active, [L1182](../../../experimental-config/gameinfo.gi#L1182)) |
 | Stock gameinfo override | `120` (active, [L534](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L534)) |
-| OptimizationLock pinned upstream | `120` (active, [L1394](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1394)) |
+| OptimizationLock pinned upstream | `120` (active, [L1357](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1357)) |
 
 **Valve registration:** default `150`; bounds `not declared … not declared`; flags `release replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2239,10 +1967,10 @@ Global debug-draw-related switch, but Valve provides no further help; exact cons
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L888](../../../stable-config/gameinfo.gi#L888)) |
-| Experimental | `true` (active, [L888](../../../experimental-config/gameinfo.gi#L888)) |
+| Stable | `true` (active, [L882](../../../stable-config/gameinfo.gi#L882)) |
+| Experimental | `true` (active, [L882](../../../experimental-config/gameinfo.gi#L882)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1064](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1064)) |
+| OptimizationLock pinned upstream | `true` (active, [L1057](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1057)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2267,10 +1995,10 @@ Not present in the pinned dump; the old name/comment suggests a system-performan
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1178](../../../stable-config/gameinfo.gi#L1178)) |
-| Experimental | `1` (active, [L1178](../../../experimental-config/gameinfo.gi#L1178)) |
+| Stable | `1` (active, [L1146](../../../stable-config/gameinfo.gi#L1146)) |
+| Experimental | `1` (active, [L1146](../../../experimental-config/gameinfo.gi#L1146)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1354](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1354)) |
+| OptimizationLock pinned upstream | `1` (active, [L1321](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1321)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -2291,10 +2019,10 @@ The name and upstream label indicate bone-driven flex/deformation control; Valve
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L776](../../../stable-config/gameinfo.gi#L776)) |
-| Experimental | `0` (active, [L776](../../../experimental-config/gameinfo.gi#L776)) |
+| Stable | `0` (active, [L772](../../../stable-config/gameinfo.gi#L772)) |
+| Experimental | `0` (active, [L772](../../../experimental-config/gameinfo.gi#L772)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L952](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L952)) |
+| OptimizationLock pinned upstream | `0` (active, [L947](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L947)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `archive clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2319,10 +2047,10 @@ Not present in the pinned dump; the old name/comment suggests a system-performan
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L809](../../../stable-config/gameinfo.gi#L809)) |
-| Experimental | `true` (disabled, [L809](../../../experimental-config/gameinfo.gi#L809)) |
+| Stable | `true` (disabled, [L805](../../../stable-config/gameinfo.gi#L805)) |
+| Experimental | `true` (disabled, [L805](../../../experimental-config/gameinfo.gi#L805)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (disabled, [L985](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L985)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L980](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L980)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
 
@@ -2343,10 +2071,10 @@ Uses time since the preceding input-processing pass when processing input severa
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L690](../../../stable-config/gameinfo.gi#L690)) |
-| Experimental | `true` (active, [L690](../../../experimental-config/gameinfo.gi#L690)) |
+| Stable | `true` (active, [L689](../../../stable-config/gameinfo.gi#L689)) |
+| Experimental | `true` (active, [L689](../../../experimental-config/gameinfo.gi#L689)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L866](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L866)) |
+| OptimizationLock pinned upstream | `true` (active, [L864](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L864)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2371,10 +2099,10 @@ When low-latency mode is active, selects whether its sleep occurs after client s
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L679](../../../stable-config/gameinfo.gi#L679)) |
-| Experimental | `false` (active, [L679](../../../experimental-config/gameinfo.gi#L679)) |
+| Stable | `false` (active, [L678](../../../stable-config/gameinfo.gi#L678)) |
+| Experimental | `false` (active, [L678](../../../experimental-config/gameinfo.gi#L678)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L855](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L855)) |
+| OptimizationLock pinned upstream | `false` (active, [L853](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L853)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2399,10 +2127,10 @@ Limits simulation ticks processed per frame. Valve explicitly states that exceed
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `2` (active, [L890](../../../stable-config/gameinfo.gi#L890)) |
-| Experimental | `2` (active, [L890](../../../experimental-config/gameinfo.gi#L890)) |
+| Stable | `2` (active, [L884](../../../stable-config/gameinfo.gi#L884)) |
+| Experimental | `2` (active, [L884](../../../experimental-config/gameinfo.gi#L884)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `2` (active, [L1066](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1066)) |
+| OptimizationLock pinned upstream | `2` (active, [L1059](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1059)) |
 
 **Valve registration:** default `-1`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2427,10 +2155,10 @@ Valve console help: Draw a line between a rendered joint and its parent.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (disabled, [L1047](../../../stable-config/gameinfo.gi#L1047)) |
-| Experimental | `false` (disabled, [L1047](../../../experimental-config/gameinfo.gi#L1047)) |
+| Stable | `false` (disabled, [L1016](../../../stable-config/gameinfo.gi#L1016)) |
+| Experimental | `false` (disabled, [L1016](../../../experimental-config/gameinfo.gi#L1016)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (disabled, [L1223](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1223)) |
+| OptimizationLock pinned upstream | `false` (disabled, [L1191](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1191)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2455,10 +2183,10 @@ Valve console help: Draw the name of a rendered joint.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (disabled, [L1048](../../../stable-config/gameinfo.gi#L1048)) |
-| Experimental | `false` (disabled, [L1048](../../../experimental-config/gameinfo.gi#L1048)) |
+| Stable | `false` (disabled, [L1017](../../../stable-config/gameinfo.gi#L1017)) |
+| Experimental | `false` (disabled, [L1017](../../../experimental-config/gameinfo.gi#L1017)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (disabled, [L1224](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1224)) |
+| OptimizationLock pinned upstream | `false` (disabled, [L1192](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1192)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2483,10 +2211,10 @@ Draws metal-spark effects.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L1180](../../../stable-config/gameinfo.gi#L1180)) |
-| Experimental | `false` (active, [L1180](../../../experimental-config/gameinfo.gi#L1180)) |
+| Stable | `false` (active, [L1148](../../../stable-config/gameinfo.gi#L1148)) |
+| Experimental | `false` (active, [L1148](../../../experimental-config/gameinfo.gi#L1148)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1356](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1356)) |
+| OptimizationLock pinned upstream | `false` (active, [L1323](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1323)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2511,10 +2239,10 @@ Valve console help: GPU Level - Default: High
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L997](../../../stable-config/gameinfo.gi#L997)) |
-| Experimental | `1` (disabled, [L997](../../../experimental-config/gameinfo.gi#L997)) |
+| Stable | `1` (disabled, [L966](../../../stable-config/gameinfo.gi#L966)) |
+| Experimental | `1` (disabled, [L966](../../../experimental-config/gameinfo.gi#L966)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1173](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1173)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1141](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1141)) |
 
 **Valve registration:** default `3`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2539,10 +2267,10 @@ Valve console help: Memory Level - Default: High
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L810](../../../stable-config/gameinfo.gi#L810)) |
-| Experimental | `1` (disabled, [L810](../../../experimental-config/gameinfo.gi#L810)) |
+| Stable | `1` (disabled, [L806](../../../stable-config/gameinfo.gi#L806)) |
+| Experimental | `1` (disabled, [L806](../../../experimental-config/gameinfo.gi#L806)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L986](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L986)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L981](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L981)) |
 
 **Valve registration:** default `2`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2560,146 +2288,6 @@ Valve console help: Memory Level - Default: High
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
-<a id="setting-convars-ik_constraints_enabled"></a>
-## `ConVars/ik_constraints_enabled`
-
-Name suggests controlling IK constraints; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L954](../../../stable-config/gameinfo.gi#L954)) |
-| Experimental | `false` (active, [L954](../../../experimental-config/gameinfo.gi#L954)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1130](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1130)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-ik_debug_dogleg3bone_enabled"></a>
-## `ConVars/ik_debug_dogleg3bone_enabled`
-
-Name suggests controlling the named dogleg three-bone IK path; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L955](../../../stable-config/gameinfo.gi#L955)) |
-| Experimental | `false` (active, [L955](../../../experimental-config/gameinfo.gi#L955)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1131](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1131)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-ik_debug_fabrik_backwards_enabled"></a>
-## `ConVars/ik_debug_fabrik_backwards_enabled`
-
-Name suggests controlling the debug-labelled backward FABRIK IK path; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L956](../../../stable-config/gameinfo.gi#L956)) |
-| Experimental | `false` (active, [L956](../../../experimental-config/gameinfo.gi#L956)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1132](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1132)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-ik_debug_fabrik_forwards_enabled"></a>
-## `ConVars/ik_debug_fabrik_forwards_enabled`
-
-Name suggests controlling the debug-labelled forward FABRIK IK path; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L957](../../../stable-config/gameinfo.gi#L957)) |
-| Experimental | `false` (active, [L957](../../../experimental-config/gameinfo.gi#L957)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1133](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1133)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-ik_enable"></a>
-## `ConVars/ik_enable`
-
-Valve console help: Enable IK.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L958](../../../stable-config/gameinfo.gi#L958)) |
-| Experimental | `false` (active, [L958](../../../experimental-config/gameinfo.gi#L958)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1134](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1134)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** Enable IK.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
 <a id="setting-convars-ik_fabrik_align_chain"></a>
 ## `ConVars/ik_fabrik_align_chain`
 
@@ -2707,10 +2295,10 @@ Name suggests controlling FABRIK chain alignment; Valve provides no specific hel
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L777](../../../stable-config/gameinfo.gi#L777)) |
-| Experimental | `1` (active, [L777](../../../experimental-config/gameinfo.gi#L777)) |
+| Stable | `1` (active, [L773](../../../stable-config/gameinfo.gi#L773)) |
+| Experimental | `1` (active, [L773](../../../experimental-config/gameinfo.gi#L773)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L953](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L953)) |
+| OptimizationLock pinned upstream | `1` (active, [L948](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L948)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2728,62 +2316,6 @@ Name suggests controlling FABRIK chain alignment; Valve provides no specific hel
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
 
-<a id="setting-convars-ik_fabrik_backwards_enabled"></a>
-## `ConVars/ik_fabrik_backwards_enabled`
-
-Name suggests controlling the backward FABRIK IK pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L959](../../../stable-config/gameinfo.gi#L959)) |
-| Experimental | `false` (active, [L959](../../../experimental-config/gameinfo.gi#L959)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1135](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1135)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-ik_fabrik_forwards_enabled"></a>
-## `ConVars/ik_fabrik_forwards_enabled`
-
-Name suggests controlling the forward FABRIK IK pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L960](../../../stable-config/gameinfo.gi#L960)) |
-| Experimental | `false` (active, [L960](../../../experimental-config/gameinfo.gi#L960)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1136](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1136)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
 <a id="setting-convars-ik_final_fixup_enable"></a>
 ## `ConVars/ik_final_fixup_enable`
 
@@ -2791,38 +2323,10 @@ Name suggests controlling a final IK correction pass; Valve provides no specific
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L778](../../../stable-config/gameinfo.gi#L778)) |
-| Experimental | `0` (active, [L778](../../../experimental-config/gameinfo.gi#L778)) |
+| Stable | `0` (active, [L774](../../../stable-config/gameinfo.gi#L774)) |
+| Experimental | `0` (active, [L774](../../../experimental-config/gameinfo.gi#L774)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L954](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L954)) |
-
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.
-
-**Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60).
-
-<a id="setting-convars-ik_planetilt_enable"></a>
-## `ConVars/ik_planetilt_enable`
-
-Name suggests controlling plane-tilt adjustment; Valve provides no specific help, so precise algorithm and side effects remain unknown.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `false` (active, [L961](../../../stable-config/gameinfo.gi#L961)) |
-| Experimental | `false` (active, [L961](../../../experimental-config/gameinfo.gi#L961)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1137](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1137)) |
+| OptimizationLock pinned upstream | `0` (active, [L949](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L949)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2847,10 +2351,10 @@ Enables instant-replay recording.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L998](../../../stable-config/gameinfo.gi#L998)) |
-| Experimental | `true` (disabled, [L998](../../../experimental-config/gameinfo.gi#L998)) |
+| Stable | `true` (disabled, [L967](../../../stable-config/gameinfo.gi#L967)) |
+| Experimental | `true` (disabled, [L967](../../../experimental-config/gameinfo.gi#L967)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (disabled, [L1174](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1174)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L1142](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1142)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2875,10 +2379,10 @@ Name suggests concurrent restoration of interpolated variables; the dump provide
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1293](../../../stable-config/gameinfo.gi#L1293)) |
-| Experimental | `1` (active, [L1293](../../../experimental-config/gameinfo.gi#L1293)) |
+| Stable | `1` (active, [L1257](../../../stable-config/gameinfo.gi#L1257)) |
+| Experimental | `1` (active, [L1257](../../../experimental-config/gameinfo.gi#L1257)) |
 | Stock gameinfo override | `1` (active, [L609](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L609)) |
-| OptimizationLock pinned upstream | `1` (active, [L1469](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1469)) |
+| OptimizationLock pinned upstream | `1` (active, [L1432](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1432)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2903,10 +2407,10 @@ The name identifies a minimap update rate in hertz, but the dump supplies no fur
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `2` (active, [L657](../../../stable-config/gameinfo.gi#L657)) |
-| Experimental | `2` (active, [L657](../../../experimental-config/gameinfo.gi#L657)) |
+| Stable | `2` (active, [L656](../../../stable-config/gameinfo.gi#L656)) |
+| Experimental | `2` (active, [L656](../../../experimental-config/gameinfo.gi#L656)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `2` (active, [L845](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L845)) |
+| OptimizationLock pinned upstream | `2` (active, [L843](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L843)) |
 
 **Valve registration:** default `5`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2931,10 +2435,10 @@ The name identifies a minimap update rate in hertz, but the dump supplies no fur
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `10` (active, [L1182](../../../stable-config/gameinfo.gi#L1182)) |
-| Experimental | `10` (active, [L1182](../../../experimental-config/gameinfo.gi#L1182)) |
+| Stable | `10` (active, [L1150](../../../stable-config/gameinfo.gi#L1150)) |
+| Experimental | `10` (active, [L1150](../../../experimental-config/gameinfo.gi#L1150)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `10` (active, [L1358](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1358)) |
+| OptimizationLock pinned upstream | `10` (active, [L1325](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1325)) |
 
 **Valve registration:** default `30`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2959,10 +2463,10 @@ Name suggests drawing movement statistics; no descriptive help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L1000](../../../stable-config/gameinfo.gi#L1000)) |
-| Experimental | `true` (disabled, [L1000](../../../experimental-config/gameinfo.gi#L1000)) |
+| Stable | `true` (disabled, [L969](../../../stable-config/gameinfo.gi#L969)) |
+| Experimental | `true` (disabled, [L969](../../../experimental-config/gameinfo.gi#L969)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (disabled, [L1176](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1176)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L1144](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1144)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -2987,10 +2491,10 @@ Displays Hideout music-manager debug information.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L1036](../../../stable-config/gameinfo.gi#L1036)) |
-| Experimental | `true` (disabled, [L1036](../../../experimental-config/gameinfo.gi#L1036)) |
+| Stable | `true` (disabled, [L1005](../../../stable-config/gameinfo.gi#L1005)) |
+| Experimental | `true` (disabled, [L1005](../../../experimental-config/gameinfo.gi#L1005)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (disabled, [L1212](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1212)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L1180](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1180)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3015,10 +2519,10 @@ Camera-related navigation-editor toggle; exact mode is not described.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L704](../../../stable-config/gameinfo.gi#L704)) |
-| Experimental | `0` (active, [L704](../../../experimental-config/gameinfo.gi#L704)) |
+| Stable | `0` (active, [L701](../../../stable-config/gameinfo.gi#L701)) |
+| Experimental | `0` (active, [L701](../../../experimental-config/gameinfo.gi#L701)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L880](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L880)) |
+| OptimizationLock pinned upstream | `0` (active, [L876](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L876)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3043,10 +2547,10 @@ Name suggests a navigation-generation connection distance; exact units/algorithm
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `2.0` (active, [L1229](../../../stable-config/gameinfo.gi#L1229)) |
-| Experimental | `2.0` (active, [L1229](../../../experimental-config/gameinfo.gi#L1229)) |
+| Stable | `2.0` (active, [L1193](../../../stable-config/gameinfo.gi#L1193)) |
+| Experimental | `2.0` (active, [L1193](../../../experimental-config/gameinfo.gi#L1193)) |
 | Stock gameinfo override | `2.0` (active, [L545](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L545)) |
-| OptimizationLock pinned upstream | `2.0` (active, [L1405](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1405)) |
+| OptimizationLock pinned upstream | `2.0` (active, [L1368](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1368)) |
 
 **Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3071,10 +2575,10 @@ Name suggests asynchronous navigation-obstruction updates; no detailed help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L1183](../../../stable-config/gameinfo.gi#L1183)) |
-| Experimental | `true` (active, [L1183](../../../experimental-config/gameinfo.gi#L1183)) |
+| Stable | `true` (active, [L1151](../../../stable-config/gameinfo.gi#L1151)) |
+| Experimental | `true` (active, [L1151](../../../experimental-config/gameinfo.gi#L1151)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1359](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1359)) |
+| OptimizationLock pinned upstream | `true` (active, [L1326](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1326)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3099,10 +2603,10 @@ Restricts GatherSendProxyResults traversal to struct and array fields instead of
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1351](../../../stable-config/gameinfo.gi#L1351)) |
-| Experimental | `1` (active, [L1351](../../../experimental-config/gameinfo.gi#L1351)) |
+| Stable | `1` (active, [L1315](../../../stable-config/gameinfo.gi#L1315)) |
+| Experimental | `1` (active, [L1315](../../../experimental-config/gameinfo.gi#L1315)) |
 | Stock gameinfo override | `1` (active, [L667](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L667)) |
-| OptimizationLock pinned upstream | `1` (active, [L1527](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1527)) |
+| OptimizationLock pinned upstream | `1` (active, [L1490](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1490)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3127,10 +2631,10 @@ Name suggests parallel physics invalidation; no detailed help is provided. The a
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (disabled, [L1056](../../../stable-config/gameinfo.gi#L1056)); `1` (active, [L1346](../../../stable-config/gameinfo.gi#L1346)) |
-| Experimental | `false` (disabled, [L1056](../../../experimental-config/gameinfo.gi#L1056)); `1` (active, [L1346](../../../experimental-config/gameinfo.gi#L1346)) |
+| Stable | `false` (disabled, [L1025](../../../stable-config/gameinfo.gi#L1025)); `1` (active, [L1310](../../../stable-config/gameinfo.gi#L1310)) |
+| Experimental | `false` (disabled, [L1025](../../../experimental-config/gameinfo.gi#L1025)); `1` (active, [L1310](../../../experimental-config/gameinfo.gi#L1310)) |
 | Stock gameinfo override | `1` (active, [L662](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L662)) |
-| OptimizationLock pinned upstream | `false` (disabled, [L1232](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1232)); `1` (active, [L1522](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1522)) |
+| OptimizationLock pinned upstream | `false` (disabled, [L1200](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1200)); `1` (active, [L1485](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1485)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3155,10 +2659,10 @@ Name suggests parallel surrounding-bounds updates; no detailed help is provided.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1343](../../../stable-config/gameinfo.gi#L1343)) |
-| Experimental | `1` (active, [L1343](../../../experimental-config/gameinfo.gi#L1343)) |
+| Stable | `1` (active, [L1307](../../../stable-config/gameinfo.gi#L1307)) |
+| Experimental | `1` (active, [L1307](../../../experimental-config/gameinfo.gi#L1307)) |
 | Stock gameinfo override | `1` (active, [L659](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L659)) |
-| OptimizationLock pinned upstream | `1` (active, [L1519](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1519)) |
+| OptimizationLock pinned upstream | `1` (active, [L1482](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1482)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3183,10 +2687,10 @@ Registered replicated particle-cluster drawing switch. Exact cluster scope and o
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1055](../../../stable-config/gameinfo.gi#L1055)) |
-| Experimental | `1` (disabled, [L1055](../../../experimental-config/gameinfo.gi#L1055)) |
+| Stable | `1` (disabled, [L1024](../../../stable-config/gameinfo.gi#L1024)) |
+| Experimental | `1` (disabled, [L1024](../../../experimental-config/gameinfo.gi#L1024)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1231](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1231)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1199](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1199)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3211,10 +2715,10 @@ Registered replicated particle-cluster collision-hull switch. No evidence suppor
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (disabled, [L1046](../../../stable-config/gameinfo.gi#L1046)) |
-| Experimental | `false` (disabled, [L1046](../../../experimental-config/gameinfo.gi#L1046)) |
+| Stable | `false` (disabled, [L1015](../../../stable-config/gameinfo.gi#L1015)) |
+| Experimental | `false` (disabled, [L1015](../../../experimental-config/gameinfo.gi#L1015)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (disabled, [L1222](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1222)) |
+| OptimizationLock pinned upstream | `false` (disabled, [L1190](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1190)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3239,10 +2743,10 @@ Name suggests aggregate world physics compounds; no detailed help is provided. T
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1347](../../../stable-config/gameinfo.gi#L1347)) |
-| Experimental | `0` (active, [L1347](../../../experimental-config/gameinfo.gi#L1347)) |
+| Stable | `0` (active, [L1311](../../../stable-config/gameinfo.gi#L1311)) |
+| Experimental | `0` (active, [L1311](../../../experimental-config/gameinfo.gi#L1311)) |
 | Stock gameinfo override | `0` (active, [L663](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L663)) |
-| OptimizationLock pinned upstream | `0` (active, [L1523](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1523)) |
+| OptimizationLock pinned upstream | `0` (active, [L1486](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1486)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3267,10 +2771,10 @@ Name suggests batched physics ray testing; the dump has no descriptive help. Exa
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `16` (disabled, [L1007](../../../stable-config/gameinfo.gi#L1007)) |
-| Experimental | `16` (disabled, [L1007](../../../experimental-config/gameinfo.gi#L1007)) |
+| Stable | `16` (disabled, [L976](../../../stable-config/gameinfo.gi#L976)) |
+| Experimental | `16` (disabled, [L976](../../../experimental-config/gameinfo.gi#L976)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `16` (disabled, [L1183](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1183)) |
+| OptimizationLock pinned upstream | `16` (disabled, [L1151](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1151)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3288,34 +2792,6 @@ Name suggests batched physics ray testing; the dump has no descriptive help. Exa
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
-<a id="setting-convars-phys_cull_internal_mesh_contacts"></a>
-## `ConVars/phys_cull_internal_mesh_contacts`
-
-Name suggests culling internal mesh collision contacts. The dump supplies no help; the inherited claim about not simulating bones is not supported.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `true` (active, [L841](../../../stable-config/gameinfo.gi#L841)) |
-| Experimental | `true` (active, [L841](../../../experimental-config/gameinfo.gi#L841)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1017](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1017)) |
-
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
-
-**Benefits and trade-offs:** Contact pruning could alter collision behavior if used. No proof of a safe CPU gain exists in the reviewed sources.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
-
 <a id="setting-convars-phys_dynamic_scaling"></a>
 ## `ConVars/phys_dynamic_scaling`
 
@@ -3323,10 +2799,10 @@ Physics dynamic-scaling switch with no explanatory help. A false example is inte
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (disabled, [L979](../../../stable-config/gameinfo.gi#L979)) |
-| Experimental | `false` (disabled, [L979](../../../experimental-config/gameinfo.gi#L979)) |
+| Stable | `false` (disabled, [L948](../../../stable-config/gameinfo.gi#L948)) |
+| Experimental | `false` (disabled, [L948](../../../experimental-config/gameinfo.gi#L948)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (disabled, [L1155](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1155)) |
+| OptimizationLock pinned upstream | `false` (disabled, [L1123](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1123)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat clientdll gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3351,10 +2827,10 @@ Name suggests threaded cloth-bone updates; the dump has no descriptive help. Exa
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1052](../../../stable-config/gameinfo.gi#L1052)) |
-| Experimental | `1` (disabled, [L1052](../../../experimental-config/gameinfo.gi#L1052)) |
+| Stable | `1` (disabled, [L1021](../../../stable-config/gameinfo.gi#L1021)) |
+| Experimental | `1` (disabled, [L1021](../../../experimental-config/gameinfo.gi#L1021)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1228](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1228)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1196](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1196)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3379,10 +2855,10 @@ Name suggests threaded kinematic-bone updates; the dump has no descriptive help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1053](../../../stable-config/gameinfo.gi#L1053)) |
-| Experimental | `1` (disabled, [L1053](../../../experimental-config/gameinfo.gi#L1053)) |
+| Stable | `1` (disabled, [L1022](../../../stable-config/gameinfo.gi#L1022)) |
+| Experimental | `1` (disabled, [L1022](../../../experimental-config/gameinfo.gi#L1022)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1229](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1229)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1197](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1197)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3407,10 +2883,10 @@ Name suggests threaded transform updates; the dump has no descriptive help. Exac
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1054](../../../stable-config/gameinfo.gi#L1054)) |
-| Experimental | `1` (disabled, [L1054](../../../experimental-config/gameinfo.gi#L1054)) |
+| Stable | `1` (disabled, [L1023](../../../stable-config/gameinfo.gi#L1023)) |
+| Experimental | `1` (disabled, [L1023](../../../experimental-config/gameinfo.gi#L1023)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1230](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1230)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1198](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1198)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3435,10 +2911,10 @@ Caps breakable prop pieces created per frame; Valve documents -1 as using the mo
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L779](../../../stable-config/gameinfo.gi#L779)) |
-| Experimental | `0` (active, [L779](../../../experimental-config/gameinfo.gi#L779)) |
+| Stable | `0` (active, [L775](../../../stable-config/gameinfo.gi#L775)) |
+| Experimental | `0` (active, [L775](../../../experimental-config/gameinfo.gi#L775)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L955](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L955)) |
+| OptimizationLock pinned upstream | `0` (active, [L950](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L950)) |
 
 **Valve registration:** default `16`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3463,10 +2939,10 @@ Name suggests parallel ragdoll pose control; the dump has no descriptive help. E
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (disabled, [L1042](../../../stable-config/gameinfo.gi#L1042)) |
-| Experimental | `1` (disabled, [L1042](../../../experimental-config/gameinfo.gi#L1042)) |
+| Stable | `1` (disabled, [L1011](../../../stable-config/gameinfo.gi#L1011)) |
+| Experimental | `1` (disabled, [L1011](../../../experimental-config/gameinfo.gi#L1011)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (disabled, [L1218](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1218)) |
+| OptimizationLock pinned upstream | `1` (disabled, [L1186](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1186)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3491,10 +2967,10 @@ Structured gameinfo default metadata for rate; this is not a separate ConVar nam
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `786432` (active, [L1207](../../../stable-config/gameinfo.gi#L1207)) |
-| Experimental | `786432` (active, [L1207](../../../experimental-config/gameinfo.gi#L1207)) |
+| Stable | `786432` (active, [L1171](../../../stable-config/gameinfo.gi#L1171)) |
+| Experimental | `786432` (active, [L1171](../../../experimental-config/gameinfo.gi#L1171)) |
 | Stock gameinfo override | `786432` (active, [L523](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L523)) |
-| OptimizationLock pinned upstream | `786432` (active, [L1383](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1383)) |
+| OptimizationLock pinned upstream | `786432` (active, [L1346](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1346)) |
 
 **Parent ConVar `rate` registration:** default `80000`; bounds `not declared … not declared`; flags `archive userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3519,10 +2995,10 @@ Structured gameinfo max metadata for rate; this is not a separate ConVar named m
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1000000` (active, [L1208](../../../stable-config/gameinfo.gi#L1208)) |
-| Experimental | `1000000` (active, [L1208](../../../experimental-config/gameinfo.gi#L1208)) |
+| Stable | `1000000` (active, [L1172](../../../stable-config/gameinfo.gi#L1172)) |
+| Experimental | `1000000` (active, [L1172](../../../experimental-config/gameinfo.gi#L1172)) |
 | Stock gameinfo override | `1000000` (active, [L524](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L524)) |
-| OptimizationLock pinned upstream | `1000000` (active, [L1384](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1384)) |
+| OptimizationLock pinned upstream | `1000000` (active, [L1347](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1347)) |
 
 **Parent ConVar `rate` registration:** default `80000`; bounds `not declared … not declared`; flags `archive userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3547,10 +3023,10 @@ Structured gameinfo min metadata for rate; this is not a separate ConVar named m
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `133120` (active, [L1206](../../../stable-config/gameinfo.gi#L1206)) |
-| Experimental | `133120` (active, [L1206](../../../experimental-config/gameinfo.gi#L1206)) |
+| Stable | `133120` (active, [L1170](../../../stable-config/gameinfo.gi#L1170)) |
+| Experimental | `133120` (active, [L1170](../../../experimental-config/gameinfo.gi#L1170)) |
 | Stock gameinfo override | `133120` (active, [L522](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L522)) |
-| OptimizationLock pinned upstream | `98304` (active, [L1382](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1382)) |
+| OptimizationLock pinned upstream | `133120` (active, [L1345](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1345)) |
 
 **Parent ConVar `rate` registration:** default `80000`; bounds `not declared … not declared`; flags `archive userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3558,7 +3034,7 @@ Structured gameinfo min metadata for rate; this is not a separate ConVar named m
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Retains the pinned stock gameinfo assignment. Valve raised it from 98304 to 133120 in build 6863 (stock sv_minrate moved with it); both configs took 133120 on 2026-11-20 with the build 6864 repin. OptimizationLock 4.0's main config still has 98304, while its clean stock copy has 133120 since b29993a. No repository-specific optimization rationale is documented or needed for retaining stock.
+**Why retained / provenance:** Retains the pinned stock gameinfo assignment. Valve raised it from 98304 to 133120 in build 6863 (stock sv_minrate moved with it); both configs took 133120 on 2026-11-20 with the build 6864 repin. OptimizationLock's clean stock copy took 133120 in b29993a and its main config followed in 4.1 (ff494a9). No repository-specific optimization rationale is documented or needed for retaining stock.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
@@ -3566,7 +3042,7 @@ Structured gameinfo min metadata for rate; this is not a separate ConVar named m
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only. Whether a saved rate below 133120 is raised at startup is untested.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L522); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/commit/10c3b1ddab77d16249cc5fbeffffad84315432cc); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/b29993a80c01c4bea79273f0a035e93bad4607d1).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L522); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/commit/10c3b1ddab77d16249cc5fbeffffad84315432cc); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/b29993a80c01c4bea79273f0a035e93bad4607d1); [evidence 4](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi).
 
 <a id="setting-convars-rope_collide"></a>
 ## `ConVars/rope_collide`
@@ -3575,10 +3051,10 @@ Valve console help: Collide rope with the world
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1153](../../../stable-config/gameinfo.gi#L1153)) |
-| Experimental | `0` (active, [L1153](../../../experimental-config/gameinfo.gi#L1153)) |
+| Stable | `0` (active, [L1121](../../../stable-config/gameinfo.gi#L1121)) |
+| Experimental | `0` (active, [L1121](../../../experimental-config/gameinfo.gi#L1121)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1329](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1329)) |
+| OptimizationLock pinned upstream | `0` (active, [L1296](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1296)) |
 
 **Valve registration:** default `1`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3603,10 +3079,10 @@ Valve console help: How much to enlarge ropes in screen space for antialiasing e
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1154](../../../stable-config/gameinfo.gi#L1154)) |
-| Experimental | `0` (active, [L1154](../../../experimental-config/gameinfo.gi#L1154)) |
+| Stable | `0` (active, [L1122](../../../stable-config/gameinfo.gi#L1122)) |
+| Experimental | `0` (active, [L1122](../../../experimental-config/gameinfo.gi#L1122)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1330](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1330)) |
+| OptimizationLock pinned upstream | `0` (active, [L1297](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1297)) |
 
 **Valve registration:** default `1.4`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3631,10 +3107,10 @@ Valve console help: Alpha for rope antialiasing effect
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1155](../../../stable-config/gameinfo.gi#L1155)) |
-| Experimental | `0` (active, [L1155](../../../experimental-config/gameinfo.gi#L1155)) |
+| Stable | `0` (active, [L1123](../../../stable-config/gameinfo.gi#L1123)) |
+| Experimental | `0` (active, [L1123](../../../experimental-config/gameinfo.gi#L1123)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1331](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1331)) |
+| OptimizationLock pinned upstream | `0` (active, [L1298](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1298)) |
 
 **Valve registration:** default `0.5`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3659,10 +3135,10 @@ Name suggests the screen-space width associated with maximum smoothing alpha, bu
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1156](../../../stable-config/gameinfo.gi#L1156)) |
-| Experimental | `0` (active, [L1156](../../../experimental-config/gameinfo.gi#L1156)) |
+| Stable | `0` (active, [L1124](../../../stable-config/gameinfo.gi#L1124)) |
+| Experimental | `0` (active, [L1124](../../../experimental-config/gameinfo.gi#L1124)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1332](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1332)) |
+| OptimizationLock pinned upstream | `0` (active, [L1299](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1299)) |
 
 **Valve registration:** default `1.75`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3687,10 +3163,10 @@ Valve console help: Alpha for rope antialiasing effect
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1157](../../../stable-config/gameinfo.gi#L1157)) |
-| Experimental | `0` (active, [L1157](../../../experimental-config/gameinfo.gi#L1157)) |
+| Stable | `0` (active, [L1125](../../../stable-config/gameinfo.gi#L1125)) |
+| Experimental | `0` (active, [L1125](../../../experimental-config/gameinfo.gi#L1125)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1333](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1333)) |
+| OptimizationLock pinned upstream | `0` (active, [L1300](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1300)) |
 
 **Valve registration:** default `0.2`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3715,10 +3191,10 @@ Valve console help: When using smoothing, this is the min screenspace width it l
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1158](../../../stable-config/gameinfo.gi#L1158)) |
-| Experimental | `0` (active, [L1158](../../../experimental-config/gameinfo.gi#L1158)) |
+| Stable | `0` (active, [L1126](../../../stable-config/gameinfo.gi#L1126)) |
+| Experimental | `0` (active, [L1126](../../../experimental-config/gameinfo.gi#L1126)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1334](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1334)) |
+| OptimizationLock pinned upstream | `0` (active, [L1301](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1301)) |
 
 **Valve registration:** default `0.3`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3743,10 +3219,10 @@ Valve console help: Rope subdivision amount
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1159](../../../stable-config/gameinfo.gi#L1159)) |
-| Experimental | `0` (active, [L1159](../../../experimental-config/gameinfo.gi#L1159)) |
+| Stable | `0` (active, [L1127](../../../stable-config/gameinfo.gi#L1127)) |
+| Experimental | `0` (active, [L1127](../../../experimental-config/gameinfo.gi#L1127)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1335](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1335)) |
+| OptimizationLock pinned upstream | `0` (active, [L1302](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1302)) |
 
 **Valve registration:** default `2`; bounds `0 … 8`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3771,10 +3247,10 @@ Valve console help: Don't use CPU applying small wind gusts to ropes when they'r
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1160](../../../stable-config/gameinfo.gi#L1160)) |
-| Experimental | `0` (active, [L1160](../../../experimental-config/gameinfo.gi#L1160)) |
+| Stable | `0` (active, [L1128](../../../stable-config/gameinfo.gi#L1128)) |
+| Experimental | `0` (active, [L1128](../../../experimental-config/gameinfo.gi#L1128)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1336](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1336)) |
+| OptimizationLock pinned upstream | `0` (active, [L1303](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1303)) |
 
 **Valve registration:** default `1000`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3792,34 +3268,6 @@ Valve console help: Don't use CPU applying small wind gusts to ropes when they'r
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
-<a id="setting-convars-rpg_camera_yaw"></a>
-## `ConVars/rpg_camera_yaw`
-
-Camera/viewmodel angle control suggested by the name, with no explanatory help in the dump.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `0` (active, [L705](../../../stable-config/gameinfo.gi#L705)) |
-| Experimental | `0` (active, [L705](../../../experimental-config/gameinfo.gi#L705)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L881](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L881)) |
-
-**Valve registration:** default `90`; bounds `not declared … not declared`; flags `cheat clientdll developmentonly replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
-
-**Benefits and trade-offs:** The requested value should not be interpreted as disabling the camera, enabling automatic FOV, or improving latency. Relevance to Deadlock’s hero camera is unverified.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
-
 <a id="setting-convars-rtx_dynamic_blas"></a>
 ## `ConVars/rtx_dynamic_blas`
 
@@ -3827,10 +3275,10 @@ Allows dynamic ray-tracing acceleration structures for geometry using compute-sh
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L858](../../../stable-config/gameinfo.gi#L858)) |
-| Experimental | `false` (active, [L858](../../../experimental-config/gameinfo.gi#L858)) |
+| Stable | `false` (active, [L853](../../../stable-config/gameinfo.gi#L853)) |
+| Experimental | `false` (active, [L853](../../../experimental-config/gameinfo.gi#L853)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1034](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1034)) |
+| OptimizationLock pinned upstream | `false` (active, [L1028](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1028)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3855,10 +3303,10 @@ Reuses dynamic ray-tracing acceleration structures when geometry has not changed
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L859](../../../stable-config/gameinfo.gi#L859)) |
-| Experimental | `true` (active, [L859](../../../experimental-config/gameinfo.gi#L859)) |
+| Stable | `true` (active, [L854](../../../stable-config/gameinfo.gi#L854)) |
+| Experimental | `true` (active, [L854](../../../experimental-config/gameinfo.gi#L854)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1035](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1035)) |
+| OptimizationLock pinned upstream | `true` (active, [L1029](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1029)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3883,10 +3331,10 @@ Uses default ray-hit shaders instead of specialized shaders for ray-traced geome
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (active, [L860](../../../stable-config/gameinfo.gi#L860)) |
-| Experimental | `true` (active, [L860](../../../experimental-config/gameinfo.gi#L860)) |
+| Stable | `true` (active, [L855](../../../stable-config/gameinfo.gi#L855)) |
+| Experimental | `true` (active, [L855](../../../experimental-config/gameinfo.gi#L855)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (active, [L1036](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1036)) |
+| OptimizationLock pinned upstream | `true` (active, [L1030](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1030)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3911,10 +3359,10 @@ Sets the texture resolution requested by the ray tracer. The captured declared d
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `64` (active, [L861](../../../stable-config/gameinfo.gi#L861)) |
-| Experimental | `64` (active, [L861](../../../experimental-config/gameinfo.gi#L861)) |
+| Stable | `64` (active, [L856](../../../stable-config/gameinfo.gi#L856)) |
+| Experimental | `64` (active, [L856](../../../experimental-config/gameinfo.gi#L856)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `64` (active, [L1037](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1037)) |
+| OptimizationLock pinned upstream | `64` (active, [L1031](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1031)) |
 
 **Valve registration:** default `512`; bounds `64 … 2048`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3939,10 +3387,10 @@ Valve describes an internal LOD-mask computation that forces every LOD group’s
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (disabled, [L1041](../../../stable-config/gameinfo.gi#L1041)); `true` (active, [L1185](../../../stable-config/gameinfo.gi#L1185)) |
-| Experimental | `false` (disabled, [L1041](../../../experimental-config/gameinfo.gi#L1041)); `true` (active, [L1185](../../../experimental-config/gameinfo.gi#L1185)) |
+| Stable | `false` (disabled, [L1010](../../../stable-config/gameinfo.gi#L1010)) |
+| Experimental | `false` (disabled, [L1010](../../../experimental-config/gameinfo.gi#L1010)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (disabled, [L1217](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1217)); `true` (active, [L1361](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1361)) |
+| OptimizationLock pinned upstream | `false` (disabled, [L1185](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1185)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3950,15 +3398,15 @@ Valve describes an internal LOD-mask computation that forces every LOD group’s
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
+**Why retained / provenance:** An active true line was inherited from OptimizationLock through 4.0; OptimizationLock 4.1 (ff494a9) removed it and both configs followed on 2026-11-30. Only the inherited disabled false line remains, so neither config requests a value and Valve's registered default false applies. No owner benchmark or original rationale was recorded for the old true.
 
-**Benefits and trade-offs:** The requested true cannot be described as simply fewer bones or faster animation. Check the inherited active and commented assignments, replication, actual bone work, and frame times.
+**Benefits and trade-offs:** Nothing is requested now; the disabled false equals the registered default. The earlier true could not be described as simply fewer bones or faster animation, and it was registered replicated, so its online effect was never established.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi).
 
 <a id="setting-convars-subtick_buttons_enabled"></a>
 ## `ConVars/subtick_buttons_enabled`
@@ -3967,10 +3415,10 @@ Registered input-button timing switch with no explanatory help.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `true` (disabled, [L1035](../../../stable-config/gameinfo.gi#L1035)) |
-| Experimental | `true` (disabled, [L1035](../../../experimental-config/gameinfo.gi#L1035)) |
+| Stable | `true` (disabled, [L1004](../../../stable-config/gameinfo.gi#L1004)) |
+| Experimental | `true` (disabled, [L1004](../../../experimental-config/gameinfo.gi#L1004)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `true` (disabled, [L1211](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1211)) |
+| OptimizationLock pinned upstream | `true` (disabled, [L1179](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1179)) |
 
 **Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -3995,10 +3443,10 @@ Name suggests a server entity visibility/PVS control; the dump has no explanator
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1191](../../../stable-config/gameinfo.gi#L1191)) |
-| Experimental | `1` (active, [L1191](../../../experimental-config/gameinfo.gi#L1191)) |
+| Stable | `1` (active, [L1156](../../../stable-config/gameinfo.gi#L1156)) |
+| Experimental | `1` (active, [L1156](../../../experimental-config/gameinfo.gi#L1156)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1367](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1367)) |
+| OptimizationLock pinned upstream | `1` (active, [L1331](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1331)) |
 
 **Valve registration:** default `-1`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4023,10 +3471,10 @@ Filters lag-compensation targets by player view angle when enabled.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L1215](../../../stable-config/gameinfo.gi#L1215)) |
-| Experimental | `false` (active, [L1215](../../../experimental-config/gameinfo.gi#L1215)) |
+| Stable | `false` (active, [L1179](../../../stable-config/gameinfo.gi#L1179)) |
+| Experimental | `false` (active, [L1179](../../../experimental-config/gameinfo.gi#L1179)) |
 | Stock gameinfo override | `false` (active, [L531](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L531)) |
-| OptimizationLock pinned upstream | `false` (active, [L1391](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1391)) |
+| OptimizationLock pinned upstream | `false` (active, [L1354](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1354)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4051,10 +3499,10 @@ Maximum lag-compensation window, in seconds.
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.500` (active, [L1213](../../../stable-config/gameinfo.gi#L1213)) |
-| Experimental | `0.500` (active, [L1213](../../../experimental-config/gameinfo.gi#L1213)) |
+| Stable | `0.500` (active, [L1177](../../../stable-config/gameinfo.gi#L1177)) |
+| Experimental | `0.500` (active, [L1177](../../../experimental-config/gameinfo.gi#L1177)) |
 | Stock gameinfo override | `0.500` (active, [L529](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L529)) |
-| OptimizationLock pinned upstream | `0.500` (active, [L1389](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1389)) |
+| OptimizationLock pinned upstream | `0.500` (active, [L1352](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1352)) |
 
 **Valve registration:** default `1`; bounds `0 … 1`; flags `gamedll release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4079,10 +3527,10 @@ If positive, caps lag compensation for other human pawns after sv_maxunlag, acco
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0.200` (active, [L1214](../../../stable-config/gameinfo.gi#L1214)) |
-| Experimental | `0.200` (active, [L1214](../../../experimental-config/gameinfo.gi#L1214)) |
+| Stable | `0.200` (active, [L1178](../../../stable-config/gameinfo.gi#L1178)) |
+| Experimental | `0.200` (active, [L1178](../../../experimental-config/gameinfo.gi#L1178)) |
 | Stock gameinfo override | `0.200` (active, [L530](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L530)) |
-| OptimizationLock pinned upstream | `0.200` (active, [L1390](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1390)) |
+| OptimizationLock pinned upstream | `0.200` (active, [L1353](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1353)) |
 
 **Valve registration:** default `-1`; bounds `not declared … 1`; flags `gamedll release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4107,10 +3555,10 @@ Minimum bandwidth rate allowed by the server; 0 is unlimited according to the du
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `133120` (active, [L1212](../../../stable-config/gameinfo.gi#L1212)) |
-| Experimental | `133120` (active, [L1212](../../../experimental-config/gameinfo.gi#L1212)) |
+| Stable | `133120` (active, [L1176](../../../stable-config/gameinfo.gi#L1176)) |
+| Experimental | `133120` (active, [L1176](../../../experimental-config/gameinfo.gi#L1176)) |
 | Stock gameinfo override | `133120` (active, [L528](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L528)) |
-| OptimizationLock pinned upstream | `98304` (active, [L1388](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1388)) |
+| OptimizationLock pinned upstream | `133120` (active, [L1351](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1351)) |
 
 **Valve registration:** default `5000`; bounds `0 … 1000000`; flags `release replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4135,10 +3583,10 @@ Threaded entity transmit/PVS checking: 1 for listen servers, 2 for dedicated ser
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `2` (active, [L1350](../../../stable-config/gameinfo.gi#L1350)) |
-| Experimental | `2` (active, [L1350](../../../experimental-config/gameinfo.gi#L1350)) |
+| Stable | `2` (active, [L1314](../../../stable-config/gameinfo.gi#L1314)) |
+| Experimental | `2` (active, [L1314](../../../experimental-config/gameinfo.gi#L1314)) |
 | Stock gameinfo override | `2` (active, [L666](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L666)) |
-| OptimizationLock pinned upstream | `2` (active, [L1526](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1526)) |
+| OptimizationLock pinned upstream | `2` (active, [L1489](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1489)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `gamedll release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4163,10 +3611,10 @@ Name suggests a server entity visibility/PVS control; the dump has no explanator
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `1` (active, [L1192](../../../stable-config/gameinfo.gi#L1192)) |
-| Experimental | `1` (active, [L1192](../../../experimental-config/gameinfo.gi#L1192)) |
+| Stable | `1` (active, [L1157](../../../stable-config/gameinfo.gi#L1157)) |
+| Experimental | `1` (active, [L1157](../../../experimental-config/gameinfo.gi#L1157)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `1` (active, [L1368](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1368)) |
+| OptimizationLock pinned upstream | `1` (active, [L1332](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1332)) |
 
 **Valve registration:** default `0`; bounds `not declared … not declared`; flags `developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4184,34 +3632,6 @@ Name suggests a server entity visibility/PVS control; the dump has no explanator
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
-<a id="setting-convars-sv_waterdist"></a>
-## `ConVars/sv_waterdist`
-
-Vertical view adjustment when eyes are near a water surface.
-
-| Source | Assignments in source order |
-| --- | --- |
-| Stable | `0` (active, [L1193](../../../stable-config/gameinfo.gi#L1193)) |
-| Experimental | `0` (active, [L1193](../../../experimental-config/gameinfo.gi#L1193)) |
-| Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L1369](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1369)) |
-
-**Valve registration:** default `12`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
-
-**Console help:** Vertical view fixup when eyes are near water plane.
-
-**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
-
-**Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
-
-**Benefits and trade-offs:** Requested 0 is a replicated camera/view fixup choice, not a proven reduction in water rendering or network work.
-
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
-
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
-
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
-
 <a id="setting-convars-thread_pool_option"></a>
 ## `ConVars/thread_pool_option`
 
@@ -4219,10 +3639,10 @@ Selects an engine thread-pool option; Valve’s help does not define the numeric
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `4` (active, [L714](../../../stable-config/gameinfo.gi#L714)) |
-| Experimental | `4` (active, [L714](../../../experimental-config/gameinfo.gi#L714)) |
+| Stable | `4` (active, [L710](../../../stable-config/gameinfo.gi#L710)) |
+| Experimental | `4` (active, [L710](../../../experimental-config/gameinfo.gi#L710)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `4` (active, [L890](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L890)) |
+| OptimizationLock pinned upstream | `4` (active, [L885](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L885)) |
 
 **Valve registration:** default `-1`; bounds `not declared … not declared`; flags `hidden release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4247,10 +3667,10 @@ Controls whether broadcast/TV intermediate frames use delta storage. Valve expli
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `false` (active, [L1194](../../../stable-config/gameinfo.gi#L1194)) |
-| Experimental | `false` (active, [L1194](../../../experimental-config/gameinfo.gi#L1194)) |
+| Stable | `false` (active, [L1158](../../../stable-config/gameinfo.gi#L1158)) |
+| Experimental | `false` (active, [L1158](../../../experimental-config/gameinfo.gi#L1158)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `false` (active, [L1370](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1370)) |
+| OptimizationLock pinned upstream | `false` (active, [L1333](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1333)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4275,10 +3695,10 @@ Name suggests updating all keyframed objects during spatial partition updates; n
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L1342](../../../stable-config/gameinfo.gi#L1342)) |
-| Experimental | `0` (active, [L1342](../../../experimental-config/gameinfo.gi#L1342)) |
+| Stable | `0` (active, [L1306](../../../stable-config/gameinfo.gi#L1306)) |
+| Experimental | `0` (active, [L1306](../../../experimental-config/gameinfo.gi#L1306)) |
 | Stock gameinfo override | `0` (active, [L658](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L658)) |
-| OptimizationLock pinned upstream | `0` (active, [L1518](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L1518)) |
+| OptimizationLock pinned upstream | `0` (active, [L1481](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1481)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4303,10 +3723,10 @@ Valve console help: Draw alien blood
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L789](../../../stable-config/gameinfo.gi#L789)) |
-| Experimental | `0` (active, [L789](../../../experimental-config/gameinfo.gi#L789)) |
+| Stable | `0` (active, [L785](../../../stable-config/gameinfo.gi#L785)) |
+| Experimental | `0` (active, [L785](../../../experimental-config/gameinfo.gi#L785)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L965](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L965)) |
+| OptimizationLock pinned upstream | `0` (active, [L960](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L960)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4331,10 +3751,10 @@ Valve console help: Show alien gib entities
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L790](../../../stable-config/gameinfo.gi#L790)) |
-| Experimental | `0` (active, [L790](../../../experimental-config/gameinfo.gi#L790)) |
+| Stable | `0` (active, [L786](../../../stable-config/gameinfo.gi#L786)) |
+| Experimental | `0` (active, [L786](../../../experimental-config/gameinfo.gi#L786)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L966](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L966)) |
+| OptimizationLock pinned upstream | `0` (active, [L961](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L961)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4359,10 +3779,10 @@ Valve console help: Draw human blood
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L791](../../../stable-config/gameinfo.gi#L791)) |
-| Experimental | `0` (active, [L791](../../../experimental-config/gameinfo.gi#L791)) |
+| Stable | `0` (active, [L787](../../../stable-config/gameinfo.gi#L787)) |
+| Experimental | `0` (active, [L787](../../../experimental-config/gameinfo.gi#L787)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L967](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L967)) |
+| OptimizationLock pinned upstream | `0` (active, [L962](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L962)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
@@ -4387,10 +3807,10 @@ Valve console help: Show human gib entities
 
 | Source | Assignments in source order |
 | --- | --- |
-| Stable | `0` (active, [L792](../../../stable-config/gameinfo.gi#L792)) |
-| Experimental | `0` (active, [L792](../../../experimental-config/gameinfo.gi#L792)) |
+| Stable | `0` (active, [L788](../../../stable-config/gameinfo.gi#L788)) |
+| Experimental | `0` (active, [L788](../../../experimental-config/gameinfo.gi#L788)) |
 | Stock gameinfo override | Not assigned |
-| OptimizationLock pinned upstream | `0` (active, [L968](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi#L968)) |
+| OptimizationLock pinned upstream | `0` (active, [L963](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L963)) |
 
 **Valve registration:** default `true`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
 
