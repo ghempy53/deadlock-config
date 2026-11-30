@@ -1,5 +1,5 @@
-// OptimizationLock Ver. 4.0 by Sqooky with help from others (https://github.com/Sqooky/OptimizationLock, GPL-3.0).
-// Stable config of ghempy53/deadlock-config: 4.0 with ForceVulkanForMapBuild and r_aspectratio 2.54. Credits,
+// OptimizationLock Ver. 4.1 by Sqooky with help from others (https://github.com/Sqooky/OptimizationLock, GPL-3.0).
+// Stable config of ghempy53/deadlock-config: 4.1 with ForceVulkanForMapBuild and r_aspectratio 2.54. Credits,
 // donor and link comments removed.
 
 
@@ -510,7 +510,6 @@ GameInfo
         ParticleBufferSize                 "2048"  // default: "65536" | dllvar
         PunctualContactShadows             "0"     // default: "false" | dllvar
         ShadowmapMaxFilterRadius           "0"     // default: "32"    | dllvar
-        ShadowmapMaxFilterRadius           "8"     // default: "32"    | dllvar
         SparseShadowTrees                  "0"     // default: "0"     | dllvar
 
 
@@ -597,7 +596,7 @@ GameInfo
 
     ConVars
     {
-        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.0 -------- \\
+        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.1 -------- \\
         // The github is here https://github.com/Sqooky/OptimizationLock  \\
 
 
@@ -618,7 +617,7 @@ GameInfo
         r_size_cull_threshold                           "0.9"   // default: "0.8"   | This will control the distance trooper healthbars and boxes stop rendering *Culls small objects sooner based on screen size threshold (higher = more culling).
         sc_screen_size_lod_scale_override               "0.55"  // default: "-1"    | Controls LOD scale. Lower values will make sinners and playermodels look worse "my sinner's lights are little triangles"
         steam_inputhandler_enabled                      "false" // default: "true"  | This disables controller support when set to false. Setting to false should improve performance if you're not on a steam deck, but some people are, and I don't want an influx of "why no work with controller"
-        citadel_use_pvs_for_players                     "false"  // default: "false"  | This is a weird command, it will cause players to be culled at certain distances, which can be undesirable if trying to hyperline or snipe on vindicta. For that reason it has been disabled, although if you don't need to shoot people from stupidly far away you should leave this one disabled.
+        citadel_use_pvs_for_players                     "false"  // default: "false"  | This is a weird command, it will cause players to be culled at certain distances, which can be undesirable if trying to hyperline or snipe on vindicta. For that reason it has been disabled, although if you don't need to shoot people from stupidly far away you should set it to true.
 
         // --- Render Distance ---
         r_farz       "6800" // default: "-1"    | This controls the far clipping plane, ie building/player popin
@@ -697,12 +696,9 @@ GameInfo
         citadel_camera_height_ceiling_distance  "0"
         citadel_camera_listening_offset         "-1"
         citadel_camera_pitch_default            "0"
-        citadel_camera_see_distance_max         "7000"
-        citadel_shoot_forward_offset            "0"
         citadel_stuck_camera_trace_extra_length "0"
         citadel_tightcamera_alternative         "1"
         nav_edit_use_camera                     "0"
-        rpg_camera_yaw                          "0"
 
         // --- 8. Texture Quality ---
         r_texture_budget_threshold     "0.7" // default: "0.8" | Reduce texture memory pool size when this percentage of the budget is full.
@@ -838,7 +834,6 @@ GameInfo
         //mat_viewportscale                     "0.01"  // default: "1"     | Scale down the main viewport I belive this gets overwritten by video.txt
         //sc_instanced_mesh_lod_bias            "0.001" // default: "1.25"  | Bias for LOD selection of instanced mesh
         //sc_instanced_mesh_lod_bias_shadow     "0.001" // default: "1.75"  | Bias for LOD selection of instanced meshes in shadowmaps
-        phys_cull_internal_mesh_contacts        "true"  // default: "false" | Don't simulate the bones inside of a mesh.
         sc_aggregate_bvh_threshold              "256"   // default: "128"   | Not fully sure what these do. Don't change them.
         sc_allow_dithered_lod                   "false" // default: "true"  | Pretty sure this just turns dithering off for when switching between lods. Isn't a big deal
         sc_instanced_mesh_motion_vectors        "0"     // default: "1"     | Set 1 if you use motion blur
@@ -879,7 +874,6 @@ GameInfo
         cl_enable_eye_occlusion                           "false" // default: "true"
         cl_generate_postdataupdatepreserved               "false" // default: "true"  | Do we update entities when their statuses haven't changed
         cl_interp_parallel                                "true"  // default: "false" | Run interpolation in parallel for entities with no children.
-        cl_modifier_parallel_gather_status_effect_updates "false" // default: "false" | Not sure
         cl_phys_assume_fixed_tick_interval                "true"  // default: "true"  | Assume the client uses a fixed tickrate like the server (which may not always be true)
         csm_viewmodel_farz                                "1"     //
         csm_viewmodel_max_shadow_dist                     "1"     //
@@ -926,8 +920,6 @@ GameInfo
         snd_diffusor_simd                        "true"  // default: "false" | I would assume the same is true for below.
         snd_enable_subgraph_corenull_passthrough "false" // default: "true"  | Disabling these should help with performance, Yay!
         snd_mixahead                             "0.01"  // default: "0.001" | Adds some latency that shouldn't be percivable to save cpu
-        snd_occlusion_bounces                    "0"     // default: "1"     | Limits audio occlusion to save cpu
-        snd_occlusion_rays                       "0"     // default: "4"     | Occlusion bounces, this effectively disables them.
         snd_soundmixer_version                   "2"     // default: "2"
         snd_steamaudio_num_threads               "4"     // default: "4"     | Audio thread count
         snd_steamaudio_reverb_order_rendering    "0"     // default: "0"     | The amount of directional detail in the rendered audio by Steam Audio.
@@ -948,29 +940,6 @@ GameInfo
         csm_res_override_2                       "1"     // All of these commands should reduce shadow quality.
         csm_res_override_3                       "1"     // All of these commands should reduce shadow quality.
         csm_viewmodel_shadows                    "false" // All of these commands should reduce shadow quality.
-
-        // ================ Disabling Inverse Kinematics ================
-        // This segment just disables everything pertaining to inverse kinematics. As far as I can tell it doesn't produce animation artifacts and marginally improves performance
-        ik_constraints_enabled            "false"
-        ik_debug_dogleg3bone_enabled      "false"
-        ik_debug_fabrik_backwards_enabled "false"
-        ik_debug_fabrik_forwards_enabled  "false"
-        ik_enable                         "false"
-        ik_fabrik_backwards_enabled       "false"
-        ik_fabrik_forwards_enabled        "false"
-        ik_planetilt_enable               "false"
-
-        // ================ Disabling Animgraph Stuff ================
-        // Don't think these impact visuals
-        animgraph_footlock_calculate_tilt       "false"
-        animgraph_footlock_enabled              "false"
-        animgraph_footlock_ground_roll          "false"
-        animgraph_footlock_hip_offset_enable    "false"
-        animgraph_footlock_ik_enable            "false"
-        animgraph_footlock_trace_ground_enabled "false"
-        animgraph_footlock_use_hip_shift        "false"
-        animgraph_slowdownonslopes_enabled      "false"
-
 
         // ================ Convars You Shouldn't/Can't Mess With But I Want to Maintain the Documentation ================
         // citadel_hud_objective_health_idle_timeout         "0"       //                  | Causes issues with patron hp bars
@@ -1083,7 +1052,6 @@ GameInfo
         citadel_damage_indicator_radius        "1"     //
         citadel_damage_indicator_width         "10"    //
         citadel_enable_new_ping_particle       "true"  //
-        citadel_fibonnaci_sphere_trace_los_max "80"    //
         citadel_minimap_overlap_scan_distance  "0"     //
         citadel_player_outline_enemies         "false" //
         citadel_portrait_unit_ag2_enable       "false" //
@@ -1182,15 +1150,11 @@ GameInfo
         minimap_update_rate_hz                       "10"    //
         nav_obstruction_async_update                 "true"  //
         panorama_transition_time_factor              "2"     //
-        skeleton_instance_lod_optimization           "true"  //
         snd_steamaudio_ir_duration                   "1.0"   //
         snd_steamaudio_reverb_update_rate            "10"    //
-        snd_use_baked_occlusion                      "1"     //
         sparseshadowtree_disable_add_layers          "false" //
-        steam_inputhandler_enabled                   "false" //
         sv_hide_ent_in_pvs                           "1"     //
         sv_remove_ent_from_pvs                       "1"     //
-        sv_waterdist                                 "0"     //
         tv_enable_delta_frames                       "false" //
         update_voices_low_priority                   "true"  //
         vis_sunlight_enable                          "false" //
@@ -1198,7 +1162,7 @@ GameInfo
         wind_system_temporal_smoothing               "false" //
 
 
-        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.0 ------------------------------- \\
+        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.1 ------------------------------- \\
 
 
         rate

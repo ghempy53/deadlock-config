@@ -15,11 +15,11 @@
     },
     "upstream-README.md": {
       "sha256": "caadc9576dfbaf34886ff24c4bdbf2fff1814f4677af6bbd3dec9df352f03e6f",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/README.md"
+      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/README.md"
     },
     "upstream-gameinfo.gi": {
-      "sha256": "ee003ebf1af459d3ee7352ef3da7c2e7abc255199a2206b74383773d865cd058",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi"
+      "sha256": "f938ecddf60ecb5caa25d4fa2feae6357d4cb9465a91bffca743b932e2916eed",
+      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi"
     }
   },
   "historical_provenance": {
@@ -186,9 +186,9 @@
     "stable-config/v1.4/gameinfo.gi": "3fb7a0c6ee8d2cd3daee851780fda0afd8e80076f99538e31e4787317b790141"
   },
   "previous_valve_commit": "e95b323b88d48c3fc4d80066ee603fb75060b248",
-  "refresh_note": "2026-11-20: Valve data repinned from build 6814 (GameTracking e95b323) to build 6864, source revision 11254827 (GameTracking 8e7a86aac3fc547d33b02169b352e812702e1d4c, November 20; it re-ran the dump but its convars.txt and stock gameinfo equal 554634163b8c55d4e3fde34fe1a277357bcd3d98). Since the old pin the stock gameinfo changed only at build 6863 (stock tail rate/min and sv_minrate 98304 -> 133120, now in both configs); the dump changed at builds 6826, 6849 and 6857 (16 added, 9 changed) without touching any name either config or upstream 4.0 sets; of the supplementary files only engine2_strings.txt changed (build dates and int8 parser symbols). Annotation evidence links that cite e95b323 record the capture each explanation was researched against; every name they describe is unchanged at the new pin except the two stock-tail values, whose annotations cite the new pin. Upstream stays at OptimizationLock main 48f2ed1 (4.0); b29993a after it only updates the upstream clean stock copy with the same 6863 change.",
-  "repository_commit": "3350588ac1452f550a0253f0084a48b13016af94",
-  "research_date": "2026-11-20",
+  "refresh_note": "2026-11-30: upstream repinned to OptimizationLock main 895b7d4 for the 4.1 sync of both configs (4.1 introduced at ff494a9732b94ec84a1228ddfe1f475d93cb9aaf; 895b7d4 only deletes Clutter be Gone addon files; README.md is byte-identical to the 4.0 pin). 4.1 removes 28 active ConVar lines (all replicated except the second steam_inputhandler_enabled), the duplicate SceneSystem ShadowmapMaxFilterRadius 8, and takes the stock-tail rate/min and sv_minrate 133120 that both configs already carry. Valve data keeps the build 6864 capture (GameTracking 8e7a86aac3fc547d33b02169b352e812702e1d4c): through build 6883 (GameTracking 2a1c8eab9ccf60b13a602cce3b1299b4880cc586, source revision 11282490) the stock gameinfo is hash-identical, none of the names 4.1 removed changed in the dump, and the only dump change touching a name either config sets is a new gameinfo_cannot_override flag on citadel_hud_objective_health_debug_show_midboss at build 6882, which both configs set to its default false.",
+  "repository_commit": "f6598cf80030021727f782dc8027100b4e9e060e",
+  "research_date": "2026-11-30",
   "source_revision": "11254827",
   "supplementary_evidence": {
     "engine2_strings.txt": {
@@ -236,7 +236,7 @@
       "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/bin/win64/worldrenderer_strings.txt"
     }
   },
-  "upstream_commit": "48f2ed1f4c2235bdcde665f3ae0c47c62b904eca",
+  "upstream_commit": "895b7d43ff35ce7dd7f1eeb900fd0fb20988a755",
   "valve_commit": "8e7a86aac3fc547d33b02169b352e812702e1d4c",
   "valve_provenance": "SteamTracking is a third-party mirror of captured Valve files and console help, not Valve publication or source code."
 }

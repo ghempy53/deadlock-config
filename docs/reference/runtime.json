@@ -208,126 +208,6 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/animgraph_footlock_calculate_tilt": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling foot-lock tilt calculation; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_footlock_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Valve console help: A master convar that effectively disables the entire footlock node.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_footlock_ground_roll": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling foot-lock ground-roll adjustment; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_footlock_hip_offset_enable": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling foot-lock hip-offset adjustment; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_footlock_ik_enable": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Valve console help: Enable IK.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_footlock_trace_ground_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Valve console help: Convar for toggling foot lock ground tracking.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_footlock_use_hip_shift": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling foot-lock hip shifting; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/animgraph_slowdownonslopes_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling animation-graph slowdown on slopes; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/audio_enable_spawn_mask_mix_layer": {
     "subsystem": "Audio / voice",
     "purpose": "Enables the mix layer that mutes selected sounds at map-load boundaries.",
@@ -554,19 +434,6 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/citadel_camera_see_distance_max": {
-    "subsystem": "Camera / input",
-    "purpose": "Caps how far away an entity can be for the camera to see it, according to the dump.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 7000 versus default 20000 may affect distant visibility if honored. It is replicated; local online control and performance impact are unverified.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/citadel_camera_soft_collision_angle": {
     "subsystem": "Camera / input",
     "purpose": "Sets the soft camera collision cone angle in degrees; a larger angle begins softening earlier.",
@@ -766,19 +633,6 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/citadel_fibonnaci_sphere_trace_los_max": {
-    "subsystem": "Runtime / gameplay presentation",
-    "purpose": "Caps the sphere size used when checking large explosion/effect line of sight, as described by Valve.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 80 versus 160 may affect a gameplay-related query if honored. Replicated state and gameplay implications require checking; no client FPS benefit is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -1074,19 +928,6 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/citadel_shoot_forward_offset": {
-    "subsystem": "Camera / input",
-    "purpose": "Moves the shooting position forward relative to the plane defined by the hero and camera direction.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 0 is a gameplay/camera geometry change, not demonstrated lower latency. The replicated value needs online verification.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/citadel_show_minimap_reveal_indicators": {
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Name suggests showing minimap reveal indicators; no descriptive help is present.",
@@ -1293,14 +1134,15 @@
   "ConVars/citadel_use_pvs_for_players": {
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Name suggests using potentially visible sets for players. OptimizationLock 4.0's comment says true culls players at certain distances, which can get in the way of very long-range shots; that is upstream's description, not a verified mechanism.",
-    "rationale": "Inherited true from OptimizationLock through 3.9. OptimizationLock 4.0 (21fcc62, on main 48f2ed1) moved the line into the user-facing preferences block and set it to false, which is Valve's registered default, because of the long-range culling it describes; both configs take false. The upstream comment is internally inconsistent about which value it recommends; its value is what is adopted.",
+    "rationale": "Inherited true from OptimizationLock through 3.9. OptimizationLock 4.0 (21fcc62, on main 48f2ed1) moved the line into the user-facing preferences block and set it to false, which is Valve's registered default, because of the long-range culling it describes; both configs take false. The 4.0 comment was internally inconsistent about which value it recommends; 4.1 (ff494a9) rewords it to suggest true only for players who do not need very long-range shots. Its value, false, is what is adopted.",
     "tradeoffs": "Server-module-only and developmentonly, so it can act only on servers the owner's PC runs (hideout, Sandbox, bot games), not on Valve's match servers. false is the registered default, so the line now requests no change from Valve's value. It is not an established client culling optimization either way.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/Sqooky/OptimizationLock/commit/21fcc624b6de605493f804cdd08eee2960428c72"
+      "https://github.com/Sqooky/OptimizationLock/commit/21fcc624b6de605493f804cdd08eee2960428c72",
+      "https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi"
     ],
     "test_status": "Static file, dump and upstream review only. No in-game test; on a local server, players at long range should stay visible."
   },
@@ -1516,19 +1358,6 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/cl_modifier_parallel_gather_status_effect_updates": {
-    "subsystem": "Runtime / gameplay presentation",
-    "purpose": "Name suggests concurrently gathering modifier/status-effect updates; Valve supplies no detailed help.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested false matches the declared default. No incremental benefit is established, and replicated online state may differ.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -2083,81 +1912,6 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/ik_constraints_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling IK constraints; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/ik_debug_dogleg3bone_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling the named dogleg three-bone IK path; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/ik_debug_fabrik_backwards_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling the debug-labelled backward FABRIK IK path; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/ik_debug_fabrik_forwards_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling the debug-labelled forward FABRIK IK path; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/ik_enable": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Valve console help: Enable IK.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/ik_fabrik_align_chain": {
     "subsystem": "Animation / cloth",
     "purpose": "Name suggests controlling FABRIK chain alignment; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
@@ -2173,54 +1927,9 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/ik_fabrik_backwards_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling the backward FABRIK IK pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/ik_fabrik_forwards_enabled": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling the forward FABRIK IK pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/ik_final_fixup_enable": {
     "subsystem": "Animation / cloth",
     "purpose": "Name suggests controlling a final IK correction pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
-    "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/59",
-      "https://github.com/ghempy53/deadlock-config/pull/60"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/ik_planetilt_enable": {
-    "subsystem": "Animation / cloth",
-    "purpose": "Name suggests controlling plane-tilt adjustment; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
     "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
     "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
     "applicability": "No renderer-specific applicability found.",
@@ -2714,19 +2423,6 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/phys_cull_internal_mesh_contacts": {
-    "subsystem": "Physics / spatial updates",
-    "purpose": "Name suggests culling internal mesh collision contacts. The dump supplies no help; the inherited claim about not simulating bones is not supported.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Contact pruning could alter collision behavior if used. No proof of a safe CPU gain exists in the reviewed sources.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/phys_dynamic_scaling": {
     "subsystem": "Physics / spatial updates",
     "purpose": "Physics dynamic-scaling switch with no explanatory help. A false example is intentionally disabled.",
@@ -2964,29 +2660,17 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/rpg_camera_yaw": {
-    "subsystem": "Camera / input",
-    "purpose": "Camera/viewmodel angle control suggested by the name, with no explanatory help in the dump.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "The requested value should not be interpreted as disabling the camera, enabling automatic FOV, or improving latency. Relevance to Deadlock’s hero camera is unverified.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/skeleton_instance_lod_optimization": {
     "subsystem": "Animation / cloth",
     "purpose": "Valve describes an internal LOD-mask computation that forces every LOD group’s bones to compute; the name alone is misleading.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "The requested true cannot be described as simply fewer bones or faster animation. Check the inherited active and commented assignments, replication, actual bone work, and frame times.",
+    "rationale": "An active true line was inherited from OptimizationLock through 4.0; OptimizationLock 4.1 (ff494a9) removed it and both configs followed on 2026-11-30. Only the inherited disabled false line remains, so neither config requests a value and Valve's registered default false applies. No owner benchmark or original rationale was recorded for the old true.",
+    "tradeoffs": "Nothing is requested now; the disabled false equals the registered default. The earlier true could not be described as simply fewer bones or faster animation, and it was registered replicated, so its online effect was never established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -3073,32 +2757,6 @@
       "https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-PROBE-2026-11-03.md"
     ],
     "test_status": "Static file, dump and upstream review only (2026-11-04 sync). No in-game test or measured FPS/latency result."
-  },
-  "ConVars/snd_occlusion_bounces": {
-    "subsystem": "Audio / voice",
-    "purpose": "Name suggests a sound-occlusion bounce count; no detailed help is present.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 0 may change obstruction/direction cues if honored. Replication and audio-path selection make a local CPU benefit unverified.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/snd_occlusion_rays": {
-    "subsystem": "Audio / voice",
-    "purpose": "Name suggests a sound-occlusion ray count; no detailed help is present.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 0 is not a documented guarantee that all occlusion is disabled. Replicated value, baked occlusion and other processing paths must be checked.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
   "ConVars/snd_report_audio_nan": {
     "subsystem": "Audio / voice",
@@ -3555,19 +3213,6 @@
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
-  "ConVars/snd_use_baked_occlusion": {
-    "subsystem": "Audio / voice",
-    "purpose": "Name suggests use of precomputed audio occlusion; the dump provides no detailed help.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 1 interacts with Valve stock snd_steamaudio_load_occlusion_data 0, but the sources do not prove they control the same path. Do not infer either setting overrides the other; listen and query runtime state.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
   "ConVars/sos_use_guid_filter": {
     "subsystem": "Audio / voice",
     "purpose": "Name suggests GUID-based filtering in the sound-operator system; exact purpose is undocumented.",
@@ -3585,7 +3230,7 @@
   "ConVars/steam_inputhandler_enabled": {
     "subsystem": "Camera / input",
     "purpose": "Enables Steam Input integration, according to Valve help.",
-    "rationale": "Explicit owner preference: false on both occurrences. Keep it off across upstream syncs.",
+    "rationale": "Explicit owner preference: false. The configs wrote it twice until OptimizationLock 4.1 (ff494a9) removed the second occurrence on 2026-11-30; the remaining line keeps the owner's false where upstream writes true. Keep it off across upstream syncs.",
     "tradeoffs": "Disables this integration if honored; it does not prove every controller route is disabled or establish a CPU gain.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
@@ -3594,7 +3239,8 @@
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/ghempy53/deadlock-config/pull/60",
       "https://github.com/ghempy53/deadlock-config/pull/73",
-      "https://github.com/ghempy53/deadlock-config/pull/79"
+      "https://github.com/ghempy53/deadlock-config/pull/79",
+      "https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -3702,19 +3348,6 @@
     "tradeoffs": "Inherited 1 is a server-side experiment. A client file cannot control a remote server’s entity visibility or prove a local FPS gain.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
-    "evidence": [
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
-    ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
-  },
-  "ConVars/sv_waterdist": {
-    "subsystem": "Networking / interpolation",
-    "purpose": "Vertical view adjustment when eyes are near a water surface.",
-    "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 0 is a replicated camera/view fixup choice, not a proven reduction in water rendering or network work.",
-    "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"

@@ -8,20 +8,20 @@ The [complete setting reference](SETTING-REFERENCE.md) covers every active assig
 engine section and mod path in both files. It distinguishes console registration defaults, stock file
 assignments and upstream values, and records uncertainty rather than treating an inherited comment as proof.
 
-## Current provenance (reviewed 2026-11-20)
+## Current provenance (reviewed 2026-11-30)
 
-- **Stable:** OptimizationLock **4.0**, pinned to `main` @
-  [`48f2ed1f4c2235bdcde665f3ae0c47c62b904eca`](https://github.com/Sqooky/OptimizationLock/tree/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca)
-  (4.0 landed in [`18e46c6`](https://github.com/Sqooky/OptimizationLock/commit/18e46c6af3cb965efd3a8f96ff74e6b6ac0c52a5)
-  with a comment reformat; [`21fcc62`](https://github.com/Sqooky/OptimizationLock/commit/21fcc624b6de605493f804cdd08eee2960428c72)
-  made the last `gameinfo.gi` change; `48f2ed1` only deletes an addon symlink), pulled in on November 19 at the
-  owner's request with every owner setting below kept. Before that: 3.9 (`1dbf679`, November 4; rechecked November 17
-  at `c876906`, which only touched readmes), 3.8 (`69a665c`, November 2), then the soul-orb debug drawing turned off
-  on November 3, and 3.7.1 hotfix (`cbb7041`, October 27). On November 20 both took Valve's new stock-tail rate
-  minimum with the build 6864 repin below.
-  Stable and experimental are byte-identical (SHA-256 `59240e7b…1a7d6d10`).
+- **Stable:** OptimizationLock **4.1**, pinned to `main` @
+  [`895b7d43ff35ce7dd7f1eeb900fd0fb20988a755`](https://github.com/Sqooky/OptimizationLock/tree/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755)
+  (4.1 landed in [`ff494a9`](https://github.com/Sqooky/OptimizationLock/commit/ff494a9732b94ec84a1228ddfe1f475d93cb9aaf);
+  `895b7d4` only deletes Clutter be Gone addon files), pulled in on November 30 at the owner's request with every
+  owner setting below kept. Before that: 4.0 (`48f2ed1`, November 19; rechecked November 21, 24 and 28 below), 3.9
+  (`1dbf679`, November 4; rechecked November 17 at `c876906`, which only touched readmes), 3.8 (`69a665c`,
+  November 2), then the soul-orb debug drawing turned off on November 3, and 3.7.1 hotfix (`cbb7041`, October 27).
+  On November 20 both took Valve's new stock-tail rate minimum with the build 6864 repin below; upstream 4.1 now
+  has it too.
+  Stable and experimental are byte-identical (SHA-256 `4bb24324…8c6f862b`).
   **v1.4 is the last freeze (3.6), not the current file.**
-- **Experimental:** synced to 3.8, 3.9 and 4.0 together with stable at the owner's request; each sync rebuilt one file
+- **Experimental:** synced to 3.8, 3.9, 4.0 and 4.1 together with stable at the owner's request; each sync rebuilt one file
   for both configs. History: reset October 27 to a byte-identical
   copy of stable (SHA-256 `7f96df95…d895600f`), then the HUD block tuned on it
   ([PR #95](https://github.com/ghempy53/deadlock-config/pull/95), [PR #96](https://github.com/ghempy53/deadlock-config/pull/96))
@@ -85,7 +85,7 @@ assignments and upstream values, and records uncertainty rather than treating an
 | Setting | Written intent | Evidence / limit |
 | --- | --- | --- |
 | `fps_max`, `fps_max_ui` | 0 / 0, uncapped | [PR #73](https://github.com/ghempy53/deadlock-config/pull/73); preserve uncapped preference. Both are archived: a saved value wins, and the menu sliders stop at 1000. The owner's profile needed Steam launch options `+fps_max 0 +fps_max_ui 0` (owner-tested 2026-11-03; the game then saves 0) |
-| `steam_inputhandler_enabled` | false on both occurrences | Same PR; identical requests do not need a last-wins assumption |
+| `steam_inputhandler_enabled` | false | Same PR. One occurrence since 4.1 dropped the second on November 30; upstream's remaining line says true and this file keeps false |
 | `r_texture_stream_mip_bias` | 1 in both | Owner request October 27 for slightly better textures, one step up from 2 ([PR #72](https://github.com/ghempy53/deadlock-config/pull/72)); preset 1 also requests 1. Upstream pulls keep 1 whatever upstream sets. Untested in game |
 | `r_texture_pool_size` | 6400 MB | [PR #73](https://github.com/ghempy53/deadlock-config/pull/73); not a guarantee of physical VRAM residency or a measured gain |
 | `r_texturefilteringquality` | 0, bilinear per console help | Retained upstream filtering; the temporary full-resolution/8x experiment was superseded |
@@ -105,8 +105,31 @@ measurement established by this audit.
 
 ## Actual variant differences
 
-None: both files are byte-identical since both took OptimizationLock 4.0 on November 19. New experiments start
+None: both files are byte-identical since both took OptimizationLock 4.1 on November 30. New experiments start
 from here and get a dated [changelog](CHANGES.txt) entry.
+
+What the 4.1 sync changed in both files (“default” is Valve's registered value; evidence in the changelog):
+
+| Setting | 4.0 (before) | 4.1 (both now) | Note |
+| --- | --- | --- | --- |
+| Upstream's IK block (8 `ik_*` lines) and animgraph block (7 `animgraph_footlock_*` lines and `animgraph_slowdownonslopes_enabled`) | false | (removed, default true) | IK and foot-lock run again; other `ik_*` lines elsewhere stay |
+| `citadel_shoot_forward_offset` | 0 | (removed, default 35) | Shoot position offset forward of the hero and camera plane |
+| `citadel_camera_see_distance_max` | 7000 | (removed, default 20000) | Max distance the camera can see an entity |
+| `rpg_camera_yaw` | 0 | (removed, default 90) | Cheat |
+| `snd_occlusion_bounces`, `snd_occlusion_rays` | 0 / 0 | (removed, default 1 / 4) | Sound occlusion runs again |
+| `snd_use_baked_occlusion` | 1 | (removed, default 0) | |
+| `phys_cull_internal_mesh_contacts` | true | (removed, default false) | |
+| `skeleton_instance_lod_optimization` | true | (removed; disabled false line stays, default false) | |
+| `citadel_fibonnaci_sphere_trace_los_max` | 80 | (removed, default 160) | |
+| `sv_waterdist` | 0 | (removed, default 12) | |
+| `cl_modifier_parallel_gather_status_effect_updates` | false | (removed, default false) | No change |
+| `steam_inputhandler_enabled` | false, false | false | Second occurrence removed; owner's false kept |
+| `SceneSystem/ShadowmapMaxFilterRadius` | 0, then 8 | 0 | Engine-section duplicate; which line the engine read is unverified |
+
+Every removed ConVar except `steam_inputhandler_enabled` is registered `replicated`, so on Valve's match servers the
+server's values most likely applied already (unverified); the removals return Valve's defaults chiefly on servers
+the owner's PC runs (hideout, Sandbox, bot games). Upstream gives no reason for them. Also from upstream: version text
+4.1, a reworded `citadel_use_pvs_for_players` comment and the stock-tail rate minimum this file already had.
 
 What the 4.0 sync changed in both files (evidence in the changelog):
 
@@ -179,7 +202,7 @@ Historical guard strings name these among seven sections, but that is not a curr
 Switching from stable to experimental does not restore stock engine sections. If matching fails, use
 Steam verification to restore stock and follow [troubleshooting](TROUBLESHOOTING.md).
 
-Each config contains seven repeated direct ConVar names, including a repeated stock audio-pathing assignment.
+Each config contains six repeated direct ConVar names, including a repeated stock audio-pathing assignment.
 Some pairs conflict, for example `sc_layer_batch_threshold_fullsort` (120 and 20) and `snd_ui_positional`
 (false and 1). References retain every occurrence; engine precedence is unverified. Repeated filesystem and
 render-mode keys are ordered lists and must not be collapsed.

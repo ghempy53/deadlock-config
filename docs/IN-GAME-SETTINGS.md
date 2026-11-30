@@ -56,7 +56,7 @@ appear correct. Record the actual build and menu labels when verifying a menu-to
   on, name above health bars none, cumulative damage off. Both configs request larger, higher enemy health numbers and
   small, higher, further-right damage numbers ([CONFIGS.md](CONFIGS.md#actual-variant-differences)). Owner-reported
   after the first values: damage-number position right, health numbers a tad small; the second values are untested.
-- Steam Input is requested off on both occurrences. Camera-shake reduction was an owner menu preference;
+- Steam Input is requested off (one occurrence since the 4.1 sync). Camera-shake reduction was an owner menu preference;
   current menu state was not inspected in this audit.
 
 [Every HUD/camera/input entry](reference/generated/interface.md) includes defaults, flags and test status.
