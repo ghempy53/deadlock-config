@@ -1,14 +1,15 @@
 # Documentation
 
 Start with the [complete setting reference](SETTING-REFERENCE.md) for explanations and evidence, or
-[CONFIGS.md](CONFIGS.md) to choose a file. Current guidance was reconciled on **2026-10-22** against build **6814**;
-Valve data was repinned to build **6864** on 2026-11-20.
+[CONFIGS.md](CONFIGS.md) to choose a file. Current guidance was reconciled on **2026-10-22** against build **6814**
+and last reviewed on **2026-12-06**: both configs are OptimizationLock **4.1**, Valve data is pinned to build **6864**
+(repinned 2026-11-20) and was checked through build **6897**.
 
 ## Current use
 
 | Document | Purpose |
 | --- | --- |
-| [Complete reference](SETTING-REFERENCE.md) | All 879 unique setting paths across both configs, including disabled tweaks, engine metadata and mod paths |
+| [Complete reference](SETTING-REFERENCE.md) | All 853 unique setting paths across both configs, including disabled tweaks, engine metadata and mod paths |
 | [Config provenance and differences](CONFIGS.md) | Owner choices, variant status (stable and experimental identical), frozen versions and testing limits |
 | [Install and rollback](INSTALL.md) | Manual install, backups, Steam restoration, renderer and saved-settings context |
 | [Install and update](../README.md) | `DeadlockConfig-Update` setup, install and self-update; add `-Ex` for experimental |
@@ -18,6 +19,8 @@ Valve data was repinned to build **6864** on 2026-11-20.
 | [Stable nondefault subset](STABLE-NONDEFAULT-CONVARS.md) | Generated quick comparison; full explanations are in the complete reference |
 
 ## Audit and maintenance
+
+The four 2026-10-22 reports are dated records; a status notice at the top of each lists what has changed since.
 
 | Document | Purpose |
 | --- | --- |

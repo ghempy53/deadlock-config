@@ -15,6 +15,10 @@ Both current files contain the same **15** active flagged names (experimental ha
 They are preserved owner-approved/inherited entries, not permission to delete or retune them during a documentation audit.
 Disabled flagged examples also remain in the [complete reference](SETTING-REFERENCE.md).
 
+After the pin: from Valve build 6882 `citadel_hud_objective_health_debug_show_midboss` also carries the flag
+(125 names; checked through build 6897 on 2026-12-06). Both configs write its default `false`, so this adds a 16th
+active flagged line without changing any request. The tables below stay at the pinned capture until a repin.
+
 ## Active flagged names
 
 | Name | Stable | Experimental |

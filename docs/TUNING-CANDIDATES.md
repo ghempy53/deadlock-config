@@ -11,6 +11,10 @@
 > `csm_max_num_cascades_override 2`, mip bias 3, bilinear filtering, IK and foot lock off, `r_late_particle_job_sync`, `r_strip_invisible_during_sceneobject_update`,
 > `r_size_cull_threshold`, `sc_screen_size_lod_scale_override`, `cl_ragdoll_limit 0`, `r_rendersun 0` and
 > `r_drawropes`. Read this page as history for those; the rest still applies.
+>
+> 2026-12-06: that list is itself history. Both current configs leave `r_particle_min_timestep` disabled (since
+> October 17), request mip bias 1, and since the 4.1 sync no longer turn IK and foot lock off. See
+> [CONFIGS.md](CONFIGS.md) for the current files.
 
 > The historical claim below that aspect ratio is the only FOV lever is not established by this audit. PR #83 records the owner's earlier Sandbox cap report; PR #84 superseded its fixed-aspect preference for the FOV mod; on 2026-10-27 the owner deleted the mod and both configs request `r_aspectratio 2.54` (110 FOV equivalent with the slider at 90).
 

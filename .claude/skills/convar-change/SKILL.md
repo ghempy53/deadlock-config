@@ -21,9 +21,10 @@ not constraints on the current stable-derived configs. Do not clean up inherited
 4. Edit the named current file, following its local format. Keep quote parity safe for the historical mod-manager
    parser issue. Never edit frozen versions or archived records. Commenting out an assignment does not prove the
    running value becomes the dump default: stock, duplicates, saved settings or the server may supply another value.
-5. Record experimental changes in `docs/CHANGES.txt`, stable changes in `docs/CONFIGS.md`, and durable explanations
-   in `docs/reference/`. Preserve history; `python3 utils/check.py --config both --fix` only repairs experimental
-   changelog line references. Refresh generated references using their documented commands.
+5. Record experimental changes in `docs/CHANGES.txt`; stable-only changes get a `STABLE:` entry there without `line N`
+   rows plus a `docs/CONFIGS.md` update. Durable explanations go in `docs/reference/`. Preserve history; `python3
+   utils/check.py --config both --fix` only repairs experimental changelog line references. Refresh generated
+   references using their documented commands.
 6. Run `python3 utils/check.py --config both` and pinned `convars.py` / `stock_diff.py` comparisons. Report existing
    findings separately from regressions. Do not retune or delete lines to force zero diagnostic findings.
 7. State what was actually tested, what still requires in-game observation, and how to undo the requested change.

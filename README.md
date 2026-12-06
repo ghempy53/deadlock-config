@@ -38,7 +38,8 @@ DeadlockConfig-Update
 ```
 
 It finds Deadlock in any Steam library, replaces `game\citadel\gameinfo.gi` and prints a green *Installed* line.
-It keeps **no backup**; to go back to Valve's file, use Steam → Deadlock → Properties → Installed Files →
+`DeadlockConfig-Update -Ex` installs the experimental file instead; [CONFIGS.md](docs/CONFIGS.md) records how the two
+differ. It keeps **no backup**; to go back to Valve's file, use Steam → Deadlock → Properties → Installed Files →
 *Verify integrity of game files*.
 
 ## 3. Update later

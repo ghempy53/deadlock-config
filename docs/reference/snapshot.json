@@ -5738,7 +5738,7 @@
     "type"
   ],
   "dump_total": 4883,
-  "manifest_sha256": "a115d7e53fc2a7d9d4e99fd1cd4c4ca07c43abbbed43fb7d45ac553869dae87c",
+  "manifest_sha256": "f0d8ee73c1e11ebbb66940d7463bad9c701e98b49102b176338aaefe5b2f3b9f",
   "steam_inf": "ClientVersion=6864\nServerVersion=6864\nProductName=citadel\nappID=1422450\nServerAppID=1422460\nToolsAppID=211\nSourceRevision=11254827\nVersionDate=Nov 18 2026\nVersionTime=14:12:48\n",
   "stock": [
     {

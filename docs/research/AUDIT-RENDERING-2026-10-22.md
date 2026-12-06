@@ -1,5 +1,12 @@
 # Rendering, lighting, textures and particles audit — 2026-10-22
 
+> **Status 2026-12-06.** Dated record of the October 22 review; the body below is preserved, not rewritten. Since then
+> both configs moved to OptimizationLock 4.1 and are byte-identical ([CONFIGS.md](../CONFIGS.md)), and Valve data was
+> repinned to build 6864 and checked through build 6897. The [complete reference](../SETTING-REFERENCE.md) and
+> [changelog](../CHANGES.txt) are current. Superseded here: mip bias 1, not 2 (October 27); `r_aspectratio 2.54` in
+> both since October 27, when the owner deleted the FOV mod; `fog_enableskybox`, listed below as absent from the dump,
+> was removed by the 3.9 sync. Counts of absent and non-stock names below are at the October pin.
+
 This review covers both active configs without changing their contents. The durable explanations are in [rendering.json](../reference/rendering.json); the [complete setting reference](../SETTING-REFERENCE.md) combines those explanations with each occurrence, requested value, declared default, stock assignment, upstream assignment, and flags. These are intended settings, not measured effective values.
 
 ## Evidence and pinned sources

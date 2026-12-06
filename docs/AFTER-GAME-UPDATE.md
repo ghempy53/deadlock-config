@@ -23,12 +23,14 @@ can contain an obsolete `PGIVersion`.
    snapshot. Review `snapshot.json`, update durable `docs/reference/*.json` annotations and regenerate with
    `python3 utils/reference.py`. Missing/stale metadata fails. Offline source files can be supplied with
    `--refresh --source-dir DIR` and undergo the same hash verification.
-6. Compare stock engine sections, nested metadata, stock tail and `PGIVersion` for both variants. Both retain four
-   edited guarded sections. Do not silently restore stock or copy upstream to satisfy archived rules. Matching
-   the PGI token alone does not prove matchmaking compatibility. Review mod mounts too.
-7. Use upstream for provenance. Consult [owner decisions](CONFIGS.md), merged PRs and [test history](TESTED-CHANGES.md).
-   Do not reapply the archived ConVars-only fork rule. Preserve uncapped FPS, Steam Input off, aspect ratio 2.54 in both configs (110 FOV equivalent), the section 3.1 HUD block,
-   disabled particle-minimum-timestep overrides, and current texture choices until the owner changes them.
+6. Compare stock engine sections, nested metadata, stock tail and `PGIVersion` for both variants. Both retain five
+   edited guarded sections (Engine2 since 3.8). Do not silently restore stock or copy upstream to satisfy archived
+   rules. Matching the PGI token alone does not prove matchmaking compatibility. Review mod mounts too.
+7. Use upstream for provenance. Consult [owner decisions](CONFIGS.md), merged PRs and [test
+   history](TESTED-CHANGES.md). Do not reapply the archived ConVars-only fork rule. Preserve uncapped FPS, Steam Input
+   off, aspect ratio 2.54 in both configs (110 FOV equivalent), the section 3.1 HUD block, disabled
+   particle-minimum-timestep overrides, the disabled soul-orb debug drawing (`citadel_orb_debug_draw_state`), and
+   current texture choices until the owner changes them.
 8. Update reference, current docs, blocked list and audit with the same pins. Append dated clarifications to
    `CHANGES.txt`; do not turn historical claims into purported measurements. Keep proposed behavior changes
    separate and give each a test plan.

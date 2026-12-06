@@ -767,5 +767,32 @@ OPTIMIZATIONLOCK 4.1 SYNC, BOTH CONFIGS (2026-11-30, OptimizationLock main @ 895
   feel and long-range entity visibility in the hideout or Sandbox, shadow edges, and Steam Input still off.
   Lines from 513 on moved up by 1 to 36 (36 lines removed).
 
+DOCUMENTATION REVIEW: VALVE BUILDS THROUGH 6897, OUTDATED STATEMENTS REMOVED (2026-12-06)
+  Documentation only; neither config changed (both still SHA-256 4bb243245fcb9abbb4f4f6b7e3a66d416c628ed9993fa002f65945138c6f862b).
+  Upstream: OptimizationLock main is still 895b7d4 and upstream_diff.py reports its gameinfo.gi byte-identical, so
+  there is nothing to sync; GitHub now redirects the repository to Sqooky/Sqooky-configs-or-Optimizationlock.
+  Valve: builds 6865 to 6897 (GameTracking 39b80b69e0c36139faef4cceb71abf2f9303db44, December 4, source revision
+  11308769). The stock gameinfo.gi is unchanged at every one. Dump changes since the 6864 pin (30 added, 15 changed,
+  2 absent) touch only citadel_hud_objective_health_debug_show_midboss, flagged gameinfo_cannot_override from build
+  6882 and written here at its default false; build 6889's four default changes are economy and spawn values neither
+  config sets, and 6897's settings-menu change is a shop key binder. convars.py audit at 6897: 20 errors and 137
+  warnings per config (19 at the pin); stock_diff unchanged at 5 errors and 4 warnings. The pin stays 6864.
+  Corrections: path count 853 in docs/README (879 was the pre-4.1 count); five edited guarded sections in
+  AFTER-GAME-UPDATE and utils/README (was four); five non-stock duplicate names (six before 4.1); the update-command
+  row in TROUBLESHOOTING; Steam Input off added to the upstream-sync skill's preserve list and the soul-orb line to
+  AFTER-GAME-UPDATE's; the convar-change skill now states the STABLE: entry rule; WINDOWS11 now points to the settled
+  frame-limit precedence; the stale active-config hashes dropped from sources.json preserved_files_sha256 (still in
+  initial_audit_files_sha256; snapshot refreshed, only its manifest hash changed). CONFIGS.md: the November 21, 24 and
+  28 upstream checks of the superseded 4.0 pin condensed into one current check; the 4.0, 3.9 and 3.8 sync tables
+  replaced by a pointer to their entries above; the DefensiveConCommands and MinDXLevel revert note moved to the
+  structural caveats and TROUBLESHOOTING; the HUD block table given its own heading. Dated status notices added to
+  the four 2026-10-22 audit reports and TUNING-CANDIDATES; their bodies are unchanged.
+  New evidence: Valve's settings strings at 6897 say extended frame limits go through the +fps_max launch option. The
+  r_aspectratio 2.54 derivation (16:9 horizontal model, entry of 2026-10-27) is recorded as an open question with a
+  cheat-console test in IN-GAME-SETTINGS; a 4:3-base model would put 2.54 near 125 degrees. Deadlock Mod Manager's
+  custom gameinfo search-path fix (PR #1271, November 7) is newer than its v2.3.0 release.
+  Untested in game: nothing new to test; the FOV question is an owner test, not a requested change.
+  Line numbers unchanged.
+
 NOTES
   - Changes go in dated sections above NOTES, one line N row per convar.

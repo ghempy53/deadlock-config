@@ -1,7 +1,7 @@
 # Repository maintenance guidance
 
-Current as of the **2026-10-22 documentation audit**. Loaded by `.claude/CLAUDE.md`; applies to repository
-maintenance regardless of assistant. The owner's current request overrides workflow suggestions here.
+Current as of the **2026-12-06 review**, building on the 2026-10-22 documentation audit. Loaded by
+`.claude/CLAUDE.md`; applies to repository maintenance regardless of assistant. The owner's current request overrides workflow suggestions here.
 
 ## Current files and owner decisions
 

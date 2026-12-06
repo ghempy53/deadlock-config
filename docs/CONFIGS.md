@@ -8,55 +8,39 @@ The [complete setting reference](SETTING-REFERENCE.md) covers every active assig
 engine section and mod path in both files. It distinguishes console registration defaults, stock file
 assignments and upstream values, and records uncertainty rather than treating an inherited comment as proof.
 
-## Current provenance (reviewed 2026-11-30)
+## Current provenance (reviewed 2026-12-06)
 
 - **Stable:** OptimizationLock **4.1**, pinned to `main` @
   [`895b7d43ff35ce7dd7f1eeb900fd0fb20988a755`](https://github.com/Sqooky/OptimizationLock/tree/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755)
   (4.1 landed in [`ff494a9`](https://github.com/Sqooky/OptimizationLock/commit/ff494a9732b94ec84a1228ddfe1f475d93cb9aaf);
   `895b7d4` only deletes Clutter be Gone addon files), pulled in on November 30 at the owner's request with every
-  owner setting below kept. Before that: 4.0 (`48f2ed1`, November 19; rechecked November 21, 24 and 28 below), 3.9
-  (`1dbf679`, November 4; rechecked November 17 at `c876906`, which only touched readmes), 3.8 (`69a665c`,
-  November 2), then the soul-orb debug drawing turned off on November 3, and 3.7.1 hotfix (`cbb7041`, October 27).
+  owner setting below kept. Before that: 4.0 (`48f2ed1`, November 19), 3.9 (`1dbf679`, November 4), 3.8
+  (`69a665c`, November 2), then the soul-orb debug drawing turned off on November 3, and 3.7.1 hotfix (`cbb7041`, October 27).
   On November 20 both took Valve's new stock-tail rate minimum with the build 6864 repin below; upstream 4.1 now
   has it too.
   Stable and experimental are byte-identical (SHA-256 `4bb24324…8c6f862b`).
   **v1.4 is the last freeze (3.6), not the current file.**
-- **Experimental:** synced to 3.8, 3.9, 4.0 and 4.1 together with stable at the owner's request; each sync rebuilt one file
-  for both configs. History: reset October 27 to a byte-identical
-  copy of stable (SHA-256 `7f96df95…d895600f`), then the HUD block tuned on it
+- **Experimental:** byte-identical to stable since its October 27 reset to a copy of stable; it has taken every sync
+  since (3.8, 3.9, 4.0, 4.1) together with stable, and the HUD block tuned on it
   ([PR #95](https://github.com/ghempy53/deadlock-config/pull/95), [PR #96](https://github.com/ghempy53/deadlock-config/pull/96))
-  became stable's (`ace9da9e…7906d5e5`). Earlier restarts were October 15 from stable v1.2
+  became stable's. Earlier restarts were October 15 from stable v1.2
   ([PR #60](https://github.com/ghempy53/deadlock-config/pull/60)) and October 17 from stable 3.5.3
-  ([PR #63](https://github.com/ghempy53/deadlock-config/pull/63)); the differences that accumulated since are recorded
-  in the [changelog](CHANGES.txt) and git history.
-- **Upstream check (2026-11-21):** `main` had moved to
-  [`0f0bd06`](https://github.com/Sqooky/OptimizationLock/tree/0f0bd065160c8ad4f18aeaae34c509af1d2df602) (November 21)
-  through two commits: [`b29993a`](https://github.com/Sqooky/OptimizationLock/commit/b29993a80c01c4bea79273f0a035e93bad4607d1)
-  (the clean stock copy's rate minimum, already taken here with the build 6864 repin) and `0f0bd06` (Kaizuchaneru's
-  minimum-spec configs: the same rate minimum and `lb_enable_binning` commented out; not used here).
-  `utils/upstream_diff.py` reports the upstream `gameinfo.gi` byte-identical to the 4.0 pin (SHA-256
-  `ee003ebf…5cd058`), so neither config changed and the pin stays `48f2ed1`. Against upstream, both files differ
-  only by the owner settings below and the stock-tail `rate/min` and `sv_minrate` 133120 (upstream main still 98304).
-- **Upstream check (2026-11-24):** `main` moved to
-  [`c636bda`](https://github.com/Sqooky/OptimizationLock/tree/c636bda3de1bfa5c06faa7a12f03d30aebd59401) (November 23),
-  which deletes `cvarlist.txt` and `cvars_we_can_modify.txt` and adds `cvars_we_cannot_set.txt`. The upstream
-  `gameinfo.gi` is still byte-identical to the 4.0 pin, so neither config changed and the pin stays `48f2ed1`. The new
-  list names every ConVar flagged `gameinfo_cannot_override` or `replicated`; it matches the pinned build 6864 dump name
-  for name (124 and 985 names, flags equal), so it adds no evidence beyond the
-  [blocked-ConVar list](BLOCKED-CONVARS.md) and the pinned audit. Both configs' 15 active flagged lines are on it, as
-  that list already records; they stay as preserved inherited entries.
-- **Upstream check (2026-11-28):** `main` moved to
-  [`ef73b68`](https://github.com/Sqooky/OptimizationLock/tree/ef73b6848607e29200e038346b39822a00877178) (November 27),
-  which only refreshes upstream's root `convars.txt`. The upstream `gameinfo.gi` is still byte-identical to the 4.0 pin,
-  so neither config changed and the pin stays `48f2ed1`. That `convars.txt` is Valve build 6880's dump
-  ([GameTracking 38f122b](https://github.com/SteamTracking/GameTracking-Deadlock/tree/38f122b60950338aacba5d62fabfd83a7d5bc3fb))
-  apart from a leading blank line and one trailing help line. Valve has shipped builds 6865 to 6883
-  ([GameTracking 2a1c8ea](https://github.com/SteamTracking/GameTracking-Deadlock/tree/2a1c8eab9ccf60b13a602cce3b1299b4880cc586),
-  November 28) since the pin below. The stock `gameinfo.gi` is unchanged at every one, and the dump changes (30 added,
-  11 changed, 2 absent) touch one name these configs set: from build 6882 `citadel_hud_objective_health_debug_show_midboss`
-  is flagged `gameinfo_cannot_override`. Both configs write `false`, its default, so the flag changes nothing either
-  way. Against build 6883, `convars.py audit` rises from 19 to 20 errors per config for that name and `stock_diff` is
-  unchanged. The pin stays build 6864 until a repin is requested.
+  ([PR #63](https://github.com/ghempy53/deadlock-config/pull/63)); intermediate hashes and differences are in the
+  [changelog](CHANGES.txt) and git history.
+- **Latest check (2026-12-06):** upstream `main` is still `895b7d4` (GitHub now redirects the repository to
+  `Sqooky/Sqooky-configs-or-Optimizationlock`; both names resolve to the same commit and the tools still work); `utils/upstream_diff.py` reports its `gameinfo.gi`
+  byte-identical to the 4.1 pin, so there is nothing to sync. Valve has shipped builds 6865 to 6897
+  ([GameTracking 39b80b6](https://github.com/SteamTracking/GameTracking-Deadlock/tree/39b80b69e0c36139faef4cceb71abf2f9303db44),
+  December 4, source revision 11308769) since the pin below. The stock `gameinfo.gi` is unchanged at every one. Dump
+  changes since the pin (30 added, 15 changed, 2 absent) touch one name these configs set: from build 6882
+  `citadel_hud_objective_health_debug_show_midboss` is flagged `gameinfo_cannot_override`. Both configs write `false`,
+  its default, so the flag changes nothing either way. Against build 6897, `convars.py audit` reports 20 errors per
+  config (19 at the pin) and `stock_diff` is unchanged. The pin stays build 6864 until a repin is requested. The
+  upstream checks of November 21, 24 and 28 ([PR #109](https://github.com/ghempy53/deadlock-config/pull/109),
+  [PR #110](https://github.com/ghempy53/deadlock-config/pull/110), [PR #111](https://github.com/ghempy53/deadlock-config/pull/111))
+  found the 4.0 `gameinfo.gi` unchanged and were superseded by the 4.1 sync. Upstream's root `cvars_we_cannot_set.txt`
+  (added November 23) lists every `gameinfo_cannot_override` or `replicated` name and matched the build 6864 dump name
+  for name, so it adds nothing beyond the [blocked-ConVar list](BLOCKED-CONVARS.md).
 - **Valve-data baseline (repinned 2026-11-20):** build **6864**, source revision **11254827**, third-party
   [SteamTracking mirror commit 8e7a86aac3fc547d33b02169b352e812702e1d4c](https://github.com/SteamTracking/GameTracking-Deadlock/tree/8e7a86aac3fc547d33b02169b352e812702e1d4c)
   (November 20). Matching `PGIVersion` is observed. Since the previous pin, build 6814
@@ -66,8 +50,9 @@ assignments and upstream values, and records uncertainty rather than treating an
   November 18): Valve raised the stock tail's `rate/min` and `sv_minrate` from 98304 to 133120, and both configs took
   133120 with the repin. The dump changed at builds 6826, 6849 and 6857 (16 ConVars added, 9 changed), none of which
   either config sets; the pinned audit is unchanged. Of the pinned supplementary string and preset files only
-  `engine2_strings.txt` changed (build dates and parser symbols). OptimizationLock's main config still has 98304; its
-  clean stock copy took 133120 in [`b29993a`](https://github.com/Sqooky/OptimizationLock/commit/b29993a80c01c4bea79273f0a035e93bad4607d1).
+  `engine2_strings.txt` changed (build dates and parser symbols). OptimizationLock took 133120 in its clean stock copy
+  ([`b29993a`](https://github.com/Sqooky/OptimizationLock/commit/b29993a80c01c4bea79273f0a035e93bad4607d1)) and in
+  its main config with 4.1.
   Annotation evidence links that cite `e95b323` record the capture they were researched against; every name they
   describe is unchanged at the new pin.
 - **Owner test (2026-11-03):** on build 6842 the 3.8 file ran in the hideout and Sandbox and through one full
@@ -103,6 +88,22 @@ Hardware context: Ryzen 7 9800X3D with SMT on (Task Manager, 2026-11-03: 8 cores
 records said off), RTX 5070 12 GB, 1440p/270 Hz. A CPU bottleneck was the owner's working diagnosis, not a
 measurement established by this audit.
 
+### HUD readability block
+
+Both files carry the section 3.1 HUD readability block from the October 27 experiments:
+
+| ConVar | Default | Both configs | Purpose |
+| --- | --- | --- | --- |
+| `citadel_unit_status_max_distance_scale` | 1 | 1.3 | Larger enemy health numbers at range (October 27; first 1.2) |
+| `citadel_unit_status_offset_player_z_offset_adjustment` | 16 | 48 | Health bars and numbers higher (first 32) |
+| `citadel_damage_text_height_offset_near` / `_far` | 130 / 200 | 134 / 214 | Damage numbers higher; lowered 16 to offset the bar's second rise |
+| `citadel_damage_text_new_bullet_offset_x` | 30 | 45 | Damage numbers further right |
+| `citadel_damage_text_new_ability_offset_x` | 20 | 35 | Damage numbers further right |
+| `citadel_damage_text_new_melee_offset_x` | 20 | 35 | Damage numbers further right |
+| `citadel_damage_text_new_pure_offset_x` | 25 | 40 | Damage numbers further right |
+| `citadel_damage_text_dynamic_emphasis` | true | false | Damage numbers small: no 150% pop on big hits |
+| `citadel_damage_text_follow_healthbar_scale` | true | false | Damage numbers do not grow with the bigger health bar |
+
 ## Actual variant differences
 
 None: both files are byte-identical since both took OptimizationLock 4.1 on November 30. New experiments start
@@ -131,74 +132,17 @@ server's values most likely applied already (unverified); the removals return Va
 the owner's PC runs (hideout, Sandbox, bot games). Upstream gives no reason for them. Also from upstream: version text
 4.1, a reworded `citadel_use_pvs_for_players` comment and the stock-tail rate minimum this file already had.
 
-What the 4.0 sync changed in both files (evidence in the changelog):
-
-| Setting | 3.9 (before) | 4.0 (both now) | Note |
-| --- | --- | --- | --- |
-| `citadel_use_pvs_for_players` | true | false | Valve's default. Upstream says true culls players at certain distances, hurting very long-range shots. Server-side and developmentonly, so it acts only on local servers (hideout, Sandbox, bot games) |
-
-Everything else in 4.0 is comment text: upstream's formatter replaced the `[def: X]` tags with a leading
-`default: X |` column (the repository tools read both), and the version text says 4.0. The owner lines keep their
-own comments. The tables below record the earlier 3.9 and 3.8 syncs.
-
-What the 3.9 sync changed in both files (evidence in the changelog):
-
-| Setting | 3.8 (before) | 3.9 (both now) | Note |
-| --- | --- | --- | --- |
-| `snd_boxverb_simd` | false | true | Valve's default; upstream expects lower audio CPU cost |
-| `snd_diffusor_simd` | (unset, default false) | true | Valve's SIMD diffusor path, off by default; listen for crackle or dropouts |
-| `snd_mixahead` | 0.05 | 0.01 | Archived: on the owner's profile the saved 0.001 overrides this file (2026-11-03 probe) |
-| `citadel_hud_objective_health_idle_timeout` | 0 | (removed, default 7) | Upstream notes 0 caused issues with patron health bars |
-| `fog_enableskybox` | false | (removed) | Absent from the dump |
-| `citadel_orb_debug_draw_state` | disabled (owner line) | disabled (upstream line, -1) | Still off |
-
-Upstream also moved the `END OF CONFIG` banner to just before the stock tail, removed one comment and realigned
-whitespace.
-
-What the 3.8 sync changed in both files (“default” is Valve's registered value; evidence in the changelog):
-
-| Setting | 3.7.1-based (before) | 3.8 | Note |
-| --- | --- | --- | --- |
-| `r_farz`, `r_mapextents` | 7000 | 6800 | Nearer far clip plane; pop-in risk |
-| `thread_pool_option` | 2 | 4 | Default -1; upstream comment maps 4 to `auto_threads` |
-| `debug_draw_enable` | false | true | Registered default |
-| `panorama_min_comp_layer_cache_cost` | (unset, default 4096) | 0 | Cache every HUD layer; upstream reports about +300 MB VRAM |
-| `cl_generate_postdataupdatepreserved` | (unset, default true) | false | Skip callbacks for unchanged entities |
-| `r_light_sensitivity_mode` | true | (removed) | Archived per-user; saved/menu value applies |
-| `r_muzzleflashbrightness` | 0.01 | (removed, default 0.4) | Brighter muzzle flashes |
-| `r_smooth_morph_normals`, `r_ssao_blur` | 0 | false | Same boolean |
-| `Engine2/DefensiveConCommands` | 1 (stock) | 0 | Guarded section; undocumented; first revert if a config fails to connect |
-| `RenderSystem/MinDXLevel` | (unset) | 80 | Guarded section; consumer unresolved |
-
-Both also have 3.8's audio-block order, RenderSystem alignment and comment/version text.
-
-Both files carry the HUD readability block from the October 27 experiments:
-
-| ConVar | Default | Both configs | Purpose |
-| --- | --- | --- | --- |
-| `citadel_unit_status_max_distance_scale` | 1 | 1.3 | Larger enemy health numbers at range (October 27; first 1.2) |
-| `citadel_unit_status_offset_player_z_offset_adjustment` | 16 | 48 | Health bars and numbers higher (first 32) |
-| `citadel_damage_text_height_offset_near` / `_far` | 130 / 200 | 134 / 214 | Damage numbers higher; lowered 16 to offset the bar's second rise |
-| `citadel_damage_text_new_bullet_offset_x` | 30 | 45 | Damage numbers further right |
-| `citadel_damage_text_new_ability_offset_x` | 20 | 35 | Damage numbers further right |
-| `citadel_damage_text_new_melee_offset_x` | 20 | 35 | Damage numbers further right |
-| `citadel_damage_text_new_pure_offset_x` | 25 | 40 | Damage numbers further right |
-| `citadel_damage_text_dynamic_emphasis` | true | false | Damage numbers small: no 150% pop on big hits |
-| `citadel_damage_text_follow_healthbar_scale` | true | false | Damage numbers do not grow with the bigger health bar |
-
-Before the reset, experimental differed in 16 ConVar paths and 29 engine entries: it kept its 3.5.3-branch values
-(for example vertical camera flattening false and health-bar highlight speed 100) and the 3.6.1 engine sections.
-
-Aspect ratio is the same in both files: 2.54 since October 27, when the owner deleted the FOV mod. Before that the
-owner briefly re-enabled stable aspect ratio in PR #83 after reporting a hero-FOV cap of 90 in Sandbox, then reverted
-it in [PR #84](https://github.com/ghempy53/deadlock-config/pull/84) for the mod's slider. The cap report is
-owner-reported evidence, not an audit test or proof that aspect ratio is universally the only FOV mechanism.
+The earlier syncs, 4.0 (November 19), 3.9 (November 4) and 3.8 (November 2), are recorded line by line in the
+[changelog](CHANGES.txt). Their lasting engine-section edits are covered under [structural caveats](#structural-caveats).
 
 ## Structural caveats
 
 Both configs inherit edits in **RenderSystem, WorldRenderer, SceneSystem and Particles** compared with stock;
 since the 3.8 sync both also differ in **Engine2** (`DefensiveConCommands 0`), five of seven.
 Historical guard strings name these among seven sections, but that is not a current enforcement test.
+The 3.8 sync's `Engine2/DefensiveConCommands 0` (stock 1; no upstream rationale; consumer unresolved) and
+`RenderSystem/MinDXLevel 80` (new; consumer unresolved) are the first lines to revert if a config fails to connect.
+One matchmade Street Brawl on build 6842 accepted them (owner-reported 2026-11-03); a regular 6v6 match is untested.
 Switching from stable to experimental does not restore stock engine sections. If matching fails, use
 Steam verification to restore stock and follow [troubleshooting](TROUBLESHOOTING.md).
 
