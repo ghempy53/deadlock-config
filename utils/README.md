@@ -18,6 +18,7 @@ to **both**. For `convars.py`, put shared options before the subcommand. `compar
 | `nondefaults.py` | Generated stable nondefault assignment report linked to durable explanations | `--dump FILE --stock FILE --build N --ref FULL_SHA` |
 | `gi.py` | Shared limited KeyValues parser, direct-ConVar inventory and dump reader | Importable helpers |
 | `tests/test_gi.py` | Regression tests for parser, duplicate handling and coverage of both active files | Always offline |
+| `tests/test_reference.py` | Regression tests for reference inventory, disabled-entry handling, caveat generation and refresh hash checks | Always offline |
 | `reference.py` | Complete reference generation and coverage checking | See [setting reference](../docs/SETTING-REFERENCE.md) |
 
 Downloads are cached in ignored `utils/.cache/`. The named `master` and `main` defaults are refreshed on every fetch;
@@ -34,9 +35,10 @@ python3 -m unittest discover -s utils/tests
 ```
 
 Exit 1 means a structural/reference error, or a duplicate when `--strict-duplicates` is selected. Ordinary duplicate
-warnings preserve the current owner-approved files; the former validator treated six non-stock duplicate names per
-file as errors. Changing the severity is **not** a config fix. Valve's own repeated `snd_steamaudio_enable_pathing`
-assignment is exempt from that duplicate policy check but remains visible in inventories and comparisons.
+warnings preserve the current owner-approved files; `--strict-duplicates`, like the former validator, reports the
+non-stock duplicate names as errors: five per file since the 4.1 sync removed the second `steam_inputhandler_enabled`.
+Changing the severity is **not** a config fix. Valve's own repeated `snd_steamaudio_enable_pathing` assignment is
+exempt from that duplicate policy check but remains visible in inventories and comparisons.
 
 Quote parity is a conservative check for the historically reported Deadlock Mod Manager parser issue, not a complete
 implementation of that manager. Other warnings cover quotes in comments and missing default tags (`[def: X]`, or
@@ -71,7 +73,8 @@ Stock comparison reports top-level or historically guarded-section differences a
 warnings. This is a compatibility signal, not proof of current matchmaking rejection or permission to overwrite
 owner choices. FileSystem differences are expected for the mod paths. A duplicate containing both the stock value
 and another value is reported, not silently treated as matching stock. Current stock comparisons still fail for
-existing engine-section drift; [audit results](../docs/research/AUDIT-TOOLING-2026-10-22.md) record the baseline.
+existing engine-section drift: 5 errors and 4 warnings per config since the 3.8 sync added the Engine2 edit (the
+[2026-10-22 audit](../docs/research/AUDIT-TOOLING-2026-10-22.md) recorded 4 errors).
 
 ## Config and upstream comparisons
 

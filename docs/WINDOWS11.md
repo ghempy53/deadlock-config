@@ -23,9 +23,10 @@ reported configuration, not measurements collected by this audit. Keep them fixe
 
 ## NVIDIA settings
 
-- Keep the owner's G-SYNC/V-Sync choices, Reflex On and uncapped FPS. Do not recommend a cap or an upscaler change
-  as a substitute for the requested config investigation. Verify the running FPS limit separately from what is
-  written in `gameinfo.gi`; menu precedence is an unresolved runtime question.
+- Keep the owner's G-SYNC/V-Sync choices, Reflex On and uncapped FPS. Do not recommend a cap or an upscaler change as
+  a substitute for the requested config investigation. The running frame limit is the saved archived value, not what
+  `gameinfo.gi` writes: uncapped needs the launch options `+fps_max 0 +fps_max_ui 0` (owner-tested 2026-11-03;
+  [INSTALL.md](INSTALL.md#launch-options-and-renderers)).
 - Leave driver Low Latency Mode at its existing/default value when using Reflex. NVIDIA documents Reflex taking
   precedence over Ultra Low Latency mode; this explains why forcing both is not a separate proven improvement.
   [NVIDIA latency guidance](https://www.nvidia.com/en-gb/geforce/guides/system-latency-optimization-guide/)

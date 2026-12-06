@@ -1,5 +1,14 @@
 # Runtime, audio, networking, HUD and camera audit — 2026-10-22
 
+> **Status 2026-12-06.** Dated record of the October 22 review; the body below is preserved, not rewritten. Since then
+> both configs moved to OptimizationLock 4.1 and are byte-identical ([CONFIGS.md](../CONFIGS.md)), and Valve data was
+> repinned to build 6864 and checked through build 6897. The [complete reference](../SETTING-REFERENCE.md) and
+> [changelog](../CHANGES.txt) are current. Superseded here: `thread_pool_option` is 4 since 3.8, not 2;
+> `snd_boxverb_simd` is true (Valve default) since 3.9; the 4.1 sync removed upstream's IK-off and foot-lock-off
+> blocks (only `ik_fabrik_align_chain 1` and `ik_final_fixup_enable 0` remain) and `phys_cull_internal_mesh_contacts`;
+> both variants request vertical camera flattening true and highlight speed 999; `r_aspectratio 2.54` in both since
+> October 27, when the owner deleted the FOV mod, so the FOV-mod test setup below no longer applies.
+
 This is a static evidence review of both current configs. It preserves their requested values and distinguishes
 declared behavior from runtime results. No game launch, online match, listening test, latency measurement or FPS
 benchmark was performed. The durable per-setting explanations are in [runtime.json](../reference/runtime.json);

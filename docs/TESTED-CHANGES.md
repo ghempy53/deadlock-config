@@ -2,7 +2,7 @@
 
 Compiled 2026-10-15 from the change log of the previous experimental config
 ([archive/CHANGES-2026-10-03-to-10-15.txt](archive/CHANGES-2026-10-03-to-10-15.txt)), the merged pull requests and the
-stable versions. This is historical evidence from the October 15 v1.2 restart. The current experimental base was replaced again on October 17 with stable 3.5.3; see [CONFIGS.md](CONFIGS.md).
+stable versions. This is historical evidence from the October 15 v1.2 restart. The experimental base was replaced again on October 17 with stable 3.5.3 and on October 27 with a copy of stable; both files are now identical (OptimizationLock 4.1, see [CONFIGS.md](CONFIGS.md)).
 
 The last column records frozen stable v1.2, not the current files. “Unset” means no file assignment; saved/menu/server values can still apply. Current corrections below supersede historical interpretations, without changing the underlying reports.
 

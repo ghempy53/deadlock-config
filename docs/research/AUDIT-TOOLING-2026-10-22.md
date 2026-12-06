@@ -1,5 +1,14 @@
 # Tooling and operational documentation audit — 2026-10-22
 
+> **Status 2026-12-06.** Dated record of the October 22 review; the body below is preserved, not rewritten. Since then
+> both configs moved to OptimizationLock 4.1 and are byte-identical ([CONFIGS.md](../CONFIGS.md)), and Valve data was
+> repinned to build 6864 and checked through build 6897. The [complete reference](../SETTING-REFERENCE.md) and
+> [changelog](../CHANGES.txt) are current. Superseded here: `--strict-duplicates` reports five non-stock duplicate
+> names per file since the 4.1 sync, not six; stock comparison reports 5 errors per config since 3.8 added the Engine2
+> edit, not 4; `r_aspectratio 2.54` in both since October 27, when the owner deleted the FOV mod. Current checker
+> figures: `check.py` 0 errors, `convars.py audit` 19 errors per config at the pin, `stock_diff.py` 5 errors and 4
+> warnings per config, 22 unit tests passing.
+
 This audit reviews declarations and tooling; it did not run Deadlock, a Windows installation, Steam matchmaking,
 Deadlock Mod Manager, or PowerShell. It does not establish FPS gains or effective startup values.
 

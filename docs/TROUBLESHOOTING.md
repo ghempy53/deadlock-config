@@ -23,7 +23,7 @@ Messages from [`DeadlockConfig-Update`](../README.md):
 | `Deadlock (game\citadel folder) not found in any Steam library.` | Steam or Deadlock is not installed for this Windows user. |
 | A 404 error | The config file is missing on `main`. |
 | `Could not resolve main to a commit` (warning) | The API was unreachable, rate limited, or returned an invalid SHA. The install uses the branch URL with unknown cache age. |
-| `A parameter cannot be found that matches parameter name ...` | The option is unavailable in this copy, or was removed. Use the options above. To refresh the command, run `DeadlockConfig-Update -SelfUpdate` (or step 2) and open a new terminal. |
+| `A parameter cannot be found that matches parameter name ...` | The option is unavailable in this copy, or was removed. The command accepts only `-Ex` and `-SelfUpdate`. To refresh the command, run `DeadlockConfig-Update -SelfUpdate` (or repeat step 1 of the README) and open a new terminal. |
 | `Download is not a gameinfo.gi` | The download failed the basic content checks. The installed file was not copied over. |
 | Access denied or copy verification failed | The copy did not complete successfully. Check permissions, file attributes and available space, then restore your backup if needed. |
 | `Deadlock is running` (warning) | The file was installed. Restart the game to load it. |
@@ -33,7 +33,11 @@ Messages from [`DeadlockConfig-Update`](../README.md):
 Both current configs inherit differences from stock engine sections. The earlier advice that experimental was a
 stock-section fallback applied to the archived experimental config and is superseded. Restore current stock via
 Steam file verification, restart, and reproduce with mods isolated. A stock comparison can identify drift but does
-not establish which differences a particular client currently rejects. No matchmaking test was performed here.
+not establish which differences a particular client currently rejects; the repository's tools run no matchmaking test.
+
+Since the 3.8 sync both configs set `Engine2/DefensiveConCommands 0` (stock 1) and add `RenderSystem/MinDXLevel 80`.
+To isolate the config, revert those first in a copy: `DefensiveConCommands` back to 1, then remove `MinDXLevel`. One
+matchmade Street Brawl on build 6842 accepted both (owner-reported 2026-11-03); a regular 6v6 match is untested.
 
 ## Deadlock Mod Manager fails to read the file
 
@@ -41,6 +45,12 @@ Repository history associates odd double-quote counts in comments with this mana
 files pass the repository's parity check; this is not a test of every manager version. Frozen stable v1.0 has three
 historically recorded problem comment lines and remains untouched. Install frozen versions manually if reproducing
 that history; the current update command has no `-Version` option.
+
+Deadlock Mod Manager merged a fix titled *preserve custom gameinfo search paths*
+([PR #1271](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/1271), November 7) after its latest
+release, v2.3.0 (November 1; checked 2026-12-06). These configs add `citadel/custom` and `citadel/addons` mounts, so
+with v2.3.0 check the installed file after a modded launch: run `DeadlockConfig-Update` again and look for
+*(unchanged)* in its green line.
 
 ## Grey or incorrectly colored HUD, missing indicators, or broken mods
 

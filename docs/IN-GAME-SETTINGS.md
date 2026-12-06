@@ -11,7 +11,8 @@ and the game writes it back on exit. Both configs request 21 archived names, 18 
 
 - **Uncapped FPS:** add `+fps_max 0 +fps_max_ui 0` to the Steam launch options. Without them the owner's profile ran
   at its saved 1000 cap. The menu sliders run from 60 to 1000 and cannot express 0, so moving one writes a cap again;
-  Valve's tooltip says an out-of-range value disables the slider. After one run with the launch options the game
+  Valve's tooltip says an out-of-range value disables the slider and that extended values can be provided with the
+  `+fps_max` launch option (settings layout and English strings, build 6897). After one run with the launch options the game
   saved 0.
 - The inherited archived tweaks (camera lag, ragdoll limit, boneflex, violence, tracers, `snd_mixahead`, `dsp_volume`,
   `con_enable` and others) do nothing on a profile that has saved those names. They stay in the files because a
@@ -43,7 +44,14 @@ appear correct. Record the actual build and menu labels when verifying a menu-to
   in-game FOV slider at 90 that is the horizontal view of 110 FOV, squeezed horizontally. With the slider lower, the
   equivalent is 1.778 x tan(target/2) / tan(slider/2). Remove the FOV mod from `citadel/addons` so the two do not
   stack. The earlier owner-reported hero-FOV cap of 90 in Sandbox was not reproduced by this audit; the 2.54 view is
-  untested in game.
+  untested in game. Open question (2026-12-06): the formula assumes the slider measures horizontal FOV at the
+  screen's 16:9 and keeps vertical FOV fixed; it reproduces the deadlockgame.wiki table but is not an engine
+  measurement. Valve's menu and console help do not state the convention. If the slider instead measured horizontal
+  degrees at a 4:3 base (an unverified third-party classification), 2.54 would give about 125 degrees and 110 would
+  need about 1.90. Test in a local session with cheats (`getpos` and `setang` are cheat commands): note the yaw with
+  `getpos`, `setang` to that yaw plus 55 and check that the landmark that was under the crosshair now sits on the
+  screen edge; under the 4:3 model it would still be about 7 degrees inside. No value changes without the owner's
+  request.
 - Both configs request vertical model-camera flattening **true** (experimental was **false** until its October 27
   reset to stable) and horizontal flattening **false**. Valve's help describes motion-sickness/camera-axis handling, not lower input latency.
 - Both retain inherited wobble/height/pitch/lag changes. Older “all camera lines at defaults” guidance is superseded.
@@ -54,7 +62,7 @@ appear correct. Record the actual build and menu labels when verifying a menu-to
   Both configs request highlight speed **999**; this is not proof of mathematically zero interpolation.
 - Owner's Interface menu (reported 2026-10-27): health numbers on, ally health numbers off, critical health effects
   on, name above health bars none, cumulative damage off. Both configs request larger, higher enemy health numbers and
-  small, higher, further-right damage numbers ([CONFIGS.md](CONFIGS.md#actual-variant-differences)). Owner-reported
+  small, higher, further-right damage numbers ([CONFIGS.md](CONFIGS.md#hud-readability-block)). Owner-reported
   after the first values: damage-number position right, health numbers a tad small; the second values are untested.
 - Steam Input is requested off (one occurrence since the 4.1 sync). Camera-shake reduction was an owner menu preference;
   current menu state was not inspected in this audit.

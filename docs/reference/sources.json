@@ -177,8 +177,6 @@
   "preserved_files_sha256": {
     "docs/archive/CHANGES-2026-10-03-to-10-15.txt": "909bbe90d0782de54ad1f4f8781558c1a4a5db497f3bec64f539e3831d7a1bbd",
     "docs/archive/experimental-3.5.2-fork-gameinfo.gi": "c9f3db121047fdb50f2bb864ec37a577457aff3dbe0005874c540a92300e6243",
-    "experimental-config/gameinfo.gi": "90715087b2e9528eef4759061c3ea4eb08b7cff417df764453c383899af58d63",
-    "stable-config/gameinfo.gi": "242a0385d4e08b7f3b07f554673c627950e9b292328d3c2d26702130ab9974d2",
     "stable-config/v1.0/gameinfo.gi": "dfad6b3256a72acb1dff71c23d12236a022c719289bd4c486d79cbcba597b4a8",
     "stable-config/v1.1/gameinfo.gi": "82655cf16dc349c6f2a53d06743b55b17c125dae490bc4e1981ed8cdd62a5d64",
     "stable-config/v1.2/gameinfo.gi": "37991b5be7e70f5f88b375ca4a1361594d09601afb0ef6755a58925b840b8e4b",
