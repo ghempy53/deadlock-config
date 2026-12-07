@@ -45,7 +45,7 @@ files pass the repository's parity check; this is not a test of every manager ve
 
 Deadlock Mod Manager merged a fix titled *preserve custom gameinfo search paths*
 ([PR #1271](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/1271), November 7) after its latest
-release, v2.3.0 (November 1; checked 2026-12-06). These configs add `citadel/custom` and `citadel/addons` mounts, so
+stable release, v2.3.0 (November 1); as of 2026-12-07 the fix is only in nightly pre-releases. These configs add `citadel/custom` and `citadel/addons` mounts, so
 with v2.3.0 check the installed file after a modded launch: run `DeadlockConfig-Update` again and look for
 *(unchanged)* in its green line.
 

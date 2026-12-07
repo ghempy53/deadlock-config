@@ -28,6 +28,11 @@ records uncertainty rather than treating an inherited comment as proof.
   pin: `convars.py audit` 20 errors and 137 warnings per config, `stock_diff.py` 5 errors and 4 warnings per config,
   all existing findings. Annotation evidence links citing older captures (`e95b323`, `8e7a86a`) record what they were
   researched against; every name they describe is unchanged at this pin.
+- **Game updates since November 20:** Valve's Steam News posts of November 26 to 30 (Thanksgiving event, Sandbox
+  bot drills, economy rework, balance) mention nothing on rendering, performance, renderer, Reflex, networking,
+  anti-cheat, mods or gameinfo. Valve's matchmaking-block message is unchanged, no new `gameinfo_cannot_override`
+  sweep touched these configs, and no upstream issue reports bans or matchmaking rejections. Nothing here calls for
+  a config change.
 - **Owner test (2026-11-03, build 6842):** the 3.8 file ran in the hideout and Sandbox and through one full
   matchmade Street Brawl, so matchmaking accepted the current engine-section edits for that mode. Owner-reported,
   one session ([details](research/OWNER-TEST-2026-11-03.md)); the session was capped at 1000 FPS by the saved value.

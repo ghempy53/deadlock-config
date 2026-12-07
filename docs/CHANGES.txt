@@ -276,7 +276,11 @@ STATUS CHECK, VALVE REPIN TO BUILD 6899, EXPIRED MATERIAL REMOVED (2026-12-07)
   6864, engine2_strings and particles_strings changed only in build stamps, source line numbers and one new
   connect-time message symbol. convars.py audit 20 errors and 137 warnings per config, stock_diff
   5 errors and 4 warnings, check.py 0 errors: all existing findings. Reference, snapshot, stable nondefault report and
-  BLOCKED-CONVARS regenerated at the new pin.
+  BLOCKED-CONVARS regenerated at the new pin. Research (sub-agent, web): Valve's Steam News posts November 26 to 30
+  cover the Thanksgiving event, Sandbox bot drills, economy and balance, nothing on rendering, performance, networking,
+  anti-cheat or gameinfo; no new enforcement or ban reports found; no OptimizationLock 4.2 announced; Deadlock Mod
+  Manager's latest stable release is still v2.3.0, with its search-path fix only in nightlies. The 110 versus 125
+  degree FOV question for r_aspectratio 2.54 has no published measurement; the in-game setang test still decides it.
   Removed at the owner's request as expired or invalid: frozen stable v1.0 to v1.4 (all carry the pre-build-6810
   PGIVersion 39A735A4..., which no longer matches Valve's stock file), docs/archive, the four 2026-10-22 audit reports,
   the October 6 and 10 research notes, the public config comparison and its CSV, the link-check data,
