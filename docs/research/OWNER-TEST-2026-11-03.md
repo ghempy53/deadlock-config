@@ -6,12 +6,6 @@ the maintenance session. Stable and experimental were byte-identical (SHA-256 `8
 both files. Nothing here was reproduced by the audit; it is one session, not a benchmark. Steam IDs, player names,
 match IDs and relay locations from the log are deliberately left out.
 
-> **Correction (2026-11-03, later the same day):** this session was capped at **1000 FPS**, not uncapped. The
-> frame-limit row below came from the file, not a runtime read. The owner's saved `machine_convars.vcfg` held
-> `fps_max 1000` when this session exited, and a console probe without a launch option read 1000
-> ([owner runtime probe](OWNER-PROBE-2026-11-03.md)). The Hideout average of 1380 FPS is therefore not a presented
-> frame rate; re-check that derivation before using it. The other results stand.
-
 ## Setup
 
 | Item | Value |
@@ -19,7 +13,7 @@ match IDs and relay locations from the log are deliberately left out.
 | Game build | 6842: game coordinator `server version 6842`, client build 10931, match server build 10932, source revision 11196939 |
 | Valve data for that build | [GameTracking fc53d8b](https://github.com/SteamTracking/GameTracking-Deadlock/tree/fc53d8b267db6949b03d3fdb975dff4c9028f77b): stock `gameinfo.gi` hash-identical to the pinned 6814 file (`a79f1382…`); ConVar dump identical to build 6841's (`7607b81b…`), which changes nothing either config sets. The 6814 pin stands |
 | Renderer | DX11, confirmed by `CTextureManagerDx11` in the log |
-| Frame limit | Uncapped (`fps_max 0`); `LowLatencySleep` in the frame report shows Reflex/low-latency sleep active |
+| Frame limit | 1000, the saved `machine_convars.vcfg` value, although the file requests 0 ([runtime probe](OWNER-PROBE-2026-11-03.md)); `LowLatencySleep` in the frame report shows Reflex/low-latency sleep active |
 | Sessions | Hideout with bots, Sandbox (`new_player_basics`), then one matchmade Street Brawl (`dl_midtown`, about 20 minutes) |
 
 ## Results
@@ -34,7 +28,8 @@ match IDs and relay locations from the log are deliberately left out.
 ### Frame times
 
 Frame counts come from the game's own reports. Hideout and Sandbox are near-empty local scenes, so their numbers say
-nothing about fight performance.
+nothing about fight performance. With the 1000 cap in place, the Hideout figure of 1380 is not a presented frame
+rate; re-check that derivation before using it.
 
 | Session | Length | Average FPS | 1% low FPS | Frame time avg / P99 |
 | --- | --- | --- | --- | --- |

@@ -30,9 +30,8 @@ Messages from [`DeadlockConfig-Update`](../README.md):
 
 ## Matchmaking refuses with `Citadel_StartMatchmaking_UnverifiedPGI`
 
-Both current configs inherit differences from stock engine sections. The earlier advice that experimental was a
-stock-section fallback applied to the archived experimental config and is superseded. Restore current stock via
-Steam file verification, restart, and reproduce with mods isolated. A stock comparison can identify drift but does
+Both configs inherit differences from stock engine sections, and neither is a stock-section fallback. Restore
+current stock via Steam file verification, restart, and reproduce with mods isolated. A stock comparison can identify drift but does
 not establish which differences a particular client currently rejects; the repository's tools run no matchmaking test.
 
 Since the 3.8 sync both configs set `Engine2/DefensiveConCommands 0` (stock 1) and add `RenderSystem/MinDXLevel 80`.
@@ -42,9 +41,7 @@ matchmade Street Brawl on build 6842 accepted both (owner-reported 2026-11-03); 
 ## Deadlock Mod Manager fails to read the file
 
 Repository history associates odd double-quote counts in comments with this manager's parser failures. The current
-files pass the repository's parity check; this is not a test of every manager version. Frozen stable v1.0 has three
-historically recorded problem comment lines and remains untouched. Install frozen versions manually if reproducing
-that history; the current update command has no `-Version` option.
+files pass the repository's parity check; this is not a test of every manager version.
 
 Deadlock Mod Manager merged a fix titled *preserve custom gameinfo search paths*
 ([PR #1271](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/1271), November 7) after its latest
@@ -55,14 +52,12 @@ with v2.3.0 check the installed file after a modded launch: run `DeadlockConfig-
 ## Grey or incorrectly colored HUD, missing indicators, or broken mods
 
 The configs mount `citadel/custom` and `citadel/addons` before the base `citadel` content. A mod carrying an older
-HUD stylesheet or hero particle can therefore be a plausible cause of a changed HUD or missing indicator. Earlier
-notes specifically reported `panorama/styles/citadel_base_styles.vcss_c` and Shiv particle replacements; these are
-leads to test, not universal causes established for the current build.
+HUD stylesheet (for example `panorama/styles/citadel_base_styles.vcss_c`) or hero particle can therefore change the
+HUD or hide an indicator after a game update.
 
 1. Close the game and back up the mod directories and any manually added loose files.
 2. Move known custom overrides out of the mounted paths and restore current stock game files. Avoid moving the
-   entire `panorama` directory: it can contain required game assets. The old blanket assertion that every loose
-   subfolder except `fonts` and `videos` must be a mod is not a verified inventory of the current installation.
+   entire `panorama` directory: it can contain required game assets.
 3. Reproduce, then restore mods in halves to isolate the offending package. Keep the game build and config fixed.
 4. If the symptom persists with stock and without mods, preserve logs and investigate the game/driver separately.
 
@@ -83,5 +78,5 @@ the `[Console] name = value` replies. Names joined with semicolons print nothing
 - A `gameinfo_cannot_override` line shows Valve's default. That is expected, not a broken install.
 - `developmentonly` names print nothing or `Unknown command` (issue #89), which proves neither removal nor effect.
 
-Keep the owner's uncapped DX11 setup. Historical Vulkan reports and general OS tuning are covered, with evidence
-limits, in [INSTALL.md](INSTALL.md) and [WINDOWS11.md](WINDOWS11.md).
+Keep the owner's uncapped DX11 setup. Renderer and OS tuning are covered, with evidence limits, in
+[INSTALL.md](INSTALL.md) and [WINDOWS11.md](WINDOWS11.md).

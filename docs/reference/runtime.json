@@ -316,7 +316,7 @@
   "ConVars/citadel_boss_glow_disabled": {
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Name and upstream comments identify disabling boss/walker glow; Valve supplies no detailed help.",
-    "rationale": "Inherited requested 1 accepted with the v1.2 trade-offs.",
+    "rationale": "Inherited from OptimizationLock; the owner accepts its visibility trade-offs (2026-10-15).",
     "tradeoffs": "May remove a readability cue if honored. No isolated performance benefit was measured.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
@@ -479,7 +479,7 @@
   "ConVars/citadel_camera_wobble_disable": {
     "subsystem": "Camera / input",
     "purpose": "Name and inherited comments identify a camera-wobble disable switch; the dump provides no details of affected events.",
-    "rationale": "Inherited true accepted with v1.2. Earlier owner reports of bad melee feel on October 6 were explicitly invalidated on October 15.",
+    "rationale": "Inherited true from OptimizationLock; the owner accepts the inherited camera lines (2026-10-15).",
     "tradeoffs": "Reduced camera motion is an intended preference. Which impacts are affected and whether the setting takes effect are unverified.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
@@ -1011,7 +1011,7 @@
   "ConVars/citadel_trooper_glow_disabled": {
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Name and upstream comments identify disabling trooper glow; Valve supplies no detailed help.",
-    "rationale": "Inherited requested 1 accepted with the v1.2 trade-offs; the old nothing-hidden rule was superseded.",
+    "rationale": "Inherited from OptimizationLock; the owner accepts its visibility trade-offs (2026-10-15).",
     "tradeoffs": "May remove a readability cue if honored. No isolated performance benefit was measured.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
@@ -1064,7 +1064,7 @@
   "ConVars/citadel_unit_status_healthbar_highlight_speed": {
     "subsystem": "HUD / UI",
     "purpose": "Name and owner report identify health-bar highlight/fill animation speed; Valve supplies no detailed help, range, or units.",
-    "rationale": "Owner introduced 100 in tested v1.2 (PR #59); stable adopted upstream 999 in PR #75, while experimental stayed at 100 until its 2026-10-27 reset to stable; both now request 999.",
+    "rationale": "Upstream 999, requested by both configs since 2026-10-27 (stable since PR #75).",
     "tradeoffs": "A faster visual highlight may be easier to read but cannot make authoritative health updates arrive sooner. Exact interpolation and online display behavior are unmeasured.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
@@ -1074,7 +1074,7 @@
       "https://github.com/ghempy53/deadlock-config/pull/59",
       "https://github.com/ghempy53/deadlock-config/pull/75"
     ],
-    "test_status": "Owner reported the 100 setting removed slow refill highlighting in the tested v1.2 file. No isolated benchmark or in-game confirmation of stable 999 was performed in this audit."
+    "test_status": "The owner reported that a lower setting (100) removed slow refill highlighting; 999 has no isolated in-game confirmation."
   },
   "ConVars/citadel_unit_status_old_update_rate": {
     "subsystem": "HUD / UI",
@@ -1789,7 +1789,7 @@
   "ConVars/engine_low_latency_sleep_after_client_tick": {
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "When low-latency mode is active, selects whether its sleep occurs after client simulation on tick frames.",
-    "rationale": "Requested false retains the declared default and accepted baseline; October 7 input-lag reports were invalidated with the PC-problem results.",
+    "rationale": "Requested false retains the declared default.",
     "tradeoffs": "Conditional on the low-latency path. It is not a blanket toggle for Reflex or a measured latency improvement.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
@@ -1930,7 +1930,7 @@
   "ConVars/ik_final_fixup_enable": {
     "subsystem": "Animation / cloth",
     "purpose": "Name suggests controlling a final IK correction pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Inherited animation/IK reductions accepted with the v1.2 baseline on 2026-10-15. Earlier October 6–7 feel reports were later invalidated because of PC problems; they are not grounds to silently revert this file.",
+    "rationale": "Inherited from OptimizationLock; the owner accepts its animation trade-offs (2026-10-15). The 4.1 sync removed upstream's IK-off and foot-lock-off blocks; this line stays because upstream keeps it.",
     "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
@@ -2677,8 +2677,8 @@
   "ConVars/snd_boxverb_simd": {
     "subsystem": "Audio / voice",
     "purpose": "Selects the SIMD implementation of shoebox reverb processing.",
-    "rationale": "Inherited false from OptimizationLock; 3.9 changed it to true, Valve's default, with an upstream comment that the SIMD path should cut audio CPU cost. Both configs take true with the 3.9 sync.",
-    "tradeoffs": "Requesting the default makes this line effectively a no-op. The earlier false disabled the SIMD path; neither the old nor the new upstream performance claim is measured here.",
+    "rationale": "OptimizationLock 3.9 set true, Valve's default, with an upstream comment that the SIMD path should cut audio CPU cost; neither claim is measured here.",
+    "tradeoffs": "Requesting the default makes this line effectively a no-op.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -3712,7 +3712,7 @@
   "ConVars/citadel_damage_text_dynamic_emphasis": {
     "subsystem": "HUD / UI",
     "purpose": "Valve help: dynamically emphasize a damage number above citadel_damage_text_dynamic_emphasis_percent (0.25) of the target's max health; default true, requested false. Emphasized hits scale to 150 percent in Valve's hud_event_indicator.css.",
-    "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow. The owner ran false October 6-17 and returned to defaults by request on October 17; no problem with the setting was recorded.",
+    "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.",
     "tradeoffs": "Big hits no longer pop larger, so a burst that removes a quarter of a hero's health is less conspicuous. Fonts themselves are fixed in CSS.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags and declared purpose; low for applied runtime effect.",
@@ -3720,7 +3720,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css"
     ],
-    "test_status": "Static review. Owner ran false in game October 6-17; current value untested in this combination."
+    "test_status": "Static review; the current value is untested in game in this combination."
   },
   "ConVars/citadel_damage_text_follow_healthbar_scale": {
     "subsystem": "HUD / UI",

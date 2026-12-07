@@ -1,9 +1,9 @@
 # Windows 11, driver and BIOS guidance
 
-Reviewed **2026-10-22**; SMT corrected 2026-11-03. The owner's recorded setup is a Ryzen 7 9800X3D with SMT on
-(Task Manager: 8 cores, 16 logical processors; earlier records said off), RTX 5070 12 GB,
+Reviewed **2026-12-07**. The owner's recorded setup is a Ryzen 7 9800X3D with SMT on
+(Task Manager: 8 cores, 16 logical processors), RTX 5070 12 GB,
 32 GB DDR5-6000 EXPO, 2560×1440 at 270 Hz, **DX11, Reflex On and uncapped FPS**. These are owner preferences and
-reported configuration, not measurements collected by this audit. Keep them fixed when testing the game files.
+reported configuration, not measurements collected here. Keep them fixed when testing the game files.
 
 ## Platform and stability
 
@@ -16,8 +16,7 @@ reported configuration, not measurements collected by this audit. Keep them fixe
 - An access violation (`0xc0000005`) does not identify a memory fault on its own. If stability is in question, record
   crash details, reproduce without mods, and test documented BIOS defaults before drawing conclusions about RAM.
   AMD lists DDR5-5600 for the 9800X3D's supported two-DIMM configurations; DDR5-6000 EXPO is not proof of stability
-  on every system. The earlier 5800 MT/s prescription and claim that crashes are usually EXPO-related were based on
-  anecdotes, not a diagnosis. [AMD processor specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html)
+  on every system. [AMD processor specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html)
 - Keep the existing power plan during comparisons. No repository benchmark establishes a Deadlock benefit from
   changing Balanced to High performance.
 
@@ -35,7 +34,7 @@ reported configuration, not measurements collected by this audit. Keep them fixe
   chosen size and note cache resets or driver changes when testing stutter.
   [NVIDIA Control Panel reference](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-gb/mergedProjects/nv3dENG/Manage_3D_Settings_%28reference%29.htm)
 - Vulkan/OpenGL presentation overrides are outside the owner's DX11 baseline. CS2 reports are not Deadlock evidence;
-  this audit makes no recommendation to switch presentation method or renderer.
+  this repository makes no recommendation to switch presentation method or renderer.
 
 ## Windows features
 
@@ -47,8 +46,8 @@ reported configuration, not measurements collected by this audit. Keep them fixe
   This repository has no controlled result establishing the best HAGS state. Disable an unwanted capture or overlay
   when isolating its effect, then compare the same scene; do not claim an FPS gain from toggling a list of features.
 - Memory Integrity protects kernel code integrity using virtualization-based security. Keep it enabled if already
-  enabled; the old claim that disabling it gives a small or marginal gain on this CPU was unmeasured. No blanket
-  security reduction is part of this config's setup.
+  enabled; no gain from disabling it has been measured on this CPU. No blanket security reduction is part of this
+  config's setup.
   [Microsoft security documentation](https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity)
 - Registry/debloat scripts, timer tools and MSI-mode utilities have no supported Deadlock benefit documented here.
 

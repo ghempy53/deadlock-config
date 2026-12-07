@@ -6,7 +6,7 @@ precedence, matchmaking compatibility, menu overrides or FPS gains.
 
 `check.py`, `convars.py`, `stock_diff.py` and `upstream_diff.py` accept `--config stable|experimental|both`, defaulting
 to **both**. For `convars.py`, put shared options before the subcommand. `compare.py` accepts two file paths;
-`nondefaults.py` intentionally reports stable only. Frozen files and archives are never rewritten by these tools.
+`nondefaults.py` intentionally reports stable only.
 
 | Script | Purpose | Offline inputs |
 | --- | --- | --- |
@@ -73,13 +73,12 @@ Stock comparison reports top-level or historically guarded-section differences a
 warnings. This is a compatibility signal, not proof of current matchmaking rejection or permission to overwrite
 owner choices. FileSystem differences are expected for the mod paths. A duplicate containing both the stock value
 and another value is reported, not silently treated as matching stock. Current stock comparisons still fail for
-existing engine-section drift: 5 errors and 4 warnings per config since the 3.8 sync added the Engine2 edit (the
-[2026-10-22 audit](../docs/research/AUDIT-TOOLING-2026-10-22.md) recorded 4 errors).
+existing engine-section drift: 5 errors and 4 warnings per config since the 3.8 sync added the Engine2 edit.
 
 ## Config and upstream comparisons
 
 ```sh
-python3 utils/compare.py                              # frozen v1.0 versus current experimental (historical comparison)
+python3 utils/compare.py                              # current stable versus experimental
 python3 utils/compare.py stable-config/gameinfo.gi experimental-config/gameinfo.gi
 python3 utils/upstream_diff.py --config both --from OLD_SHA --to NEW_SHA
 ```
@@ -92,9 +91,9 @@ assertion that either active config exactly matches that revision. Use explicit 
 ## Stable nondefault report
 
 ```sh
-python3 utils/nondefaults.py --ref 8e7a86aac3fc547d33b02169b352e812702e1d4c \
-  --dump /path/to/convars.txt --stock /path/to/stock-gameinfo.gi --build 6864 \
-  --date 2026-11-30 --upstream-ref 895b7d43ff35ce7dd7f1eeb900fd0fb20988a755
+python3 utils/nondefaults.py --ref 741383d8ab9953c63d42ebff59b51ea180805e1f \
+  --dump /path/to/convars.txt --stock /path/to/stock-gameinfo.gi --build 6899 \
+  --date 2026-12-07 --upstream-ref 895b7d43ff35ce7dd7f1eeb900fd0fb20988a755
 ```
 
 Omit local inputs to download that exact capture. `--stdout` prints without writing. The generator requires a full

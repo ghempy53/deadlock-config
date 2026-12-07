@@ -826,7 +826,7 @@
     "purpose": "Registered aspect-ratio override, developmentonly with default 0. Both configs request 2.54 so the in-game FOV slider at 90 covers the horizontal view of 110 FOV on a 16:9 display, with the image squeezed horizontally.",
     "rationale": "The owner removed the FOV slider mod on 2026-10-27 and asked for the aspect override at a 110 FOV equivalent, superseding the PR77/PR84 FOV-mod preference in both files. The value is 16/9 x tan(110/2) / tan(90/2) = 2.539, assuming the projection keeps vertical FOV and widens horizontal coverage with the aspect value. That model reproduces the deadlockgame.wiki table (2.0 = 96.7, 2.4 = 106.9, 3.0 = 118.7); neither source is an engine measurement. The inherited upstream comment table (2.15 = 90, 2.49 = 100) does not fit that model and was replaced. OptimizationLock 3.7.1 requests 2.5, about 109 by the same formula.",
     "tradeoffs": "Wider horizontal view with a horizontally squeezed image; HUD, crosshair and ADS presentation may also change. With the slider below 90 the result is narrower: value = 1.778 x tan(target/2) / tan(slider/2). No frame-time measurement is available.",
-    "applicability": "Client rendering path. The owner previously played 2.11 on DX11 (v1.2); Vulkan equivalence is unverified.",
+    "applicability": "Client rendering path. The owner plays DX11; Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; medium for the projection formula; low for the exact in-game FOV until measured.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
@@ -1657,7 +1657,7 @@
   },
   "ConVars/r_limit_particle_job_duration": {
     "purpose": "Registered switch whose name suggests a particle-job time limit. The duration, scheduling policy, and visual consequences are not described by Valve help.",
-    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. Historical owner notes reported stutter/lower FPS for a grouped experiment on 2026-10-07; a later full upstream-based restart retained these settings. That earlier grouped result is cautionary, not an isolated current-setting benchmark.",
+    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Changing particle quality or scheduling can affect ability readability and effect timing as well as CPU/GPU work. No general FPS or latency benefit was measured.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
@@ -1792,7 +1792,7 @@
   },
   "ConVars/r_particle_max_size_cull": {
     "purpose": "Skips culling for particle systems larger than the threshold in all dimensions; those systems are drawn anyway. Lowering this threshold can skip more CPU culling rather than hide more particles.",
-    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. Historical owner notes reported stutter/lower FPS for a grouped experiment on 2026-10-07; a later full upstream-based restart retained these settings. That earlier grouped result is cautionary, not an isolated current-setting benchmark.",
+    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Changing particle quality or scheduling can affect ability readability and effect timing as well as CPU/GPU work. No general FPS or latency benefit was measured.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; moderate for purpose; runtime effect unverified.",
@@ -2149,7 +2149,7 @@
   },
   "ConVars/r_texture_budget_update_period": {
     "purpose": "Sets seconds between texture-memory-budget updates; a larger interval checks less often, without proving lower frame times.",
-    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. Historical owner notes reported stutter/lower FPS for a grouped experiment on 2026-10-07; a later full upstream-based restart retained these settings. That earlier grouped result is cautionary, not an isolated current-setting benchmark.",
+    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; moderate for purpose; runtime effect unverified.",
@@ -2226,7 +2226,7 @@
   },
   "ConVars/r_texture_stream_mip_bias": {
     "purpose": "Biases the mip level requested by texture streaming. Positive values favor coarser mip levels; this is not a guaranteed fixed resolution for every texture.",
-    "rationale": "Owner selected bias 2 in PR72 after the particle bisect; PR73 carried it to stable. On 2026-10-27 the owner asked for slightly better textures and both configs moved one step to 1, the value captured preset 1 uses. Earlier full-resolution and bias-3 experiments are superseded. Captured preset 0 uses 2, preset 1 uses 1, presets 2 and 3 use 0; preset data alone does not establish menu labels or runtime precedence.",
+    "rationale": "Owner request on 2026-10-27 for slightly better textures: one step from 2 to 1 in both configs, the value captured preset 1 uses. Captured preset 0 uses 2, preset 1 uses 1, presets 2 and 3 use 0; preset data alone does not establish menu labels or runtime precedence.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; moderate for purpose; runtime effect unverified.",
@@ -2256,7 +2256,7 @@
   },
   "ConVars/r_texturefilteringquality": {
     "purpose": "Chooses texture sampling: 0 bilinear, 1 trilinear, 2/3/4/5 anisotropic 2x/4x/8x/16x. Filtering is distinct from streamed mip resolution and pool capacity.",
-    "rationale": "PR71 restored bilinear filtering after the jagged-fire investigation; the later texture requests changed pool size and mip bias, not this filtering choice. Earlier 8x/16x guidance is historical.",
+    "rationale": "PR71 restored bilinear filtering after the jagged-fire investigation; the later texture requests changed pool size and mip bias, not this filtering choice.",
     "tradeoffs": "Bilinear sampling can visibly reduce oblique-surface texture quality compared with anisotropic filtering; no hardware-specific FPS cost or benefit was measured.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; moderate for purpose; runtime effect unverified.",
@@ -2403,7 +2403,7 @@
   },
   "ConVars/sc_aggregate_bvh_threshold": {
     "purpose": "Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.",
-    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. Historical owner notes reported stutter/lower FPS for a grouped experiment on 2026-10-07; a later full upstream-based restart retained these settings. That earlier grouped result is cautionary, not an isolated current-setting benchmark.",
+    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Culling and LOD changes can cause pop-in or hide small geometry. Fewer culling checks can also increase drawing; benefit depends on the scene and active path.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
@@ -2720,7 +2720,7 @@
   },
   "ConVars/sc_layer_batch_threshold": {
     "purpose": "Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.",
-    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. Historical owner notes reported stutter/lower FPS for a grouped experiment on 2026-10-07; a later full upstream-based restart retained these settings. That earlier grouped result is cautionary, not an isolated current-setting benchmark.",
+    "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Culling and LOD changes can cause pop-in or hide small geometry. Fewer culling checks can also increase drawing; benefit depends on the scene and active path.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",

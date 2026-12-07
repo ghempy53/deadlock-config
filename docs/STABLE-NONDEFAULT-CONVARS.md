@@ -1,8 +1,8 @@
 # Stable config: convars changed from Valve's defaults
 
-Generated 2026-11-30 by `python3 utils/nondefaults.py` from [`stable-config/gameinfo.gi`](../stable-config/gameinfo.gi)
+Generated 2026-12-07 by `python3 utils/nondefaults.py` from [`stable-config/gameinfo.gi`](../stable-config/gameinfo.gi)
 (upstream comparison: OptimizationLock `895b7d43ff35ce7dd7f1eeb900fd0fb20988a755`; adoption history and owner edits are in [CONFIGS.md](CONFIGS.md)).
-Valve data: [GameTracking-Deadlock `8e7a86a`](https://github.com/SteamTracking/GameTracking-Deadlock/tree/8e7a86aac3fc547d33b02169b352e812702e1d4c), build 6864 (`DumpSource2/convars.txt` and
+Valve data: [GameTracking-Deadlock `741383d`](https://github.com/SteamTracking/GameTracking-Deadlock/tree/741383d8ab9953c63d42ebff59b51ea180805e1f), build 6899 (`DumpSource2/convars.txt` and
 `game/citadel/gameinfo.gi`). Regenerate after every upstream sync or game patch; don't edit by hand.
 
 - Only active lines count; commented-out lines are ignored. Values are compared after normalising booleans

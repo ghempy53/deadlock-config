@@ -6,14 +6,13 @@ Use [`DeadlockConfig-Update`](../README.md) for the current stable file (`-Ex` f
 2. Back up the existing `gameinfo.gi` outside that folder, with the game build and date in the filename. The update
    command does **not** make a backup.
 3. Copy the desired `stable-config/gameinfo.gi` or `experimental-config/gameinfo.gi` over the installed file.
-   See [CONFIGS.md](CONFIGS.md) for the current differences. Frozen versions must be installed manually.
+   They are currently identical; see [CONFIGS.md](CONFIGS.md).
 4. Restart Deadlock. Check for gameinfo/KeyValues parse errors and confirm the expected renderer, video settings,
    HUD and mods. A clean launch does not establish matchmaking compatibility or effective ConVar values.
 
 **Undo:** close the game and restore a backup from the same game build, or use Steam → Properties → Installed Files →
-*Verify integrity of game files* to restore current stock files. A frozen config is useful for reproducing a past
-experiment, but may be incompatible with a newer game build. Keep mods backed up separately; file verification is
-not a complete uninstall of extra mod files.
+*Verify integrity of game files* to restore current stock files. An old custom file may be incompatible with a
+newer game build. Keep mods backed up separately; file verification is not a complete uninstall of extra mod files.
 
 Game updates may replace `gameinfo.gi` or change what it accepts. Follow [AFTER-GAME-UPDATE.md](AFTER-GAME-UPDATE.md)
 before reinstalling an old custom file. Both current configs contain inherited engine-section differences; neither
@@ -30,20 +29,16 @@ limit. The configs' `fps_max 0` only sets a default, and a saved value wins (own
 [runtime probe](research/OWNER-PROBE-2026-11-03.md)). The owner's current line is
 `-dx11 -condebug -high -fullscreen -threads 16 +fps_max 0 +fps_max_ui 0`.
 
-The files include some Vulkan-specific settings, but their presence does not verify Vulkan behavior. Older Vulkan
-60 FPS and hitching reports are historical anecdotes, not a current diagnosis or a reason to change renderer. No
-DX11/Vulkan comparison was performed in this audit. Renderer-specific applicability and unknowns are recorded in the
+The files include some Vulkan-specific settings, but their presence does not verify Vulkan behavior. No
+DX11/Vulkan comparison has been performed. Renderer-specific applicability and unknowns are recorded in the
 [setting reference](SETTING-REFERENCE.md). Keep the owner's DX11 baseline for reproducing reported results.
 
 ## Where your video settings live
 
 Both files retain stock `UserSettingsPathID "USRLOCAL"`; see the [engine-section reference](SETTING-REFERENCE.md).
-The repository previously documented `Steam\userdata\<account-id>\1422450\local\cfg\video.txt` as the user settings
-location. Verify the actual file and its modification time on the tested installation before using that path in a
-reproduction; this audit did not inspect a Windows install. Back it up with the config and record menu settings.
-
-Do not comment out `UserSettingsPathID` as a tuning step. The earlier assertion that doing so necessarily forces
-low-violence mode was not supported by the audited sources.
+Saved video settings are in `Steam\userdata\<account-id>\1422450\local\cfg\video.txt` (present on the owner's
+install on 2026-11-03). Back it up with the config and record menu settings. Do not comment out
+`UserSettingsPathID` as a tuning step.
 
 The same folder holds `machine_convars.vcfg`, where the game saves `archive` ConVars, including the frame limits.
 The owner's install had both files there on 2026-11-03. For archived ConVars the saved value wins over

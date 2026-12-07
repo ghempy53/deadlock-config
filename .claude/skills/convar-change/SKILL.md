@@ -5,9 +5,8 @@ description: Research and implement an explicitly requested ConVar change while 
 
 # Changing ConVars
 
-Read `docs/CLAUDE.md`, `docs/CONFIGS.md` and `docs/SETTING-REFERENCE.md`. Current owner instructions take precedence
-over archived fork rules. The archived rule rejecting every visual reduction and its aligned-comment layout are
-not constraints on the current stable-derived configs. Do not clean up inherited assignments as a side effect.
+Read `docs/CLAUDE.md`, `docs/CONFIGS.md` and `docs/SETTING-REFERENCE.md`. Current owner instructions take
+precedence. Do not clean up inherited assignments as a side effect.
 
 1. Identify the requested variant. Inspect all assignments, including duplicates and disabled lines, with `rg`.
 2. Look up the name in a pinned captured dump:
@@ -19,11 +18,11 @@ not constraints on the current stable-derived configs. Do not clean up inherited
    owner's uncapped DX11 baseline, accepted visual cuts, `r_aspectratio 2.54` FOV choice and texture decisions. An upstream value
    alone is not evidence of improvement. Make only changes authorized by the request.
 4. Edit the named current file, following its local format. Keep quote parity safe for the historical mod-manager
-   parser issue. Never edit frozen versions or archived records. Commenting out an assignment does not prove the
+   parser issue. Commenting out an assignment does not prove the
    running value becomes the dump default: stock, duplicates, saved settings or the server may supply another value.
 5. Record experimental changes in `docs/CHANGES.txt`; stable-only changes get a `STABLE:` entry there without `line N`
-   rows plus a `docs/CONFIGS.md` update. Durable explanations go in `docs/reference/`. Preserve history; `python3
-   utils/check.py --config both --fix` only repairs experimental changelog line references. Refresh generated
+   rows plus a `docs/CONFIGS.md` update. Durable explanations go in `docs/reference/`. `python3 utils/check.py
+   --config both --fix` only repairs experimental changelog line references. Refresh generated
    references using their documented commands.
 6. Run `python3 utils/check.py --config both` and pinned `convars.py` / `stock_diff.py` comparisons. Report existing
    findings separately from regressions. Do not retune or delete lines to force zero diagnostic findings.

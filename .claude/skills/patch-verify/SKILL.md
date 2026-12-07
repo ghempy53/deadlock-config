@@ -28,5 +28,5 @@ python3 utils/check.py --config both
   startup effectiveness or menu precedence is justified by those flags alone.
 
 Refresh pinned sources and durable metadata, regenerate the complete reference and stable nondefault report, then
-check completeness and links. Record diagnostic findings and runtime tests still needed. Do not edit frozen configs
-or historical research to make them look current. Add a current-status note where old conclusions are superseded.
+check completeness and links. Record diagnostic findings and runtime tests still needed in `docs/CONFIGS.md`.
+Replace or delete statements the new capture supersedes rather than adding status notices.

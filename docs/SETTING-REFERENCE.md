@@ -1,11 +1,9 @@
 # Complete setting reference
 
-Reviewed **2026-11-30**, against captured Valve build **6864**, source revision **11254827** (GameTracking `8e7a86a`,
-repinned 2026-11-20 from build 6814: the stock file changed only in the tail's `rate/min` and `sv_minrate`, now 133120
-in both configs, and the dump changes touch nothing either config sets), and OptimizationLock **4.1** (`895b7d4`,
-synced 2026-11-30). Checked 2026-12-06 through build 6897: the stock file is unchanged, and the only dump change to a
-name either config sets is a `gameinfo_cannot_override` flag on `citadel_hud_objective_health_debug_show_midboss`
-from build 6882, which both configs set to its default.
+Checked **2026-12-07** against captured Valve build **6899**, source revision **11312395** (GameTracking
+`741383d`), and OptimizationLock **4.1** (`895b7d4`). Since the previous pin (build 6864) the stock file is unchanged
+and the only dump change to a name either config sets is a `gameinfo_cannot_override` flag on
+`citadel_hud_objective_health_debug_show_midboss` (from build 6882), which both configs set to its default.
 This covers both current configs: every scalar assignment, disabled tweak, repeated assignment, nested ConVar
 metadata field and the empty render-pipeline alias section. Parent sections and locations are inventoried in
 [coverage.json](reference/coverage.json).
@@ -62,13 +60,13 @@ unknowns without importing another game's flag semantics.
    SteamTracking snapshot. SteamTracking is a **third-party mirror**, not Valve's publishing channel.
 2. **Directly observed here:** parsed files, diffs, hashes, Git/merged-PR records and tooling results. No local
    Deadlock installation or live console was inspected.
-3. **Owner-reported:** preferences and October 17 particle bisect recorded in merged PRs/changelog. The audit
-   did not reproduce those tests or measure their performance.
+3. **Owner-reported:** preferences, the October 17 particle bisect and the November 3 test and runtime probe,
+   recorded in merged PRs and dated reports. They were not reproduced or measured here.
 4. **Inference:** labelled interpretations of names/help, potential trade-offs and scope.
 5. **Unknown:** unsupported keys, original rationale not documented, unresolved behavior or cost.
 
-Original inline comments are preserved and include speculative upstream claims. This reference, the
-[audit](research/AUDIT-2026-10-22.md) and [current owner decisions](CONFIGS.md) supersede those claims as documentation.
+Original inline comments are preserved and include speculative upstream claims. This reference and
+[current owner decisions](CONFIGS.md) supersede those claims as documentation.
 CS2, Dota 2 and Source 1 behavior is not accepted as proof of Deadlock behavior.
 
 ## Sources and regeneration
