@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the declared settings of two gameinfo.gi files.
 
-    python3 utils/compare.py                                   stable v1.0 vs experimental (historical default)
+    python3 utils/compare.py                                   stable vs experimental
     python3 utils/compare.py A.gi B.gi                         any two files
     python3 utils/compare.py --defaults                        also show Valve's default for each convar (downloads the dump)
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import gi
 
-DEFAULT_A = gi.REPO / "stable-config" / "v1.0" / "gameinfo.gi"
+DEFAULT_A = gi.REPO / "stable-config" / "gameinfo.gi"
 DEFAULT_B = gi.GI
 
 

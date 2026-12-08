@@ -1,397 +1,9 @@
-DEADLOCK gameinfo.gi - experimental config, changes vs its base
-Base: stable v1.2 (stable-config/v1.2/gameinfo.gi, SHA-256 37991b5b...840b8e4b), the owner's in-game tested file:
-Sqooky's OptimizationLock 3.5.2 (main @ 66db906) with r_aspectratio 2.11, ForceVulkanForMapBuild 1 and
-citadel_unit_status_healthbar_highlight_speed 100, credits and donor comments removed.
-Line numbers refer to experimental-config/gameinfo.gi.
-
-History before this restart (3.4-based config, then the 3.5.2 ConVars fork, 2026-10-03 to 2026-10-15):
-docs/archive/CHANGES-2026-10-03-to-10-15.txt, with the final file in docs/archive/experimental-3.5.2-fork-gameinfo.gi.
-What the owner tested and kept from that history: docs/TESTED-CHANGES.md.
-
-NEW EXPERIMENTAL BASE: STABLE V1.2 (2026-10-15)
-  experimental-config/gameinfo.gi is a byte-identical copy of stable-config/v1.2/gameinfo.gi. No change yet; the
-  owner picks which tested changes to re-apply.
-  Line numbers unchanged.
-
-OWNER'S CONFIRMED PREFERENCES (2026-10-15)
-  line 1263  fps_max                                       "400"  ->  "0"
-  line 1264  fps_max_ui                                    "120"  ->  "0"
-  line 619   steam_inputhandler_enabled                    "true"  ->  "false"
-  line --    citadel_damage_text_cumulative_final_lifetime (default 3)  ->  "4"
-  line --    citadel_damage_text_dynamic_emphasis          (default true)  ->  "false"
-  Why: the owner confirmed these from docs/TESTED-CHANGES.md: uncapped FPS, Steam Input off, per-hit damage numbers
-  visible (default offsets) with the final total shown 4 s and no big-hit emphasis. steam_inputhandler_enabled was
-  already false in effect (the second line at 1178 won); the first line now agrees. Also confirmed and already in the
-  base: box debris 0 (props_break_max_pieces_perframe), r_aspectratio 2.11, default health bar width. The game runs
-  DX11 only (Steam launch option). The header comment on line 2 now says 2.11. Earlier values, so tested in game.
-  Lines after 654 moved down by 2.
-
-OPEN ITEMS SETTLED: V1.2 VALUES STAND (2026-10-15)
-  No config change. The owner accepts every item in section 4 of docs/TESTED-CHANGES.md as v1.2 has it: camera lines,
-  IK off, the four stutter-revert lines, textures (mip bias 3, bilinear, 128 px cap), glows, tracers, culling,
-  r_farz, ragdolls and the damage-direction indicator. The owner's 2026-10-06/07 test results were distorted by PC
-  problems and no longer count. docs/CLAUDE.md goal and settled decisions rewritten to match.
-  Line numbers unchanged.
-
-UPSTREAM SYNC CHECK (2026-10-16, OptimizationLock main @ 65a7462)
-  OptimizationLock 3.5.3 (65a7462, 2026-10-16) pulled into stable-config/gameinfo.gi at the owner's request. It turns
-  on citadel_per_weapon_per_surface_impact_effects false and drops phys_dynamic_scaling false (both replicated). It
-  also adds ForceVulkanForMapBuild and citadel_unit_status_healthbar_highlight_speed 100 (both already in v1.2),
-  removes three gone health-bar convars and two commented ping lines, and changes comments. Stable keeps
-  r_aspectratio 2.11. Not frozen as a version until tested; v1.2 stays the last tested freeze. This config
-  (experimental) is unchanged; Kaizuchaneru's configs also changed upstream and are not used here.
-  Line numbers unchanged.
-
-DEADLOCKCONFIG-UPDATE ALWAYS REPLACES THE FILE (2026-10-17)
-  Owner's request. The install command no longer skips the copy when the installed gameinfo.gi already matches the
-  download; it always overwrites it and adds (unchanged) to the message in that case. Configs unchanged. Run
-  DeadlockConfig-Update -SelfUpdate once to get the new script.
-  Line numbers unchanged.
-
-NEW EXPERIMENTAL BASE: STABLE 3.5.3, CONFIRMED PREFERENCES RE-APPLIED (2026-10-17)
-  line 619   steam_inputhandler_enabled                    "true"  ->  "false"
-  line --    citadel_damage_text_cumulative_final_lifetime (default 3)  ->  "4"
-  line --    citadel_damage_text_dynamic_emphasis          (default true)  ->  "false"
-  line 1263  fps_max                                       "400"  ->  "0"
-  line 1264  fps_max_ui                                    "120"  ->  "0"
-  Why: owner's request: experimental-config/gameinfo.gi restarts as a copy of the current stable config (Sqooky's
-  OptimizationLock 3.5.3 with r_aspectratio 2.11, PR #61). Stable does not carry the owner's confirmed preferences, so
-  they are re-applied as before: uncapped FPS, Steam Input off on both lines, 4 s final damage total, no big-hit
-  emphasis. Same values as the 2026-10-15 entries above, so tested in game.
-  Lines after 654 moved down by 2.
-
-TEXTURES BACK TO FULL RESOLUTION, 8X ANISOTROPIC (2026-10-17)
-  line 706   r_texture_stream_mip_bias                     "3"  ->  "0"
-  line 707   r_texturefilteringquality                     "0"  ->  "4"
-  line 1113  r_texture_pool_size                           "256"  ->  (commented -> engine default 1600)
-  line 1114  r_texture_stream_max_resolution               "128"  ->  (commented -> engine default, no cap)
-  Why: the owner sees jagged textures everywhere and jagged healing particles. Mip bias 3 streams textures at about
-  1/8 resolution, the 128 px cap (clamped to the engine minimum 512) and the 256 MB pool keep them small, and bilinear
-  filtering shimmers at angles. All four cost GPU memory and bandwidth only; fight lows are CPU-bound and the RTX
-  5070 has 12 GB, so little or no FPS cost is expected. The in-game Texture quality menu also writes the mip bias:
-  set it to High (0). Untested in game: check the heal effect and wall/floor textures, and compare fight 1% lows with
-  stable. If the heal effect is still jagged, the next stage is the particle lines (r_particle_max_texture_layers 4,
-  the fallback lines, and the Particles engine section's EnableMixedResolution).
-  Line numbers unchanged.
-
-PARTICLE TEXTURE LAYERS BACK TO DEFAULT (2026-10-17)
-  line 824   r_particle_max_texture_layers                 "4"  ->  (commented -> engine default -1, no cap)
-  Why: with full-res textures the owner still sees jagged fire on Deadman Danny's jetpack. This line caps the texture
-  layers each particle effect may blend; Sqooky's note says fire effects (Infernus afterburn, Paige, Drifter) turn
-  blocky below 4, so 4 is at the edge. GPU shading cost only, so little effect on CPU-bound fight lows. Untested in
-  game: check the jetpack fire and other fire effects. If still jagged, next are the particle fallback lines
-  (cheaper effect versions under load), then the mixed-resolution particle pass.
-  Line numbers unchanged.
-
-TEXTURE LAYERS RESTORED; PARTICLES ENGINE SECTION BACK TO VALVE STOCK (2026-10-17)
-  line 824   r_particle_max_texture_layers                 (commented)  ->  "4"  (restored)
-  line --    Particles/EnableMixedResolution               "1"  ->  removed (not in Valve's stock file)
-  line --    Particles/MPropertyFlattenIntoParentRow       "1"  ->  removed (not in Valve's stock file)
-  line --    Particles/ParticleTraceOffsetOnlyHit          "1"  ->  removed (not in Valve's stock file)
-  line --    Particles/ParticlesFoggedByDefault            "0"  ->  removed (not in Valve's stock file)
-  line --    Particles/PerVertexLighting                   "0"  ->  removed (not in Valve's stock file)
-  line --    Particles/PostSimulate                        "0"  ->  removed (not in Valve's stock file)
-  Why: the owner tested the previous entry: with no texture-layer cap Deadman Danny's jetpack fire looked more
-  jagged, so the cap goes back to 4. Next suspect: the six keys Sqooky adds to the guarded Particles engine section,
-  which change how particles render (mixed, lower-resolution particle pass; per-vertex lighting off; post-simulate
-  off). The section now has exactly Valve's five keys (build 6793 stock file), which also moves it back toward the
-  matchmaking file check. GPU-side only; the CPU-side particle fallbacks stay. Untested in game: check the jetpack
-  fire, other fire and healing effects, and fight 1% lows. If the fire is still jagged, the remaining suspects are
-  the particle fallback lines, which cost CPU in fights.
-  Lines after 591 moved up by 8.
-
-FIRE-EFFECT BISECT, STEP 1: EVERY RENDER-SIDE PARTICLE AND HDR SUSPECT TO VALVE VALUES (2026-10-17)
-  line 616   r_particle_max_size_cull                      "900"  ->  (commented -> engine default)
-  line 813   cl_particle_fallback_base                     "5"  ->  (commented -> engine default)
-  line 814   cl_particle_fallback_multiplier               "10"  ->  (commented -> engine default)
-  line 815   cl_particle_sim_fallback_base_multiplier      "100"  ->  (commented -> engine default)
-  line 815   cl_particle_sim_fallback_threshold_ms         "1"  ->  (commented -> engine default)
-  line 817   r_citadel_disable_particle_lights             "true"  ->  (commented -> engine default)
-  line 819   r_draw_particle_children_with_parents         "1"  ->  (commented -> engine default)
-  line 820   r_limit_particle_job_duration                 "true"  ->  (commented -> engine default)
-  line 823   r_particle_fixedrandomseeds                   "true"  ->  (commented -> engine default)
-  line 824   r_particle_max_texture_layers                 "4"  ->  (commented -> engine default)
-  line 825   r_particle_min_timestep                       "0.00241"  ->  (commented -> engine default)
-  line 826   r_particle_model_per_thread_count             "64"  ->  (commented -> engine default)
-  line 827   r_particle_skip_postsim                       "true"  ->  (commented -> engine default)
-  line 828   r_physics_particle_op_spawn_scale             "0"  ->  (commented -> engine default)
-  line 829   r_update_particles_on_render_only_frames      "true"  ->  (commented -> engine default)
-  line 896   r_particle_model_new8                         "false"  ->  (commented -> engine default)
-  line 897   r_particle_newinput                           "true"  ->  (commented -> engine default)
-  line 1103  r_late_particle_job_sync                      "1"  ->  (commented -> engine default)
-  line 1137  sc_hdr_enabled_override                       "0"  ->  (commented -> engine default)
-  line --    SceneSystem/HDRFrameBuffer                    "0"  ->  removed (not in Valve's stock file)
-  line --    SceneSystem/EnableAlphaTint                   "0"  ->  removed (not in Valve's stock file)
-  line --    SceneSystem/ParticleBufferSize                "512"  ->  removed (not in Valve's stock file)
-  line --    SceneSystem/PerVertexLighting                 "0"  ->  removed (not in Valve's stock file)
-  Why: Deadman Danny's jetpack fire still looks jagged after the texture fix, the texture-layer change (#64) and
-  the Particles engine section reset (#65). Instead of one guess per round, this is a bisect: every setting that
-  can change how a fire effect is drawn goes back to Valve's value at once. Strongest suspect is HDR off
-  (sc_hdr_enabled_override 0 plus SceneSystem HDRFrameBuffer 0): fire is bright additive blending, so in a non-HDR
-  buffer its core clips and its falloff bands into hard steps, which reads as jagged. Others: particle post-sim
-  skipped, the undocumented input/model paths, minimum timestep, fallbacks to cheaper effect versions, particle
-  lights, alpha tint and the particle buffer size. Not touched: cl_aggregate_particles,
-  r_particle_batch_collections and cl_max_particle_pvs_aabb_edge_length (Valve's own stock-tail values), and the
-  menu-owned bloom lines. Diagnostic build, not meant to stay: the fallbacks and job lines cost CPU in fights.
-  Untested in game. If the fire looks clean, step 2 restores half (HDR pair alone first); if it is still jagged, the
-  cause is outside these lines (in-game anti-aliasing, the hero's own effect, or a mod).
-  Lines after 492 moved up by 4.
-
-FIRE-EFFECT BISECT, STEP 2: HDR STAYS ON, EVERYTHING ELSE BACK (2026-10-17)
-  line 1137  sc_hdr_enabled_override                       (commented, HDR on; unchanged from step 1)
-  Why: the owner tested step 1 and the jetpack fire is fixed, so the cause is in that set. This step keeps only the
-  HDR pair at Valve's values (sc_hdr_enabled_override commented out, SceneSystem HDRFrameBuffer removed) and
-  restores everything else from before step 1: the 18 particle lines (fallbacks, post-sim skip, job lines, texture
-  layers 4 and the rest) and SceneSystem EnableAlphaTint 0, ParticleBufferSize 512 and PerVertexLighting 0. That
-  gives back the CPU-side particle savings for fights. Untested in game: if the fire stays clean, HDR off was the
-  cause and this is the keeper; if it is jagged again, the cause is in the restored particle lines and step 3
-  splits them. Compare fight 1% lows with step 1 too (HDR on costs a little GPU bandwidth).
-  Lines after 511 moved down by 3.
-
-FIRE-EFFECT BISECT, STEP 3: PARTICLE SIMULATION AND TIMING LINES TO VALVE VALUES (2026-10-17)
-  line 820   r_limit_particle_job_duration                 "true"  ->  (commented -> engine default)
-  line 823   r_particle_fixedrandomseeds                   "true"  ->  (commented -> engine default)
-  line 825   r_particle_min_timestep                       "0.00241"  ->  (commented -> engine default)
-  line 826   r_particle_model_per_thread_count             "64"  ->  (commented -> engine default)
-  line 827   r_particle_skip_postsim                       "true"  ->  (commented -> engine default)
-  line 829   r_update_particles_on_render_only_frames      "true"  ->  (commented -> engine default)
-  line 896   r_particle_model_new8                         "false"  ->  (commented -> engine default)
-  line 897   r_particle_newinput                           "true"  ->  (commented -> engine default)
-  line 1103  r_late_particle_job_sync                      "1"  ->  (commented -> engine default)
-  Why: step 2 (HDR on, everything else restored) brought the jagged jetpack fire back, so the cause is among the 18
-  particle lines and three SceneSystem keys restored there, not HDR. This step sets the 9 lines that change how and
-  when particles simulate to Valve's values and keeps the other 12. Prime suspect: r_particle_min_timestep 0.00241.
-  Valve: particle simulation more frequent than this lerps. 0.00241 s is about 415 Hz, and the owner runs uncapped,
-  so above 415 FPS particles are interpolated between simulation steps; fast-moving emitters (jetpack fire, heal
-  particles leaving a moving hero) then place particles in visible steps. Kept from step 2: the four fallback lines,
-  size cull, physics spawn scale, children with parents, particle lights, texture layers 4, SceneSystem alpha tint,
-  particle buffer size and per-vertex lighting. HDR stays on (Valve values) so only one thing changes. Untested in
-  game: clean fire means the cause is one of these 9 (step 4 halves them, min timestep first); jagged means it is
-  among the 12 kept.
-  Line numbers unchanged.
-
-FIRE-EFFECT BISECT, STEP 4: ONLY R_PARTICLE_MIN_TIMESTEP STAYS AT VALVE'S VALUE (2026-10-17)
-  line 820   r_limit_particle_job_duration                 (commented)  ->  "true"  (restored)
-  line 823   r_particle_fixedrandomseeds                   (commented)  ->  "true"  (restored)
-  line 826   r_particle_model_per_thread_count             (commented)  ->  "64"  (restored)
-  line 827   r_particle_skip_postsim                       (commented)  ->  "true"  (restored)
-  line 829   r_update_particles_on_render_only_frames      (commented)  ->  "true"  (restored)
-  line 896   r_particle_model_new8                         (commented)  ->  "false"  (restored)
-  line 897   r_particle_newinput                           (commented)  ->  "true"  (restored)
-  line 1103  r_late_particle_job_sync                      (commented)  ->  "1"  (restored)
-  line 825   r_particle_min_timestep                       (commented -> engine default 0; unchanged from step 3)
-  Why: the owner tested step 3 and the jetpack fire is fixed, so the cause is one of its 9 simulation and timing
-  lines. This step restores 8 of them and keeps only r_particle_min_timestep at Valve's default (0, simulate every
-  frame). Untested in game: clean fire confirms the 0.00241 minimum timestep (particles lerped between simulation
-  steps above about 415 FPS) as the cause; jagged means it is one of the 8 restored lines, and step 5 halves them.
-  HDR stays on (Valve values) for now; turning it back off is a separate step once the cause is confirmed.
-  Line numbers unchanged.
-
-JAGGED FIRE FIXED: R_PARTICLE_MIN_TIMESTEP AT VALVE'S DEFAULT; HDR OFF AGAIN (2026-10-17)
-  line 825   r_particle_min_timestep                       "0.00241"  ->  (commented -> engine default 0; confirmed fix)
-  line 1137  sc_hdr_enabled_override                       (commented)  ->  "0"  (restored, as in stable)
-  line --    SceneSystem/HDRFrameBuffer                    (removed)  ->  "0"  (restored, as in stable)
-  Why: the owner tested step 4 (only r_particle_min_timestep at Valve's default) and the jetpack fire stays clean, so
-  the bisect is done: Sqooky's 0.00241 minimum timestep was the cause. Valve: particle simulation more frequent than
-  this lerps; at uncapped FPS above about 415 the particles are interpolated between simulation steps, so fast-moving
-  emitters (Deadman Danny's jetpack fire, heal particles) place particles in visible steps. Valve's default 0
-  simulates every frame; small CPU cost at high FPS only. HDR goes back off as in stable (it was not the cause; step
-  2 had HDR on and the fire was jagged). The experimental config now differs from its state before the bisect
-  (after #65) by this one line. Untested in game with HDR off: check the jetpack fire once more.
-  Lines after 492 moved down by 1.
-
-TEXTURES BACK TO STABLE EXCEPT POOL AND CAP; PARTICLES SECTION BACK; STABLE DROPS MIN TIMESTEP (2026-10-17)
-  line 706   r_texture_stream_mip_bias                     "0"  ->  "3"  (as in stable)
-  line 707   r_texturefilteringquality                     "4"  ->  "0"  (as in stable)
-  line --    Particles/EnableMixedResolution               (removed)  ->  "1"  (restored, as in stable)
-  line --    Particles/MPropertyFlattenIntoParentRow       (removed)  ->  "1"  (restored, as in stable)
-  line --    Particles/ParticleTraceOffsetOnlyHit          (removed)  ->  "1"  (restored, as in stable)
-  line --    Particles/ParticlesFoggedByDefault            (removed)  ->  "0"  (restored, as in stable)
-  line --    Particles/PerVertexLighting                   (removed)  ->  "0"  (restored, as in stable)
-  line --    Particles/PostSimulate                        (removed)  ->  "0"  (restored, as in stable)
-  Why: owner's request after the bisect: everything from the jagged-texture hunt goes back to the stable values
-  except r_texture_pool_size and r_texture_stream_max_resolution, which stay at the engine defaults (1600 MB, no cap),
-  and r_particle_min_timestep, which stays at default (the confirmed fire fix). The experimental config is now stable
-  plus the confirmed preferences plus those two texture lines. Stable: r_particle_min_timestep 0.00241 commented out
-  (engine default 0), the owner's request; logged in docs/CONFIGS.md. Set the in-game Texture quality as before
-  (the menu also writes the mip bias). Untested in game: check that the jetpack fire stays clean on stable and that
-  textures look acceptable on experimental with mip bias 3 and bilinear.
-  Lines after 591 moved down by 8.
-
-TEXTURE POOL 3200 MB, MIP BIAS 2 (2026-10-17)
-  line 706   r_texture_stream_mip_bias                     "3"  ->  "2"
-  line 1113  r_texture_pool_size                           (commented, default 1600)  ->  "3200"
-  Why: owner's request while testing textures on experimental. Mip bias one step toward quality: 2 streams textures
-  one mip level sharper than 3 (same as the in-game Texture quality Low; High is 0). Texture pool doubled from the
-  engine default 1600 MB to 3200 MB, well within the RTX 5070's 12 GB, so fewer textures get dropped to lower mips
-  under memory pressure. GPU memory and bandwidth only; fight lows are CPU-bound. The 128 px cap stays off (engine
-  default). Stable is unchanged (owner tests on experimental first). The in-game Texture quality menu also writes
-  the mip bias and may override the file. Untested in game: check texture sharpness and compare fight 1% lows.
-  Line numbers unchanged.
-
-TEXTURE POOL 6400 MB (2026-10-17)
-  line 1113  r_texture_pool_size                           "3200"  ->  "6400"
-  Why: owner's request while testing textures on experimental. Doubles the texture pool again so fewer textures are
-  dropped to lower mips under memory pressure. 6400 MB is about half of the RTX 5070's 12 GB; the rest still covers
-  render targets, buffers and the driver at 1440p. GPU memory only; fight lows are CPU-bound. Stable unchanged.
-  Untested in game: check texture sharpness, watch for hitches or VRAM warnings, and compare fight 1% lows.
-  Line numbers unchanged.
-
-STABLE TAKES THE EXPERIMENTAL VALUES (2026-10-17)
-  No change to this config. At the owner's request stable-config/gameinfo.gi now has the same effective values as
-  this config: fps_max and fps_max_ui 0, citadel_damage_text_cumulative_final_lifetime 4, dynamic emphasis false,
-  r_texture_stream_mip_bias 2, r_texture_pool_size 6400, r_texture_stream_max_resolution commented out, and
-  steam_inputhandler_enabled false on both lines. utils/compare.py: no difference in any setting or section.
-  Stable edits are listed in docs/CONFIGS.md. Not frozen as a version.
-  Line numbers unchanged.
-
-DAMAGE NUMBER LINES REMOVED FROM BOTH CONFIGS (2026-10-17)
-  line --    citadel_damage_text_cumulative_final_lifetime "4"  ->  removed (engine default 3)
-  line --    citadel_damage_text_dynamic_emphasis          "false"  ->  removed (engine default true)
-  Why: owner's request: delete both lines from stable and experimental and keep everything else. Damage numbers are
-  now fully at Valve's defaults, so the in-game damage number settings decide the layout; the final total lasts
-  3 s and big hits scale up 150% again. Both configs still match in every setting (utils/compare.py). Stable edit
-  listed in docs/CONFIGS.md.
-  Lines after 654 moved up by 2.
-
-STABLE V1.3 FROZEN (2026-10-17)
-  stable-config/v1.3/gameinfo.gi is a byte-identical copy of stable-config/gameinfo.gi (SHA-256 b5fbeb3e...33ab3dc2),
-  locked at the owner's request: Sqooky's OptimizationLock 3.5.3 with r_aspectratio 2.11, fps_max and fps_max_ui 0,
-  r_particle_min_timestep at default, mip bias 2, texture pool 6400 MB, no texture resolution cap, Steam Input false
-  on both lines, damage numbers at Valve's defaults. It matches this config in every setting. Install with
-  DeadlockConfig-Update -Version 1.3. This config is unchanged.
-  Line numbers unchanged.
-
-UPSTREAM SYNC CHECK (2026-10-18, OptimizationLock main @ aba20cd)
-  OptimizationLock 3.6 (aba20cd, 2026-10-17) pulled into stable-config/gameinfo.gi at the owner's request ("take all
-  of 3.6"). Changes: citadel_camera_use_vmdl_flatten_vertical false -> true (Valve default),
-  citadel_unit_status_healthbar_highlight_speed 100 -> 999, citadel_minimap_trooper_size 2,
-  citadel_show_minimap_reveal_indicators true, citadel_show_old_neutral_camp_icons false, minimap_trooper_update_rate_hz
-  2 (server-only), and dropped citadel_unit_status_allies_see_thru_walls_max_distance and citadel_unit_status_dpi (gone)
-  and lb_enable_baked_shadows (blocked). No engine-section change. Stable keeps the owner's edits: r_aspectratio 2.11,
-  fps_max and fps_max_ui 0, r_particle_min_timestep at default, mip bias 2, texture pool 6400, no resolution cap,
-  Steam Input false on both lines; same comment cleanup and odd-quote fixes as before. Untested in game; v1.3 stays
-  the rollback. This config (experimental) is unchanged and now differs from stable by the 3.6 changes.
-  Line numbers unchanged.
-
-UPSTREAM SYNC CHECK (2026-10-19, OptimizationLock main @ 690e4fb)
-  Since aba20cd (3.6): a vdf-fmt pre-commit hook and CI workflow for .gi formatting, and README credits. gameinfo.gi
-  is byte-identical, so no new convars. Stable still equals 3.6 apart from the owner's edits in docs/CONFIGS.md
-  (r_aspectratio 2.11, fps_max and fps_max_ui 0, r_particle_min_timestep at default, mip bias 2, texture pool 6400,
-  no resolution cap, Steam Input false). Adopted: nothing. Skipped: nothing. Neither config changed.
-  Line numbers unchanged.
-
-R_ASPECTRATIO COMMENTED OUT IN BOTH CONFIGS (2026-10-20)
-  line 638   r_aspectratio                              "2.11"   ->  (commented -> engine default 0)
-  Why: the owner now sets FOV with an in-game FOV mod, and the 2.11 squeeze would stack with it. Stable gets the same
-  edit (stable-config/gameinfo.gi line 645), and later upstream pulls keep it commented out. No performance effect.
-  Untested in game: check that the mod's FOV applies and the image isn't stretched or squeezed horizontally. To undo,
-  remove the leading // on that line in either file.
-  Line numbers unchanged.
-
-STABLE V1.4 FROZEN (2026-10-20)
-  stable-config/v1.4/gameinfo.gi is a byte-identical copy of stable-config/gameinfo.gi (SHA-256 3fb7a0c6...7b790141),
-  locked at the owner's request: Sqooky's OptimizationLock 3.6 (aba20cd) with r_aspectratio commented out (FOV mod),
-  fps_max and fps_max_ui 0, r_particle_min_timestep at default, mip bias 2, texture pool 6400 MB, no texture
-  resolution cap, Steam Input false. Install with DeadlockConfig-Update -Version 1.4. This config is unchanged.
-  Line numbers unchanged.
-
-UPSTREAM SYNC CHECK (2026-10-21, OptimizationLock main @ 347a669)
-  OptimizationLock 3.6.1 (23c8338, 2026-10-20; 347a669 only touches Kaizuchaneru's config) pulled into
-  stable-config/gameinfo.gi at the owner's request. No ConVars changed. 3.6.1 carries Valve's new stock engine
-  sections from the 2026-10-20 patch, checked against SteamTracking/GameTracking-Deadlock master: PGIVersion
-  39A735A4... -> 48C04ECA..., WorldRendererBuilder fog precomputed-shadow keys added, BakedLighting Version 4 -> 5
-  with the sh2_r/g/b lightmap channels replaced by sh2_lum, SceneSystem FogCachedShadowAtlasHeight/Width renamed to
-  *Tools plus FogCachedShadowTileSizeTools (Sqooky sets all three to 0). Stable keeps the owner's edits (r_aspectratio
-  commented out, fps_max and fps_max_ui 0, r_particle_min_timestep at default, mip bias 2, texture pool 6400, no
-  resolution cap, Steam Input false). Untested in game; v1.4 stays the rollback.
-  This config (experimental) is unchanged and still has the old PGIVersion and engine keys, so it no longer matches
-  Valve's stock file: needs a patch-verify pass.
-  Line numbers unchanged.
-
-BUILD 6810 CHECK: VALVE'S 2026-10-20 ENGINE-SECTION PATCH (2026-10-21; Valve data: GameTracking-Deadlock c90ff49, build 6810)
-  line 24    PGIVersion                                 39A735A4...  ->  48C04ECA... (Valve's new stock value)
-  line 305   WorldRendererBuilder fog precomputed-shadow keys (6, BakePrecomputedShadows ... ResolutionDefault)  added
-  line 327   BakedLighting Version                      "4"      ->  "5"
-  line 331   LightmapChannels directional_irradiance_sh2_r/_g/_b  ->  directional_irradiance_sh2_lum (DXT1)
-  line 484   FogCachedShadowAtlasHeightTools            (was FogCachedShadowAtlasHeight)  ->  "0"
-  line 485   FogCachedShadowAtlasWidthTools             (was FogCachedShadowAtlasWidth)   ->  "0"
-  line 486   FogCachedShadowTileSizeTools               (new)    ->  "0"
-  Why: Valve's patch changed the stock engine sections and PGIVersion; the old PGIVersion no longer matches the game.
-  Applied exactly as Sqooky's 3.6.1 does for stable, so experimental's engine sections now equal stable's: Sqooky's
-  values (Tools keys and PrecomputedShadowmapResolutionDefault at 0) rather than Valve's 2048/2048/128. The other
-  Sqooky engine-section edits (RenderSystem, WorldRenderer, SceneSystem, Particles) stay, as before; stock_diff now
-  reports 4 errors (was 5, PGIVersion fixed). Convars since 0c38f9d (build 6779): 0 removed, 0 default changes,
-  4 added, none relevant here (citadel_damage_text_follow_healthbar_scale and citadel_hud_high_unspent_souls_threshold
-  are developmentonly HUD values; the other two are a cheat/server convar and a blocked debug toggle).
-  Untested in game: check that matchmaking starts and fog/shadows look as before.
-  Lines 319-329 moved down by 8, lines 330-484 up by 2, lines after 487 up by 1 (older line refs renumbered).
-
-UPSTREAM SYNC CHECK (2026-10-22, OptimizationLock main @ 347a669)
-  main is still 347a669; gameinfo.gi is byte-identical, so no new convars. Adopted: nothing. Skipped: nothing.
-  Neither config changed. New docs/STABLE-NONDEFAULT-CONVARS.md (utils/nondefaults.py) lists the stable config's 306
-  active convars that differ from Valve's defaults (GameTracking-Deadlock a94d8b4, build 6813), plus 68 lines that
-  are Valve's own stock values.
-  Line numbers unchanged.
-
-STABLE: R_ASPECTRATIO 2.11 AGAIN (2026-10-22)
-  stable-config/gameinfo.gi: r_aspectratio commented -> 2.11 (Sqooky's line, uncommented; upstream sets 2.5).
-  Why: citadel_camera_hero_fov is clamped to 75-90 in client.dll (owner confirmed in Sandbox), so the aspect-ratio
-  squeeze is the only FOV lever. Upstream pulls now keep 2.11. Turn off the in-game FOV mod so the two don't stack.
-  Experimental (this config) is unchanged and keeps it commented out.
-  Line numbers unchanged.
-
-STABLE: R_ASPECTRATIO COMMENTED OUT AGAIN (2026-10-22)
-  stable-config/gameinfo.gi: r_aspectratio 2.11 -> commented (engine default 0). Reverts the entry above.
-  Why: the owner prefers the in-game FOV mod's slider over a fixed squeeze in the config. Upstream pulls keep it
-  commented out again, whatever upstream sets. Experimental (this config) is unchanged.
-  Line numbers unchanged.
-
-DOCUMENTATION AND TOOLING AUDIT (2026-10-22; Valve mirror e95b323b88d48c3fc4d80066ee603fb75060b248, build 6814)
-  No audit-driven active or frozen config changes; archived records remain byte-identical.
-  Incorporated merged PRs #83 and #84: both configs keep r_aspectratio disabled for the FOV mod.
-  Current reference and guidance preserve that newer owner choice. Config bytes match the updated main branch.
-  Added a complete sourced reference for both files, including disabled tweaks and engine sections, with pinned
-  evidence and durable annotations. Current documentation supersedes unsupported historical claims about duplicate
-  precedence, cheat/development startup acceptance, missing-dump removal, menu order and unmeasured performance.
-  The October 15 restart was superseded by the October 17 3.5.3 restart. The experimental engine update was authored
-  October 21 and merged October 22 (PR #80); Valve's underlying engine-file patch was October 20.
-  Damage-number lifetime/emphasis overrides were removed, but an inherited batching entry remains. The October
-  6-7 results remain retired; the October 17 particle bisect is owner-reported, not reproduced by this audit.
-  Corrected utility coverage of both configs, nested metadata, the actual stock-tail boundary and duplicates.
-  Hardened installer copy/hash failure handling; Windows PowerShell execution is still untested.
-  Current findings, exact coverage and unresolved in-game checks: docs/research/AUDIT-2026-10-22.md.
-  Line numbers unchanged. No in-game tests or measured FPS gains claimed.
-
-AUDIT REVIEW CORRECTIONS (2026-10-22; same pins: Valve mirror e95b323, build 6814; OptimizationLock 347a669)
-  No config changes; both active files, frozen versions and archives are byte-identical to PR #85. Re-ran every
-  check against the pinned sources: all audit counts reproduce. Both pins are still the current upstream heads.
-  utils/reference.py labelled three paths disabled in both files when one file has no line for them
-  (phys_dynamic_scaling in stable only; the two chat-wheel examples in experimental only); repeated ConVars no longer
-  get the search-path list note. lb_enable_baked_shadows now records its PR #75 variant difference. CONFIGS.md: all
-  nine variant differences came with 3.6, not six. Tooling audit: experimental has 112 disabled lines, not 113.
-  docs/CLAUDE.md regains the changelog entry format check.py depends on, the experimental default target, and an
-  assistant-neutral branch prefix. AFTER-GAME-UPDATE passes the upstream pin to nondefaults.py.
-  Line numbers unchanged.
-
-SETTING REFERENCE: ONE COPY OF EACH CAVEAT (2026-10-22)
-  No config changes. About 400 generated entries stated a flag caveat twice: once in the annotation and once as a
-  note utils/reference.py derives from the pinned dump. The generator now owns every flag, registration-scope,
-  duplicate, disabled-state and restart caveat; 636 annotations lost restated sentences and keep only
-  setting-specific applicability (27 absent-dump names had nothing else and are now empty). Applicability
-  paragraphs are about 29 percent shorter, and a flag change after a patch now updates them on regeneration.
-  A test fails if a generated paragraph repeats a caveat.
-  Line numbers unchanged.
-
-UPSTREAM SYNC CHECK (2026-10-23, OptimizationLock main @ 347a669)
-  main is still 347a669 (3.6.1) and is the only branch; gameinfo.gi is byte-identical, so nothing to sync. Adopted:
-  nothing. Skipped: nothing. Stable still differs from 3.6.1 only by the owner edits in docs/CONFIGS.md (r_aspectratio,
-  r_particle_min_timestep and the 128 px texture cap commented out; fps_max and fps_max_ui 0; mip bias 2; texture
-  pool 6400; Steam Input false on both lines), with no engine-section differences. Valve shipped build 6819
-  (GameTracking-Deadlock 17462b250a0ca80e7f80102f2c83cc3eecff5f12, source revision 11162696). Its convar dump and stock
-  gameinfo.gi are byte-identical to the pinned build 6814 capture (e95b323), so no default, flag, PGIVersion or
-  stock-section change, and the reference keeps its 6814 pin. Neither config changed.
-  Line numbers unchanged.
+DEADLOCK gameinfo.gi - changes to the current configs
+Base: OptimizationLock 3.7.1 hotfix (main @ cbb7041) plus the owner settings in docs/CONFIGS.md. Experimental was
+reset to a byte-identical copy of stable on 2026-10-27 and stable took experimental's HUD block the same day; every
+change since applies to both files, which are byte-identical. Line numbers refer to experimental-config/gameinfo.gi.
+Earlier history (October 3 to 27: the 3.5.2 fork, the restarts, frozen v1.0 to v1.4, the fire-particle bisect and
+the doc-only and no-change upstream checks) was removed on 2026-12-07; it remains in git history and merged PRs.
 
 R_ASPECTRATIO 2.54, THE 110 FOV EQUIVALENT, IN BOTH CONFIGS (2026-10-27)
   line 638   r_aspectratio                              (commented "2.11")  ->  "2.54"
@@ -406,41 +18,6 @@ R_ASPECTRATIO 2.54, THE 110 FOV EQUIVALENT, IN BOTH CONFIGS (2026-10-27)
   slider below 90, use 1.778 x tan(55) / tan(slider/2). To undo, put // back in front of the line in either file.
   Line numbers unchanged.
 
-STABLE: OPTIMIZATIONLOCK 3.7.1 HOTFIX (2026-10-27, OptimizationLock main @ cbb7041)
-  stable-config/gameinfo.gi rebuilt at the owner's request from Sqooky's .gi/gameinfo.gi at cbb7041: 3.7 (9a44475,
-  2026-10-26) plus the 3.7.1 particle hotfix (aa2844d); the two later commits only move mod files. Upstream records no
-  rationale beyond those commit messages. The script that rebuilds the previous stable byte-for-byte from 3.6.1 was
-  applied unchanged: repository header, credit and link comments removed, ForceVulkanForMapBuild blank line, odd-quote
-  comment fixes (one new: a stray quote in the citadel_always_show_active_hud_stats comment), and the owner edits
-  (fps_max and fps_max_ui 0, Steam Input false on both lines, mip bias 2, texture pool 6400, texture resolution cap
-  and r_particle_min_timestep commented out, r_aspectratio 2.54 per the entry above; upstream sets 2.5). Adopted:
-  - ConVars: citadel_unit_status_hide_names true (upstream: hides player names on health bars; cheat flag, so
-    acceptance from gameinfo is unverified); audio_viewing_damage_hold_time and audio_viewing_damage_decay_time 0
-    (default 3, a damage-feedback audio state per Valve help); citadel_action_refresh_interval 0.11 (default 0.1);
-    citadel_ai_path_pathing_time_ms_per_tick 20 and ai_motor_max_state_time_active 0 (server-module AI values);
-    citadel_per_weapon_per_surface_impact_effects commented out, so stable no longer requests false;
-    citadel_always_show_active_hud_stats added disabled.
-  - RenderSystem: MinStreamingPoolSizeMB 2048 -> 500 (stock 1024; read by the DX11 and Vulkan DLLs).
-    ExecuteQueuedCommandBuffers 0 and VulkanRequireSM6 false appear only in the Vulkan DLL strings: no DX11 effect expected.
-  - SceneSystem: 15 dll-var keys removed (CharacterDecals, DisableShadowFullSort, EnableAlphaTint, EnableSunlight,
-    EnableViewModelSunlight, GpuLightBinnerSupportViewModelCascade, GpuLightBinnerBinEnvMaps, SupportsInstancedFade,
-    PerVertexLighting, both PointLightShadowsEnabled lines, SelfShadowStrength, ShadowAtlas, ShadowDepth,
-    ShadowDepthBuffer, ShadowDepthBufferNoCmp) plus the commented CMTAtlasHeight/Width; ParticleBufferSize 512 -> 2048;
-    GpuLightBinnerBinLPVs 0 -> false; ShadowmapMaxFilterRadius now written twice (0, then 8; no winner assumed).
-  - Particles: GPUParticles 1; Budget_ActualTraces, Budget_RenderUS, Budget_SimulationUS and Budget_InterectionTests 1
-    (Valve's spelling); a second BindlessParticleShader 1; MixedResolution/Slices 16, which probably does nothing
-    because the DLL string is spelled MixedResoluion; GameSupportsLegacyShaders disabled (3.7.1 turned it off for
-    broken Paige, Drifter and Infernus particles).
-  Skipped: nothing. Valve shipped build 6821 (GameTracking-Deadlock d251cf9d9a796061c90f58724230b7e17b97121b, source
-  revision 11170534); its dump, stock gameinfo.gi and the inspected DLL string tables are byte-identical to the pinned
-  build 6814 capture, so the reference keeps that pin and PGIVersion is unchanged. Reference upstream pin moved to
-  cbb7041. Checks: check.py 0 errors; convars audit errors unchanged (stable 19, experimental 20; stable gains 2
-  gamedll-only warnings); stock_diff still 4 guarded-section errors per config. Stable and experimental engine sections no longer match: experimental
-  keeps the 3.6.1 ones. Untested in game: particles (fire, heals, ability effects, Paige/Drifter/Infernus) with the
-  Budget_ keys at 1 and GPUParticles on; that matchmaking starts; names missing over health bars. Rollback: the
-  previous stable file is at 7231a9e; v1.4 (3.6) stays the frozen fallback. Experimental changed only as above.
-  Line numbers unchanged.
-
 TEXTURE MIP BIAS 2 -> 1 IN BOTH CONFIGS (2026-10-27)
   line 706   r_texture_stream_mip_bias                  "2"  ->  "1"
   Why: the owner reports excellent performance and asked for slightly better textures. Each mip step halves width and
@@ -452,31 +29,6 @@ TEXTURE MIP BIAS 2 -> 1 IN BOTH CONFIGS (2026-10-27)
   Untested in game: set the menu Texture Quality to Medium too (load order between the menu and this file is
   unverified), then check texture sharpness, VRAM use and fight frame times. To undo, set the value back to 2.
   Line numbers unchanged.
-
-UPDATE-COMMAND.MD TRIMMED TO SETUP, FIRST INSTALL AND UPDATES (2026-10-27)
-  No config or installer changes. At the owner's request docs/UPDATE-COMMAND.md now covers only setting up the
-  command, the first install and later updates; the setup snippet is unchanged. The error table moved to
-  TROUBLESHOOTING.md; old-command migration, the option table and the undo notes (covered by INSTALL.md) were dropped.
-  Line numbers unchanged.
-
-UPDATE-COMMAND.MD MERGED INTO THE ROOT README (2026-10-27)
-  No config changes. At the owner's request the root README is now only the install steps (set up the command,
-  install, update) for the default stable config, and docs/UPDATE-COMMAND.md is deleted. The config table and
-  experimental mentions left the README; -Ex is documented in docs/README.md, INSTALL.md and CONFIGS.md. Links and
-  the installer's header comment now point to README.md (comment only; not run on Windows).
-  Line numbers unchanged.
-
-EXPERIMENTAL RESET TO A COPY OF STABLE (2026-10-27)
-  experimental-config/gameinfo.gi replaced by a byte-identical copy of stable-config/gameinfo.gi (OptimizationLock
-  3.7.1 hotfix plus owner preferences; SHA-256 7f96df95f0cfb963c589e726efd99d73302784a05e6150eee762934bd895600f)
-  at the owner's request, so testing restarts from current stable. The 16 ConVar paths and 29 engine entries that
-  differed are gone: experimental now has stable's values, including vertical camera flattening true, health-bar
-  highlight speed 999, citadel_unit_status_hide_names true, no per-weapon impact-effects or baked-shadows request,
-  the 3.7.1 RenderSystem, SceneSystem and Particles sections, and stable's header comment. Every config line
-  shifted, so check.py --fix renumbered the earlier line N rows above (60 rows, line numbers only); the two
-  steam_inputhandler_enabled rows point at the first occurrence, the one they changed. compare.py finds no
-  differences between the two files. Untested in game: this is the stable file, so it should behave like stable.
-  Lines renumbered throughout (whole file replaced).
 
 ENEMY HEALTH NUMBERS AND DAMAGE NUMBERS: BIGGER, HIGHER, FURTHER RIGHT (2026-10-27)
   line 662   citadel_unit_status_max_distance_scale                 (default 1)    ->  "1.2"
@@ -520,27 +72,6 @@ HEALTH NUMBERS A TAD BIGGER AND HIGHER; DAMAGE NUMBERS AS SMALL AS THE CONVARS A
   Untested in game: health numbers at range, damage-number size near and far, and position. If close damage
   numbers got bigger, set follow_healthbar_scale back to true.
   Lines after 669 moved down by 2.
-
-STABLE: EXACT COPY OF EXPERIMENTAL (2026-10-27)
-  stable-config/gameinfo.gi replaced by a byte-identical copy of experimental-config/gameinfo.gi (SHA-256
-  ace9da9e7802e00a608414f848b3b0b3b2a7844b422d9dd25eb840347906d5e5) at the owner's request. Stable gains the ten
-  section 3.1 HUD readability lines from the two entries above: health-bar scale at range 1.3 and z offset 48,
-  damage-number height offsets 134/214 and per-type x offsets 45/35/35/40, dynamic emphasis and health-bar-scale
-  following off. Everything else was already identical. They are now owner decisions that upstream pulls keep
-  (docs/CONFIGS.md, docs/CLAUDE.md, upstream-sync skill). compare.py finds no differences. The first HUD values were
-  owner-tested in experimental; the current ones are untested in game. Stable's line numbers after 659 move down by
-  12; experimental is unchanged.
-  Line numbers unchanged.
-
-UPSTREAM SYNC CHECK (2026-10-30, OptimizationLock main @ 4108842)
-  main moved cbb7041 -> 4108842 (2026-10-29), which only edits auto updater/README.md. Sqooky's .gi/gameinfo.gi is
-  byte-identical (SHA-256 c14c40e0...), so there is nothing to sync into either config. Adopted: nothing. Skipped:
-  nothing. Both configs still equal 3.7.1 hotfix except the owner settings in docs/CONFIGS.md: fps_max and fps_max_ui
-  0, Steam Input false on both lines, mip bias 1, texture pool 6400, r_aspectratio 2.54, r_particle_min_timestep and
-  the texture resolution cap commented out, and the ten section 3.1 HUD lines; engine sections match upstream
-  exactly (compare.py). Valve GameTracking-Deadlock is still d251cf9 (build 6821), whose data matches the pinned 6814
-  capture. The reference keeps upstream pin cbb7041 (same gameinfo bytes). Neither config changed.
-  Line numbers unchanged.
 
 STABLE: OPTIMIZATIONLOCK 3.8 SYNC (2026-11-02, OptimizationLock main @ 69a665c)
   stable-config/gameinfo.gi rebuilt from OptimizationLock 3.8 (introduced at 01992b4; main 69a665c only adds an
@@ -596,51 +127,16 @@ EXPERIMENTAL: OPTIMIZATIONLOCK 3.8 SYNC (2026-11-02, OptimizationLock main @ 69a
   then remove MinDXLevel.
   Lines renumbered throughout (whole file replaced).
 
-OWNER TEST: 3.8 IN HIDEOUT, SANDBOX AND STREET BRAWL (2026-11-03)
-  Documentation only; neither config changed. The owner ran the 3.8 file (both configs identical, SHA-256 8c43fccb...)
-  on build 6842, DX11, uncapped, and pasted the console output. Owner-reported results: the hideout, Sandbox and one
-  full matchmade Street Brawl ran normally, so matchmaking accepted DefensiveConCommands 0 and MinDXLevel 80 for that
-  mode (regular 6v6 untested). The log shows the index-buffer pool starting at 128 MiB, so IndexBufferPoolSizeMB 128
-  is applied. Street Brawl averaged about 580 FPS from the game's own frame counts; match 1% lows were not captured.
-  Present-wait stalls and repredict bursts were alt-tabbing (owner-confirmed); tick corrections occurred only at
-  respawns. Build 6842 (GameTracking fc53d8b) has the same stock gameinfo as the 6814 pin and the same dump as 6841,
-  so the pin stands. Still untested: 6v6, match 1% lows, and visual checks of the 3.8 changes and owner settings.
-  Details: docs/research/OWNER-TEST-2026-11-03.md.
-  Line numbers unchanged.
-
-OWNER RUNTIME PROBE: SAVED VALUES VERSUS GAMEINFO (2026-11-03)
-  Documentation and tooling only; neither config changed (both still SHA-256 8c43fccb...). The owner queried 11
-  ConVars with exec probe in the Hideout (local server) on build 6842 and read machine_convars.vcfg before and after.
-  Owner-tested results: the archived fps_max, fps_max_ui, cam_ideallag, cl_ragdoll_limit and snd_mixahead read the
-  saved values (1000, 1000, 4, 20, 0.001), not this file, and the game writes them back on exit. The launch options
-  +fps_max 0 +fps_max_ui 0 gave 0 / 0 and the game then saved 0; the menu sliders stop at 1000. Two
-  gameinfo_cannot_override lines (r_texture_lod_scale 8, sc_disable_spotlight_shadows 1) read Valve's defaults. Two
-  plain lines and two cheat lines (r_farz 6800, r_size_cull_threshold_shadow 2.4) applied locally; online untested.
-  Correction to the entry above: that session was capped at 1000 by the saved value, not uncapped, and its Hideout
-  1380 FPS figure is not a presented frame rate. Task Manager shows 16 logical processors, so SMT is on (earlier
-  records said off). Tooling: convars.py audit warns on archived assignments that differ from Valve's default, and
-  the generated archive, cheat and gameinfo_cannot_override caveats cite this probe. Reproduces issue #89 on this
-  file. Still untested: a profile with nothing saved, online values, and the archived and flagged lines not queried.
-  Details: docs/research/OWNER-PROBE-2026-11-03.md.
-  Line numbers unchanged.
-
 SOUL-ORB DEBUG DRAWING OFF (2026-11-03)
   line 946   citadel_orb_debug_draw_state           "1"  ->  commented out (Valve default -1)
   Why: the owner saw red and green debug circles tracking soul orbs in the hideout soul-confirm practice and only
   there, not in the Street Brawl match. Valve's help for this ConVar: set to non-zero to draw state of orb; the
   value is how long the state lingers after the orb expires. It is registered gamedll developmentonly, so it acts
   only on servers the owner's PC runs (hideout, Sandbox, bot games), not on Valve's match servers. The line came from
-  OptimizationLock (present since at least v1.3); it most likely became visible when the 3.8 sync set
+  OptimizationLock (present since at least October 17); it most likely became visible when the 3.8 sync set
   debug_draw_enable back to true, Valve's default (3.7.1 had false). That link is inference. debug_draw_enable stays
   true as upstream has it. Applied to both configs at the owner's request; they remain byte-identical. Upstream
   pulls keep the line disabled. Untested in game: the soul-confirm practice should show no circles.
-  Line numbers unchanged.
-
-SOUL-ORB DEBUG DRAWING OFF: OWNER-CONFIRMED (2026-11-03)
-  Documentation only; neither config changed (both still SHA-256 f2bf25cb...). After installing the stable file from
-  the entry above (PR #103), the owner confirmed that the red and green debug circles are gone from the hideout
-  soul-confirm practice, so citadel_orb_debug_draw_state 1 was the cause. CONFIGS.md, the test history, the session
-  note and the reference annotation now record the result.
   Line numbers unchanged.
 
 OPTIMIZATIONLOCK 3.9 SYNC, BOTH CONFIGS (2026-11-04, OptimizationLock main @ 1dbf679)
@@ -767,31 +263,32 @@ OPTIMIZATIONLOCK 4.1 SYNC, BOTH CONFIGS (2026-11-30, OptimizationLock main @ 895
   feel and long-range entity visibility in the hideout or Sandbox, shadow edges, and Steam Input still off.
   Lines from 513 on moved up by 1 to 36 (36 lines removed).
 
-DOCUMENTATION REVIEW: VALVE BUILDS THROUGH 6897, OUTDATED STATEMENTS REMOVED (2026-12-06)
-  Documentation only; neither config changed (both still SHA-256 4bb243245fcb9abbb4f4f6b7e3a66d416c628ed9993fa002f65945138c6f862b).
-  Upstream: OptimizationLock main is still 895b7d4 and upstream_diff.py reports its gameinfo.gi byte-identical, so
-  there is nothing to sync; GitHub now redirects the repository to Sqooky/Sqooky-configs-or-Optimizationlock.
-  Valve: builds 6865 to 6897 (GameTracking 39b80b69e0c36139faef4cceb71abf2f9303db44, December 4, source revision
-  11308769). The stock gameinfo.gi is unchanged at every one. Dump changes since the 6864 pin (30 added, 15 changed,
-  2 absent) touch only citadel_hud_objective_health_debug_show_midboss, flagged gameinfo_cannot_override from build
-  6882 and written here at its default false; build 6889's four default changes are economy and spawn values neither
-  config sets, and 6897's settings-menu change is a shop key binder. convars.py audit at 6897: 20 errors and 137
-  warnings per config (19 at the pin); stock_diff unchanged at 5 errors and 4 warnings. The pin stays 6864.
-  Corrections: path count 853 in docs/README (879 was the pre-4.1 count); five edited guarded sections in
-  AFTER-GAME-UPDATE and utils/README (was four); five non-stock duplicate names (six before 4.1); the update-command
-  row in TROUBLESHOOTING; Steam Input off added to the upstream-sync skill's preserve list and the soul-orb line to
-  AFTER-GAME-UPDATE's; the convar-change skill now states the STABLE: entry rule; WINDOWS11 now points to the settled
-  frame-limit precedence; the stale active-config hashes dropped from sources.json preserved_files_sha256 (still in
-  initial_audit_files_sha256; snapshot refreshed, only its manifest hash changed). CONFIGS.md: the November 21, 24 and
-  28 upstream checks of the superseded 4.0 pin condensed into one current check; the 4.0, 3.9 and 3.8 sync tables
-  replaced by a pointer to their entries above; the DefensiveConCommands and MinDXLevel revert note moved to the
-  structural caveats and TROUBLESHOOTING; the HUD block table given its own heading. Dated status notices added to
-  the four 2026-10-22 audit reports and TUNING-CANDIDATES; their bodies are unchanged.
-  New evidence: Valve's settings strings at 6897 say extended frame limits go through the +fps_max launch option. The
-  r_aspectratio 2.54 derivation (16:9 horizontal model, entry of 2026-10-27) is recorded as an open question with a
-  cheat-console test in IN-GAME-SETTINGS; a 4:3-base model would put 2.54 near 125 degrees. Deadlock Mod Manager's
-  custom gameinfo search-path fix (PR #1271, November 7) is newer than its v2.3.0 release.
-  Untested in game: nothing new to test; the FOV question is an owner test, not a requested change.
+STATUS CHECK, VALVE REPIN TO BUILD 6899, EXPIRED MATERIAL REMOVED (2026-12-07)
+  Neither config changed (both still SHA-256 4bb243245fcb9abbb4f4f6b7e3a66d416c628ed9993fa002f65945138c6f862b).
+  Upstream: OptimizationLock main is still 895b7d4 (4.1); upstream_diff.py reports its gameinfo.gi byte-identical and
+  compare.py against it shows only the owner settings, so the requested sync needs no edit.
+  Valve: data repinned from build 6864 to build 6899, source revision 11312395 (GameTracking
+  741383d8ab9953c63d42ebff59b51ea180805e1f, December 7). The stock gameinfo.gi is hash-identical (7a2d04f3...), so
+  PGIVersion and the stock tail are unchanged. Dump since 6864: 34 added, 15 changed, 2 absent; the only name either
+  config sets is citadel_hud_objective_health_debug_show_midboss, flagged gameinfo_cannot_override since build 6882 and
+  written at its default false (125 flagged names, 16 active lines per config). Build 6899 itself only added four
+  server-side match telemetry ConVars (sv_matchperfstats_netmsgsize_*, sv_play_stats_S2NetMsgSize_enabled). Since
+  6864, engine2_strings and particles_strings changed only in build stamps, source line numbers and one new
+  connect-time message symbol. convars.py audit 20 errors and 137 warnings per config, stock_diff
+  5 errors and 4 warnings, check.py 0 errors: all existing findings. Reference, snapshot, stable nondefault report and
+  BLOCKED-CONVARS regenerated at the new pin. Research (sub-agent, web): Valve's Steam News posts November 26 to 30
+  cover the Thanksgiving event, Sandbox bot drills, economy and balance, nothing on rendering, performance, networking,
+  anti-cheat or gameinfo; no new enforcement or ban reports found; no OptimizationLock 4.2 announced; Deadlock Mod
+  Manager's latest stable release is still v2.3.0, with its search-path fix only in nightlies. The 110 versus 125
+  degree FOV question for r_aspectratio 2.54 has no published measurement; the in-game setang test still decides it.
+  Removed at the owner's request as expired or invalid: frozen stable v1.0 to v1.4 (all carry the pre-build-6810
+  PGIVersion 39A735A4..., which no longer matches Valve's stock file), docs/archive, the four 2026-10-22 audit reports,
+  the October 6 and 10 research notes, the public config comparison and its CSV, the link-check data,
+  TUNING-CANDIDATES and TESTED-CHANGES; changelog entries before the October 27 base and the doc-only and no-change
+  check entries. Their still-valid content moved into CONFIGS.md (particle bisect detail, a single open-checks table)
+  and the reference annotations (expired history sentences dropped). compare.py now defaults to stable versus
+  experimental. Everything removed remains in git history.
+  Untested in game: nothing new; the open checks are listed in CONFIGS.md.
   Line numbers unchanged.
 
 NOTES

@@ -2,7 +2,7 @@
 
 Close Deadlock, preserve the new stock `gameinfo.gi` if available, and check the repository's build notes before
 reinstalling with `DeadlockConfig-Update` (stable) or `-Ex` (experimental). Reinstallation does not validate the
-new game's compatibility. The installer makes no backup. Steam verification restores stock; old frozen configs
+new game's compatibility. The installer makes no backup. Steam verification restores stock; an old custom file
 can contain an obsolete `PGIVersion`.
 
 ## Maintainer refresh
@@ -11,8 +11,7 @@ can contain an obsolete `PGIVersion`.
    GameTracking commit and one OptimizationLock commit before researching. Do not mix a moving dump with an older
    stock file. GameTracking is a third-party capture and can lag the installed game.
 2. Save all checks below for **both** configs before editing. Distinguish existing findings from discoveries due
-   to broader parser coverage. Preserve active settings, frozen files and archives unless an owner explicitly
-   authorizes a behavior change.
+   to broader parser coverage. Preserve active settings unless the owner explicitly authorizes a behavior change.
 3. Download `DumpSource2/convars.txt`, `game/citadel/gameinfo.gi`, `game/citadel/steam.inf` at that Valve-mirror
    commit; download `Sqooky's .gi/gameinfo.gi` and README at that upstream commit. Record URLs, commits, build/date
    and SHA-256 values in `docs/reference/sources.json`. Review separately pinned preset/string sources in the
@@ -26,14 +25,13 @@ can contain an obsolete `PGIVersion`.
 6. Compare stock engine sections, nested metadata, stock tail and `PGIVersion` for both variants. Both retain five
    edited guarded sections (Engine2 since 3.8). Do not silently restore stock or copy upstream to satisfy archived
    rules. Matching the PGI token alone does not prove matchmaking compatibility. Review mod mounts too.
-7. Use upstream for provenance. Consult [owner decisions](CONFIGS.md), merged PRs and [test
-   history](TESTED-CHANGES.md). Do not reapply the archived ConVars-only fork rule. Preserve uncapped FPS, Steam Input
+7. Use upstream for provenance. Consult [owner decisions](CONFIGS.md) and merged PRs. Preserve uncapped FPS, Steam Input
    off, aspect ratio 2.54 in both configs (110 FOV equivalent), the section 3.1 HUD block, disabled
    particle-minimum-timestep overrides, the disabled soul-orb debug drawing (`citadel_orb_debug_draw_state`), and
    current texture choices until the owner changes them.
-8. Update reference, current docs, blocked list and audit with the same pins. Append dated clarifications to
-   `CHANGES.txt`; do not turn historical claims into purported measurements. Keep proposed behavior changes
-   separate and give each a test plan.
+8. Update reference, current docs and blocked list with the same pins, and replace superseded statements. Append a
+   dated `CHANGES.txt` entry; do not turn inherited claims into purported measurements. Keep proposed behavior
+   changes separate and give each a test plan.
 
 ## Checks and limits
 

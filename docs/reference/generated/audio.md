@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-11-30; Valve-data mirror build 6864. 58 unique setting paths.
+Research date 2026-12-07; Valve-data mirror build 6899. 58 unique setting paths.
 
 ## Contents
 
@@ -77,7 +77,7 @@ Enables the mix layer that mutes selected sounds at map-load boundaries.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `false` (active, [L1090](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1090)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enables the mix layer which mutes certain sounds at map load boundaries.
 
@@ -105,7 +105,7 @@ Enables vmix mastering digital signal processing.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `false` (active, [L1091](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1091)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `cheat clientdll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enables mastering DSP in vmix.
 
@@ -130,10 +130,10 @@ Enables calculations classifying entities as indoors or outdoors.
 | --- | --- |
 | Stable | `0` (active, [L1252](../../../stable-config/gameinfo.gi#L1252)) |
 | Experimental | `0` (active, [L1252](../../../experimental-config/gameinfo.gi#L1252)) |
-| Stock gameinfo override | `0` (active, [L604](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L604)) |
+| Stock gameinfo override | `0` (active, [L604](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L604)) |
 | OptimizationLock pinned upstream | `0` (active, [L1427](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1427)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `clientdll developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enables/disabled calculations that determine entity interior vs exterior.
 
@@ -161,7 +161,7 @@ Valve help: duration for viewing damage to decay to 0.0. Default 3, requested 0.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `0` (active, [L1092](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1092)) |
 
-**Valve registration:** default `3`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `3`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Duration for viewing damage to decays to 0.0.
 
@@ -189,7 +189,7 @@ Valve help: duration before viewing damage begins to decay. Default 3, requested
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `0` (active, [L1093](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1093)) |
 
-**Valve registration:** default `3`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `3`; bounds `not declared … not declared`; flags `clientdll developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Duration before viewing damage begins to decay.
 
@@ -214,10 +214,10 @@ Name of the sound event invoked on disconnect to stop selected playing events.
 | --- | --- |
 | Stable | `citadel.convar.stop_all_game_layer_soundevents` (active, [L1230](../../../stable-config/gameinfo.gi#L1230)) |
 | Experimental | `citadel.convar.stop_all_game_layer_soundevents` (active, [L1230](../../../experimental-config/gameinfo.gi#L1230)) |
-| Stock gameinfo override | `citadel.convar.stop_all_game_layer_soundevents` (active, [L582](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L582)) |
+| Stock gameinfo override | `citadel.convar.stop_all_game_layer_soundevents` (active, [L582](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L582)) |
 | OptimizationLock pinned upstream | `citadel.convar.stop_all_game_layer_soundevents` (active, [L1405](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1405)) |
 
-**Valve registration:** default `"core.stop_all_soundevents"`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `"core.stop_all_soundevents"`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** This soundevent is called to stop the desired soundevents when the game is disconnected.
 
@@ -242,10 +242,10 @@ Bypasses individual audio-source soundscape lookup when enabled.
 | --- | --- |
 | Stable | `true` (disabled, [L1018](../../../stable-config/gameinfo.gi#L1018)); `1` (active, [L1260](../../../stable-config/gameinfo.gi#L1260)) |
 | Experimental | `true` (disabled, [L1018](../../../experimental-config/gameinfo.gi#L1018)); `1` (active, [L1260](../../../experimental-config/gameinfo.gi#L1260)) |
-| Stock gameinfo override | `1` (active, [L612](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L612)) |
+| Stock gameinfo override | `1` (active, [L612](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L612)) |
 | OptimizationLock pinned upstream | `true` (disabled, [L1193](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1193)); `1` (active, [L1435](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1435)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly gamedll`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Bypasses lookup of soundscapes for indvidual audio sources when enabled.
 
@@ -273,7 +273,7 @@ Audio DSP-related volume control inferred from the name; no detailed help or ran
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `0` (active, [L1322](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1322)) |
 
-**Valve registration:** default `0.8`; bounds `not declared … not declared`; flags `archive demo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0.8`; bounds `not declared … not declared`; flags `archive demo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -298,10 +298,10 @@ When true, resets the input device after a sufficiently long gap in callbacks.
 | --- | --- |
 | Stable | `0` (active, [L1249](../../../stable-config/gameinfo.gi#L1249)) |
 | Experimental | `0` (active, [L1249](../../../experimental-config/gameinfo.gi#L1249)) |
-| Stock gameinfo override | `0` (active, [L601](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L601)) |
+| Stock gameinfo override | `0` (active, [L601](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L601)) |
 | OptimizationLock pinned upstream | `0` (active, [L1424](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1424)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** If true, resets the input device when there was a long enough hitch between callbacks.
 
@@ -329,15 +329,15 @@ Selects the SIMD implementation of shoebox reverb processing.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `true` (active, [L1094](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1094)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable SIMD code path for shoebox reverb processor.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Inherited false from OptimizationLock; 3.9 changed it to true, Valve's default, with an upstream comment that the SIMD path should cut audio CPU cost. Both configs take true with the 3.9 sync.
+**Why retained / provenance:** OptimizationLock 3.9 set true, Valve's default, with an upstream comment that the SIMD path should cut audio CPU cost; neither claim is measured here.
 
-**Benefits and trade-offs:** Requesting the default makes this line effectively a no-op. The earlier false disabled the SIMD path; neither the old nor the new upstream performance claim is measured here.
+**Benefits and trade-offs:** Requesting the default makes this line effectively a no-op.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -357,7 +357,7 @@ Valve help: enables the SIMD code path for the diffusor processor. Default false
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `true` (active, [L1095](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1095)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable SIMD code path for diffusor processor.
 
@@ -385,7 +385,7 @@ Registered audio graph setting with no descriptive help; meaning of the corenull
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `false` (active, [L1096](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1096)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -410,10 +410,10 @@ Stock comment identifies a sound-volume rate-change limiter; exact units and sca
 | --- | --- |
 | Stable | `100.0` (active, [L1273](../../../stable-config/gameinfo.gi#L1273)) |
 | Experimental | `100.0` (active, [L1273](../../../experimental-config/gameinfo.gi#L1273)) |
-| Stock gameinfo override | `100.0` (active, [L625](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L625)) |
+| Stock gameinfo override | `100.0` (active, [L625](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L625)) |
 | OptimizationLock pinned upstream | `100.0` (active, [L1448](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1448)) |
 
-**Valve registration:** default `0.9`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0.9`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -438,7 +438,7 @@ Absent from the dump but set by Valve stock; the name suggests default event-bro
 | --- | --- |
 | Stable | `citadel_default_3d` (active, [L1231](../../../stable-config/gameinfo.gi#L1231)) |
 | Experimental | `citadel_default_3d` (active, [L1231](../../../experimental-config/gameinfo.gi#L1231)) |
-| Stock gameinfo override | `citadel_default_3d` (active, [L583](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L583)) |
+| Stock gameinfo override | `citadel_default_3d` (active, [L583](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L583)) |
 | OptimizationLock pinned upstream | `citadel_default_3d` (active, [L1406](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1406)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
@@ -462,7 +462,7 @@ Absent from the dump but set by Valve stock; the name suggests event-browser eve
 | --- | --- |
 | Stable | `true` (active, [L1291](../../../stable-config/gameinfo.gi#L1291)) |
 | Experimental | `true` (active, [L1291](../../../experimental-config/gameinfo.gi#L1291)) |
-| Stock gameinfo override | `true` (active, [L643](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L643)) |
+| Stock gameinfo override | `true` (active, [L643](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L643)) |
 | OptimizationLock pinned upstream | `true` (active, [L1466](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1466)) |
 
 **Valve registration:** No matching record in the pinned dump; absence does not prove removal.
@@ -489,7 +489,7 @@ Registered without explanatory help. Upstream treats it as an audio mixing lead-
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `0.01` (active, [L1097](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1097)) |
 
-**Valve registration:** default `0.001`; bounds `not declared … not declared`; flags `archive snapshot_ignored`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0.001`; bounds `not declared … not declared`; flags `archive snapshot_ignored`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -514,10 +514,10 @@ Name suggests reporting invalid non-number audio values; no detailed help is pre
 | --- | --- |
 | Stable | `1` (active, [L1237](../../../stable-config/gameinfo.gi#L1237)) |
 | Experimental | `1` (active, [L1237](../../../experimental-config/gameinfo.gi#L1237)) |
-| Stock gameinfo override | `1` (active, [L589](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L589)) |
+| Stock gameinfo override | `1` (active, [L589](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L589)) |
 | OptimizationLock pinned upstream | `1` (active, [L1412](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1412)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -542,10 +542,10 @@ Name suggests maximum base-event nesting depth in the sound-operator system; the
 | --- | --- |
 | Stable | `10` (active, [L1240](../../../stable-config/gameinfo.gi#L1240)) |
 | Experimental | `10` (active, [L1240](../../../experimental-config/gameinfo.gi#L1240)) |
-| Stock gameinfo override | `10` (active, [L592](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L592)) |
+| Stock gameinfo override | `10` (active, [L592](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L592)) |
 | OptimizationLock pinned upstream | `10` (active, [L1415](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1415)) |
 
-**Valve registration:** default `4`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `4`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -570,10 +570,10 @@ Selects a named sound mix; the requested Default_Mix matches Valve stock and dec
 | --- | --- |
 | Stable | `Default_Mix` (active, [L1285](../../../stable-config/gameinfo.gi#L1285)) |
 | Experimental | `Default_Mix` (active, [L1285](../../../experimental-config/gameinfo.gi#L1285)) |
-| Stock gameinfo override | `Default_Mix` (active, [L637](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L637)) |
+| Stock gameinfo override | `Default_Mix` (active, [L637](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L637)) |
 | OptimizationLock pinned upstream | `Default_Mix` (active, [L1460](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1460)) |
 
-**Valve registration:** default `"Default_Mix"`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `"Default_Mix"`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -598,10 +598,10 @@ Name/stock placement suggest a maximum update rate for the sound mixer; no detai
 | --- | --- |
 | Stable | `0` (active, [L1274](../../../stable-config/gameinfo.gi#L1274)) |
 | Experimental | `0` (active, [L1274](../../../experimental-config/gameinfo.gi#L1274)) |
-| Stock gameinfo override | `0` (active, [L626](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L626)) |
+| Stock gameinfo override | `0` (active, [L626](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L626)) |
 | OptimizationLock pinned upstream | `0` (active, [L1449](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1449)) |
 
-**Valve registration:** default `10`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `10`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -629,7 +629,7 @@ Sound-mixer implementation/version selector inferred from the name; no mode desc
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `2` (active, [L1098](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1098)) |
 
-**Valve registration:** default `2`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `2`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -654,10 +654,10 @@ Index of the active head-related transfer function.
 | --- | --- |
 | Stable | `0` (active, [L1215](../../../stable-config/gameinfo.gi#L1215)) |
 | Experimental | `0` (active, [L1215](../../../experimental-config/gameinfo.gi#L1215)) |
-| Stock gameinfo override | `0` (active, [L567](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L567)) |
+| Stock gameinfo override | `0` (active, [L567](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L567)) |
 | OptimizationLock pinned upstream | `0` (active, [L1390](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1390)) |
 
-**Valve registration:** default `0`; bounds `not declared … not declared`; flags `developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0`; bounds `not declared … not declared`; flags `developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Index of active HRTF.
 
@@ -682,10 +682,10 @@ Selects an alternate listener-dimensions lookup using a k-d tree of probe positi
 | --- | --- |
 | Stable | `1` (active, [L1225](../../../stable-config/gameinfo.gi#L1225)) |
 | Experimental | `1` (active, [L1225](../../../experimental-config/gameinfo.gi#L1225)) |
-| Stock gameinfo override | `1` (active, [L577](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L577)) |
+| Stock gameinfo override | `1` (active, [L577](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L577)) |
 | OptimizationLock pinned upstream | `1` (active, [L1400](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1400)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Use alternate probe lookup algorithm to query dimensions for listener position based on kd-tree of probe points.
 
@@ -710,10 +710,10 @@ Valve console help: Enable baking outside field for probes baking custom dimensi
 | --- | --- |
 | Stable | `0` (active, [L1227](../../../stable-config/gameinfo.gi#L1227)) |
 | Experimental | `0` (active, [L1227](../../../experimental-config/gameinfo.gi#L1227)) |
-| Stock gameinfo override | `0` (active, [L579](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L579)) |
+| Stock gameinfo override | `0` (active, [L579](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L579)) |
 | OptimizationLock pinned upstream | `0` (active, [L1402](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1402)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable baking outside field for probes baking custom dimensions data.
 
@@ -738,10 +738,10 @@ Valve console help: Enable baking size and inout data for probes when baking cus
 | --- | --- |
 | Stable | `1` (active, [L1226](../../../stable-config/gameinfo.gi#L1226)) |
 | Experimental | `1` (active, [L1226](../../../experimental-config/gameinfo.gi#L1226)) |
-| Stock gameinfo override | `1` (active, [L578](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L578)) |
+| Stock gameinfo override | `1` (active, [L578](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L578)) |
 | OptimizationLock pinned upstream | `1` (active, [L1401](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1401)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable baking size and inout data for probes when baking custom dimensions data.
 
@@ -766,10 +766,10 @@ Valve console help: Enable baking insize size field for probes when baking custo
 | --- | --- |
 | Stable | `0` (active, [L1228](../../../stable-config/gameinfo.gi#L1228)) |
 | Experimental | `0` (active, [L1228](../../../experimental-config/gameinfo.gi#L1228)) |
-| Stock gameinfo override | `0` (active, [L580](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L580)) |
+| Stock gameinfo override | `0` (active, [L580](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L580)) |
 | OptimizationLock pinned upstream | `0` (active, [L1403](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1403)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable baking insize size field for probes when baking custom dimensions data.
 
@@ -794,10 +794,10 @@ Maximum height in meters above the initial probe layer where extra probes can be
 | --- | --- |
 | Stable | `100` (active, [L1224](../../../stable-config/gameinfo.gi#L1224)) |
 | Experimental | `100` (active, [L1224](../../../experimental-config/gameinfo.gi#L1224)) |
-| Stock gameinfo override | `100` (active, [L576](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L576)) |
+| Stock gameinfo override | `100` (active, [L576](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L576)) |
 | OptimizationLock pinned upstream | `100` (active, [L1399](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1399)) |
 
-**Valve registration:** default `100`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `100`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** The maximum height (from the ground) we allow probes to be added above the initial layer. (meters)
 
@@ -822,10 +822,10 @@ Maximum ray length for dimensions-size/enclosure calculations in game units; 0 d
 | --- | --- |
 | Stable | `2500` (active, [L1229](../../../stable-config/gameinfo.gi#L1229)) |
 | Experimental | `2500` (active, [L1229](../../../experimental-config/gameinfo.gi#L1229)) |
-| Stock gameinfo override | `2500` (active, [L581](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L581)) |
+| Stock gameinfo override | `2500` (active, [L581](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L581)) |
 | OptimizationLock pinned upstream | `2500` (active, [L1404](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1404)) |
 
-**Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** 0 is disabled, but otherwise sets a limit the maximum ray size in the dimension size calculation. Used to model the enclosure algorithm. Game units
 
@@ -850,10 +850,10 @@ Allows loading custom head-related transfer functions.
 | --- | --- |
 | Stable | `0` (active, [L1214](../../../stable-config/gameinfo.gi#L1214)) |
 | Experimental | `0` (active, [L1214](../../../experimental-config/gameinfo.gi#L1214)) |
-| Stock gameinfo override | `0` (active, [L566](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L566)) |
+| Stock gameinfo override | `0` (active, [L566](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L566)) |
 | OptimizationLock pinned upstream | `0` (active, [L1389](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1389)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable custom HRTF loading.
 
@@ -878,10 +878,10 @@ Global sound-stack gate for Steam Audio pathing.
 | --- | --- |
 | Stable | `0` (active, [L1218](../../../stable-config/gameinfo.gi#L1218)); `0` (active, [L1221](../../../stable-config/gameinfo.gi#L1221)) |
 | Experimental | `0` (active, [L1218](../../../experimental-config/gameinfo.gi#L1218)); `0` (active, [L1221](../../../experimental-config/gameinfo.gi#L1221)) |
-| Stock gameinfo override | `0` (active, [L570](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L570)); `0` (active, [L573](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L573)) |
+| Stock gameinfo override | `0` (active, [L570](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L570)); `0` (active, [L573](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L573)) |
 | OptimizationLock pinned upstream | `0` (active, [L1393](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1393)); `0` (active, [L1396](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1396)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** This variable is checked by soundstack to globally enabling pathing for audio processing.
 
@@ -906,10 +906,10 @@ Enables the Steam Audio reverb processor.
 | --- | --- |
 | Stable | `0` (active, [L1219](../../../stable-config/gameinfo.gi#L1219)) |
 | Experimental | `0` (active, [L1219](../../../experimental-config/gameinfo.gi#L1219)) |
-| Stock gameinfo override | `0` (active, [L571](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L571)) |
+| Stock gameinfo override | `0` (active, [L571](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L571)) |
 | OptimizationLock pinned upstream | `0` (active, [L1394](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1394)) |
 
-**Valve registration:** default `0`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Enable Steam Audio Reverb processor.
 
@@ -934,10 +934,10 @@ Path-length fallback in inches; Valve explicitly says 0 uses direct distance.
 | --- | --- |
 | Stable | `0.0` (active, [L1222](../../../stable-config/gameinfo.gi#L1222)) |
 | Experimental | `0.0` (active, [L1222](../../../experimental-config/gameinfo.gi#L1222)) |
-| Stock gameinfo override | `0.0` (active, [L574](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L574)) |
+| Stock gameinfo override | `0.0` (active, [L574](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L574)) |
 | OptimizationLock pinned upstream | `0.0` (active, [L1397](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1397)) |
 
-**Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `0`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Path length of invalid path in inches. Set this to .0 to use direct distance as path length.
 
@@ -965,7 +965,7 @@ Time between sound emission and the final audible Steam Audio reflection.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `1.0` (active, [L1328](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1328)) |
 
-**Valve registration:** default `2`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `2`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** The time delay between a sound being emitted and the last audible reflection in Steam Audio.
 
@@ -990,10 +990,10 @@ Controls loading precomputed Steam Audio dimensions data.
 | --- | --- |
 | Stable | `1` (active, [L1210](../../../stable-config/gameinfo.gi#L1210)) |
 | Experimental | `1` (active, [L1210](../../../experimental-config/gameinfo.gi#L1210)) |
-| Stock gameinfo override | `1` (active, [L562](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L562)) |
+| Stock gameinfo override | `1` (active, [L562](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L562)) |
 | OptimizationLock pinned upstream | `1` (active, [L1385](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1385)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** If set, baked dimensions data is loaded.
 
@@ -1018,10 +1018,10 @@ Controls loading precomputed Steam Audio materials data.
 | --- | --- |
 | Stable | `0` (active, [L1211](../../../stable-config/gameinfo.gi#L1211)) |
 | Experimental | `0` (active, [L1211](../../../experimental-config/gameinfo.gi#L1211)) |
-| Stock gameinfo override | `0` (active, [L563](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L563)) |
+| Stock gameinfo override | `0` (active, [L563](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L563)) |
 | OptimizationLock pinned upstream | `0` (active, [L1386](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1386)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** If set, baked materials data is loaded.
 
@@ -1046,10 +1046,10 @@ Controls loading precomputed Steam Audio occlusion data.
 | --- | --- |
 | Stable | `0` (active, [L1209](../../../stable-config/gameinfo.gi#L1209)) |
 | Experimental | `0` (active, [L1209](../../../experimental-config/gameinfo.gi#L1209)) |
-| Stock gameinfo override | `0` (active, [L561](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L561)) |
+| Stock gameinfo override | `0` (active, [L561](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L561)) |
 | OptimizationLock pinned upstream | `0` (active, [L1384](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1384)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** If set, baked occlusion data is loaded.
 
@@ -1074,10 +1074,10 @@ Controls loading precomputed Steam Audio pathing data.
 | --- | --- |
 | Stable | `0` (active, [L1208](../../../stable-config/gameinfo.gi#L1208)) |
 | Experimental | `0` (active, [L1208](../../../experimental-config/gameinfo.gi#L1208)) |
-| Stock gameinfo override | `0` (active, [L560](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L560)) |
+| Stock gameinfo override | `0` (active, [L560](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L560)) |
 | OptimizationLock pinned upstream | `0` (active, [L1383](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1383)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** If set, baked pathing data is loaded. Steam Audio Hammer entities can successfully use pathing in this case.
 
@@ -1102,10 +1102,10 @@ Controls loading precomputed Steam Audio reverb data.
 | --- | --- |
 | Stable | `0` (active, [L1207](../../../stable-config/gameinfo.gi#L1207)) |
 | Experimental | `0` (active, [L1207](../../../experimental-config/gameinfo.gi#L1207)) |
-| Stock gameinfo override | `0` (active, [L559](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L559)) |
+| Stock gameinfo override | `0` (active, [L559](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L559)) |
 | OptimizationLock pinned upstream | `0` (active, [L1382](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1382)) |
 
-**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `true`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** If set, baked reverb data is loaded. Reset it to zero during an format changes of baked data until all data is updated.
 
@@ -1133,7 +1133,7 @@ Maximum rays for Steam Audio volumetric occlusion, not a reverb sample count.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `32` (active, [L1036](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1036)) |
 
-**Valve registration:** default `64`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `64`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** The maximum number of rays that can be traced for volumetric occlusion by Steam Audio.
 
@@ -1158,10 +1158,10 @@ Maximum probe count when baking custom dimensions data.
 | --- | --- |
 | Stable | `100000` (active, [L1223](../../../stable-config/gameinfo.gi#L1223)) |
 | Experimental | `100000` (active, [L1223](../../../experimental-config/gameinfo.gi#L1223)) |
-| Stock gameinfo override | `100000` (active, [L575](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L575)) |
+| Stock gameinfo override | `100000` (active, [L575](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L575)) |
 | OptimizationLock pinned upstream | `100000` (active, [L1398](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1398)) |
 
-**Valve registration:** default `4294967295`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `4294967295`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Maximum number of probes to create when baking custom data (dimensions).
 
@@ -1189,7 +1189,7 @@ Number of directions considered for Steam Audio ray bounces.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `512` (active, [L1037](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1037)) |
 
-**Valve registration:** default `2048`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `2048`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** The number of directions considered for ray bounce by Steam Audio.
 
@@ -1217,7 +1217,7 @@ Number of threads used for real-time Steam Audio reflection processing.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `4` (active, [L1099](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1099)) |
 
-**Valve registration:** default `2`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `2`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Sets the number of threads used for realtime reflection by Steam Audio.
 
@@ -1242,10 +1242,10 @@ Directional detail order for simulated Steam Audio pathing.
 | --- | --- |
 | Stable | `3` (active, [L1216](../../../stable-config/gameinfo.gi#L1216)) |
 | Experimental | `3` (active, [L1216](../../../experimental-config/gameinfo.gi#L1216)) |
-| Stock gameinfo override | `3` (active, [L568](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L568)) |
+| Stock gameinfo override | `3` (active, [L568](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L568)) |
 | OptimizationLock pinned upstream | `3` (active, [L1391](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1391)) |
 
-**Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** The amount of directional detail in the simulated by Steam Audio.
 
@@ -1270,10 +1270,10 @@ Directional detail order for rendered Steam Audio pathing.
 | --- | --- |
 | Stable | `3` (active, [L1217](../../../stable-config/gameinfo.gi#L1217)) |
 | Experimental | `3` (active, [L1217](../../../experimental-config/gameinfo.gi#L1217)) |
-| Stock gameinfo override | `3` (active, [L569](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L569)) |
+| Stock gameinfo override | `3` (active, [L569](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L569)) |
 | OptimizationLock pinned upstream | `3` (active, [L1392](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1392)) |
 
-**Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** The amount of directional detail in the rendered audio by Steam Audio.
 
@@ -1298,10 +1298,10 @@ Output volume of the Steam Audio reverb processor, in dB.
 | --- | --- |
 | Stable | `-6` (active, [L1220](../../../stable-config/gameinfo.gi#L1220)) |
 | Experimental | `-6` (active, [L1220](../../../experimental-config/gameinfo.gi#L1220)) |
-| Stock gameinfo override | `-6` (active, [L572](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L572)) |
+| Stock gameinfo override | `-6` (active, [L572](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L572)) |
 | OptimizationLock pinned upstream | `-6` (active, [L1395](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1395)) |
 
-**Valve registration:** default `-3`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `-3`; bounds `not declared … not declared`; flags `release`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Adjust overall volume (dB) of the output from Steam Audio Reverb processor.
 
@@ -1329,7 +1329,7 @@ Ambisonics order for convolution reverb: Valve documents order 0 as one channel 
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `0` (active, [L1100](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1100)) |
 
-**Valve registration:** default `1`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `1`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Ambisonics order to use for convolution reverb. 0th order = 1 channel, 1st order = 4 channels.
 
@@ -1357,7 +1357,7 @@ Maximum reverb update rate in Hz.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `10` (active, [L1329](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1329)) |
 
-**Valve registration:** default `30`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `30`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Set the maximum update rate (in Hz) for reverb.
 
@@ -1382,10 +1382,10 @@ Name and Valve stock comments identify spatial positioning of UI audio; exact im
 | --- | --- |
 | Stable | `false` (active, [L926](../../../stable-config/gameinfo.gi#L926)); `1` (active, [L1269](../../../stable-config/gameinfo.gi#L1269)) |
 | Experimental | `false` (active, [L926](../../../experimental-config/gameinfo.gi#L926)); `1` (active, [L1269](../../../experimental-config/gameinfo.gi#L1269)) |
-| Stock gameinfo override | `1` (active, [L621](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L621)) |
+| Stock gameinfo override | `1` (active, [L621](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L621)) |
 | OptimizationLock pinned upstream | `false` (active, [L1101](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1101)); `1` (active, [L1444](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1444)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `cheat developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1410,10 +1410,10 @@ Controls UI-audio spatialization spread, according to the stock section comment;
 | --- | --- |
 | Stable | `2.4` (active, [L1270](../../../stable-config/gameinfo.gi#L1270)) |
 | Experimental | `2.4` (active, [L1270](../../../experimental-config/gameinfo.gi#L1270)) |
-| Stock gameinfo override | `2.4` (active, [L622](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L622)) |
+| Stock gameinfo override | `2.4` (active, [L622](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L622)) |
 | OptimizationLock pinned upstream | `2.4` (active, [L1445](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1445)) |
 
-**Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `1`; bounds `not declared … not declared`; flags `cheat developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1438,10 +1438,10 @@ Name suggests GUID-based filtering in the sound-operator system; exact purpose i
 | --- | --- |
 | Stable | `1` (active, [L1241](../../../stable-config/gameinfo.gi#L1241)) |
 | Experimental | `1` (active, [L1241](../../../experimental-config/gameinfo.gi#L1241)) |
-| Stock gameinfo override | `1` (active, [L593](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L593)) |
+| Stock gameinfo override | `1` (active, [L593](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L593)) |
 | OptimizationLock pinned upstream | `1` (active, [L1416](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1416)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `clientdll defensive developmentonly gamedll replicated`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1466,10 +1466,10 @@ Structured gameinfo default metadata for speaker_config; this is not a separate 
 | --- | --- |
 | Stable | `0` (active, [L1280](../../../stable-config/gameinfo.gi#L1280)) |
 | Experimental | `0` (active, [L1280](../../../experimental-config/gameinfo.gi#L1280)) |
-| Stock gameinfo override | `0` (active, [L632](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L632)) |
+| Stock gameinfo override | `0` (active, [L632](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L632)) |
 | OptimizationLock pinned upstream | `0` (active, [L1455](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1455)) |
 
-**Parent ConVar `speaker_config` registration:** default `-1`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Parent ConVar `speaker_config` registration:** default `-1`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1494,10 +1494,10 @@ Structured gameinfo max metadata for speaker_config; this is not a separate ConV
 | --- | --- |
 | Stable | `2` (active, [L1281](../../../stable-config/gameinfo.gi#L1281)) |
 | Experimental | `2` (active, [L1281](../../../experimental-config/gameinfo.gi#L1281)) |
-| Stock gameinfo override | `2` (active, [L633](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L633)) |
+| Stock gameinfo override | `2` (active, [L633](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L633)) |
 | OptimizationLock pinned upstream | `2` (active, [L1456](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1456)) |
 
-**Parent ConVar `speaker_config` registration:** default `-1`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Parent ConVar `speaker_config` registration:** default `-1`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1522,10 +1522,10 @@ Structured gameinfo min metadata for speaker_config; this is not a separate ConV
 | --- | --- |
 | Stable | `0` (active, [L1279](../../../stable-config/gameinfo.gi#L1279)) |
 | Experimental | `0` (active, [L1279](../../../experimental-config/gameinfo.gi#L1279)) |
-| Stock gameinfo override | `0` (active, [L631](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L631)) |
+| Stock gameinfo override | `0` (active, [L631](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L631)) |
 | OptimizationLock pinned upstream | `0` (active, [L1454](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1454)) |
 
-**Parent ConVar `speaker_config` registration:** default `-1`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Parent ConVar `speaker_config` registration:** default `-1`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1553,7 +1553,7 @@ Name suggests lower-priority updates for audio voices; the dump does not define 
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `true` (active, [L1334](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1334)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1578,10 +1578,10 @@ Structured gameinfo default metadata for voice_always_sample_mic; this is not a 
 | --- | --- |
 | Stable | `0` (active, [L1246](../../../stable-config/gameinfo.gi#L1246)) |
 | Experimental | `0` (active, [L1246](../../../experimental-config/gameinfo.gi#L1246)) |
-| Stock gameinfo override | `0` (active, [L598](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L598)) |
+| Stock gameinfo override | `0` (active, [L598](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L598)) |
 | OptimizationLock pinned upstream | `0` (active, [L1421](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1421)) |
 
-**Parent ConVar `voice_always_sample_mic` registration:** default `false`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Parent ConVar `voice_always_sample_mic` registration:** default `false`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** When enabled, open the voip audio input stream when the application launches.
 
@@ -1606,10 +1606,10 @@ Structured gameinfo version metadata for voice_always_sample_mic; this is not a 
 | --- | --- |
 | Stable | `2` (active, [L1245](../../../stable-config/gameinfo.gi#L1245)) |
 | Experimental | `2` (active, [L1245](../../../experimental-config/gameinfo.gi#L1245)) |
-| Stock gameinfo override | `2` (active, [L597](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L597)) |
+| Stock gameinfo override | `2` (active, [L597](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L597)) |
 | OptimizationLock pinned upstream | `2` (active, [L1420](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1420)) |
 
-**Parent ConVar `voice_always_sample_mic` registration:** default `false`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Parent ConVar `voice_always_sample_mic` registration:** default `false`; bounds `not declared … not declared`; flags `archive`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** When enabled, open the voip audio input stream when the application launches.
 
@@ -1634,10 +1634,10 @@ Voice-processing placement switch inferred from the name; the dump provides no a
 | --- | --- |
 | Stable | `1` (active, [L1234](../../../stable-config/gameinfo.gi#L1234)) |
 | Experimental | `1` (active, [L1234](../../../experimental-config/gameinfo.gi#L1234)) |
-| Stock gameinfo override | `1` (active, [L586](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L586)) |
+| Stock gameinfo override | `1` (active, [L586](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L586)) |
 | OptimizationLock pinned upstream | `1` (active, [L1409](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1409)) |
 
-**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `false`; bounds `not declared … not declared`; flags `defensive developmentonly`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
@@ -1662,10 +1662,10 @@ Time before microphone input is treated as stalled and needing reset; units are 
 | --- | --- |
 | Stable | `0.5` (active, [L1250](../../../stable-config/gameinfo.gi#L1250)) |
 | Experimental | `0.5` (active, [L1250](../../../experimental-config/gameinfo.gi#L1250)) |
-| Stock gameinfo override | `0.5` (active, [L602](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/game/citadel/gameinfo.gi#L602)) |
+| Stock gameinfo override | `0.5` (active, [L602](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/game/citadel/gameinfo.gi#L602)) |
 | OptimizationLock pinned upstream | `0.5` (active, [L1425](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi#L1425)) |
 
-**Valve registration:** default `2`; bounds `not declared … not declared`; flags `userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt).
+**Valve registration:** default `2`; bounds `not declared … not declared`; flags `userinfo`. [Captured console metadata](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt).
 
 **Console help:** Time before we consider a mic stalled out and need to reset it.
 

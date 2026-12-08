@@ -1,5 +1,5 @@
 {
-  "blocked_total": 124,
+  "blocked_total": 125,
   "convars": {
     "ai_async_queue_max_jobs": {
       "default": "-1",
@@ -618,7 +618,8 @@
       "description": "",
       "flags": [
         "clientdll",
-        "developmentonly"
+        "developmentonly",
+        "gameinfo_cannot_override"
       ],
       "max": null,
       "min": null
@@ -5737,9 +5738,9 @@
     "tonemapping",
     "type"
   ],
-  "dump_total": 4883,
-  "manifest_sha256": "f0d8ee73c1e11ebbb66940d7463bad9c701e98b49102b176338aaefe5b2f3b9f",
-  "steam_inf": "ClientVersion=6864\nServerVersion=6864\nProductName=citadel\nappID=1422450\nServerAppID=1422460\nToolsAppID=211\nSourceRevision=11254827\nVersionDate=Nov 18 2026\nVersionTime=14:12:48\n",
+  "dump_total": 4915,
+  "manifest_sha256": "9a9434b7d07ec85a754637ea09273d657a2cbda3c201e447d4df1975dd3e6f97",
+  "steam_inf": "ClientVersion=6899\nServerVersion=6899\nProductName=citadel\nappID=1422450\nServerAppID=1422460\nToolsAppID=211\nSourceRevision=11312395\nVersionDate=Dec 06 2026\nVersionTime=16:11:27\n",
   "stock": [
     {
       "active": true,

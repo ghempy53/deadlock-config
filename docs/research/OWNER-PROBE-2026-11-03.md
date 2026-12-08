@@ -71,12 +71,10 @@ this test), again at 11:36:28 after run 1 with the same values, and at 11:40:11 
    Hideout without `sv_cheats`. Online acceptance is untested: engine strings include
    `CL: FCVAR_CHEAT and FCVAR_REPLICATED cvars reverted to defaults (remote connection).`, and what default that
    revert uses after a gameinfo override is unknown. Query `r_farz` during a matchmade game to settle it.
-5. **The earlier November 3 session was capped at 1000, not uncapped.** The [owner test](OWNER-TEST-2026-11-03.md)
-   recorded uncapped from the file, not from a runtime read. Its Hideout figure of 1380 FPS (0.72 ms average) is not a
-   presented frame rate under a 1000 cap, so that derivation needs re-checking before use. The Street Brawl averages
-   (about 490 to 640) are below the cap.
-6. **SMT is on.** Task Manager shows 8 cores and 16 logical processors, so `-threads 16` matches the CPU. Earlier
-   records saying SMT off are superseded.
+5. **The [owner test](OWNER-TEST-2026-11-03.md) earlier the same day ran at the saved 1000 cap.** Its Hideout figure
+   of 1380 FPS (0.72 ms average) is not a presented frame rate under that cap, so that derivation needs re-checking
+   before use. The Street Brawl averages (about 490 to 640) are below the cap.
+6. **SMT is on.** Task Manager shows 8 cores and 16 logical processors, so `-threads 16` matches the CPU.
 
 ## Relation to issue #89
 

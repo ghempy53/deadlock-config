@@ -1,9 +1,9 @@
 # ConVars flagged gameinfo_cannot_override
 
-Reviewed 2026-10-22 against build 6814 and re-checked 2026-11-20 against the pinned Valve-data capture, build **6864**:
-the same **124 registered names** carry this flag, with the same declared defaults.
+Checked 2026-12-07 against the pinned Valve-data capture, build **6899**: **125 registered names** carry
+this flag ([GameTracking dump, full commit 741383d8ab9953c63d42ebff59b51ea180805e1f](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt),
+a **third-party mirror** of Valve console metadata).
 
-[GameTracking dump, full commit 8e7a86aac3fc547d33b02169b352e812702e1d4c](https://github.com/SteamTracking/GameTracking-Deadlock/blob/8e7a86aac3fc547d33b02169b352e812702e1d4c/DumpSource2/convars.txt) is a **third-party mirror** of Valve console metadata.
 The flag declares that gameinfo is not an allowed override route. It does not mean the feature is unavailable or
 that a menu/server cannot set it. No bypass is proposed. Enforcement was owner-tested on 2026-11-03 for two active
 lines (build 6842, local Hideout): `r_texture_lod_scale 8` read 1 and `sc_disable_spotlight_shadows 1` read false,
@@ -11,18 +11,16 @@ both Valve's defaults ([runtime probe](research/OWNER-PROBE-2026-11-03.md)). Iss
 `r_shadows` and `r_drawskybox`. Treat the other flagged lines that request a non-default value as very likely
 ineffective; they were not queried.
 
-Both current files contain the same **15** active flagged names (experimental had 16 before its October 27 reset to stable).
-They are preserved owner-approved/inherited entries, not permission to delete or retune them during a documentation audit.
-Disabled flagged examples also remain in the [complete reference](SETTING-REFERENCE.md).
-
-After the pin: from Valve build 6882 `citadel_hud_objective_health_debug_show_midboss` also carries the flag
-(125 names; checked through build 6897 on 2026-12-06). Both configs write its default `false`, so this adds a 16th
-active flagged line without changing any request. The tables below stay at the pinned capture until a repin.
+Both current files contain the same **16** active flagged names. They are inherited entries kept as upstream
+writes them, not permission to delete or retune them. `citadel_hud_objective_health_debug_show_midboss` gained the
+flag at build 6882; both configs write its default `false`, so nothing changed. Disabled flagged examples are in the
+[complete reference](SETTING-REFERENCE.md).
 
 ## Active flagged names
 
 | Name | Stable | Experimental |
 | --- | --- | --- |
+| `citadel_hud_objective_health_debug_show_midboss` | active | active |
 | `citadel_player_outline_enemies` | active | active |
 | `lb_enable_dynamic_lights` | active | active |
 | `lb_enable_fog_mixed_shadows` | active | active |
@@ -49,6 +47,7 @@ settings, unsupported keys and conflicting assignments require separate investig
 | `citadel_damage_indicator_enemy_display_time` | `2` |
 | `citadel_damage_radar_enemy_display_time` | `2` |
 | `citadel_enemy_visible_upon_reveal_duration` | `0.7` |
+| `citadel_hud_objective_health_debug_show_midboss` | `false` |
 | `citadel_player_glow_disabled` | `false` |
 | `citadel_player_glow_from_teammate_vision_max_range` | `2000` |
 | `citadel_player_outline_allies` | `false` |
@@ -180,6 +179,5 @@ python3 utils/convars.py --dump /path/to/convars.txt --config both audit
 ```
 
 Recompute the full flag list from `gi.parse_dump`, compare it with this page, and update the reference manifest,
-snapshot and annotations through [AFTER-GAME-UPDATE.md](AFTER-GAME-UPDATE.md). The historical 124-name count in
-builds 6769–6779 happens to match this capture; equal counts alone do not prove equal membership.
-The historical introduction/timeline is retained in [October 6 research](research/RESEARCH-2026-10-06.md).
+snapshot and annotations through [AFTER-GAME-UPDATE.md](AFTER-GAME-UPDATE.md). Equal counts alone do not prove
+equal membership.
