@@ -809,16 +809,18 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_arealights": {
-    "purpose": "Registered area-light rendering switch also present in video presets. The help does not promise that disabling it is visually harmless.",
+    "purpose": "Area-light rendering switch. Absent from the dump, the video presets and the video menu since build 6905, where the presets write r_citadel_shader_quality and the menu's Area Lights toggle became the Shader detail setting; its status is unresolved.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
-    "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Captured video presets assign this same name in the setting.* namespace. Check values after startup and after changing video settings; this data does not prove unconditional last-writer precedence.",
+    "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Until build 6905 the video presets assigned this name in the setting.* namespace (false for presets 0-1, true for 2-3).",
     "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_0.txt",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_3.txt"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_3.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml"
     ],
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
@@ -4232,5 +4234,21 @@
       "https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md"
     ],
     "test_status": "Owner-reported 2026-11-03 (build 6842): with this value the game ran in the hideout and Sandbox and through one full matchmade Street Brawl, so matchmaking accepted it for that mode; a regular 6v6 match is untested and no individual effect was measured. Otherwise static file, dump and upstream review only."
+  },
+  "ConVars/r_citadel_shader_quality": {
+    "purpose": "Valve's shader quality level: 0 low, 1 medium, 2 high (help: area lights, cubemaps on rough surfaces). Registered at build 6905 with default 2 and range 0-2; from that build Valve's video presets 0-3 write 0, 1, 2, 2 here where they previously wrote r_arealights and shaderquality.",
+    "rationale": "OptimizationLock 4.2 (5b2cb63) added 0 in its misc testing block, calling the ConVar re-added; both configs took it in the 4.2 sync on 2026-12-12. 0 is the value Valve's lowest preset uses. The inline default 0 tag is upstream's and wrong: the dump declares 2.",
+    "tradeoffs": "Low drops the shading paths the help names, so area lighting and reflections on rough surfaces look flatter; any GPU saving is unmeasured. The same build stopped registering r_arealights and removed it from the presets, so this probably replaces it (inference).",
+    "applicability": "Client rendering path; registered clientdll developmentonly, so the retail console cannot read it back. Since build 6905 the video menu's Shader detail setting (Low, Med, High) writes this name as 0, 1, 2, replacing the Area Lights toggle, and the presets write it too, so a saved or menu value may replace this request; precedence unverified. DX11/Vulkan equivalence unverified.",
+    "confidence": "High for registration, help, menu binding and preset values; low for runtime precedence and cost.",
+    "evidence": [
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt",
+      "https://github.com/Sqooky/OptimizationLock/blob/3829767a256503c70fdf41994157fa328d31fd8f/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_3.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt"
+    ],
+    "test_status": "Static review only. Untested in game: lighting and reflections in the hideout, and whether changing the video menu afterwards changes the result."
   }
 }

@@ -91,9 +91,9 @@ assertion that either active config exactly matches that revision. Use explicit 
 ## Stable nondefault report
 
 ```sh
-python3 utils/nondefaults.py --ref 741383d8ab9953c63d42ebff59b51ea180805e1f \
-  --dump /path/to/convars.txt --stock /path/to/stock-gameinfo.gi --build 6899 \
-  --date 2026-12-07 --upstream-ref 895b7d43ff35ce7dd7f1eeb900fd0fb20988a755
+python3 utils/nondefaults.py --ref f01138fa6ce761352d3e3cc76661d6b9731602ad \
+  --dump /path/to/convars.txt --stock /path/to/stock-gameinfo.gi --build 6913 \
+  --date 2026-12-12 --upstream-ref 3829767a256503c70fdf41994157fa328d31fd8f
 ```
 
 Omit local inputs to download that exact capture. `--stdout` prints without writing. The generator requires a full

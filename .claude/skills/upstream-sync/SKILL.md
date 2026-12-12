@@ -15,7 +15,7 @@ assignment is provenance, not proof that it is valid, effective or faster.
 2. Use one pinned GameTracking snapshot to check changed names, defaults, ranges, flags and stock overrides. Absence
    from one dump does not prove removal; duplicate declarations do not establish which value wins.
 3. Give each change an adopt/skip/defer recommendation with evidence and trade-offs. Preserve uncapped FPS, Steam
-   Input off (`steam_inputhandler_enabled false`; upstream 4.1 writes true), `r_aspectratio 2.54` in both configs
+   Input off (`steam_inputhandler_enabled false`; upstream 4.2 writes true), `r_aspectratio 2.54` in both configs
    regardless of upstream (the owner's 110 FOV equivalent), the disabled `r_particle_min_timestep`,
    current texture preferences, the section 3.1 HUD readability block (health-bar scale and height, damage-number
    offsets, emphasis and health-bar-scale following off) and the disabled soul-orb debug drawing

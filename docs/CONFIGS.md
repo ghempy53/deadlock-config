@@ -1,6 +1,6 @@
 # The active configs
 
-Both files replace `game/citadel/gameinfo.gi` and are **byte-identical**: OptimizationLock 4.1 plus the owner
+Both files replace `game/citadel/gameinfo.gi` and are **byte-identical**: OptimizationLock 4.2 plus the owner
 settings below. This repository does not establish measured FPS gains or current matchmaking compatibility. Use the
 [installer](../README.md) (`-Ex` for experimental) or [manual installation and rollback](INSTALL.md).
 
@@ -8,31 +8,34 @@ The [complete setting reference](SETTING-REFERENCE.md) covers every active assig
 section and mod path. It keeps console registration defaults, stock file assignments and upstream values apart and
 records uncertainty rather than treating an inherited comment as proof.
 
-## Current status (checked 2026-12-07)
+## Current status (checked 2026-12-12)
 
-- **Both configs:** OptimizationLock **4.1**, pinned to `main` @
-  [`895b7d43ff35ce7dd7f1eeb900fd0fb20988a755`](https://github.com/Sqooky/OptimizationLock/tree/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755)
-  (4.1 landed in [`ff494a9`](https://github.com/Sqooky/OptimizationLock/commit/ff494a9732b94ec84a1228ddfe1f475d93cb9aaf);
-  `895b7d4` only deletes addon files), synced November 30 with every owner setting below kept. SHA-256
-  `4bb243245fcb9abbb4f4f6b7e3a66d416c628ed9993fa002f65945138c6f862b` for both. Earlier syncs (3.8, 3.9, 4.0) and the
-  owner changes since October 27 are in the [changelog](CHANGES.txt).
-- **Upstream:** `main` is still `895b7d4` on December 7 and `upstream_diff.py` reports its `gameinfo.gi`
-  byte-identical, so there is nothing to sync. `compare.py` against upstream 4.1 shows only the owner settings below.
+- **Both configs:** OptimizationLock **4.2**, pinned to `main` @
+  [`3829767a256503c70fdf41994157fa328d31fd8f`](https://github.com/Sqooky/OptimizationLock/tree/3829767a256503c70fdf41994157fa328d31fd8f)
+  (4.2 landed in [`5b2cb63`](https://github.com/Sqooky/OptimizationLock/commit/5b2cb63cd13b9ecc04298912ac7dca83b17314ef); later commits respell the
+  trooper-glow value and edit the README), synced December 12 with every owner setting below kept. SHA-256
+  `280706bc146fa2397ae2e7624b12c2e0d2008b4e1361c10c67a68843fc69cb23` for both. The 4.2 sync took
+  `r_citadel_shader_quality 0` and Valve's new stock-tail `phys_cull_internal_mesh_contacts 1`, and skipped
+  upstream's lower base FOV (`r_aspectratio` 2.15). Earlier syncs (3.8 to 4.1) and the owner changes since
+  October 27 are in the [changelog](CHANGES.txt).
+- **Upstream:** `compare.py` against upstream 4.2 shows only the owner settings below; engine sections are equal.
   GitHub redirects the repository to `Sqooky/Sqooky-configs-or-Optimizationlock`; both names resolve and the tools work.
-- **Valve data:** pinned to build **6899**, source revision **11312395** (third-party
-  [SteamTracking mirror commit 741383d8ab9953c63d42ebff59b51ea180805e1f](https://github.com/SteamTracking/GameTracking-Deadlock/tree/741383d8ab9953c63d42ebff59b51ea180805e1f),
-  December 7; repinned from build 6864). The stock `gameinfo.gi` and `PGIVersion` are unchanged since build 6863,
-  whose stock-tail rate minimum (133120) both configs carry. Since build 6864 the dump added 34 ConVars, changed 15
-  and lacks 2; the only one either config sets is `citadel_hud_objective_health_debug_show_midboss`, flagged
-  `gameinfo_cannot_override` since build 6882 and written at its default `false`, so nothing changes. Checks at the
-  pin: `convars.py audit` 20 errors and 137 warnings per config, `stock_diff.py` 5 errors and 4 warnings per config,
-  all existing findings. Annotation evidence links citing older captures (`e95b323`, `8e7a86a`) record what they were
-  researched against; every name they describe is unchanged at this pin.
-- **Game updates since November 20:** Valve's Steam News posts of November 26 to 30 (Thanksgiving event, Sandbox
-  bot drills, economy rework, balance) mention nothing on rendering, performance, renderer, Reflex, networking,
-  anti-cheat, mods or gameinfo. Valve's matchmaking-block message is unchanged, no new `gameinfo_cannot_override`
-  sweep touched these configs, and no upstream issue reports bans or matchmaking rejections. Nothing here calls for
-  a config change.
+- **Valve data:** pinned to build **6913**, source revision **11337474** (third-party
+  [SteamTracking mirror commit f01138fa6ce761352d3e3cc76661d6b9731602ad](https://github.com/SteamTracking/GameTracking-Deadlock/tree/f01138fa6ce761352d3e3cc76661d6b9731602ad),
+  December 12; repinned from build 6899). Build 6905 (December 10) added `phys_cull_internal_mesh_contacts 1` to the
+  stock `gameinfo.gi` tail without changing `PGIVersion`; nothing else in the stock file or dump changed through
+  6913. Since 6899 the dump added 17 ConVars, changed 3 and lacks 13. Four absent names are still set by both
+  configs and by upstream, status unresolved: `r_arealights` (the video menu's Area Lights toggle became the Shader
+  detail setting on `r_citadel_shader_quality`), the two hideout-ball juggle lines (probably superseded by
+  `citadel_hideout_ball_juggle_minigame`, default on; inference) and `citadel_show_minimap_reveal_indicators`. The
+  two new `gameinfo_cannot_override` names are set by neither config. Checks at the pin: `convars.py audit` 20 errors
+  and 139 warnings per config, `stock_diff.py` 5 errors and 4 warnings per config, all existing findings apart from
+  the absent names and upstream's wrong default tag on the shader-quality line. Annotation evidence links citing
+  older captures (`e95b323`, `8e7a86a`) record what they were researched against; the four absent names cite the
+  pinned dump as well.
+- **Game updates since December 7:** builds 6905 to 6913 add holiday content (Christmas broker, seasonal snow) and
+  the Shader detail menu setting, which a third-party patch tracker lists as missing from Valve's notes. Steam News
+  was last reviewed on December 7 (nothing on rendering, performance, networking, anti-cheat, mods or gameinfo).
 - **Owner test (2026-11-03, build 6842):** the 3.8 file ran in the hideout and Sandbox and through one full
   matchmade Street Brawl, so matchmaking accepted the current engine-section edits for that mode. Owner-reported,
   one session ([details](research/OWNER-TEST-2026-11-03.md)); the session was capped at 1000 FPS by the saved value.
@@ -54,7 +57,7 @@ Upstream pulls keep every row below whatever upstream sets.
 | `r_texturefilteringquality` | 0, bilinear per console help | Upstream filtering kept |
 | `r_texture_stream_max_resolution` | disabled | No cap requested by this line; not proof another layer cannot impose one |
 | `r_particle_min_timestep` | disabled, declared default 0 | Owner bisect October 17 ([PR #70](https://github.com/ghempy53/deadlock-config/pull/70), [PR #71](https://github.com/ghempy53/deadlock-config/pull/71)): upstream's 0.00241 made fire and heal particles jagged at uncapped FPS; HDR, particle texture layers, the extra Particles keys and the other simulation and timing lines were ruled out. No measured cost recorded |
-| `r_aspectratio` | 2.54 | Owner request October 27 after deleting the FOV mod: the 110 FOV equivalent with the in-game slider at 90 (value = 1.778 x tan(FOV/2)). Upstream writes 2.5. The 16:9 model behind 2.54 is an open question ([test](IN-GAME-SETTINGS.md#camera-hud-and-input)); untested in game |
+| `r_aspectratio` | 2.54 | Owner request October 27 after deleting the FOV mod: the 110 FOV equivalent with the in-game slider at 90 (value = 1.778 x tan(FOV/2)). Upstream writes 2.15 since 4.2 (2.5 before). The 16:9 model behind 2.54 is an open question ([test](IN-GAME-SETTINGS.md#camera-hud-and-input)); untested in game |
 | `citadel_orb_debug_draw_state` | disabled, Valve default -1 | Owner report 2026-11-03: red and green debug circles on soul orbs in the hideout soul-confirm practice (server-side, local servers only). Upstream 3.9 disabled it too. Owner-confirmed gone the same day |
 | HUD readability block (section 3.1, 10 lines) | listed below | Owner request October 27: bigger, higher enemy health numbers and small damage numbers ([PR #95](https://github.com/ghempy53/deadlock-config/pull/95), [PR #96](https://github.com/ghempy53/deadlock-config/pull/96)). First values owner-tested; current values untested in game |
 
@@ -98,6 +101,7 @@ Nothing below is a requested change; each is something static review cannot sett
 | FOV at `r_aspectratio 2.54` | 110 degrees under the 16:9 model, about 125 under a 4:3-base model; `setang` test in [IN-GAME-SETTINGS](IN-GAME-SETTINGS.md#camera-hud-and-input) |
 | HUD block: health numbers at range, damage-number size and position | Current values untested |
 | Mip bias 1 with menu Texture Quality Medium: sharpness and VRAM | Untested |
+| 4.2 sync: `r_citadel_shader_quality 0` (lighting and reflections on rough surfaces), and whether the menu Shader detail value replaces it | New at build 6905; developmentonly, so the console cannot read it back. Set the menu to Low to match |
 | 3.8 and 3.9 items: distant pop-in at `r_farz 6800`, muzzle-flash brightness, HUD layer-cache VRAM, audio crackle (`snd_diffusor_simd`), patron and walker health bars | No feedback recorded |
 | Runtime probe after a patch | [AFTER-GAME-UPDATE](AFTER-GAME-UPDATE.md#runtime-checks); a change means precedence or enforcement changed |
 | Installer on Windows PowerShell 5.1 and 7 | Reviewed statically only |

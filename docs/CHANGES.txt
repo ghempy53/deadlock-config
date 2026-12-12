@@ -189,8 +189,8 @@ OPTIMIZATIONLOCK 4.0 SYNC, BOTH CONFIGS (2026-11-19, OptimizationLock main @ 48f
   Lines 621 to 1088 moved down by 1 (upstream moved one line up); other line numbers unchanged.
 
 VALVE REPIN TO BUILD 6864, STOCK-TAIL RATE MINIMUM, BOTH CONFIGS (2026-11-20)
-  line 1170  min                                    "98304"  ->  "133120"   (rate block, rate/min)
-  line 1176  sv_minrate                             "98304"  ->  "133120"
+  line 1171  min                                    "98304"  ->  "133120"   (rate block, rate/min)
+  line 1177  sv_minrate                             "98304"  ->  "133120"
   Why: the owner asked for the Valve-data repin deferred in the 4.0 sync. Valve data is now pinned to build 6864,
   source revision 11254827 (GameTracking 8e7a86aac3fc547d33b02169b352e812702e1d4c, November 20; was build 6814 at
   e95b323). Valve build 6863 changed exactly these two stock-tail values; no other stock line changed since the old
@@ -290,6 +290,38 @@ STATUS CHECK, VALVE REPIN TO BUILD 6899, EXPIRED MATERIAL REMOVED (2026-12-07)
   experimental. Everything removed remains in git history.
   Untested in game: nothing new; the open checks are listed in CONFIGS.md.
   Line numbers unchanged.
+
+OPTIMIZATIONLOCK 4.2 SYNC, VALVE REPIN TO BUILD 6913, BOTH CONFIGS (2026-12-12, OptimizationLock main @ 3829767)
+  line 611   citadel_trooper_glow_disabled          "1"      ->  "true"   (same boolean, upstream respelling)
+  line 1143  r_citadel_shader_quality               (absent, default 2)      ->  "0"
+  line 1314  phys_cull_internal_mesh_contacts       (absent, default false)  ->  "1"
+  Why: the owner asked to sync both configs with upstream. Upstream main 3829767 (4.2 in 5b2cb63, whose message names
+  convars.txt, a file Valve changed and a lower base FOV; 8f7639f and 3829767 respell the trooper glow; 1a58c3e only
+  edits the README; gameinfo SHA-256 f72f0085acee1238...) merged three-way onto the current file from 895b7d4, keeping
+  the owner delta. compare.py against upstream 4.2 shows only the owner settings in docs/CONFIGS.md; engine sections
+  equal upstream. Skipped: upstream's r_aspectratio 2.5 -> 2.15 (the lower base FOV); the owner's 2.54 stays.
+  r_citadel_shader_quality: registered at build 6905 (default 2, range 0-2, clientdll developmentonly; help: 0 low,
+  1 medium, 2 high, area lights and cubemaps on rough surfaces). The same build replaced the video menu's Area Lights
+  toggle with a Shader detail setting (Low, Med, High) writing this name, and the presets 0-3 now write 0, 1, 2, 2 here
+  instead of r_arealights. Upstream's inline default 0 tag is wrong; the dump declares 2. Whether a saved or menu value
+  replaces the gameinfo request is unverified. phys_cull_internal_mesh_contacts: Valve added it to the stock
+  gameinfo.gi tail at build 6905 (stock line 664, default false, replicated); upstream copied it and both configs now
+  match the stock tail again. PGIVersion unchanged (48C04ECA...).
+  Valve: data repinned from build 6899 to build 6913, source revision 11337474 (GameTracking
+  f01138fa6ce761352d3e3cc76661d6b9731602ad, December 12). Stock gameinfo.gi and the dump changed only at 6905 (stock
+  SHA-256 3ee477b7...). Dump since 6899: 17 added, 3 changed, 13 absent. Absent names both configs still set (kept;
+  missing means unresolved, and upstream still sets them): citadel_hideout_ball_show_juggle_count,
+  citadel_hideout_ball_show_juggle_fx (probably superseded by citadel_hideout_ball_juggle_minigame, default 1;
+  inference), citadel_show_minimap_reveal_indicators and r_arealights. Two new
+  gameinfo_cannot_override names, lb_envmap_baked_texture_array and r_citadel_snow, are set by neither config (127
+  flagged names, still 16 active lines per config). convars.py audit 20 errors and 139 warnings per config (errors
+  unchanged; warnings: the four absent names and the shader-quality tag mismatch), stock_diff 5 errors and 4 warnings
+  (unchanged), check.py 0 errors. Reference, snapshot, stable nondefault report and BLOCKED-CONVARS regenerated at the
+  new pin. Comment changes: version text 4.2. Both configs stay byte-identical (SHA-256
+  280706bc146fa2397ae2e7624b12c2e0d2008b4e1361c10c67a68843fc69cb23).
+  Untested in game: lighting and reflections with shader quality low, whether the menu Shader detail value replaces
+  the request, and minion glow still off.
+  Old lines 1142 to 1312 moved down by 1; old lines from 1313 on moved down by 2.
 
 NOTES
   - Changes go in dated sections above NOTES, one line N row per convar.

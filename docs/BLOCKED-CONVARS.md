@@ -1,7 +1,7 @@
 # ConVars flagged gameinfo_cannot_override
 
-Checked 2026-12-07 against the pinned Valve-data capture, build **6899**: **125 registered names** carry
-this flag ([GameTracking dump, full commit 741383d8ab9953c63d42ebff59b51ea180805e1f](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt),
+Checked 2026-12-12 against the pinned Valve-data capture, build **6913**: **127 registered names** carry
+this flag ([GameTracking dump, full commit f01138fa6ce761352d3e3cc76661d6b9731602ad](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt),
 a **third-party mirror** of Valve console metadata).
 
 The flag declares that gameinfo is not an allowed override route. It does not mean the feature is unavailable or
@@ -13,7 +13,8 @@ ineffective; they were not queried.
 
 Both current files contain the same **16** active flagged names. They are inherited entries kept as upstream
 writes them, not permission to delete or retune them. `citadel_hud_objective_health_debug_show_midboss` gained the
-flag at build 6882; both configs write its default `false`, so nothing changed. Disabled flagged examples are in the
+flag at build 6882; both configs write its default `false`, so nothing changed. Build 6905 added two flagged names,
+`lb_envmap_baked_texture_array` and `r_citadel_snow`; neither config sets them. Disabled flagged examples are in the
 [complete reference](SETTING-REFERENCE.md).
 
 ## Active flagged names
@@ -78,6 +79,7 @@ settings, unsupported keys and conflicting assignments require separate investig
 | `lb_enable_lights` | `true` |
 | `lb_enable_stationary_lights` | `true` |
 | `lb_enable_sunlight` | `true` |
+| `lb_envmap_baked_texture_array` | `true` |
 | `lb_max_visible_barn_lights_override` | `-1` |
 | `lb_max_visible_envmaps_override` | `-1` |
 | `lb_mixed_shadows` | `true` |
@@ -133,6 +135,7 @@ settings, unsupported keys and conflicting assignments require separate investig
 | `r_citadel_selection_outline2_fade_pow` | `1.5` |
 | `r_citadel_selection_outline2_offset` | `0.3` |
 | `r_citadel_selection_outline2_width` | `4` |
+| `r_citadel_snow` | `-1` |
 | `r_directlighting` | `true` |
 | `r_dof_override_ranges` | `[0, 0, 0, 0]` |
 | `r_drawparticles` | `true` |

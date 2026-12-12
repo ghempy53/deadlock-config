@@ -1,14 +1,14 @@
 # Repository maintenance guidance
 
-Current as of the **2026-12-07 status check**. Loaded by `.claude/CLAUDE.md`; applies to repository maintenance
-regardless of assistant. The owner's current request overrides workflow suggestions here.
+Current as of the **2026-12-12 OptimizationLock 4.2 sync**. Loaded by `.claude/CLAUDE.md`; applies to repository
+maintenance regardless of assistant. The owner's current request overrides workflow suggestions here.
 
 ## Current files and owner decisions
 
-- Stable and experimental are byte-identical: OptimizationLock **4.1** (main `895b7d4`, synced November 30) plus
+- Stable and experimental are byte-identical: OptimizationLock **4.2** (main `3829767`, synced December 12) plus
   the owner settings in [CONFIGS.md](CONFIGS.md), which is the current owner-decision, status and open-check record.
   Both intentionally retain upstream engine-section edits and duplicates.
-- Valve data is pinned to build **6899** (GameTracking `741383d`, repinned 2026-12-07). Both active files and all
+- Valve data is pinned to build **6913** (GameTracking `f01138f`, repinned 2026-12-12). Both active files and all
   intentional disabled entries are covered in [SETTING-REFERENCE.md](SETTING-REFERENCE.md).
 - Hardware/intent: Ryzen 7 9800X3D (SMT on, 16 logical processors), RTX 5070 12 GB, 1440p/270 Hz, **DX11**,
   Reflex On, uncapped FPS. CPU-bound fight lows are a working owner diagnosis; do not assert a measurement without a

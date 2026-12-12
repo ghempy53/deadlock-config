@@ -651,27 +651,29 @@
   },
   "ConVars/citadel_hideout_ball_show_juggle_count": {
     "subsystem": "Runtime / gameplay presentation",
-    "purpose": "Shows a work-in-progress juggle count on the Hideout ball.",
+    "purpose": "Showed a work-in-progress juggle count on the Hideout ball (help through build 6899: WIP Show juggle count on ball). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
     "tradeoffs": "This is a server-module-only minigame display, not a match performance setting; a local file cannot configure a remote server.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
   "ConVars/citadel_hideout_ball_show_juggle_fx": {
     "subsystem": "Runtime / gameplay presentation",
-    "purpose": "Shows work-in-progress ball effects at the apex and on landing.",
+    "purpose": "Showed work-in-progress ball effects at the apex and on landing (help through build 6899). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
     "tradeoffs": "This is a server-module-only minigame effect, not a match performance setting; a local file cannot configure a remote server.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -930,7 +932,7 @@
   },
   "ConVars/citadel_show_minimap_reveal_indicators": {
     "subsystem": "Runtime / gameplay presentation",
-    "purpose": "Name suggests showing minimap reveal indicators; no descriptive help is present.",
+    "purpose": "Name suggests showing minimap reveal indicators; Valve gave no help text. Registered clientdll developmentonly with default false through build 6899 and absent from the dump since build 6905 with no similarly named replacement; status unresolved. OptimizationLock 4.2 still writes it.",
     "rationale": "Stable adopted true in PR #75; experimental had no assignment until its 2026-10-27 reset to stable.",
     "tradeoffs": "Intended HUD preference; exact conditions and readability need visual checking, not an FPS claim.",
     "applicability": "No renderer-specific applicability found.",
@@ -938,7 +940,8 @@
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/ghempy53/deadlock-config/pull/75"
+      "https://github.com/ghempy53/deadlock-config/pull/75",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -3776,5 +3779,19 @@
       "https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e"
     ],
     "test_status": "Static file, dump and upstream review only (2026-11-04 sync). No in-game test or measured FPS/latency result."
+  },
+  "ConVars/phys_cull_internal_mesh_contacts": {
+    "subsystem": "Physics / spatial updates",
+    "purpose": "Name suggests culling physics contacts against internal mesh edges; the dump gives no help text. Valve added it to its own stock gameinfo tail at build 6905.",
+    "rationale": "Retains Valve's stock assignment (build 6905, GameTracking 37c2518), which OptimizationLock 4.2 copied into its stock-tail block; both configs took it on 2026-12-12. Upstream 4.0 had written true in its main block until 4.1 removed that line.",
+    "tradeoffs": "Retained stock behavior; the declared default is false. Correctness and cost effects are undocumented. Registered replicated, so on Valve's match servers the server's value most likely applies (unverified).",
+    "applicability": "No renderer-specific applicability found.",
+    "confidence": "High for the stock assignment and registration; low for functional meaning and applied runtime effect.",
+    "evidence": [
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/gameinfo.gi#L664",
+      "https://github.com/Sqooky/OptimizationLock/blob/3829767a256503c70fdf41994157fa328d31fd8f/Sqooky%27s%20.gi/gameinfo.gi"
+    ],
+    "test_status": "Static file, dump, upstream and stock review only. No in-game test or measured FPS result."
   }
 }

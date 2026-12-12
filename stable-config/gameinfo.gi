@@ -1,5 +1,5 @@
-// OptimizationLock Ver. 4.1 by Sqooky with help from others (https://github.com/Sqooky/OptimizationLock, GPL-3.0).
-// Stable config of ghempy53/deadlock-config: 4.1 with ForceVulkanForMapBuild and r_aspectratio 2.54. Credits,
+// OptimizationLock Ver. 4.2 by Sqooky with help from others (https://github.com/Sqooky/OptimizationLock, GPL-3.0).
+// Stable config of ghempy53/deadlock-config: 4.2 with ForceVulkanForMapBuild and r_aspectratio 2.54. Credits,
 // donor and link comments removed.
 
 
@@ -596,7 +596,7 @@ GameInfo
 
     ConVars
     {
-        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.1 -------- \\
+        // -------- Performance Config! Sqooky's.gi / OptimizationLock -- ver. 4.2 -------- \\
         // The github is here https://github.com/Sqooky/OptimizationLock  \\
 
 
@@ -608,7 +608,7 @@ GameInfo
         //citadel_always_show_active_hud_stats          "true"  // default: "false" | makes it so that the active stats are always visible
         citadel_camera_use_vmdl_flatten_vertical        "true"  // default: "true"  | Setting this command to false should improve responsiveness of mouse input but makes Rem, Venator, AND ESPICIALLY RAT KING's cameras move downwards when aiming down scope. Not exactly a dealbreaker but might be undesirable for some.
         citadel_portrait_world_renderer_off             "false" // default: "false" | Disables character models in shop and endgame screen
-        citadel_trooper_glow_disabled                   "1"     // default: "0"     | 1 = Disable friendly/enemy minion glow.
+        citadel_trooper_glow_disabled                   "true"     // default: "false"     | true = Disable friendly/enemy minion glow.
         cl_phys_enabled                                 "true"  // default: "true"  | Disables all physics. This means ragdolls just maintain the last pose and boxes don't fall over
         lb_enable_dynamic_lights                        "true"  // default: "1"     | SET THIS TO TRUE TO MAKE HERO PORTRAITS HAVE COLOR IN THE SHOP AND ENDGAME *Disables dynamic lights eg. walker, shop, tp, character abilities etc. (hero silhouettes go dark in menus as a side effect)
         r_citadel_enable_pano_world_blur                "true"  // default: "true"  | This command disables the blur in the shop and improves the performance of the shop DRAMATICALLY however it can cause visual issues with the pause menu on nvidia systems running vulkan. Please experiment.
@@ -1140,6 +1140,7 @@ GameInfo
         sc_max_framebuffer_copies_per_layer   "0"     //
 
         // ================ Misc Testing Commands ================
+        r_citadel_shader_quality                     "0"     // default: "0" | Shader quality: 0 = low, 1 = medium, 2 = high (area lights, cubemaps on rough surfaces) This command was randomly re-added and is set to 2
         animgraph_enable_dirty_netvar_optimization   "true"  //
         citadel_hud_unit_indicators_v2_show_distance "true"  //
         con_enable                                   "true"  //
@@ -1162,7 +1163,7 @@ GameInfo
         wind_system_temporal_smoothing               "false" //
 
 
-        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.1 ------------------------------- \\
+        // --------------------------------- END OF CONFIG OptimizationLock -- ver. 4.2 ------------------------------- \\
 
 
         rate
@@ -1310,6 +1311,7 @@ GameInfo
         parallel_perform_invalidate_physics                            "1"
         phys_agg_world_compounds                                       "0"
 
+        phys_cull_internal_mesh_contacts "1"
         cl_updaterate                "128"
         sv_parallel_checktransmit    "2"
         net_gather_child_fields_only "1"
