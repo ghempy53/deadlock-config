@@ -1,5 +1,5 @@
 {
-  "blocked_total": 125,
+  "blocked_total": 127,
   "convars": {
     "ai_async_queue_max_jobs": {
       "default": "-1",
@@ -581,28 +581,6 @@
       "max": null,
       "min": null
     },
-    "citadel_hideout_ball_show_juggle_count": {
-      "default": "0",
-      "description": "WIP Show juggle count on ball.",
-      "flags": [
-        "defensive",
-        "developmentonly",
-        "gamedll"
-      ],
-      "max": null,
-      "min": null
-    },
-    "citadel_hideout_ball_show_juggle_fx": {
-      "default": "0",
-      "description": "WIP Show fx when hitting apex/landing on floor.",
-      "flags": [
-        "defensive",
-        "developmentonly",
-        "gamedll"
-      ],
-      "max": null,
-      "min": null
-    },
     "citadel_hideout_enable_testing_tools": {
       "default": "false",
       "description": "",
@@ -773,16 +751,6 @@
       "min": null
     },
     "citadel_rp_show_dev_messages": {
-      "default": "false",
-      "description": "",
-      "flags": [
-        "clientdll",
-        "developmentonly"
-      ],
-      "max": null,
-      "min": null
-    },
-    "citadel_show_minimap_reveal_indicators": {
       "default": "false",
       "description": "",
       "flags": [
@@ -2469,6 +2437,17 @@
       "max": null,
       "min": null
     },
+    "phys_cull_internal_mesh_contacts": {
+      "default": "false",
+      "description": "",
+      "flags": [
+        "defensive",
+        "developmentonly",
+        "replicated"
+      ],
+      "max": null,
+      "min": null
+    },
     "phys_dynamic_scaling": {
       "default": "true",
       "description": "",
@@ -2548,17 +2527,6 @@
       "default": "12",
       "description": "Distance to cull the AO proxy as a factor of size",
       "flags": [
-        "defensive",
-        "developmentonly"
-      ],
-      "max": null,
-      "min": null
-    },
-    "r_arealights": {
-      "default": "true",
-      "description": "",
-      "flags": [
-        "clientdll",
         "defensive",
         "developmentonly"
       ],
@@ -2729,6 +2697,17 @@
       ],
       "max": null,
       "min": null
+    },
+    "r_citadel_shader_quality": {
+      "default": "2",
+      "description": "Shader quality: 0 = low, 1 = medium, 2 = high (area lights, cubemaps on rough surfaces)",
+      "flags": [
+        "clientdll",
+        "defensive",
+        "developmentonly"
+      ],
+      "max": "2",
+      "min": "0"
     },
     "r_citadel_shadow_caching": {
       "default": "true",
@@ -5153,6 +5132,7 @@
     "ConVars/particle_cluster_use_collision_hulls",
     "ConVars/phys_agg_world_compounds",
     "ConVars/phys_batch_ray_test",
+    "ConVars/phys_cull_internal_mesh_contacts",
     "ConVars/phys_dynamic_scaling",
     "ConVars/phys_threaded_cloth_bone_update",
     "ConVars/phys_threaded_kinematic_bone_update",
@@ -5181,6 +5161,7 @@
     "ConVars/r_citadel_npr_outlines_max_dist",
     "ConVars/r_citadel_screenspace_particles_full_res",
     "ConVars/r_citadel_selection_outline2_alpha",
+    "ConVars/r_citadel_shader_quality",
     "ConVars/r_citadel_shadow_caching",
     "ConVars/r_citadel_shadow_quality",
     "ConVars/r_citadel_shadowdb",
@@ -5738,9 +5719,9 @@
     "tonemapping",
     "type"
   ],
-  "dump_total": 4915,
-  "manifest_sha256": "9a9434b7d07ec85a754637ea09273d657a2cbda3c201e447d4df1975dd3e6f97",
-  "steam_inf": "ClientVersion=6899\nServerVersion=6899\nProductName=citadel\nappID=1422450\nServerAppID=1422460\nToolsAppID=211\nSourceRevision=11312395\nVersionDate=Dec 06 2026\nVersionTime=16:11:27\n",
+  "dump_total": 4919,
+  "manifest_sha256": "f7802732dba38ec8978277c647fab664f0e51dec57515277efb6968cfb460c7c",
+  "steam_inf": "ClientVersion=6913\nServerVersion=6913\nProductName=citadel\nappID=1422450\nServerAppID=1422460\nToolsAppID=211\nSourceRevision=11337474\nVersionDate=Dec 11 2026\nVersionTime=20:14:24\n",
   "stock": [
     {
       "active": true,
@@ -8335,6 +8316,13 @@
     {
       "active": true,
       "kind": "scalar",
+      "line": 664,
+      "path": "ConVars/phys_cull_internal_mesh_contacts",
+      "value": "1"
+    },
+    {
+      "active": true,
+      "kind": "scalar",
       "line": 665,
       "path": "ConVars/cl_updaterate",
       "value": "128"
@@ -10810,7 +10798,7 @@
       "kind": "scalar",
       "line": 798,
       "path": "ConVars/citadel_trooper_glow_disabled",
-      "value": "1"
+      "value": "true"
     },
     {
       "active": true,
@@ -10936,7 +10924,7 @@
       "kind": "scalar",
       "line": 825,
       "path": "ConVars/r_aspectratio",
-      "value": "2.5"
+      "value": "2.15"
     },
     {
       "active": false,
@@ -13742,769 +13730,783 @@
       "active": true,
       "kind": "scalar",
       "line": 1318,
+      "path": "ConVars/r_citadel_shader_quality",
+      "value": "0"
+    },
+    {
+      "active": true,
+      "kind": "scalar",
+      "line": 1319,
       "path": "ConVars/animgraph_enable_dirty_netvar_optimization",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1319,
+      "line": 1320,
       "path": "ConVars/citadel_hud_unit_indicators_v2_show_distance",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1320,
+      "line": 1321,
       "path": "ConVars/con_enable",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1321,
+      "line": 1322,
       "path": "ConVars/dsd_slow_cpu",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1322,
+      "line": 1323,
       "path": "ConVars/dsp_volume",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1323,
+      "line": 1324,
       "path": "ConVars/fx_drawmetalspark",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1324,
+      "line": 1325,
       "path": "ConVars/mat_tonemap_bloom_scale",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1325,
+      "line": 1326,
       "path": "ConVars/minimap_update_rate_hz",
       "value": "10"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1326,
+      "line": 1327,
       "path": "ConVars/nav_obstruction_async_update",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1327,
+      "line": 1328,
       "path": "ConVars/panorama_transition_time_factor",
       "value": "2"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1328,
+      "line": 1329,
       "path": "ConVars/snd_steamaudio_ir_duration",
       "value": "1.0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1329,
+      "line": 1330,
       "path": "ConVars/snd_steamaudio_reverb_update_rate",
       "value": "10"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1330,
+      "line": 1331,
       "path": "ConVars/sparseshadowtree_disable_add_layers",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1331,
+      "line": 1332,
       "path": "ConVars/sv_hide_ent_in_pvs",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1332,
+      "line": 1333,
       "path": "ConVars/sv_remove_ent_from_pvs",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1333,
+      "line": 1334,
       "path": "ConVars/tv_enable_delta_frames",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1334,
+      "line": 1335,
       "path": "ConVars/update_voices_low_priority",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1335,
+      "line": 1336,
       "path": "ConVars/vis_sunlight_enable",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1336,
+      "line": 1337,
       "path": "ConVars/wind_system_default_resolution_xy",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1337,
+      "line": 1338,
       "path": "ConVars/wind_system_temporal_smoothing",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1345,
+      "line": 1346,
       "path": "ConVars/rate/min",
       "value": "133120"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1346,
+      "line": 1347,
       "path": "ConVars/rate/default",
       "value": "786432"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1347,
+      "line": 1348,
       "path": "ConVars/rate/max",
       "value": "1000000"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1351,
+      "line": 1352,
       "path": "ConVars/sv_minrate",
       "value": "133120"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1352,
+      "line": 1353,
       "path": "ConVars/sv_maxunlag",
       "value": "0.500"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1353,
+      "line": 1354,
       "path": "ConVars/sv_maxunlag_player",
       "value": "0.200"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1354,
+      "line": 1355,
       "path": "ConVars/sv_lagcomp_filterbyviewangle",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1355,
+      "line": 1356,
       "path": "ConVars/cl_usesocketsforloopback",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1356,
+      "line": 1357,
       "path": "ConVars/cl_poll_network_early",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1357,
+      "line": 1358,
       "path": "ConVars/cq_buffer_bloat_msecs_max",
       "value": "120"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1360,
+      "line": 1361,
       "path": "ConVars/cl_tickpacket_recvmargin_desired",
       "value": "5"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1361,
+      "line": 1362,
       "path": "ConVars/cl_tickpacket_desired_queuelength",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1362,
+      "line": 1363,
       "path": "ConVars/cl_async_usercmd_send_disabled_recvmargin_min",
       "value": "0.5"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1363,
+      "line": 1364,
       "path": "ConVars/cl_clock_buffer_ticks",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1364,
+      "line": 1365,
       "path": "ConVars/cl_interp_ratio",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1365,
+      "line": 1366,
       "path": "ConVars/cl_async_usercmd_send",
       "value": "false"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1368,
+      "line": 1369,
       "path": "ConVars/nav_gen_connect_dist_a",
       "value": "2.0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1371,
+      "line": 1372,
       "path": "ConVars/panorama_classes_perf_warning_threshold_ms",
       "value": "0.75"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1374,
+      "line": 1375,
       "path": "ConVars/panorama_js_minidumps",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1376,
+      "line": 1377,
       "path": "ConVars/panorama_disable_render_target_cache",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1379,
+      "line": 1380,
       "path": "ConVars/panorama_skip_composition_layer_content_paint",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1382,
+      "line": 1383,
       "path": "ConVars/snd_steamaudio_load_reverb_data",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1383,
+      "line": 1384,
       "path": "ConVars/snd_steamaudio_load_pathing_data",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1384,
+      "line": 1385,
       "path": "ConVars/snd_steamaudio_load_occlusion_data",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1385,
+      "line": 1386,
       "path": "ConVars/snd_steamaudio_load_dimensions_data",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1386,
+      "line": 1387,
       "path": "ConVars/snd_steamaudio_load_materials_data",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1389,
+      "line": 1390,
       "path": "ConVars/snd_steamaudio_enable_custom_hrtf",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1390,
+      "line": 1391,
       "path": "ConVars/snd_steamaudio_active_hrtf",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1391,
+      "line": 1392,
       "path": "ConVars/snd_steamaudio_pathing_order",
       "value": "3"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1392,
+      "line": 1393,
       "path": "ConVars/snd_steamaudio_pathing_order_rendering",
       "value": "3"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1393,
-      "path": "ConVars/snd_steamaudio_enable_pathing",
-      "value": "0"
-    },
-    {
-      "active": true,
-      "kind": "scalar",
       "line": 1394,
-      "path": "ConVars/snd_steamaudio_enable_reverb",
+      "path": "ConVars/snd_steamaudio_enable_pathing",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
       "line": 1395,
+      "path": "ConVars/snd_steamaudio_enable_reverb",
+      "value": "0"
+    },
+    {
+      "active": true,
+      "kind": "scalar",
+      "line": 1396,
       "path": "ConVars/snd_steamaudio_reverb_level_db",
       "value": "-6"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1396,
+      "line": 1397,
       "path": "ConVars/snd_steamaudio_enable_pathing",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1397,
+      "line": 1398,
       "path": "ConVars/snd_steamaudio_invalid_path_length",
       "value": "0.0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1398,
+      "line": 1399,
       "path": "ConVars/snd_steamaudio_max_probes_customdata_dimensions",
       "value": "100000"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1399,
+      "line": 1400,
       "path": "ConVars/snd_steamaudio_dimensions_grid_height_max",
       "value": "100"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1400,
+      "line": 1401,
       "path": "ConVars/snd_steamaudio_baked_dimensions_probelookup_usealternate",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1401,
+      "line": 1402,
       "path": "ConVars/snd_steamaudio_custombake_dimensions_size_and_inout_bake_enabled",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1402,
+      "line": 1403,
       "path": "ConVars/snd_steamaudio_custombake_dimensions_outsidefield_bake_enabled",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1403,
+      "line": 1404,
       "path": "ConVars/snd_steamaudio_custombake_dimensions_smallsizefield_bake_enabled",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1404,
+      "line": 1405,
       "path": "ConVars/snd_steamaudio_dimensions_max_ray_length",
       "value": "2500"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1405,
+      "line": 1406,
       "path": "ConVars/cl_disconnect_soundevent",
       "value": "citadel.convar.stop_all_game_layer_soundevents"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1406,
+      "line": 1407,
       "path": "ConVars/snd_event_browser_default_stack",
       "value": "citadel_default_3d"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1409,
+      "line": 1410,
       "path": "ConVars/voice_in_process",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1412,
+      "line": 1413,
       "path": "ConVars/snd_report_audio_nan",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1415,
+      "line": 1416,
       "path": "ConVars/snd_sos_max_event_base_depth",
       "value": "10"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1416,
+      "line": 1417,
       "path": "ConVars/sos_use_guid_filter",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1420,
+      "line": 1421,
       "path": "ConVars/voice_always_sample_mic/version",
       "value": "2"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1421,
+      "line": 1422,
       "path": "ConVars/voice_always_sample_mic/default",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1424,
+      "line": 1425,
       "path": "ConVars/reset_voice_on_input_stallout",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1425,
+      "line": 1426,
       "path": "ConVars/voice_input_stallout",
       "value": "0.5"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1427,
+      "line": 1428,
       "path": "ConVars/audio_enclosure_calc_enabled",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1429,
+      "line": 1430,
       "path": "ConVars/sc_layer_batch_threshold_fullsort",
       "value": "20"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1432,
+      "line": 1433,
       "path": "ConVars/iv_parallel_restore",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1435,
+      "line": 1436,
       "path": "ConVars/disable_source_soundscape_trace",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1438,
+      "line": 1439,
       "path": "ConVars/fps_max",
       "value": "400"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1439,
+      "line": 1440,
       "path": "ConVars/fps_max_ui",
       "value": "120"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1441,
+      "line": 1442,
       "path": "ConVars/in_button_double_press_window",
       "value": "0.3"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1444,
+      "line": 1445,
       "path": "ConVars/snd_ui_positional",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1445,
+      "line": 1446,
       "path": "ConVars/snd_ui_spatialization_spread",
       "value": "2.4"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1448,
+      "line": 1449,
       "path": "ConVars/snd_envelope_rate",
       "value": "100.0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1449,
+      "line": 1450,
       "path": "ConVars/snd_soundmixer_update_maximum_frame_rate",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1454,
+      "line": 1455,
       "path": "ConVars/speaker_config/min",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1455,
+      "line": 1456,
       "path": "ConVars/speaker_config/default",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1456,
+      "line": 1457,
       "path": "ConVars/speaker_config/max",
       "value": "2"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1460,
+      "line": 1461,
       "path": "ConVars/snd_soundmixer",
       "value": "Default_Mix"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1461,
+      "line": 1462,
       "path": "ConVars/cloth_filter_transform_stateless",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1463,
+      "line": 1464,
       "path": "ConVars/cl_joystick_enabled",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1464,
+      "line": 1465,
       "path": "ConVars/panorama_joystick_enabled",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1466,
+      "line": 1467,
       "path": "ConVars/snd_event_browser_focus_events",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1468,
+      "line": 1469,
       "path": "ConVars/cl_max_particle_pvs_aabb_edge_length",
       "value": "100"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1471,
+      "line": 1472,
       "path": "ConVars/cl_aggregate_particles",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1472,
+      "line": 1473,
       "path": "ConVars/r_particle_batch_collections",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1474,
+      "line": 1475,
       "path": "ConVars/citadel_enable_vdata_sound_preload",
       "value": "true"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1476,
+      "line": 1477,
       "path": "ConVars/r_add_views_in_pre_output",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1479,
+      "line": 1480,
       "path": "ConVars/lb_cubemap_normalization_max",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1481,
+      "line": 1482,
       "path": "ConVars/update_all_keyframed_in_spatial_partition_update",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1482,
+      "line": 1483,
       "path": "ConVars/parallel_update_surrounding_bounds_in_spatial_partition_update",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1483,
+      "line": 1484,
       "path": "ConVars/always_perform_full_spatial_partition_update",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1484,
+      "line": 1485,
       "path": "ConVars/cl_interp_parallel",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1485,
+      "line": 1486,
       "path": "ConVars/parallel_perform_invalidate_physics",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1486,
+      "line": 1487,
       "path": "ConVars/phys_agg_world_compounds",
       "value": "0"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1488,
+      "line": 1489,
+      "path": "ConVars/phys_cull_internal_mesh_contacts",
+      "value": "1"
+    },
+    {
+      "active": true,
+      "kind": "scalar",
+      "line": 1490,
       "path": "ConVars/cl_updaterate",
       "value": "128"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1489,
+      "line": 1491,
       "path": "ConVars/sv_parallel_checktransmit",
       "value": "2"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1490,
+      "line": 1492,
       "path": "ConVars/net_gather_child_fields_only",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1495,
+      "line": 1497,
       "path": "Memory/EstimatedMaxCPUMemUsageMB",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1496,
+      "line": 1498,
       "path": "Memory/EstimatedMinGPUMemUsageMB",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1498,
+      "line": 1500,
       "path": "Memory/ShowInsufficientPageFileMessageBox",
       "value": "1"
     },
     {
       "active": true,
       "kind": "scalar",
-      "line": 1499,
+      "line": 1501,
       "path": "Memory/ShowLowAvailableVirtualMemoryMessageBox",
       "value": "1"
     }

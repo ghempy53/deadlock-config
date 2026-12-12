@@ -1,8 +1,8 @@
 # Stable config: convars changed from Valve's defaults
 
-Generated 2026-12-07 by `python3 utils/nondefaults.py` from [`stable-config/gameinfo.gi`](../stable-config/gameinfo.gi)
-(upstream comparison: OptimizationLock `895b7d43ff35ce7dd7f1eeb900fd0fb20988a755`; adoption history and owner edits are in [CONFIGS.md](CONFIGS.md)).
-Valve data: [GameTracking-Deadlock `741383d`](https://github.com/SteamTracking/GameTracking-Deadlock/tree/741383d8ab9953c63d42ebff59b51ea180805e1f), build 6899 (`DumpSource2/convars.txt` and
+Generated 2026-12-12 by `python3 utils/nondefaults.py` from [`stable-config/gameinfo.gi`](../stable-config/gameinfo.gi)
+(upstream comparison: OptimizationLock `3829767a256503c70fdf41994157fa328d31fd8f`; adoption history and owner edits are in [CONFIGS.md](CONFIGS.md)).
+Valve data: [GameTracking-Deadlock `f01138f`](https://github.com/SteamTracking/GameTracking-Deadlock/tree/f01138fa6ce761352d3e3cc76661d6b9731602ad), build 6913 (`DumpSource2/convars.txt` and
 `game/citadel/gameinfo.gi`). Regenerate after every upstream sync or game patch; don't edit by hand.
 
 - Only active lines count; commented-out lines are ignored. Values are compared after normalising booleans
@@ -17,11 +17,11 @@ Valve data: [GameTracking-Deadlock `741383d`](https://github.com/SteamTracking/G
   This generated report is an assignment inventory, not a list of effective changes.
 - **Line** is the line in `stable-config/gameinfo.gi`; **Group** is the nearest section header above it.
 
-## Nondefault custom assignments (292)
+## Nondefault custom assignments (293)
 
 | Line | Convar | Stable | Valve default | Group | Flags |
 | ---: | --- | --- | --- | --- | --- |
-| 611 | `citadel_trooper_glow_disabled` | `1` | `false` | Preferences / 0. IMPORTANT |  |
+| 611 | `citadel_trooper_glow_disabled` | `true` | `false` | Preferences / 0. IMPORTANT |  |
 | 614 | `r_citadel_enable_pano_world_blur` | `true` | (not in dump) | Preferences / 0. IMPORTANT | absent from captured dump; status unresolved |
 | 615 | `r_particle_explicit_fetch` | `false` | (not in dump) | Preferences / 0. IMPORTANT | absent from captured dump; status unresolved |
 | 616 | `r_particle_max_size_cull` | `900` | `1200` | Preferences / 0. IMPORTANT | developmentonly |
@@ -35,10 +35,10 @@ Valve data: [GameTracking-Deadlock `741383d`](https://github.com/SteamTracking/G
 | 642 | `panorama_min_comp_layer_cache_cost` | `0` | `4096` | Preferences / 3. HUD | developmentonly |
 | 644 | `citadel_damage_text_batching_window_ability` | `1000` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
 | 645 | `citadel_distance_mouse_move_for_minimap_drawing` | `1` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
-| 646 | `citadel_hideout_ball_show_juggle_count` | `1` | `0` | Preferences / 3. HUD | developmentonly, gamedll-only registration |
-| 647 | `citadel_hideout_ball_show_juggle_fx` | `1` | `0` | Preferences / 3. HUD | developmentonly, gamedll-only registration |
+| 646 | `citadel_hideout_ball_show_juggle_count` | `1` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
+| 647 | `citadel_hideout_ball_show_juggle_fx` | `1` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
 | 650 | `citadel_minimap_trooper_size` | `2` | `3` | Preferences / 3. HUD |  |
-| 651 | `citadel_show_minimap_reveal_indicators` | `true` | `false` | Preferences / 3. HUD | developmentonly |
+| 651 | `citadel_show_minimap_reveal_indicators` | `true` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
 | 652 | `citadel_show_old_neutral_camp_icons` | `false` | `true` | Preferences / 3. HUD | developmentonly |
 | 653 | `citadel_unit_status_old_update_rate` | `15` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
 | 654 | `citadel_unit_status_single_bar_mode` | `false` | (not in dump) | Preferences / 3. HUD | absent from captured dump; status unresolved |
@@ -252,7 +252,7 @@ Valve data: [GameTracking-Deadlock `741383d`](https://github.com/SteamTracking/G
 | 1083 | `lb_shadow_texture_height_override` | `16` | `-1` | lb_ Commands | developmentonly |
 | 1084 | `lb_shadow_texture_width_override` | `16` | `-1` | lb_ Commands | developmentonly |
 | 1087 | `r_aoproxy_cull_dist` | `0.01` | `12` | r_ Commands | developmentonly |
-| 1088 | `r_arealights` | `false` | `true` | r_ Commands | developmentonly |
+| 1088 | `r_arealights` | `false` | (not in dump) | r_ Commands | absent from captured dump; status unresolved |
 | 1089 | `r_character_decal_monitor_render_res` | `64` | `512` | r_ Commands | developmentonly |
 | 1091 | `r_citadel_fog_quality` | `0` | `1` | r_ Commands | developmentonly |
 | 1092 | `r_citadel_fsr_enable_mip_bias` | `false` | `true` | r_ Commands | developmentonly |
@@ -295,26 +295,27 @@ Valve data: [GameTracking-Deadlock `741383d`](https://github.com/SteamTracking/G
 | 1138 | `sc_instanced_mesh_enable` | `false` | `true` | sc_ Commands | cheat, developmentonly |
 | 1139 | `sc_instanced_mesh_gpu_density_culling` | `false` | `true` | sc_ Commands | developmentonly |
 | 1140 | `sc_max_framebuffer_copies_per_layer` | `0` | `1` | sc_ Commands | developmentonly |
-| 1145 | `con_enable` | `true` | `false` | Misc Testing Commands | archive |
-| 1146 | `dsd_slow_cpu` | `1` | (not in dump) | Misc Testing Commands | absent from captured dump; status unresolved |
-| 1147 | `dsp_volume` | `0` | `0.8` | Misc Testing Commands | archive |
-| 1148 | `fx_drawmetalspark` | `false` | `true` | Misc Testing Commands | developmentonly |
-| 1149 | `mat_tonemap_bloom_scale` | `0` | `-1` | Misc Testing Commands | cheat |
-| 1150 | `minimap_update_rate_hz` | `10` | `30` | Misc Testing Commands | developmentonly, gamedll-only registration |
-| 1151 | `nav_obstruction_async_update` | `true` | `false` | Misc Testing Commands | developmentonly, gamedll-only registration |
-| 1152 | `panorama_transition_time_factor` | `2` | `1` | Misc Testing Commands | developmentonly |
-| 1153 | `snd_steamaudio_ir_duration` | `1.0` | `2` | Misc Testing Commands | cheat |
-| 1154 | `snd_steamaudio_reverb_update_rate` | `10` | `30` | Misc Testing Commands | developmentonly |
-| 1156 | `sv_hide_ent_in_pvs` | `1` | `-1` | Misc Testing Commands | developmentonly, gamedll-only registration |
-| 1157 | `sv_remove_ent_from_pvs` | `1` | `0` | Misc Testing Commands | developmentonly, gamedll-only registration |
-| 1158 | `tv_enable_delta_frames` | `false` | `true` | Misc Testing Commands |  |
-| 1159 | `update_voices_low_priority` | `true` | `false` | Misc Testing Commands | developmentonly |
-| 1160 | `vis_sunlight_enable` | `false` | `true` | Misc Testing Commands | cheat, developmentonly |
-| 1161 | `wind_system_default_resolution_xy` | `0` | `256` | Misc Testing Commands | developmentonly |
-| 1162 | `wind_system_temporal_smoothing` | `false` | `true` | Misc Testing Commands | developmentonly |
-| 1263 | `fps_max` | `0` | `120` | Valve stock tail | archive, stock assignments: 400 |
+| 1143 | `r_citadel_shader_quality` | `0` | `2` | Misc Testing Commands | developmentonly |
+| 1146 | `con_enable` | `true` | `false` | Misc Testing Commands | archive |
+| 1147 | `dsd_slow_cpu` | `1` | (not in dump) | Misc Testing Commands | absent from captured dump; status unresolved |
+| 1148 | `dsp_volume` | `0` | `0.8` | Misc Testing Commands | archive |
+| 1149 | `fx_drawmetalspark` | `false` | `true` | Misc Testing Commands | developmentonly |
+| 1150 | `mat_tonemap_bloom_scale` | `0` | `-1` | Misc Testing Commands | cheat |
+| 1151 | `minimap_update_rate_hz` | `10` | `30` | Misc Testing Commands | developmentonly, gamedll-only registration |
+| 1152 | `nav_obstruction_async_update` | `true` | `false` | Misc Testing Commands | developmentonly, gamedll-only registration |
+| 1153 | `panorama_transition_time_factor` | `2` | `1` | Misc Testing Commands | developmentonly |
+| 1154 | `snd_steamaudio_ir_duration` | `1.0` | `2` | Misc Testing Commands | cheat |
+| 1155 | `snd_steamaudio_reverb_update_rate` | `10` | `30` | Misc Testing Commands | developmentonly |
+| 1157 | `sv_hide_ent_in_pvs` | `1` | `-1` | Misc Testing Commands | developmentonly, gamedll-only registration |
+| 1158 | `sv_remove_ent_from_pvs` | `1` | `0` | Misc Testing Commands | developmentonly, gamedll-only registration |
+| 1159 | `tv_enable_delta_frames` | `false` | `true` | Misc Testing Commands |  |
+| 1160 | `update_voices_low_priority` | `true` | `false` | Misc Testing Commands | developmentonly |
+| 1161 | `vis_sunlight_enable` | `false` | `true` | Misc Testing Commands | cheat, developmentonly |
+| 1162 | `wind_system_default_resolution_xy` | `0` | `256` | Misc Testing Commands | developmentonly |
+| 1163 | `wind_system_temporal_smoothing` | `false` | `true` | Misc Testing Commands | developmentonly |
+| 1264 | `fps_max` | `0` | `120` | Valve stock tail | archive, stock assignments: 400 |
 
-## Assignments matching Valve stock (63)
+## Assignments matching Valve stock (64)
 
 Set to the same value in Valve's stock `gameinfo.gi`, so these declarations are inherited from stock. They differ from the dump default; their runtime value still
 depends on startup processing and other authorities.
@@ -324,63 +325,64 @@ depends on startup processing and other authorities.
 | 811 | `cl_aggregate_particles` | `true` | `false` | Particles | developmentonly, duplicate assignments; runtime precedence unverified |
 | 822 | `r_particle_batch_collections` | `true` | `false` | Particles | developmentonly, duplicate assignments; runtime precedence unverified |
 | 876 | `cl_interp_parallel` | `true` | `false` | Misc | developmentonly, duplicate assignments; runtime precedence unverified |
-| 1176 | `sv_minrate` | `133120` | `5000` | Valve stock tail / Networking - General | replicated |
-| 1177 | `sv_maxunlag` | `0.500` | `1` | Valve stock tail / Networking - General | gamedll-only registration |
-| 1178 | `sv_maxunlag_player` | `0.200` | `-1` | Valve stock tail / Networking - General | gamedll-only registration |
-| 1179 | `sv_lagcomp_filterbyviewangle` | `false` | `true` | Valve stock tail / Networking - General | cheat, gamedll-only registration |
-| 1180 | `cl_usesocketsforloopback` | `1` | `false` | Valve stock tail / Networking - General | developmentonly |
-| 1181 | `cl_poll_network_early` | `0` | `true` | Valve stock tail / Networking - General |  |
-| 1182 | `cq_buffer_bloat_msecs_max` | `120` | `150` | Valve stock tail / Networking - General | replicated |
-| 1186 | `cl_tickpacket_desired_queuelength` | `1` | `0` | Valve stock tail / Networking - Induced latency (pred offset) |  |
-| 1187 | `cl_async_usercmd_send_disabled_recvmargin_min` | `0.5` | (not in dump) | Valve stock tail / Networking - Induced latency (pred offset) | absent from captured dump; status unresolved |
-| 1188 | `cl_clock_buffer_ticks` | `1` | `0` | Valve stock tail / Networking - Induced latency (pred offset) | developmentonly |
-| 1189 | `cl_interp_ratio` | `0` | `2` | Valve stock tail / Networking - Induced latency (pred offset) |  |
-| 1190 | `cl_async_usercmd_send` | `false` | `true` | Valve stock tail / Networking - Induced latency (pred offset) | developmentonly |
-| 1193 | `nav_gen_connect_dist_a` | `2.0` | `1` | Valve stock tail / Nav gen | cheat, gamedll-only registration |
-| 1196 | `panorama_classes_perf_warning_threshold_ms` | `0.75` | (not in dump) | Valve stock tail / Spew warning when adding/removing classes to/from the top of the hierarchy | absent from captured dump; status unresolved |
-| 1199 | `panorama_js_minidumps` | `1` | `false` | Valve stock tail / Panorama - enable minidumps on JS exceptions | developmentonly |
-| 1201 | `panorama_disable_render_target_cache` | `0` | `true` | Valve stock tail / Enable the render target cache optimization | developmentonly |
-| 1207 | `snd_steamaudio_load_reverb_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
-| 1208 | `snd_steamaudio_load_pathing_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
-| 1209 | `snd_steamaudio_load_occlusion_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
-| 1211 | `snd_steamaudio_load_materials_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
-| 1216 | `snd_steamaudio_pathing_order` | `3` | `1` | Valve stock tail / Steam Audio project specific convars | cheat |
-| 1217 | `snd_steamaudio_pathing_order_rendering` | `3` | `1` | Valve stock tail / Steam Audio project specific convars | cheat |
-| 1220 | `snd_steamaudio_reverb_level_db` | `-6` | `-3` | Valve stock tail / Steam Audio project specific convars |  |
-| 1223 | `snd_steamaudio_max_probes_customdata_dimensions` | `100000` | `4294967295` | Valve stock tail / Steam Audio project specific convars | developmentonly |
-| 1225 | `snd_steamaudio_baked_dimensions_probelookup_usealternate` | `1` | `false` | Valve stock tail / Steam Audio project specific convars | developmentonly |
-| 1227 | `snd_steamaudio_custombake_dimensions_outsidefield_bake_enabled` | `0` | `true` | Valve stock tail / Steam Audio project specific convars | developmentonly |
-| 1228 | `snd_steamaudio_custombake_dimensions_smallsizefield_bake_enabled` | `0` | `true` | Valve stock tail / Steam Audio project specific convars | developmentonly |
-| 1229 | `snd_steamaudio_dimensions_max_ray_length` | `2500` | `0` | Valve stock tail / Steam Audio project specific convars | developmentonly |
-| 1230 | `cl_disconnect_soundevent` | `citadel.convar.stop_all_game_layer_soundevents` | `core.stop_all_soundevents` | Valve stock tail / Steam Audio project specific convars | developmentonly |
-| 1231 | `snd_event_browser_default_stack` | `citadel_default_3d` | (not in dump) | Valve stock tail / Steam Audio project specific convars | absent from captured dump; status unresolved |
-| 1234 | `voice_in_process` | `1` | `false` | Valve stock tail / voip | developmentonly |
-| 1237 | `snd_report_audio_nan` | `1` | `false` | Valve stock tail / Sound debugging |  |
-| 1240 | `snd_sos_max_event_base_depth` | `10` | `4` | Valve stock tail / Audio system settings | developmentonly |
-| 1241 | `sos_use_guid_filter` | `1` | `false` | Valve stock tail / Audio system settings | replicated, developmentonly |
-| 1250 | `voice_input_stallout` | `0.5` | `2` | Valve stock tail |  |
-| 1252 | `audio_enclosure_calc_enabled` | `0` | `true` | Valve stock tail | replicated, developmentonly |
-| 1254 | `sc_layer_batch_threshold_fullsort` | `20` | `80` | Valve stock tail | developmentonly, duplicate assignments; runtime precedence unverified |
-| 1257 | `iv_parallel_restore` | `1` | `false` | Valve stock tail / Perf/Parallelism | developmentonly |
-| 1260 | `disable_source_soundscape_trace` | `1` | `false` | Valve stock tail / For perf reasons, since we don't use source-based DSP | developmentonly, gamedll-only registration |
-| 1266 | `in_button_double_press_window` | `0.3` | `0.22` | Valve stock tail | replicated, developmentonly |
-| 1269 | `snd_ui_positional` | `1` | `false` | Valve stock tail / Convars that control spatialization of UI audio | cheat, developmentonly, duplicate assignments; runtime precedence unverified |
-| 1270 | `snd_ui_spatialization_spread` | `2.4` | `1` | Valve stock tail / Convars that control spatialization of UI audio | cheat, developmentonly |
-| 1273 | `snd_envelope_rate` | `100.0` | `0.9` | Valve stock tail / sound volume rate change limiting | cheat |
-| 1274 | `snd_soundmixer_update_maximum_frame_rate` | `0` | `10` | Valve stock tail / sound volume rate change limiting | cheat |
-| 1288 | `cl_joystick_enabled` | `0` | `true` | Valve stock tail | archive |
-| 1289 | `panorama_joystick_enabled` | `0` | `true` | Valve stock tail | archive |
-| 1291 | `snd_event_browser_focus_events` | `true` | (not in dump) | Valve stock tail | absent from captured dump; status unresolved |
-| 1293 | `cl_max_particle_pvs_aabb_edge_length` | `100` | `0` | Valve stock tail |  |
-| 1296 | `cl_aggregate_particles` | `true` | `false` | Valve stock tail / Particles | developmentonly, duplicate assignments; runtime precedence unverified |
-| 1297 | `r_particle_batch_collections` | `1` | `false` | Valve stock tail / Particles | developmentonly, duplicate assignments; runtime precedence unverified |
-| 1301 | `r_add_views_in_pre_output` | `1` | `false` | Valve stock tail | developmentonly |
-| 1304 | `lb_cubemap_normalization_max` | `1` | `32` | Valve stock tail / Disable Cubemap Brightening | developmentonly |
-| 1306 | `update_all_keyframed_in_spatial_partition_update` | `0` | `true` | Valve stock tail | replicated, developmentonly |
-| 1307 | `parallel_update_surrounding_bounds_in_spatial_partition_update` | `1` | `false` | Valve stock tail | replicated, developmentonly |
-| 1308 | `always_perform_full_spatial_partition_update` | `1` | `false` | Valve stock tail | replicated, developmentonly |
-| 1309 | `cl_interp_parallel` | `1` | `false` | Valve stock tail | developmentonly, duplicate assignments; runtime precedence unverified |
-| 1310 | `parallel_perform_invalidate_physics` | `1` | `false` | Valve stock tail | replicated, developmentonly |
-| 1313 | `cl_updaterate` | `128` | `20` | Valve stock tail | archive |
-| 1314 | `sv_parallel_checktransmit` | `2` | `0` | Valve stock tail | gamedll-only registration |
-| 1315 | `net_gather_child_fields_only` | `1` | `false` | Valve stock tail |  |
+| 1177 | `sv_minrate` | `133120` | `5000` | Valve stock tail / Networking - General | replicated |
+| 1178 | `sv_maxunlag` | `0.500` | `1` | Valve stock tail / Networking - General | gamedll-only registration |
+| 1179 | `sv_maxunlag_player` | `0.200` | `-1` | Valve stock tail / Networking - General | gamedll-only registration |
+| 1180 | `sv_lagcomp_filterbyviewangle` | `false` | `true` | Valve stock tail / Networking - General | cheat, gamedll-only registration |
+| 1181 | `cl_usesocketsforloopback` | `1` | `false` | Valve stock tail / Networking - General | developmentonly |
+| 1182 | `cl_poll_network_early` | `0` | `true` | Valve stock tail / Networking - General |  |
+| 1183 | `cq_buffer_bloat_msecs_max` | `120` | `150` | Valve stock tail / Networking - General | replicated |
+| 1187 | `cl_tickpacket_desired_queuelength` | `1` | `0` | Valve stock tail / Networking - Induced latency (pred offset) |  |
+| 1188 | `cl_async_usercmd_send_disabled_recvmargin_min` | `0.5` | (not in dump) | Valve stock tail / Networking - Induced latency (pred offset) | absent from captured dump; status unresolved |
+| 1189 | `cl_clock_buffer_ticks` | `1` | `0` | Valve stock tail / Networking - Induced latency (pred offset) | developmentonly |
+| 1190 | `cl_interp_ratio` | `0` | `2` | Valve stock tail / Networking - Induced latency (pred offset) |  |
+| 1191 | `cl_async_usercmd_send` | `false` | `true` | Valve stock tail / Networking - Induced latency (pred offset) | developmentonly |
+| 1194 | `nav_gen_connect_dist_a` | `2.0` | `1` | Valve stock tail / Nav gen | cheat, gamedll-only registration |
+| 1197 | `panorama_classes_perf_warning_threshold_ms` | `0.75` | (not in dump) | Valve stock tail / Spew warning when adding/removing classes to/from the top of the hierarchy | absent from captured dump; status unresolved |
+| 1200 | `panorama_js_minidumps` | `1` | `false` | Valve stock tail / Panorama - enable minidumps on JS exceptions | developmentonly |
+| 1202 | `panorama_disable_render_target_cache` | `0` | `true` | Valve stock tail / Enable the render target cache optimization | developmentonly |
+| 1208 | `snd_steamaudio_load_reverb_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
+| 1209 | `snd_steamaudio_load_pathing_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
+| 1210 | `snd_steamaudio_load_occlusion_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
+| 1212 | `snd_steamaudio_load_materials_data` | `0` | `true` | Valve stock tail / Steam audio loading data | developmentonly |
+| 1217 | `snd_steamaudio_pathing_order` | `3` | `1` | Valve stock tail / Steam Audio project specific convars | cheat |
+| 1218 | `snd_steamaudio_pathing_order_rendering` | `3` | `1` | Valve stock tail / Steam Audio project specific convars | cheat |
+| 1221 | `snd_steamaudio_reverb_level_db` | `-6` | `-3` | Valve stock tail / Steam Audio project specific convars |  |
+| 1224 | `snd_steamaudio_max_probes_customdata_dimensions` | `100000` | `4294967295` | Valve stock tail / Steam Audio project specific convars | developmentonly |
+| 1226 | `snd_steamaudio_baked_dimensions_probelookup_usealternate` | `1` | `false` | Valve stock tail / Steam Audio project specific convars | developmentonly |
+| 1228 | `snd_steamaudio_custombake_dimensions_outsidefield_bake_enabled` | `0` | `true` | Valve stock tail / Steam Audio project specific convars | developmentonly |
+| 1229 | `snd_steamaudio_custombake_dimensions_smallsizefield_bake_enabled` | `0` | `true` | Valve stock tail / Steam Audio project specific convars | developmentonly |
+| 1230 | `snd_steamaudio_dimensions_max_ray_length` | `2500` | `0` | Valve stock tail / Steam Audio project specific convars | developmentonly |
+| 1231 | `cl_disconnect_soundevent` | `citadel.convar.stop_all_game_layer_soundevents` | `core.stop_all_soundevents` | Valve stock tail / Steam Audio project specific convars | developmentonly |
+| 1232 | `snd_event_browser_default_stack` | `citadel_default_3d` | (not in dump) | Valve stock tail / Steam Audio project specific convars | absent from captured dump; status unresolved |
+| 1235 | `voice_in_process` | `1` | `false` | Valve stock tail / voip | developmentonly |
+| 1238 | `snd_report_audio_nan` | `1` | `false` | Valve stock tail / Sound debugging |  |
+| 1241 | `snd_sos_max_event_base_depth` | `10` | `4` | Valve stock tail / Audio system settings | developmentonly |
+| 1242 | `sos_use_guid_filter` | `1` | `false` | Valve stock tail / Audio system settings | replicated, developmentonly |
+| 1251 | `voice_input_stallout` | `0.5` | `2` | Valve stock tail |  |
+| 1253 | `audio_enclosure_calc_enabled` | `0` | `true` | Valve stock tail | replicated, developmentonly |
+| 1255 | `sc_layer_batch_threshold_fullsort` | `20` | `80` | Valve stock tail | developmentonly, duplicate assignments; runtime precedence unverified |
+| 1258 | `iv_parallel_restore` | `1` | `false` | Valve stock tail / Perf/Parallelism | developmentonly |
+| 1261 | `disable_source_soundscape_trace` | `1` | `false` | Valve stock tail / For perf reasons, since we don't use source-based DSP | developmentonly, gamedll-only registration |
+| 1267 | `in_button_double_press_window` | `0.3` | `0.22` | Valve stock tail | replicated, developmentonly |
+| 1270 | `snd_ui_positional` | `1` | `false` | Valve stock tail / Convars that control spatialization of UI audio | cheat, developmentonly, duplicate assignments; runtime precedence unverified |
+| 1271 | `snd_ui_spatialization_spread` | `2.4` | `1` | Valve stock tail / Convars that control spatialization of UI audio | cheat, developmentonly |
+| 1274 | `snd_envelope_rate` | `100.0` | `0.9` | Valve stock tail / sound volume rate change limiting | cheat |
+| 1275 | `snd_soundmixer_update_maximum_frame_rate` | `0` | `10` | Valve stock tail / sound volume rate change limiting | cheat |
+| 1289 | `cl_joystick_enabled` | `0` | `true` | Valve stock tail | archive |
+| 1290 | `panorama_joystick_enabled` | `0` | `true` | Valve stock tail | archive |
+| 1292 | `snd_event_browser_focus_events` | `true` | (not in dump) | Valve stock tail | absent from captured dump; status unresolved |
+| 1294 | `cl_max_particle_pvs_aabb_edge_length` | `100` | `0` | Valve stock tail |  |
+| 1297 | `cl_aggregate_particles` | `true` | `false` | Valve stock tail / Particles | developmentonly, duplicate assignments; runtime precedence unverified |
+| 1298 | `r_particle_batch_collections` | `1` | `false` | Valve stock tail / Particles | developmentonly, duplicate assignments; runtime precedence unverified |
+| 1302 | `r_add_views_in_pre_output` | `1` | `false` | Valve stock tail | developmentonly |
+| 1305 | `lb_cubemap_normalization_max` | `1` | `32` | Valve stock tail / Disable Cubemap Brightening | developmentonly |
+| 1307 | `update_all_keyframed_in_spatial_partition_update` | `0` | `true` | Valve stock tail | replicated, developmentonly |
+| 1308 | `parallel_update_surrounding_bounds_in_spatial_partition_update` | `1` | `false` | Valve stock tail | replicated, developmentonly |
+| 1309 | `always_perform_full_spatial_partition_update` | `1` | `false` | Valve stock tail | replicated, developmentonly |
+| 1310 | `cl_interp_parallel` | `1` | `false` | Valve stock tail | developmentonly, duplicate assignments; runtime precedence unverified |
+| 1311 | `parallel_perform_invalidate_physics` | `1` | `false` | Valve stock tail | replicated, developmentonly |
+| 1314 | `phys_cull_internal_mesh_contacts` | `1` | `false` | Valve stock tail | replicated, developmentonly |
+| 1315 | `cl_updaterate` | `128` | `20` | Valve stock tail | archive |
+| 1316 | `sv_parallel_checktransmit` | `2` | `0` | Valve stock tail | gamedll-only registration |
+| 1317 | `net_gather_child_fields_only` | `1` | `false` | Valve stock tail |  |

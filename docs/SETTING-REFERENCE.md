@@ -1,9 +1,10 @@
 # Complete setting reference
 
-Checked **2026-12-07** against captured Valve build **6899**, source revision **11312395** (GameTracking
-`741383d`), and OptimizationLock **4.1** (`895b7d4`). Since the previous pin (build 6864) the stock file is unchanged
-and the only dump change to a name either config sets is a `gameinfo_cannot_override` flag on
-`citadel_hud_objective_health_debug_show_midboss` (from build 6882), which both configs set to its default.
+Checked **2026-12-12** against captured Valve build **6913**, source revision **11337474** (GameTracking
+`f01138f`), and OptimizationLock **4.2** (`3829767`). Since the previous pin (build 6899) the stock file gained
+`phys_cull_internal_mesh_contacts` (build 6905), which both configs now carry; `r_citadel_shader_quality` is new;
+and four names both configs set are absent from the dump (`r_arealights`, the two hideout-ball juggle lines and
+`citadel_show_minimap_reveal_indicators`), so their status is unresolved.
 This covers both current configs: every scalar assignment, disabled tweak, repeated assignment, nested ConVar
 metadata field and the empty render-pipeline alias section. Parent sections and locations are inventoried in
 [coverage.json](reference/coverage.json).
