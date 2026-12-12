@@ -32,9 +32,10 @@ too. It is not an unconditional assertion about the current menu label or load o
 
 Since the 4.2 sync both configs request **`r_citadel_shader_quality 0`** (Low). Build 6905 replaced the menu's Area
 Lights toggle with **Shader detail** (Low, Med, High), which writes the same ConVar as 0, 1, 2; the presets write
-0, 1, 2, 2. Set Shader detail to Low so the menu does not contest the request. The ConVar is `developmentonly`, so
-the console cannot confirm which value applied; compare lighting and reflections on rough surfaces in the hideout
-with the menu at Low and at High to see whether the menu or the file wins.
+0, 1, 2, 2. Owner-tested 2026-12-12 on build 6913: Low looks fine, and changing Shader detail in the menu changes
+the rendered result, so the menu governs this ConVar once the game is running. Keep Shader detail at Low to match
+the file. Whether a different saved menu value beats the file at startup is untested; with both at Low it does not
+matter. The ConVar is `developmentonly`, so the console cannot read it back.
 
 Do not set a menu FPS limit to 1,000 as a substitute for the uncapped rule. A `gameinfo.gi` request is not proof
 that the saved `video.txt` or a later menu action cannot replace it.

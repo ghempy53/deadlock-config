@@ -4239,8 +4239,8 @@
     "purpose": "Valve's shader quality level: 0 low, 1 medium, 2 high (help: area lights, cubemaps on rough surfaces). Registered at build 6905 with default 2 and range 0-2; from that build Valve's video presets 0-3 write 0, 1, 2, 2 here where they previously wrote r_arealights and shaderquality.",
     "rationale": "OptimizationLock 4.2 (5b2cb63) added 0 in its misc testing block, calling the ConVar re-added; both configs took it in the 4.2 sync on 2026-12-12. 0 is the value Valve's lowest preset uses. The inline default 0 tag is upstream's and wrong: the dump declares 2.",
     "tradeoffs": "Low drops the shading paths the help names, so area lighting and reflections on rough surfaces look flatter; any GPU saving is unmeasured. The same build stopped registering r_arealights and removed it from the presets, so this probably replaces it (inference).",
-    "applicability": "Client rendering path; registered clientdll developmentonly, so the retail console cannot read it back. Since build 6905 the video menu's Shader detail setting (Low, Med, High) writes this name as 0, 1, 2, replacing the Area Lights toggle, and the presets write it too, so a saved or menu value may replace this request; precedence unverified. DX11/Vulkan equivalence unverified.",
-    "confidence": "High for registration, help, menu binding and preset values; low for runtime precedence and cost.",
+    "applicability": "Client rendering path; registered clientdll developmentonly, so the retail console cannot read it back. Since build 6905 the video menu's Shader detail setting (Low, Med, High) writes this name as 0, 1, 2, replacing the Area Lights toggle, and the presets write it too. Owner-tested 2026-12-12 (build 6913): changing the menu setting changes the rendered result, so the menu governs this ConVar once the game is running; whether a different saved menu value beats this request at startup is untested. The owner keeps the menu at Low, matching this request. DX11/Vulkan equivalence unverified.",
+    "confidence": "High for registration, help, menu binding and preset values; owner-reported for menu precedence while running; low for startup precedence and cost.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/3829767a256503c70fdf41994157fa328d31fd8f/Sqooky%27s%20.gi/gameinfo.gi",
@@ -4249,6 +4249,6 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt"
     ],
-    "test_status": "Static review only. Untested in game: lighting and reflections in the hideout, and whether changing the video menu afterwards changes the result."
+    "test_status": "Owner-reported 2026-12-12 on build 6913 (DX11): with Shader detail at Low the lighting looks fine, and changing the menu value changes the rendered result. No frame-time capture; startup precedence against a different saved menu value untested."
   }
 }

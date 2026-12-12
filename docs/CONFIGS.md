@@ -36,6 +36,10 @@ records uncertainty rather than treating an inherited comment as proof.
 - **Game updates since December 7:** builds 6905 to 6913 add holiday content (Christmas broker, seasonal snow) and
   the Shader detail menu setting, which a third-party patch tracker lists as missing from Valve's notes. Steam News
   was last reviewed on December 7 (nothing on rendering, performance, networking, anti-cheat, mods or gameinfo).
+- **Owner test (2026-12-12, build 6913):** with the 4.2 file and menu Shader detail at Low, lighting looks fine;
+  changing Shader detail in the menu changes the rendered result, so the menu governs `r_citadel_shader_quality`
+  once the game is running. Menu kept at Low, matching the file ([IN-GAME-SETTINGS](IN-GAME-SETTINGS.md#video-and-textures)).
+  Owner-reported, no frame-time capture.
 - **Owner test (2026-11-03, build 6842):** the 3.8 file ran in the hideout and Sandbox and through one full
   matchmade Street Brawl, so matchmaking accepted the current engine-section edits for that mode. Owner-reported,
   one session ([details](research/OWNER-TEST-2026-11-03.md)); the session was capped at 1000 FPS by the saved value.
@@ -101,7 +105,6 @@ Nothing below is a requested change; each is something static review cannot sett
 | FOV at `r_aspectratio 2.54` | 110 degrees under the 16:9 model, about 125 under a 4:3-base model; `setang` test in [IN-GAME-SETTINGS](IN-GAME-SETTINGS.md#camera-hud-and-input) |
 | HUD block: health numbers at range, damage-number size and position | Current values untested |
 | Mip bias 1 with menu Texture Quality Medium: sharpness and VRAM | Untested |
-| 4.2 sync: `r_citadel_shader_quality 0` (lighting and reflections on rough surfaces), and whether the menu Shader detail value replaces it | New at build 6905; developmentonly, so the console cannot read it back. Set the menu to Low to match |
 | 3.8 and 3.9 items: distant pop-in at `r_farz 6800`, muzzle-flash brightness, HUD layer-cache VRAM, audio crackle (`snd_diffusor_simd`), patron and walker health bars | No feedback recorded |
 | Runtime probe after a patch | [AFTER-GAME-UPDATE](AFTER-GAME-UPDATE.md#runtime-checks); a change means precedence or enforcement changed |
 | Installer on Windows PowerShell 5.1 and 7 | Reviewed statically only |
