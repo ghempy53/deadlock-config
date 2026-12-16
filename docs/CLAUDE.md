@@ -1,11 +1,11 @@
 # Repository maintenance guidance
 
-Current as of the **2026-12-12 OptimizationLock 4.2 sync**. Loaded by `.claude/CLAUDE.md`; applies to repository
+Current as of the **2026-12-16 OptimizationLock sync**. Loaded by `.claude/CLAUDE.md`; applies to repository
 maintenance regardless of assistant. The owner's current request overrides workflow suggestions here.
 
 ## Current files and owner decisions
 
-- Stable and experimental are byte-identical: OptimizationLock **4.2** (main `3829767`, synced December 12) plus
+- Stable and experimental are byte-identical: OptimizationLock **4.2** (main `2358252`, synced December 16) plus
   the owner settings in [CONFIGS.md](CONFIGS.md), which is the current owner-decision, status and open-check record.
   Both intentionally retain upstream engine-section edits and duplicates.
 - Valve data is pinned to build **6913** (GameTracking `f01138f`, repinned 2026-12-12). Both active files and all

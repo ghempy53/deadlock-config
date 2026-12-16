@@ -5720,7 +5720,7 @@
     "type"
   ],
   "dump_total": 4919,
-  "manifest_sha256": "f7802732dba38ec8978277c647fab664f0e51dec57515277efb6968cfb460c7c",
+  "manifest_sha256": "f977ae066cf2f1d9e559c15fe5eeb0e02f15a746b0c969a941ca84c091562518",
   "steam_inf": "ClientVersion=6913\nServerVersion=6913\nProductName=citadel\nappID=1422450\nServerAppID=1422460\nToolsAppID=211\nSourceRevision=11337474\nVersionDate=Dec 11 2026\nVersionTime=20:14:24\n",
   "stock": [
     {
@@ -10924,7 +10924,7 @@
       "kind": "scalar",
       "line": 825,
       "path": "ConVars/r_aspectratio",
-      "value": "2.15"
+      "value": "2.30"
     },
     {
       "active": false,

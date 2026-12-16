@@ -1,7 +1,7 @@
 # Documentation
 
 Start with [CONFIGS.md](CONFIGS.md) for what the files are and what is still untested, or the
-[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-12**: both configs are
+[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-16**: both configs are
 OptimizationLock **4.2** and byte-identical; Valve data is pinned to build **6913**.
 
 ## Using the configs

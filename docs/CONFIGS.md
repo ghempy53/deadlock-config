@@ -8,21 +8,22 @@ The [complete setting reference](SETTING-REFERENCE.md) covers every active assig
 section and mod path. It keeps console registration defaults, stock file assignments and upstream values apart and
 records uncertainty rather than treating an inherited comment as proof.
 
-## Current status (checked 2026-12-12)
+## Current status (checked 2026-12-16)
 
 - **Both configs:** OptimizationLock **4.2**, pinned to `main` @
-  [`3829767a256503c70fdf41994157fa328d31fd8f`](https://github.com/Sqooky/OptimizationLock/tree/3829767a256503c70fdf41994157fa328d31fd8f)
+  [`235825230e0d1a2402fc4ce26ca2de7af5a38c0e`](https://github.com/Sqooky/OptimizationLock/tree/235825230e0d1a2402fc4ce26ca2de7af5a38c0e)
   (4.2 landed in [`5b2cb63`](https://github.com/Sqooky/OptimizationLock/commit/5b2cb63cd13b9ecc04298912ac7dca83b17314ef); later commits respell the
-  trooper-glow value and edit the README), synced December 12 with every owner setting below kept. SHA-256
+  trooper-glow value, edit the README and change upstream's `r_aspectratio`), synced December 12 and re-checked
+  December 16 with every owner setting below kept. SHA-256
   `280706bc146fa2397ae2e7624b12c2e0d2008b4e1361c10c67a68843fc69cb23` for both. The 4.2 sync took
-  `r_citadel_shader_quality 0` and Valve's new stock-tail `phys_cull_internal_mesh_contacts 1`, and skipped
-  upstream's lower base FOV (`r_aspectratio` 2.15). Earlier syncs (3.8 to 4.1) and the owner changes since
-  October 27 are in the [changelog](CHANGES.txt).
-- **Upstream:** `compare.py` against upstream 4.2 shows only the owner settings below; engine sections are equal.
+  `r_citadel_shader_quality 0` and Valve's new stock-tail `phys_cull_internal_mesh_contacts 1`. Upstream's base-FOV
+  changes (`r_aspectratio` 2.15 in 4.2, 2.30 since `2358252` on December 14) are skipped; the owner keeps 2.54.
+  Earlier syncs (3.8 to 4.1) and the owner changes since October 27 are in the [changelog](CHANGES.txt).
+- **Upstream:** `compare.py` against upstream `2358252` shows only the owner settings below; engine sections are equal.
   GitHub redirects the repository to `Sqooky/Sqooky-configs-or-Optimizationlock`; both names resolve and the tools work.
 - **Valve data:** pinned to build **6913**, source revision **11337474** (third-party
   [SteamTracking mirror commit f01138fa6ce761352d3e3cc76661d6b9731602ad](https://github.com/SteamTracking/GameTracking-Deadlock/tree/f01138fa6ce761352d3e3cc76661d6b9731602ad),
-  December 12; repinned from build 6899). Build 6905 (December 10) added `phys_cull_internal_mesh_contacts 1` to the
+  December 12; repinned from build 6899; still the latest capture on December 16). Build 6905 (December 10) added `phys_cull_internal_mesh_contacts 1` to the
   stock `gameinfo.gi` tail without changing `PGIVersion`; nothing else in the stock file or dump changed through
   6913. Since 6899 the dump added 17 ConVars, changed 3 and lacks 13. Four absent names are still set by both
   configs and by upstream, status unresolved: `r_arealights` (the video menu's Area Lights toggle became the Shader
@@ -61,7 +62,7 @@ Upstream pulls keep every row below whatever upstream sets.
 | `r_texturefilteringquality` | 0, bilinear per console help | Upstream filtering kept |
 | `r_texture_stream_max_resolution` | disabled | No cap requested by this line; not proof another layer cannot impose one |
 | `r_particle_min_timestep` | disabled, declared default 0 | Owner bisect October 17 ([PR #70](https://github.com/ghempy53/deadlock-config/pull/70), [PR #71](https://github.com/ghempy53/deadlock-config/pull/71)): upstream's 0.00241 made fire and heal particles jagged at uncapped FPS; HDR, particle texture layers, the extra Particles keys and the other simulation and timing lines were ruled out. No measured cost recorded |
-| `r_aspectratio` | 2.54 | Owner request October 27 after deleting the FOV mod: the 110 FOV equivalent with the in-game slider at 90 (value = 1.778 x tan(FOV/2)). Upstream writes 2.15 since 4.2 (2.5 before). The 16:9 model behind 2.54 is an open question ([test](IN-GAME-SETTINGS.md#camera-hud-and-input)); untested in game |
+| `r_aspectratio` | 2.54 | Owner request October 27 after deleting the FOV mod: the 110 FOV equivalent with the in-game slider at 90 (value = 1.778 x tan(FOV/2)). Upstream writes 2.30 since `2358252` (2.15 at the 4.2 release, 2.5 before). The 16:9 model behind 2.54 is an open question ([test](IN-GAME-SETTINGS.md#camera-hud-and-input)); untested in game |
 | `citadel_orb_debug_draw_state` | disabled, Valve default -1 | Owner report 2026-11-03: red and green debug circles on soul orbs in the hideout soul-confirm practice (server-side, local servers only). Upstream 3.9 disabled it too. Owner-confirmed gone the same day |
 | HUD readability block (section 3.1, 10 lines) | listed below | Owner request October 27: bigger, higher enemy health numbers and small damage numbers ([PR #95](https://github.com/ghempy53/deadlock-config/pull/95), [PR #96](https://github.com/ghempy53/deadlock-config/pull/96)). First values owner-tested; current values untested in game |
 

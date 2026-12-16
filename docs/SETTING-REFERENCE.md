@@ -1,7 +1,7 @@
 # Complete setting reference
 
-Checked **2026-12-12** against captured Valve build **6913**, source revision **11337474** (GameTracking
-`f01138f`), and OptimizationLock **4.2** (`3829767`). Since the previous pin (build 6899) the stock file gained
+Checked **2026-12-16** against captured Valve build **6913**, source revision **11337474** (GameTracking
+`f01138f`), and OptimizationLock **4.2** (`2358252`). Since the previous pin (build 6899) the stock file gained
 `phys_cull_internal_mesh_contacts` (build 6905), which both configs now carry; `r_citadel_shader_quality` is new;
 and four names both configs set are absent from the dump (`r_arealights`, the two hideout-ball juggle lines and
 `citadel_show_minimap_reveal_indicators`), so their status is unresolved.
