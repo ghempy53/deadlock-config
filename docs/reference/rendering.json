@@ -826,13 +826,14 @@
   },
   "ConVars/r_aspectratio": {
     "purpose": "Registered aspect-ratio override, developmentonly with default 0. Both configs request 2.54 so the in-game FOV slider at 90 covers the horizontal view of 110 FOV on a 16:9 display, with the image squeezed horizontally.",
-    "rationale": "The owner removed the FOV slider mod on 2026-10-27 and asked for the aspect override at a 110 FOV equivalent, superseding the PR77/PR84 FOV-mod preference in both files. The value is 16/9 x tan(110/2) / tan(90/2) = 2.539, assuming the projection keeps vertical FOV and widens horizontal coverage with the aspect value. That model reproduces the deadlockgame.wiki table (2.0 = 96.7, 2.4 = 106.9, 3.0 = 118.7); neither source is an engine measurement. The inherited upstream comment table (2.15 = 90, 2.49 = 100) does not fit that model and was replaced. OptimizationLock 3.7.1 requests 2.5, about 109 by the same formula.",
+    "rationale": "The owner removed the FOV slider mod on 2026-10-27 and asked for the aspect override at a 110 FOV equivalent, superseding the PR77/PR84 FOV-mod preference in both files. The value is 16/9 x tan(110/2) / tan(90/2) = 2.539, assuming the projection keeps vertical FOV and widens horizontal coverage with the aspect value. That model reproduces the deadlockgame.wiki table (2.0 = 96.7, 2.4 = 106.9, 3.0 = 118.7); neither source is an engine measurement. The inherited upstream comment table (2.15 = 90, 2.49 = 100) does not fit that model and was replaced. OptimizationLock main 2358252 (December 14) requests 2.30, about 104.6 by the same formula (2.15 at the 4.2 release, 2.5 before).",
     "tradeoffs": "Wider horizontal view with a horizontally squeezed image; HUD, crosshair and ADS presentation may also change. With the slider below 90 the result is narrower: value = 1.778 x tan(target/2) / tan(slider/2). No frame-time measurement is available.",
     "applicability": "Client rendering path. The owner plays DX11; Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; medium for the projection formula; low for the exact in-game FOV until measured.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/Sqooky/OptimizationLock/blob/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/Sqooky%27s%20.gi/gameinfo.gi",
       "https://deadlockgame.wiki/settings/fov/",
       "https://github.com/ghempy53/deadlock-config/pull/59",
       "https://github.com/ghempy53/deadlock-config/pull/77",

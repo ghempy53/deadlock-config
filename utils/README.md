@@ -93,7 +93,7 @@ assertion that either active config exactly matches that revision. Use explicit 
 ```sh
 python3 utils/nondefaults.py --ref f01138fa6ce761352d3e3cc76661d6b9731602ad \
   --dump /path/to/convars.txt --stock /path/to/stock-gameinfo.gi --build 6913 \
-  --date 2026-12-12 --upstream-ref 3829767a256503c70fdf41994157fa328d31fd8f
+  --date 2026-12-16 --upstream-ref 235825230e0d1a2402fc4ce26ca2de7af5a38c0e
 ```
 
 Omit local inputs to download that exact capture. `--stdout` prints without writing. The generator requires a full

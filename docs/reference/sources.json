@@ -15,17 +15,17 @@
     },
     "upstream-README.md": {
       "sha256": "bc6b945c92ae450d1453d64d4d5c8359d7fb1b81bcfa2b2a8cc78caf054a39ba",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/3829767a256503c70fdf41994157fa328d31fd8f/README.md"
+      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/README.md"
     },
     "upstream-gameinfo.gi": {
-      "sha256": "f72f0085acee1238ef93e9a99e7dff743cbdf0a7f5500f793aa10b86d31cbdd3",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/3829767a256503c70fdf41994157fa328d31fd8f/Sqooky%27s%20.gi/gameinfo.gi"
+      "sha256": "bf784fa056475fe4e12b2a8460f9cefc8bc48ae0033f21a570ab998de49c186b",
+      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/Sqooky%27s%20.gi/gameinfo.gi"
     }
   },
   "previous_valve_commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
-  "refresh_note": "2026-12-12: OptimizationLock 4.2 sync. Upstream repinned to main 3829767 (4.2 introduced at 5b2cb63; 8f7639f and 3829767 respell citadel_trooper_glow_disabled; 1a58c3e only edits the README). Valve data repinned from build 6899 (GameTracking 741383d8ab9953c63d42ebff59b51ea180805e1f) to build 6913, source revision 11337474 (GameTracking f01138fa6ce761352d3e3cc76661d6b9731602ad, December 12). Build 6905 added phys_cull_internal_mesh_contacts 1 to the stock gameinfo.gi tail (PGIVersion unchanged) and registered r_citadel_shader_quality; upstream 4.2 takes both. The dump since 6899 adds 17 ConVars, changes 3 and lacks 13, four of which both configs set (citadel_hideout_ball_show_juggle_count, citadel_hideout_ball_show_juggle_fx, citadel_show_minimap_reveal_indicators, r_arealights); absence is unresolved.",
-  "repository_commit": "8420b917daa8df6e1043941ec64aa6e23a8d650f",
-  "research_date": "2026-12-12",
+  "refresh_note": "2026-12-16: upstream repinned to OptimizationLock main 2358252 (4.2, December 14), whose only change since 3829767 raises its r_aspectratio from 2.15 to 2.30; both configs keep the owner's 2.54 and are unchanged. Valve data stays at build 6913, source revision 11337474 (GameTracking f01138fa6ce761352d3e3cc76661d6b9731602ad, repinned 2026-12-12 from build 6899 at 741383d8ab9953c63d42ebff59b51ea180805e1f), still the latest capture. Build 6905 added phys_cull_internal_mesh_contacts 1 to the stock gameinfo.gi tail (PGIVersion unchanged) and registered r_citadel_shader_quality; both configs carry both. The dump since 6899 adds 17 ConVars, changes 3 and lacks 13, four of which both configs set (citadel_hideout_ball_show_juggle_count, citadel_hideout_ball_show_juggle_fx, citadel_show_minimap_reveal_indicators, r_arealights); absence is unresolved.",
+  "repository_commit": "3b516c607e8a1cc585d894bd5f3f76bdb080fb2d",
+  "research_date": "2026-12-16",
   "source_revision": "11337474",
   "supplementary_evidence": {
     "engine2_strings.txt": {
@@ -73,7 +73,7 @@
       "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/worldrenderer_strings.txt"
     }
   },
-  "upstream_commit": "3829767a256503c70fdf41994157fa328d31fd8f",
+  "upstream_commit": "235825230e0d1a2402fc4ce26ca2de7af5a38c0e",
   "valve_commit": "f01138fa6ce761352d3e3cc76661d6b9731602ad",
   "valve_provenance": "SteamTracking is a third-party mirror of captured Valve files and console help, not Valve publication or source code."
 }

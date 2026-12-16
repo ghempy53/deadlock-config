@@ -323,5 +323,17 @@ OPTIMIZATIONLOCK 4.2 SYNC, VALVE REPIN TO BUILD 6913, BOTH CONFIGS (2026-12-12, 
   the request, and minion glow still off.
   Old lines 1142 to 1312 moved down by 1; old lines from 1313 on moved down by 2.
 
+OPTIMIZATIONLOCK MAIN 2358252 SYNC, NO CONFIG CHANGE (2026-12-16, OptimizationLock main @ 2358252)
+  Neither config changed (both still SHA-256 280706bc146fa2397ae2e7624b12c2e0d2008b4e1361c10c67a68843fc69cb23).
+  Why: the owner asked to sync both configs with upstream. Upstream main 235825230e0d1a2402fc4ce26ca2de7af5a38c0e
+  (December 14, message: upped the base FOV) changes only its r_aspectratio, 2.15 -> 2.30 (about 104.6 degrees with
+  the slider at 90 under the 16:9 model; 95 by upstream's own comment table); version text stays 4.2 (gameinfo
+  SHA-256 bf784fa056475fe4...). The three-way merge from 3829767 conflicts only on that line and, kept at the owner's
+  2.54, reproduces the current file byte for byte. compare.py against upstream 2358252 shows only the owner settings
+  in docs/CONFIGS.md; engine sections equal upstream. Valve data: build 6913 (GameTracking f01138f) is still the
+  latest capture, so the pin stands. Reference sources, snapshot and stable nondefault report now cite 2358252.
+  Untested in game: nothing new.
+  Line numbers unchanged.
+
 NOTES
   - Changes go in dated sections above NOTES, one line N row per convar.
