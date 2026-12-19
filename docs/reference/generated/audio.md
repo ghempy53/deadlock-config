@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-16; Valve-data mirror build 6913. 58 unique setting paths.
+Research date 2026-12-19; Valve-data mirror build 6913. 58 unique setting paths.
 
 ## Contents
 
@@ -70,6 +70,8 @@ Research date 2026-12-16; Valve-data mirror build 6913. 58 unique setting paths.
 
 Enables the mix layer that mutes selected sounds at map-load boundaries.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L915](../../../stable-config/gameinfo.gi#L915)) |
@@ -97,6 +99,8 @@ Enables the mix layer that mutes selected sounds at map-load boundaries.
 ## `ConVars/audio_enable_vmix_mastering`
 
 Enables vmix mastering digital signal processing.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -126,6 +130,8 @@ Enables vmix mastering digital signal processing.
 
 Enables calculations classifying entities as indoors or outdoors.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1253](../../../stable-config/gameinfo.gi#L1253)) |
@@ -153,6 +159,8 @@ Enables calculations classifying entities as indoors or outdoors.
 ## `ConVars/audio_viewing_damage_decay_time`
 
 Valve help: duration for viewing damage to decay to 0.0. Default 3, requested 0.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -182,6 +190,8 @@ Valve help: duration for viewing damage to decay to 0.0. Default 3, requested 0.
 
 Valve help: duration before viewing damage begins to decay. Default 3, requested 0.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L918](../../../stable-config/gameinfo.gi#L918)) |
@@ -209,6 +219,8 @@ Valve help: duration before viewing damage begins to decay. Default 3, requested
 ## `ConVars/cl_disconnect_soundevent`
 
 Name of the sound event invoked on disconnect to stop selected playing events.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -238,6 +250,8 @@ Name of the sound event invoked on disconnect to stop selected playing events.
 
 Bypasses individual audio-source soundscape lookup when enabled.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L1018](../../../stable-config/gameinfo.gi#L1018)); `1` (active, [L1261](../../../stable-config/gameinfo.gi#L1261)) |
@@ -255,7 +269,7 @@ Bypasses individual audio-source soundscape lookup when enabled.
 
 **Benefits and trade-offs:** Documented stock performance rationale, not an extra repository gain; server-module-only registration also matters for local-client claims.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -265,6 +279,8 @@ Bypasses individual audio-source soundscape lookup when enabled.
 ## `ConVars/dsp_volume`
 
 Audio DSP-related volume control inferred from the name; no detailed help or range is declared.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -283,7 +299,7 @@ Audio DSP-related volume control inferred from the name; no detailed help or ran
 
 **Benefits and trade-offs:** Requested 0 may suppress processed audio contribution if that path is used; it does not prove DSP processing stops or that all environmental cues remain intact.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -293,6 +309,8 @@ Audio DSP-related volume control inferred from the name; no detailed help or ran
 ## `ConVars/reset_voice_on_input_stallout`
 
 When true, resets the input device after a sufficiently long gap in callbacks.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -322,6 +340,8 @@ When true, resets the input device after a sufficiently long gap in callbacks.
 
 Selects the SIMD implementation of shoebox reverb processing.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L919](../../../stable-config/gameinfo.gi#L919)) |
@@ -349,6 +369,8 @@ Selects the SIMD implementation of shoebox reverb processing.
 ## `ConVars/snd_diffusor_simd`
 
 Valve help: enables the SIMD code path for the diffusor processor. Default false, requested true.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -378,6 +400,8 @@ Valve help: enables the SIMD code path for the diffusor processor. Default false
 
 Registered audio graph setting with no descriptive help; meaning of the corenull pass-through path is unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L921](../../../stable-config/gameinfo.gi#L921)) |
@@ -405,6 +429,8 @@ Registered audio graph setting with no descriptive help; meaning of the corenull
 ## `ConVars/snd_envelope_rate`
 
 Stock comment identifies a sound-volume rate-change limiter; exact units and scaling are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -434,6 +460,8 @@ Stock comment identifies a sound-volume rate-change limiter; exact units and sca
 
 Absent from the dump but set by Valve stock; the name suggests default event-browser sound stack. Registration and exact tooling behavior remain unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `citadel_default_3d` (active, [L1232](../../../stable-config/gameinfo.gi#L1232)) |
@@ -457,6 +485,8 @@ Absent from the dump but set by Valve stock; the name suggests default event-bro
 ## `ConVars/snd_event_browser_focus_events`
 
 Absent from the dump but set by Valve stock; the name suggests event-browser event focus. Registration and exact tooling behavior remain unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -482,6 +512,8 @@ Absent from the dump but set by Valve stock; the name suggests event-browser eve
 
 Registered without explanatory help. Upstream treats it as an audio mixing lead-time setting, but units and modern path semantics are not defined by the pinned dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.01` (active, [L922](../../../stable-config/gameinfo.gi#L922)) |
@@ -499,9 +531,9 @@ Registered without explanatory help. Upstream treats it as an audio mixing lead-
 
 **Benefits and trade-offs:** Requested 0.01 versus 0.001 must not be stated as a measured latency change or as imperceptible. Measure end-to-end audio timing and dropouts before drawing that conclusion.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump and upstream review only (2026-11-04 sync). No in-game test or measured FPS/latency result.
+**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 0.001 over the file request. The file requested 0.05 then and requests 0.01 now. Current precedence untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-PROBE-2026-11-03.md).
 
@@ -509,6 +541,8 @@ Registered without explanatory help. Upstream treats it as an audio mixing lead-
 ## `ConVars/snd_report_audio_nan`
 
 Name suggests reporting invalid non-number audio values; no detailed help is present.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -538,6 +572,8 @@ Name suggests reporting invalid non-number audio values; no detailed help is pre
 
 Name suggests maximum base-event nesting depth in the sound-operator system; the dump does not describe the hierarchy or limits.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `10` (active, [L1241](../../../stable-config/gameinfo.gi#L1241)) |
@@ -565,6 +601,8 @@ Name suggests maximum base-event nesting depth in the sound-operator system; the
 ## `ConVars/snd_soundmixer`
 
 Selects a named sound mix; the requested Default_Mix matches Valve stock and declared default.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -594,6 +632,8 @@ Selects a named sound mix; the requested Default_Mix matches Valve stock and dec
 
 Name/stock placement suggest a maximum update rate for the sound mixer; no detailed help or zero semantics are provided.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1275](../../../stable-config/gameinfo.gi#L1275)) |
@@ -621,6 +661,8 @@ Name/stock placement suggest a maximum update rate for the sound mixer; no detai
 ## `ConVars/snd_soundmixer_version`
 
 Sound-mixer implementation/version selector inferred from the name; no mode descriptions are published in the dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -650,6 +692,8 @@ Sound-mixer implementation/version selector inferred from the name; no mode desc
 
 Index of the active head-related transfer function.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1216](../../../stable-config/gameinfo.gi#L1216)) |
@@ -677,6 +721,8 @@ Index of the active head-related transfer function.
 ## `ConVars/snd_steamaudio_baked_dimensions_probelookup_usealternate`
 
 Selects an alternate listener-dimensions lookup using a k-d tree of probe positions.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -706,6 +752,8 @@ Selects an alternate listener-dimensions lookup using a k-d tree of probe positi
 
 Valve console help: Enable baking outside field for probes baking custom dimensions data.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1228](../../../stable-config/gameinfo.gi#L1228)) |
@@ -733,6 +781,8 @@ Valve console help: Enable baking outside field for probes baking custom dimensi
 ## `ConVars/snd_steamaudio_custombake_dimensions_size_and_inout_bake_enabled`
 
 Valve console help: Enable baking size and inout data for probes when baking custom dimensions data.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -762,6 +812,8 @@ Valve console help: Enable baking size and inout data for probes when baking cus
 
 Valve console help: Enable baking insize size field for probes when baking custom dimensions data.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1229](../../../stable-config/gameinfo.gi#L1229)) |
@@ -788,7 +840,9 @@ Valve console help: Enable baking insize size field for probes when baking custo
 <a id="setting-convars-snd_steamaudio_dimensions_grid_height_max"></a>
 ## `ConVars/snd_steamaudio_dimensions_grid_height_max`
 
-Maximum height in meters above the initial probe layer where extra probes can be added.
+Maximum height from the ground in meters for adding probes above the initial layer.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -818,6 +872,8 @@ Maximum height in meters above the initial probe layer where extra probes can be
 
 Maximum ray length for dimensions-size/enclosure calculations in game units; 0 disables the limit.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2500` (active, [L1230](../../../stable-config/gameinfo.gi#L1230)) |
@@ -845,6 +901,8 @@ Maximum ray length for dimensions-size/enclosure calculations in game units; 0 d
 ## `ConVars/snd_steamaudio_enable_custom_hrtf`
 
 Allows loading custom head-related transfer functions.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -874,6 +932,8 @@ Allows loading custom head-related transfer functions.
 
 Global sound-stack gate for Steam Audio pathing.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1219](../../../stable-config/gameinfo.gi#L1219)); `0` (active, [L1222](../../../stable-config/gameinfo.gi#L1222)) |
@@ -901,6 +961,8 @@ Global sound-stack gate for Steam Audio pathing.
 ## `ConVars/snd_steamaudio_enable_reverb`
 
 Enables the Steam Audio reverb processor.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -930,6 +992,8 @@ Enables the Steam Audio reverb processor.
 
 Path-length fallback in inches; Valve explicitly says 0 uses direct distance.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.0` (active, [L1223](../../../stable-config/gameinfo.gi#L1223)) |
@@ -957,6 +1021,8 @@ Path-length fallback in inches; Valve explicitly says 0 uses direct distance.
 ## `ConVars/snd_steamaudio_ir_duration`
 
 Time between sound emission and the final audible Steam Audio reflection.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -986,6 +1052,8 @@ Time between sound emission and the final audible Steam Audio reflection.
 
 Controls loading precomputed Steam Audio dimensions data.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1211](../../../stable-config/gameinfo.gi#L1211)) |
@@ -1013,6 +1081,8 @@ Controls loading precomputed Steam Audio dimensions data.
 ## `ConVars/snd_steamaudio_load_materials_data`
 
 Controls loading precomputed Steam Audio materials data.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1042,6 +1112,8 @@ Controls loading precomputed Steam Audio materials data.
 
 Controls loading precomputed Steam Audio occlusion data.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1210](../../../stable-config/gameinfo.gi#L1210)) |
@@ -1069,6 +1141,8 @@ Controls loading precomputed Steam Audio occlusion data.
 ## `ConVars/snd_steamaudio_load_pathing_data`
 
 Controls loading precomputed Steam Audio pathing data.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1098,6 +1172,8 @@ Controls loading precomputed Steam Audio pathing data.
 
 Controls loading precomputed Steam Audio reverb data.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1208](../../../stable-config/gameinfo.gi#L1208)) |
@@ -1125,6 +1201,8 @@ Controls loading precomputed Steam Audio reverb data.
 ## `ConVars/snd_steamaudio_max_occlusion_samples`
 
 Maximum rays for Steam Audio volumetric occlusion, not a reverb sample count.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1154,6 +1232,8 @@ Maximum rays for Steam Audio volumetric occlusion, not a reverb sample count.
 
 Maximum probe count when baking custom dimensions data.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `100000` (active, [L1224](../../../stable-config/gameinfo.gi#L1224)) |
@@ -1181,6 +1261,8 @@ Maximum probe count when baking custom dimensions data.
 ## `ConVars/snd_steamaudio_num_diffuse_samples`
 
 Number of directions considered for Steam Audio ray bounces.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1210,6 +1292,8 @@ Number of directions considered for Steam Audio ray bounces.
 
 Number of threads used for real-time Steam Audio reflection processing.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `4` (active, [L924](../../../stable-config/gameinfo.gi#L924)) |
@@ -1225,7 +1309,7 @@ Number of threads used for real-time Steam Audio reflection processing.
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Requested 4 differs from declared 2; the inline default 4 is stale. More audio threads do not guarantee better frame times, especially if the reflection path is inactive.
+**Benefits and trade-offs:** Requested 4 differs from declared 2; the stable inline default 4 is stale. More audio threads do not guarantee better frame times, especially if the reflection path is inactive.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1237,6 +1321,8 @@ Number of threads used for real-time Steam Audio reflection processing.
 ## `ConVars/snd_steamaudio_pathing_order`
 
 Directional detail order for simulated Steam Audio pathing.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1266,6 +1352,8 @@ Directional detail order for simulated Steam Audio pathing.
 
 Directional detail order for rendered Steam Audio pathing.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L1218](../../../stable-config/gameinfo.gi#L1218)) |
@@ -1293,6 +1381,8 @@ Directional detail order for rendered Steam Audio pathing.
 ## `ConVars/snd_steamaudio_reverb_level_db`
 
 Output volume of the Steam Audio reverb processor, in dB.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1322,6 +1412,8 @@ Output volume of the Steam Audio reverb processor, in dB.
 
 Ambisonics order for convolution reverb: Valve documents order 0 as one channel and order 1 as four channels.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L925](../../../stable-config/gameinfo.gi#L925)) |
@@ -1349,6 +1441,8 @@ Ambisonics order for convolution reverb: Valve documents order 0 as one channel 
 ## `ConVars/snd_steamaudio_reverb_update_rate`
 
 Maximum reverb update rate in Hz.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1378,6 +1472,8 @@ Maximum reverb update rate in Hz.
 
 Name and Valve stock comments identify spatial positioning of UI audio; exact implementation is not described.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L926](../../../stable-config/gameinfo.gi#L926)); `1` (active, [L1270](../../../stable-config/gameinfo.gi#L1270)) |
@@ -1405,6 +1501,8 @@ Name and Valve stock comments identify spatial positioning of UI audio; exact im
 ## `ConVars/snd_ui_spatialization_spread`
 
 Controls UI-audio spatialization spread, according to the stock section comment; scaling/units are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1434,6 +1532,8 @@ Controls UI-audio spatialization spread, according to the stock section comment;
 
 Name suggests GUID-based filtering in the sound-operator system; exact purpose is undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1242](../../../stable-config/gameinfo.gi#L1242)) |
@@ -1462,6 +1562,8 @@ Name suggests GUID-based filtering in the sound-operator system; exact purpose i
 
 Structured gameinfo default metadata for speaker_config; this is not a separate ConVar named default. Declares a game-specific default override, distinct from the console registration default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1281](../../../stable-config/gameinfo.gi#L1281)) |
@@ -1475,11 +1577,13 @@ Structured gameinfo default metadata for speaker_config; this is not a separate 
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [popup_settings.xml L1122](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1122). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -1489,6 +1593,8 @@ Structured gameinfo default metadata for speaker_config; this is not a separate 
 ## `ConVars/speaker_config/max`
 
 Structured gameinfo max metadata for speaker_config; this is not a separate ConVar named max. Declares an upper bound override.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1503,11 +1609,13 @@ Structured gameinfo max metadata for speaker_config; this is not a separate ConV
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [popup_settings.xml L1122](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1122). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -1517,6 +1625,8 @@ Structured gameinfo max metadata for speaker_config; this is not a separate ConV
 ## `ConVars/speaker_config/min`
 
 Structured gameinfo min metadata for speaker_config; this is not a separate ConVar named min. Declares a lower bound override.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1531,11 +1641,13 @@ Structured gameinfo min metadata for speaker_config; this is not a separate ConV
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [popup_settings.xml L1122](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1122). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -1545,6 +1657,8 @@ Structured gameinfo min metadata for speaker_config; this is not a separate ConV
 ## `ConVars/update_voices_low_priority`
 
 Name suggests lower-priority updates for audio voices; the dump does not define what priority or voice category means.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1574,6 +1688,8 @@ Name suggests lower-priority updates for audio voices; the dump does not define 
 
 Structured gameinfo default metadata for voice_always_sample_mic; this is not a separate ConVar named default. Declares a game-specific default override, distinct from the console registration default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1247](../../../stable-config/gameinfo.gi#L1247)) |
@@ -1591,7 +1707,7 @@ Structured gameinfo default metadata for voice_always_sample_mic; this is not a 
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -1601,6 +1717,8 @@ Structured gameinfo default metadata for voice_always_sample_mic; this is not a 
 ## `ConVars/voice_always_sample_mic/version`
 
 Structured gameinfo version metadata for voice_always_sample_mic; this is not a separate ConVar named version. A settings-version marker; migration/reset semantics are undocumented in this snapshot.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1619,7 +1737,7 @@ Structured gameinfo version metadata for voice_always_sample_mic; this is not a 
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -1629,6 +1747,8 @@ Structured gameinfo version metadata for voice_always_sample_mic; this is not a 
 ## `ConVars/voice_in_process`
 
 Voice-processing placement switch inferred from the name; the dump provides no architecture details.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1657,6 +1777,8 @@ Voice-processing placement switch inferred from the name; the dump provides no a
 ## `ConVars/voice_input_stallout`
 
 Time before microphone input is treated as stalled and needing reset; units are not explicitly given by the dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |

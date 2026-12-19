@@ -44,7 +44,8 @@ differ. It keeps **no backup**; to go back to Valve's file, use Steam → Deadlo
 
 ## 3. Update later
 
-- **New config:** close Deadlock and run `DeadlockConfig-Update` again. It always installs the latest version.
+- **New config:** close Deadlock and run `DeadlockConfig-Update` again. It targets the latest `main` commit.
+  If revision lookup fails, it warns and falls back to the branch URL, whose cache age is unknown.
   After a Deadlock patch, Steam may replace `gameinfo.gi`; run it again once this repository has been updated for
   that patch.
 - **New version of the command:** run `DeadlockConfig-Update -SelfUpdate`, then open a new terminal.

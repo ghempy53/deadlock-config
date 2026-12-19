@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-16; Valve-data mirror build 6913. 109 unique setting paths.
+Research date 2026-12-19; Valve-data mirror build 6913. 109 unique setting paths.
 
 ## Contents
 
@@ -121,6 +121,8 @@ Research date 2026-12-16; Valve-data mirror build 6913. 109 unique setting paths
 
 Undocumented client interval; default 0.1, requested 0.11. The dump supplies no help text.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.11` (active, [L1050](../../../stable-config/gameinfo.gi#L1050)) |
@@ -148,6 +150,8 @@ Undocumented client interval; default 0.1, requested 0.11. The dump supplies no 
 ## `ConVars/citadel_ai_path_pathing_time_ms_per_tick`
 
 Undocumented AI pathing time per tick, by name in milliseconds, registered in the game/server module; default 0.5, requested 20.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -177,6 +181,8 @@ Undocumented AI pathing time per tick, by name in milliseconds, registered in th
 
 Archived client option, default false, disabled upstream. By upstream's comment, true would keep the active stats always visible.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L608](../../../stable-config/gameinfo.gi#L608)) |
@@ -194,7 +200,7 @@ Archived client option, default false, disabled upstream. By upstream's comment,
 
 **Benefits and trade-offs:** None while disabled. If enabled it is a HUD readability preference, not a performance setting.
 
-**Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; low for semantics and applied runtime effect. Static file, dump and upstream review only (2026-10-27 sync). No in-game test or measured FPS/latency result.
 
@@ -204,6 +210,8 @@ Archived client option, default false, disabled upstream. By upstream's comment,
 ## `ConVars/citadel_boss_glow_disabled`
 
 Name and upstream comments identify disabling boss/walker glow; Valve supplies no detailed help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -233,6 +241,8 @@ Name and upstream comments identify disabling boss/walker glow; Valve supplies n
 
 Name suggests a fade time for bullet shot offsets; exact visual, audio, or camera consumer and units are undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L870](../../../stable-config/gameinfo.gi#L870)) |
@@ -260,6 +270,8 @@ Name suggests a fade time for bullet shot offsets; exact visual, audio, or camer
 ## `ConVars/citadel_camera_dist`
 
 Name suggests the camera’s distance from its target; the dump supplies no detailed help, units, or special zero behavior.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -289,6 +301,8 @@ Name suggests the camera’s distance from its target; the dump supplies no deta
 
 Vertical distance between the camera’s look-at point and its base target; engine world-unit scale is not defined by the dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L695](../../../stable-config/gameinfo.gi#L695)) |
@@ -316,6 +330,8 @@ Vertical distance between the camera’s look-at point and its base target; engi
 ## `ConVars/citadel_camera_height_approach_speed`
 
 Name suggests the speed with which camera height approaches its target; exact units and zero behavior are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -345,6 +361,8 @@ Name suggests the speed with which camera height approaches its target; exact un
 
 Absent from the pinned dump; the name suggests a ceiling-related camera distance, but current behavior is unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L696](../../../stable-config/gameinfo.gi#L696)) |
@@ -369,6 +387,8 @@ Absent from the pinned dump; the name suggests a ceiling-related camera distance
 
 Field-of-view angle when following a hero; currently only a commented example.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `106` (disabled, [L954](../../../stable-config/gameinfo.gi#L954)) |
@@ -382,11 +402,15 @@ Field-of-view angle when following a hero; currently only a commented example.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**Outside declared bounds** 106. Rejection or clamping unverified.
+
+**UI binding** [popup_settings.xml L1296](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1296). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Commenting the gameinfo assignment does not reset saved per-user values. The owner removed the FOV mod on 2026-10-27; both configs now request r_aspectratio 2.54 for a 110 FOV equivalent with this slider at 90, superseding PR84. PR83's owner-confirmed 90-degree cap in Sandbox remains historical evidence, not an audit reproduction or a universal limit for every camera path. Actual interactions need testing.
+**Benefits and trade-offs:** The slider covers 75–90. The disabled 106 example exceeds that range and does not reset saved values. The owner reported a Sandbox cap of 90 in PR #83. The separate aspect ratio request targets 110 under one projection model.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -396,6 +420,8 @@ Field-of-view angle when following a hero; currently only a commented example.
 ## `ConVars/citadel_camera_listening_offset`
 
 Registered without help; the relationship between the named camera/listening offset and rendered viewpoint or audio listener is undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -414,7 +440,7 @@ Registered without help; the relationship between the named camera/listening off
 
 **Benefits and trade-offs:** Requested -1 cannot be interpreted as disable, auto, or a distance without further evidence.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -424,6 +450,8 @@ Registered without help; the relationship between the named camera/listening off
 ## `ConVars/citadel_camera_pitch_default`
 
 Default camera pitch. An angular unit is suggested, but the dump does not explicitly state one.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -453,6 +481,8 @@ Default camera pitch. An angular unit is suggested, but the dump does not explic
 
 Sets the soft camera collision cone angle in degrees; a larger angle begins softening earlier.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `75` (active, [L684](../../../stable-config/gameinfo.gi#L684)) |
@@ -480,6 +510,8 @@ Sets the soft camera collision cone angle in degrees; a larger angle begins soft
 ## `ConVars/citadel_camera_use_vmdl_flatten_horizontal`
 
 For each camera pose set, averages X positions to reduce motion sickness, according to Valve help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -509,6 +541,8 @@ For each camera pose set, averages X positions to reduce motion sickness, accord
 
 Zeros the camera’s relative Z movement as a motion-sickness reduction.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L609](../../../stable-config/gameinfo.gi#L609)) |
@@ -536,6 +570,8 @@ Zeros the camera’s relative Z movement as a motion-sickness reduction.
 ## `ConVars/citadel_camera_wobble_disable`
 
 Name and inherited comments identify a camera-wobble disable switch; the dump provides no details of affected events.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -565,6 +601,8 @@ Name and inherited comments identify a camera-wobble disable switch; the dump pr
 
 Name suggests duration of a crosshair hit marker; Valve provides no descriptive help or explicit units.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.00001` (disabled, [L955](../../../stable-config/gameinfo.gi#L955)) |
@@ -582,7 +620,7 @@ Name suggests duration of a crosshair hit marker; Valve provides no descriptive 
 
 **Benefits and trade-offs:** The near-zero example is commented. No claim that current hit markers are removed is justified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -592,6 +630,8 @@ Name suggests duration of a crosshair hit marker; Valve provides no descriptive 
 ## `ConVars/citadel_damage_indicator_height`
 
 Name suggests height of the incoming damage-direction indicator; units are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -621,6 +661,8 @@ Name suggests height of the incoming damage-direction indicator; units are not d
 
 Name suggests radial placement/extent of the incoming damage-direction indicator; units are not documented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1052](../../../stable-config/gameinfo.gi#L1052)) |
@@ -648,6 +690,8 @@ Name suggests radial placement/extent of the incoming damage-direction indicator
 ## `ConVars/citadel_damage_indicator_width`
 
 Name suggests width of the incoming damage-direction indicator; units are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -677,6 +721,8 @@ Name suggests width of the incoming damage-direction indicator; units are not do
 
 Name suggests disabling an offscreen damage indicator; exact presentation is undocumented in the dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L633](../../../stable-config/gameinfo.gi#L633)) |
@@ -704,6 +750,8 @@ Name suggests disabling an offscreen damage indicator; exact presentation is und
 ## `ConVars/citadel_damage_report_enable`
 
 Enables the damage-report UI.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -733,6 +781,8 @@ Enables the damage-report UI.
 
 Absent from the pinned dump. Upstream identifies it as an ability-damage batching window; current units and implementation are unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1000` (active, [L644](../../../stable-config/gameinfo.gi#L644)) |
@@ -755,7 +805,9 @@ Absent from the pinned dump. Upstream identifies it as an ability-damage batchin
 <a id="setting-convars-citadel_damage_text_dynamic_emphasis"></a>
 ## `ConVars/citadel_damage_text_dynamic_emphasis`
 
-Valve help: dynamically emphasize a damage number above citadel_damage_text_dynamic_emphasis_percent (0.25) of the target's max health; default true, requested false. Emphasized hits scale to 150 percent in Valve's hud_event_indicator.css.
+Requests no dynamic emphasis for damage above a fraction of target max health. The associated threshold defaults to 0.25. Some fountain emphasis styles specify 150% scaling. Their selection by this ConVar is unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -772,18 +824,20 @@ Valve help: dynamically emphasize a damage number above citadel_damage_text_dyna
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.
 
-**Benefits and trade-offs:** Big hits no longer pop larger, so a burst that removes a quarter of a hero's health is less conspicuous. Fonts themselves are fixed in CSS.
+**Benefits and trade-offs:** Large hits may be less conspicuous. Check the same single hit above and below the threshold in Sandbox.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags and declared purpose; low for applied runtime effect. Static review; the current value is untested in game in this combination.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css#L1459); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L2221).
 
 <a id="setting-convars-citadel_damage_text_follow_healthbar_scale"></a>
 ## `ConVars/citadel_damage_text_follow_healthbar_scale`
 
-Valve help: damage text follows the victim's health-bar scale; default true, requested false so the enlarged health bar no longer enlarges damage numbers.
+Controls whether damage text follows the victim’s health bar scale. False requests independent scaling. Resulting size needs a visual check.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -800,7 +854,7 @@ Valve help: damage text follows the victim's health-bar scale; default true, req
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.
 
-**Benefits and trade-offs:** Damage numbers stop inheriting citadel_unit_status_max_distance_scale. Their scale when not following is undocumented: if the health-bar scale is below 1 up close, standalone numbers could be larger up close. Offsets measured against the bar may also shift slightly.
+**Benefits and trade-offs:** If honored, damage text may stay smaller at distance or grow larger close up. Compare near and far at fixed HUD scale.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -812,6 +866,8 @@ Valve help: damage text follows the victim's health-bar scale; default true, req
 ## `ConVars/citadel_damage_text_height_offset_far`
 
 Valve help: how much to offset damage numbers above when far from the camera; default 200, requested 214: first 230, then 16 lower to offset the bar rising another 16.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -828,7 +884,7 @@ Valve help: how much to offset damage numbers above when far from the camera; de
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Lifts long-range damage numbers further above the target; whether it adds to the health-bar-following position is unverified.
+**Benefits and trade-offs:** Intended to compensate for the higher bar. How this combines with health bar following remains unverified.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -840,6 +896,8 @@ Valve help: how much to offset damage numbers above when far from the camera; de
 ## `ConVars/citadel_damage_text_height_offset_near`
 
 Valve help: how much to offset damage numbers above when near the camera; default 130, requested 134: first 150, then 16 lower to offset the bar rising another 16.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -856,7 +914,7 @@ Valve help: how much to offset damage numbers above when near the camera; defaul
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Lifts close-range damage numbers further above the target; whether it adds to the health-bar-following position is unverified.
+**Benefits and trade-offs:** Intended to compensate for the higher bar. How this combines with health bar following remains unverified.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -868,6 +926,8 @@ Valve help: how much to offset damage numbers above when near the camera; defaul
 ## `ConVars/citadel_damage_text_new_ability_offset_x`
 
 Undocumented horizontal offset for ability damage numbers; default 20, requested 35. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -884,7 +944,7 @@ Undocumented horizontal offset for ability damage numbers; default 20, requested
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.
+**Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -896,6 +956,8 @@ Undocumented horizontal offset for ability damage numbers; default 20, requested
 ## `ConVars/citadel_damage_text_new_bullet_offset_x`
 
 Undocumented horizontal offset for bullet damage numbers; default 30, requested 45. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -912,7 +974,7 @@ Undocumented horizontal offset for bullet damage numbers; default 30, requested 
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.
+**Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -924,6 +986,8 @@ Undocumented horizontal offset for bullet damage numbers; default 30, requested 
 ## `ConVars/citadel_damage_text_new_melee_offset_x`
 
 Undocumented horizontal offset for melee damage numbers; default 20, requested 35. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -940,7 +1004,7 @@ Undocumented horizontal offset for melee damage numbers; default 20, requested 3
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.
+**Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -952,6 +1016,8 @@ Undocumented horizontal offset for melee damage numbers; default 20, requested 3
 ## `ConVars/citadel_damage_text_new_pure_offset_x`
 
 Undocumented horizontal offset for pure damage numbers; default 25, requested 40. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -968,7 +1034,7 @@ Undocumented horizontal offset for pure damage numbers; default 25, requested 40
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.
+**Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -979,7 +1045,9 @@ Undocumented horizontal offset for pure damage numbers; default 25, requested 40
 <a id="setting-convars-citadel_damage_text_show_effectiveness"></a>
 ## `ConVars/citadel_damage_text_show_effectiveness`
 
-Adds damage-effectiveness information to every damage number.
+Hero Testing binds this name to Falloff Display. The tooltip describes showing falloff reduction on damage numbers.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -994,20 +1062,24 @@ Adds damage-effectiveness information to every damage number.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [hud_hero_testing.xml L645](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/hud_hero_testing.xml#L645). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Commented false matches the declared default. It does not currently disable an enabled feature.
+**Benefits and trade-offs:** The disabled example leaves that control alone. Scope outside testing is unknown.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt#L5013).
 
 <a id="setting-convars-citadel_distance_mouse_move_for_minimap_drawing"></a>
 ## `ConVars/citadel_distance_mouse_move_for_minimap_drawing`
 
 Absent from the dump; upstream labels it as the mouse movement distance between minimap drawing points.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1033,6 +1105,8 @@ Absent from the dump; upstream labels it as the mouse movement distance between 
 
 Absent from the pinned dump; the name suggests a ping-particle variant, but current registration and use are unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L1054](../../../stable-config/gameinfo.gi#L1054)) |
@@ -1056,6 +1130,8 @@ Absent from the pinned dump; the name suggests a ping-particle variant, but curr
 ## `ConVars/citadel_enable_vdata_sound_preload`
 
 Name suggests preloading sounds referenced by Citadel vdata; detailed load behavior is not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1085,6 +1161,8 @@ Name suggests preloading sounds referenced by Citadel vdata; detailed load behav
 
 Enables a first-person viewpoint.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L957](../../../stable-config/gameinfo.gi#L957)) |
@@ -1113,6 +1191,8 @@ Enables a first-person viewpoint.
 
 Showed a work-in-progress juggle count on the Hideout ball (help through build 6899: WIP Show juggle count on ball). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L646](../../../stable-config/gameinfo.gi#L646)) |
@@ -1124,18 +1204,20 @@ Showed a work-in-progress juggle count on the Hideout ball (help through build 6
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** This is a server-module-only minigame display, not a match performance setting; a local file cannot configure a remote server.
+**Benefits and trade-offs:** Check the count and effects separately in a local Hideout. The new minigame registration and ball commands do not establish an alias or online authority.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651).
 
 <a id="setting-convars-citadel_hideout_ball_show_juggle_fx"></a>
 ## `ConVars/citadel_hideout_ball_show_juggle_fx`
 
 Showed work-in-progress ball effects at the apex and on landing (help through build 6899). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1148,18 +1230,20 @@ Showed work-in-progress ball effects at the apex and on landing (help through bu
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** This is a server-module-only minigame effect, not a match performance setting; a local file cannot configure a remote server.
+**Benefits and trade-offs:** Check the count and effects separately in a local Hideout. The new minigame registration and ball commands do not establish an alias or online authority.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651).
 
 <a id="setting-convars-citadel_hideout_enable_testing_tools"></a>
 ## `ConVars/citadel_hideout_enable_testing_tools`
 
 Name suggests enabling Hideout testing tools; no explanatory help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1189,6 +1273,8 @@ Name suggests enabling Hideout testing tools; no explanatory help.
 
 Name suggests a debug override for Midboss health visibility; the dump provides no specific behavior.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L648](../../../stable-config/gameinfo.gi#L648)) |
@@ -1217,6 +1303,8 @@ Name suggests a debug override for Midboss health visibility; the dump provides 
 
 Controls HUD objective health bars: 0 off; 1 shrines, Patron and Midboss; 2 T1/T2 objectives; 3 barracks, as enumerated by Valve.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2` (active, [L649](../../../stable-config/gameinfo.gi#L649)) |
@@ -1232,7 +1320,7 @@ Controls HUD objective health bars: 0 off; 1 shrines, Patron and Midboss; 2 T1/T
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Requested 2 matches the declared default. The inline shorthand omits Patron and Midboss from mode 1; do not use it as a full mode definition.
+**Benefits and trade-offs:** Requested 2 matches the declared default. The stable inline shorthand omits Patron and Midboss from mode 1; do not use it as a full mode definition.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1243,7 +1331,9 @@ Controls HUD objective health bars: 0 off; 1 shrines, Patron and Midboss; 2 T1/T
 <a id="setting-convars-citadel_hud_objective_health_idle_timeout"></a>
 ## `ConVars/citadel_hud_objective_health_idle_timeout`
 
-Sets the idle timeout in seconds for hiding objective health on the HUD after damage, according to Valve’s help.
+Timeout for hiding objective health after damage. The captured help does not specify units.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1258,9 +1348,9 @@ Sets the idle timeout in seconds for hiding objective health on the HUD after da
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** OptimizationLock set 0 through 3.8; 3.9 removed the active line and keeps it commented with a note that 0 caused issues with patron health bars. Both configs follow 3.9, so Valve's default 7 applies.
+**Why retained / provenance:** OptimizationLock 3.9 disabled the old request of 0 after reported Patron bar issues. Both configs keep it disabled.
 
-**Benefits and trade-offs:** Now a disabled example only. The default hides an objective's HUD health after 7 seconds without damage, per the help; the inherited 0 may have had special semantics the dump does not document.
+**Benefits and trade-offs:** Registered default 7. The effective timeout and any special handling of zero need testing.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1272,6 +1362,8 @@ Sets the idle timeout in seconds for hiding objective health on the HUD after da
 ## `ConVars/citadel_hud_unit_indicators_v2_show_distance`
 
 Name suggests showing distance in version-2 HUD unit indicators; Valve provides no detailed help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1290,7 +1382,7 @@ Name suggests showing distance in version-2 HUD unit indicators; Valve provides 
 
 **Benefits and trade-offs:** Requested true matches the declared default. Archived/userinfo flags mean saved values and user information participate; current display behavior is unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1300,6 +1392,8 @@ Name suggests showing distance in version-2 HUD unit indicators; Valve provides 
 ## `ConVars/citadel_in_world_item_panel_dpi`
 
 Scales resolution of an in-world UI texture.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1329,6 +1423,8 @@ Scales resolution of an in-world UI texture.
 
 Name suggests melee camera-shake magnitude; no descriptive help or explicit units are present.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L687](../../../stable-config/gameinfo.gi#L687)) |
@@ -1344,7 +1440,7 @@ Name suggests melee camera-shake magnitude; no descriptive help or explicit unit
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Both request 0, but the variables are server-module-only. A local file cannot control a remote server’s choice. The duration default is 0.1, not the inline 0.55.
+**Benefits and trade-offs:** Both requests are 0. The registered amplitude default is 0.55 and duration is 0.1. No evidence of control over a remote server.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1356,6 +1452,8 @@ Name suggests melee camera-shake magnitude; no descriptive help or explicit unit
 ## `ConVars/citadel_melee_shake_duration`
 
 Name suggests melee camera-shake duration; no descriptive help or explicit units are present.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1372,7 +1470,7 @@ Name suggests melee camera-shake duration; no descriptive help or explicit units
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Both request 0, but the variables are server-module-only. A local file cannot control a remote server’s choice. The duration default is 0.1, not the inline 0.55.
+**Benefits and trade-offs:** Both requests are 0. The registered amplitude default is 0.55 and duration is 0.1. No evidence of control over a remote server.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1384,6 +1482,8 @@ Name suggests melee camera-shake duration; no descriptive help or explicit units
 ## `ConVars/citadel_minimap_overlap_scan_distance`
 
 Minimap overlap-scanning distance inferred from the name; Valve provides no details, units, or zero semantics.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1413,6 +1513,8 @@ Minimap overlap-scanning distance inferred from the name; Valve provides no deta
 
 Name and upstream comments identify the minimap trooper marker size; units are not documented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2` (active, [L650](../../../stable-config/gameinfo.gi#L650)) |
@@ -1441,6 +1543,8 @@ Name and upstream comments identify the minimap trooper marker size; units are n
 
 Name suggests forcing NPC animation each tick, but the name is absent from the pinned dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1026](../../../stable-config/gameinfo.gi#L1026)) |
@@ -1464,6 +1568,8 @@ Name suggests forcing NPC animation each tick, but the name is absent from the p
 ## `ConVars/citadel_orb_debug_draw_state`
 
 Draws orb state; Valve describes the nonzero value as how long the state lingers after the orb expires.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1493,6 +1599,8 @@ Draws orb state; Valve describes the nonzero value as how long the state lingers
 
 Name suggests selecting impact effects by weapon and hit surface; Valve supplies no detailed help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L607](../../../stable-config/gameinfo.gi#L607)) |
@@ -1520,6 +1628,8 @@ Name suggests selecting impact effects by weapon and hit surface; Valve supplies
 ## `ConVars/citadel_perf_interval_report_s`
 
 Interval in seconds for writing performance statistics to the log.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1549,6 +1659,8 @@ Interval in seconds for writing performance statistics to the log.
 
 Name suggests enemy outlines. The pinned dump explicitly marks the setting gameinfo_cannot_override and provides no further help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1056](../../../stable-config/gameinfo.gi#L1056)) |
@@ -1577,6 +1689,8 @@ Name suggests enemy outlines. The pinned dump explicitly marks the setting gamei
 
 Absent from the pinned dump; the name suggests an animation-graph path for portrait units, but exact meaning is unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1057](../../../stable-config/gameinfo.gi#L1057)) |
@@ -1600,6 +1714,8 @@ Absent from the pinned dump; the name suggests an animation-graph path for portr
 ## `ConVars/citadel_portrait_world_renderer_off`
 
 Name and upstream description indicate disabling the world renderer used for character portraits; no detailed help is present.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1629,6 +1745,8 @@ Name and upstream description indicate disabling the world renderer used for cha
 
 Name suggests forcing roster-selection priority-token availability; no descriptive Valve help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L958](../../../stable-config/gameinfo.gi#L958)) |
@@ -1656,6 +1774,8 @@ Name suggests forcing roster-selection priority-token availability; no descripti
 ## `ConVars/citadel_rp_show_dev_messages`
 
 Name/upstream comments identify rich-presence development messages; the dump contains no explanatory help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1685,6 +1805,8 @@ Name/upstream comments identify rich-presence development messages; the dump con
 
 Name suggests showing minimap reveal indicators; Valve gave no help text. Registered clientdll developmentonly with default false through build 6899 and absent from the dump since build 6905 with no similarly named replacement; status unresolved. OptimizationLock 4.2 still writes it.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L651](../../../stable-config/gameinfo.gi#L651)) |
@@ -1708,6 +1830,8 @@ Name suggests showing minimap reveal indicators; Valve gave no help text. Regist
 ## `ConVars/citadel_show_old_neutral_camp_icons`
 
 Selects the old neutral-camp icons on the minimap.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1737,6 +1861,8 @@ Selects the old neutral-camp icons on the minimap.
 
 Forces the survey UI to be available outside matchmaking.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L871](../../../stable-config/gameinfo.gi#L871)) |
@@ -1764,6 +1890,8 @@ Forces the survey UI to be available outside matchmaking.
 ## `ConVars/citadel_stuck_camera_trace_extra_length`
 
 Name suggests extra trace length for camera-stuck handling; Valve supplies no detailed help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1793,6 +1921,8 @@ Name suggests extra trace length for camera-stuck handling; Valve supplies no de
 
 Absent from the pinned dump; the name suggests a ranked-summary test UI, but current use is unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L872](../../../stable-config/gameinfo.gi#L872)) |
@@ -1817,6 +1947,8 @@ Absent from the pinned dump; the name suggests a ranked-summary test UI, but cur
 
 An alternative value for a tight-camera test mode; the dump does not document the mode or units.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L700](../../../stable-config/gameinfo.gi#L700)) |
@@ -1834,7 +1966,7 @@ An alternative value for a tight-camera test mode; the dump does not document th
 
 **Benefits and trade-offs:** Requested 1 is an inherited test setting; it is not demonstrated to improve gameplay responsiveness.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1844,6 +1976,8 @@ An alternative value for a tight-camera test mode; the dump does not document th
 ## `ConVars/citadel_trooper_glow_disabled`
 
 Name and upstream comments identify disabling trooper glow; Valve supplies no detailed help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1864,7 +1998,7 @@ Name and upstream comments identify disabling trooper glow; Valve supplies no de
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Owner probe on 2026-11-03, build 6842. Local Hideout read true, matching the request after normalization. No current or online readback.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/60).
 
@@ -1872,6 +2006,8 @@ Name and upstream comments identify disabling trooper glow; Valve supplies no de
 ## `ConVars/citadel_unit_status_allies_see_thru_walls`
 
 Name and upstream comment indicate showing ally unit-status information through walls; detailed conditions are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1901,6 +2037,8 @@ Name and upstream comment indicate showing ally unit-status information through 
 
 Name/upstream comment indicate delay before the damage-delta bar begins decaying; Valve provides no detailed help or explicit units.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L627](../../../stable-config/gameinfo.gi#L627)) |
@@ -1916,7 +2054,7 @@ Name/upstream comment indicate delay before the damage-delta bar begins decaying
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Commented only; declared default is 0.3, not inline 0.5. No current HUD change is established.
+**Benefits and trade-offs:** Commented only; declared default is 0.3, not the 0.5 in stable. No current HUD change is established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1928,6 +2066,8 @@ Name/upstream comment indicate delay before the damage-delta bar begins decaying
 ## `ConVars/citadel_unit_status_delta_decay_rate`
 
 Name/upstream comment indicate damage-delta bar decay speed; detailed scaling is undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1944,7 +2084,7 @@ Name/upstream comment indicate damage-delta bar decay speed; detailed scaling is
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Commented only; declared default is 3, not inline 0.5. No current HUD change is established.
+**Benefits and trade-offs:** Commented only; declared default is 3, not the 0.5 in stable. No current HUD change is established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1956,6 +2096,8 @@ Name/upstream comment indicate damage-delta bar decay speed; detailed scaling is
 ## `ConVars/citadel_unit_status_healthbar_highlight_speed`
 
 Name and owner report identify health-bar highlight/fill animation speed; Valve supplies no detailed help, range, or units.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1985,6 +2127,8 @@ Name and owner report identify health-bar highlight/fill animation speed; Valve 
 
 Upstream comment: hides player names from health bars. Registered default false; requested true.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L659](../../../stable-config/gameinfo.gi#L659)) |
@@ -2002,16 +2146,18 @@ Upstream comment: hides player names from health bars. Registered default false;
 
 **Benefits and trade-offs:** If honored, hero names no longer appear over health bars, reducing at-a-glance target identification. No performance gain is measured.
 
-**Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** The menu binds the separate citadel_unit_status_hero_name_mode (2 for None). Interaction with this request is unverified. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; low for semantics and applied runtime effect. Static file, dump and upstream review only (2026-10-27 sync). No in-game test or measured FPS/latency result.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1190).
 
 <a id="setting-convars-citadel_unit_status_max_distance_scale"></a>
 ## `ConVars/citadel_unit_status_max_distance_scale`
 
-By its name, the health-bar overlay scale at and beyond citadel_unit_status_max_distance_distance (800); default 1, requested 1.3 (first 1.2). The overlay includes the health number, whose 18px font is fixed in Valve's CSS, so scaling the overlay is the gameinfo route to a larger number.
+Likely a distance scale for the health overlay. The base health value label uses 18px in unit_status_v2.css. How the engine scales the label with the overlay remains open.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2028,18 +2174,20 @@ By its name, the health-bar overlay scale at and beyond citadel_unit_status_max_
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** If the guess is right, far health bars and their numbers grow about 30 percent and can cover more of the target in crowded fights. Damage numbers no longer follow this scale (citadel_damage_text_follow_healthbar_scale false). If near bars change or nothing changes, the semantics differ from the name.
+**Benefits and trade-offs:** The intended larger overlay may cover more of the target. Check close and distant bots with the same HUD settings.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; first values owner-tested in game, current values untested: check health numbers at range and damage-number size near and far.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css#L1340).
 
 <a id="setting-convars-citadel_unit_status_offset_player_z_offset_adjustment"></a>
 ## `ConVars/citadel_unit_status_offset_player_z_offset_adjustment`
 
-Valve help: Z offset for all characters, independent of the model offset; default 16, requested 48 (first 32). Raises hero health bars, their health numbers and, through citadel_damage_text_follow_healthbar_pos, the damage numbers.
+Character Z adjustment independent of model offset. The owner raised the request from 32 to 48 to move the health bar and number up.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2056,7 +2204,7 @@ Valve help: Z offset for all characters, independent of the model offset; defaul
 
 **Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
 
-**Benefits and trade-offs:** Bars sit higher above heads, which can clear the model in crowded fights but separates the bar further from the target.
+**Benefits and trade-offs:** If honored, more separation can improve readability or obscure a different target. Damage number interaction remains untested.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2068,6 +2216,8 @@ Valve help: Z offset for all characters, independent of the model offset; defaul
 ## `ConVars/citadel_unit_status_old_update_rate`
 
 Historical health-bar/UI setting absent from the pinned dump. The original comment indicates intent, but current registration and implementation remain unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2092,6 +2242,8 @@ Historical health-bar/UI setting absent from the pinned dump. The original comme
 ## `ConVars/citadel_unit_status_recent_damage_time`
 
 Name suggests how long recent damage affects health-bar display; upstream links it to a numerical-health display, but Valve provides no help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2121,6 +2273,8 @@ Name suggests how long recent damage affects health-bar display; upstream links 
 
 Historical health-bar/UI setting absent from the pinned dump. The original comment indicates intent, but current registration and implementation remain unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L654](../../../stable-config/gameinfo.gi#L654)) |
@@ -2144,6 +2298,8 @@ Historical health-bar/UI setting absent from the pinned dump. The original comme
 ## `ConVars/citadel_unit_status_stamina_low_pips`
 
 Historical health-bar/UI setting absent from the pinned dump. The original comment indicates intent, but current registration and implementation remain unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2169,6 +2325,8 @@ Historical health-bar/UI setting absent from the pinned dump. The original comme
 
 Name suggests using potentially visible sets for players. OptimizationLock 4.0's comment says true culls players at certain distances, which can get in the way of very long-range shots; that is upstream's description, not a verified mechanism.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L620](../../../stable-config/gameinfo.gi#L620)) |
@@ -2184,11 +2342,11 @@ Name suggests using potentially visible sets for players. OptimizationLock 4.0's
 
 **Why retained / provenance:** Inherited true from OptimizationLock through 3.9. OptimizationLock 4.0 (21fcc62, on main 48f2ed1) moved the line into the user-facing preferences block and set it to false, which is Valve's registered default, because of the long-range culling it describes; both configs take false. The 4.0 comment was internally inconsistent about which value it recommends; 4.1 (ff494a9) rewords it to suggest true only for players who do not need very long-range shots. Its value, false, is what is adopted.
 
-**Benefits and trade-offs:** Server-module-only and developmentonly, so it can act only on servers the owner's PC runs (hideout, Sandbox, bot games), not on Valve's match servers. false is the registered default, so the line now requests no change from Valve's value. It is not an established client culling optimization either way.
+**Benefits and trade-offs:** The request matches the registered default. Local server use and visibility at range remain uncertain. There is no evidence of configuring a remote server or cutting client costs.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump and upstream review only. No in-game test; on a local server, players at long range should stay visible.
+**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Compare the same long sight line on a local server and online. No current visibility test.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/48f2ed1f4c2235bdcde665f3ae0c47c62b904eca/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/21fcc624b6de605493f804cdd08eee2960428c72); [evidence 4](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2196,6 +2354,8 @@ Name suggests using potentially visible sets for players. OptimizationLock 4.0's
 ## `ConVars/citadel_video_preset`
 
 Selects the rendering performance level; the dump declares a range of 0–3.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2210,11 +2370,15 @@ Selects the rendering performance level; the dump declares a range of 0–3.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**Outside declared bounds** 9. Rejection or clamping unverified.
+
+**UI binding** [popup_settings.xml L906](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L906). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Preserved inherited upstream request for this documentation-only audit. No original rationale or owner test validating preset 9 is recorded.
 
 **Benefits and trade-offs:** The inherited request 9 lies outside the declared range and is not a documented preset. The snapshot does not establish whether startup rejects, clamps or otherwise transforms it; saved/menu settings can also participate. Do not describe 9 as an effective special performance mode.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2224,6 +2388,8 @@ Selects the rendering performance level; the dump declares a range of 0–3.
 ## `ConVars/citadel_weapon_spread_debug`
 
 Weapon-spread debug setting inferred from the name; the dump has no detailed help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2253,6 +2419,8 @@ Weapon-spread debug setting inferred from the name; the dump has no detailed hel
 
 Enables game joystick input.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1289](../../../stable-config/gameinfo.gi#L1289)) |
@@ -2270,7 +2438,7 @@ Enables game joystick input.
 
 **Benefits and trade-offs:** Game joystick input and Steam Input are separate settings; neither alone proves all controller input routes are disabled.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2280,6 +2448,8 @@ Enables game joystick input.
 ## `ConVars/con_enable`
 
 Allows activation of the developer console.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2298,7 +2468,7 @@ Allows activation of the developer console.
 
 **Benefits and trade-offs:** Requested true enables a control/diagnostic surface, with no established gameplay-performance benefit.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2308,6 +2478,8 @@ Allows activation of the developer console.
 ## `ConVars/default_fov`
 
 Camera/viewmodel angle control suggested by the name, with no explanatory help in the dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2337,6 +2509,8 @@ Camera/viewmodel angle control suggested by the name, with no explanatory help i
 
 Frame-rate limit; Valve explicitly documents 0 as unlimited and says it does not apply to dedicated servers.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1264](../../../stable-config/gameinfo.gi#L1264)) |
@@ -2350,13 +2524,15 @@ Frame-rate limit; Valve explicitly documents 0 as unlimited and says it does not
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [popup_settings.xml L1011](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1011). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Explicit owner preference for uncapped game FPS. Requested 0 differs from Valve stock gameinfo 400 and declared default 120.
 
 **Benefits and trade-offs:** Allows higher render throughput when resources permit; no measured improvement is claimed and no alternate cap is proposed.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000 over the file request. The launch option then produced and saved 0. Current precedence untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/79).
 
@@ -2364,6 +2540,8 @@ Frame-rate limit; Valve explicitly documents 0 as unlimited and says it does not
 ## `ConVars/fps_max_ui`
 
 Frame-rate limit while game UI is displayed; 0 means unlimited and does not apply to dedicated servers.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2378,13 +2556,15 @@ Frame-rate limit while game UI is displayed; 0 means unlimited and does not appl
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [popup_settings.xml L1048](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1048). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Explicit owner preference for uncapped UI/game FPS. Requested 0 equals the declared default but differs from stock gameinfo 120.
 
 **Benefits and trade-offs:** Potentially more rendering work in UI than with Valve’s stock limit; no measured effect here.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000 over the file request. The launch option then produced and saved 0. Current precedence untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/79).
 
@@ -2392,6 +2572,8 @@ Frame-rate limit while game UI is displayed; 0 means unlimited and does not appl
 ## `ConVars/in_button_double_press_window`
 
 Sets the maximum interval between presses treated as a double press; seconds are suggested by the values but not explicitly stated in help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2421,6 +2603,8 @@ Sets the maximum interval between presses treated as a double press; seconds are
 
 Requests preference for matching with other solo players when not in a party.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L606](../../../stable-config/gameinfo.gi#L606)) |
@@ -2438,7 +2622,7 @@ Requests preference for matching with other solo players when not in a party.
 
 **Benefits and trade-offs:** Commented only. It concerns matchmaking preference, not rendering performance; upstream’s subjective matchmaking experience is not an FPS result.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2448,6 +2632,8 @@ Requests preference for matching with other solo players when not in a party.
 ## `ConVars/panorama_allow_transitions`
 
 Name suggests allowing UI transitions; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2464,7 +2650,7 @@ Name suggests allowing UI transitions; Valve supplies no detailed help, so exact
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2476,6 +2662,8 @@ Name suggests allowing UI transitions; Valve supplies no detailed help, so exact
 ## `ConVars/panorama_classes_perf_warning_threshold_ms`
 
 Absent from the dump but present in Valve stock gameinfo; the stock comment says it sets a threshold for warnings when classes change at the hierarchy root.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2500,6 +2688,8 @@ Absent from the dump but present in Valve stock gameinfo; the stock comment says
 ## `ConVars/panorama_comp_layer_lru_lifetime`
 
 Name suggests the lifetime of least-recently-used UI composition layers; units and eviction details are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2529,6 +2719,8 @@ Name suggests the lifetime of least-recently-used UI composition layers; units a
 
 Name suggests disabling UI blur; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L728](../../../stable-config/gameinfo.gi#L728)) |
@@ -2544,7 +2736,7 @@ Name suggests disabling UI blur; Valve supplies no detailed help, so exact consu
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2556,6 +2748,8 @@ Name suggests disabling UI blur; Valve supplies no detailed help, so exact consu
 ## `ConVars/panorama_disable_box_shadow`
 
 Name suggests disabling UI box shadows; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2572,7 +2766,7 @@ Name suggests disabling UI box shadows; Valve supplies no detailed help, so exac
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2584,6 +2778,8 @@ Name suggests disabling UI box shadows; Valve supplies no detailed help, so exac
 ## `ConVars/panorama_disable_descendant_filtering`
 
 Disables filtering of descendant selectors in Panorama.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2613,6 +2809,8 @@ Disables filtering of descendant selectors in Panorama.
 
 Name suggests disabling a UI quad drawing path; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L971](../../../stable-config/gameinfo.gi#L971)) |
@@ -2628,7 +2826,7 @@ Name suggests disabling a UI quad drawing path; Valve supplies no detailed help,
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2640,6 +2838,8 @@ Name suggests disabling a UI quad drawing path; Valve supplies no detailed help,
 ## `ConVars/panorama_disable_render_target_cache`
 
 Name suggests disabling the UI render-target cache; Valve’s stock comment explicitly says 0 enables its cache optimization.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2669,6 +2869,8 @@ Name suggests disabling the UI render-target cache; Valve’s stock comment expl
 
 Name suggests a secondary UI layout pass; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L972](../../../stable-config/gameinfo.gi#L972)) |
@@ -2684,7 +2886,7 @@ Name suggests a secondary UI layout pass; Valve supplies no detailed help, so ex
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2696,6 +2898,8 @@ Name suggests a secondary UI layout pass; Valve supplies no detailed help, so ex
 ## `ConVars/panorama_joystick_enabled`
 
 Enables joystick input to the Panorama UI.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2714,7 +2918,7 @@ Enables joystick input to the Panorama UI.
 
 **Benefits and trade-offs:** Valve stock disables this input path; it is not a measured UI CPU optimization.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2724,6 +2928,8 @@ Enables joystick input to the Panorama UI.
 ## `ConVars/panorama_js_minidumps`
 
 Enables sending minidumps for JavaScript exceptions, per console help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2753,6 +2959,8 @@ Enables sending minidumps for JavaScript exceptions, per console help.
 
 Absent from the pinned dump; inherited comments call this a UI/overlay frame cap, but current registration and effect are unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `30` (active, [L679](../../../stable-config/gameinfo.gi#L679)) |
@@ -2776,6 +2984,8 @@ Absent from the pinned dump; inherited comments call this a UI/overlay frame cap
 ## `ConVars/panorama_max_overlay_fps`
 
 Absent from the pinned dump; inherited comments call this a UI/overlay frame cap, but current registration and effect are unknown.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2801,6 +3011,8 @@ Absent from the pinned dump; inherited comments call this a UI/overlay frame cap
 
 Name suggests maximum UI text-shadow strength; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `10` (disabled, [L973](../../../stable-config/gameinfo.gi#L973)) |
@@ -2816,7 +3028,7 @@ Name suggests maximum UI text-shadow strength; Valve supplies no detailed help, 
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2827,7 +3039,9 @@ Name suggests maximum UI text-shadow strength; Valve supplies no detailed help, 
 <a id="setting-convars-panorama_min_comp_layer_cache_cost"></a>
 ## `ConVars/panorama_min_comp_layer_cache_cost`
 
-Name and upstream comment: minimum cost (size) of a Panorama element before its composition layer is cached; 0 caches everything. The dump gives no help text; registered default 4096, flags defensive developmentonly hidden.
+Apparent minimum cost for caching a Panorama composition layer. The dump gives no cost units or guarantee that zero caches every layer.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2857,6 +3071,8 @@ Name and upstream comment: minimum cost (size) of a Panorama element before its 
 
 Name suggests UI panel occlusion; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L729](../../../stable-config/gameinfo.gi#L729)) |
@@ -2872,7 +3088,7 @@ Name suggests UI panel occlusion; Valve supplies no detailed help, so exact cons
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2884,6 +3100,8 @@ Name suggests UI panel occlusion; Valve supplies no detailed help, so exact cons
 ## `ConVars/panorama_render_target_cache_max_size`
 
 Name suggests a maximum size for the UI render-target cache, but the dump does not state units or allocation semantics.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2913,6 +3131,8 @@ Name suggests a maximum size for the UI render-target cache, but the dump does n
 
 Name and Valve stock comments identify a UI composition-layer optimization; exact skip conditions are not documented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1205](../../../stable-config/gameinfo.gi#L1205)) |
@@ -2941,6 +3161,8 @@ Name and Valve stock comments identify a UI composition-layer optimization; exac
 
 Name suggests minimum temporary UI composition-layer dimension; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `128` (disabled, [L974](../../../stable-config/gameinfo.gi#L974)) |
@@ -2956,7 +3178,7 @@ Name suggests minimum temporary UI composition-layer dimension; Valve supplies n
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2968,6 +3190,8 @@ Name suggests minimum temporary UI composition-layer dimension; Valve supplies n
 ## `ConVars/panorama_transition_time_factor`
 
 Scales UI transition speed: Valve explicitly says 2 is twice as fast, 0.5 half as fast.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2997,6 +3221,8 @@ Scales UI transition speed: Valve explicitly says 2 is twice as fast, 0.5 half a
 
 Name suggests culling updates to in-world UI panels; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L975](../../../stable-config/gameinfo.gi#L975)) |
@@ -3012,7 +3238,7 @@ Name suggests culling updates to in-world UI panels; Valve supplies no detailed 
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.
+**Benefits and trade-offs:** Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -3024,6 +3250,8 @@ Name suggests culling updates to in-world UI panels; Valve supplies no detailed 
 ## `ConVars/steam_inputhandler_enabled`
 
 Enables Steam Input integration, according to Valve help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3053,6 +3281,8 @@ Enables Steam Input integration, according to Valve help.
 
 Hard maximum for the V8 JavaScript heap, in MB, according to Valve.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1024` (active, [L658](../../../stable-config/gameinfo.gi#L658)) |
@@ -3080,6 +3310,8 @@ Hard maximum for the V8 JavaScript heap, in MB, according to Valve.
 ## `ConVars/viewmodel_fov`
 
 Camera/viewmodel angle control suggested by the name, with no explanatory help in the dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |

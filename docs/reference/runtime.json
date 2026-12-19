@@ -14,14 +14,15 @@
   },
   "ConVars/ai_disable": {
     "subsystem": "AI / navigation",
-    "purpose": "Commented example absent from the pinned dump. ai_disabled exists, but that does not prove this spelling was renamed or is an alias.",
+    "purpose": "A command described as bypassing AI logic to idle NPCs. The similarly named ai_disabled is separately registered as a variable.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "No active effect from this comment; do not enable based on similarity to another engine or spelling.",
+    "tradeoffs": "Disabled example only. No argument handling or performance benefit established.",
     "applicability": "",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
+    "confidence": "High for command registration. Execution through a value assignment remains unverified.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L115"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -298,7 +299,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 4 over the file request. Current precedence untested."
   },
   "ConVars/cc_captiontrace": {
     "subsystem": "HUD / UI",
@@ -396,7 +397,7 @@
     "subsystem": "Camera / input",
     "purpose": "Field-of-view angle when following a hero; currently only a commented example.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Commenting the gameinfo assignment does not reset saved per-user values. The owner removed the FOV mod on 2026-10-27; both configs now request r_aspectratio 2.54 for a 110 FOV equivalent with this slider at 90, superseding PR84. PR83's owner-confirmed 90-degree cap in Sandbox remains historical evidence, not an audit reproduction or a universal limit for every camera path. Actual interactions need testing.",
+    "tradeoffs": "The slider covers 75–90. The disabled 106 example exceeds that range and does not reset saved values. The owner reported a Sandbox cap of 90 in PR #83. The separate aspect ratio request targets 110 under one projection model.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -585,14 +586,15 @@
   },
   "ConVars/citadel_damage_text_show_effectiveness": {
     "subsystem": "HUD / UI",
-    "purpose": "Adds damage-effectiveness information to every damage number.",
+    "purpose": "Hero Testing binds this name to Falloff Display. The tooltip describes showing falloff reduction on damage numbers.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Commented false matches the declared default. It does not currently disable an enabled feature.",
+    "tradeoffs": "The disabled example leaves that control alone. Scope outside testing is unknown.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt#L5013"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -653,13 +655,14 @@
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Showed a work-in-progress juggle count on the Hideout ball (help through build 6899: WIP Show juggle count on ball). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "This is a server-module-only minigame display, not a match performance setting; a local file cannot configure a remote server.",
+    "tradeoffs": "Check the count and effects separately in a local Hideout. The new minigame registration and ball commands do not establish an alias or online authority.",
     "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -667,13 +670,14 @@
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Showed work-in-progress ball effects at the apex and on landing (help through build 6899). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "This is a server-module-only minigame effect, not a match performance setting; a local file cannot configure a remote server.",
+    "tradeoffs": "Check the count and effects separately in a local Hideout. The new minigame registration and ball commands do not establish an alias or online authority.",
     "applicability": "No renderer-specific applicability found.",
-    "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -707,7 +711,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Controls HUD objective health bars: 0 off; 1 shrines, Patron and Midboss; 2 T1/T2 objectives; 3 barracks, as enumerated by Valve.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 2 matches the declared default. The inline shorthand omits Patron and Midboss from mode 1; do not use it as a full mode definition.",
+    "tradeoffs": "Requested 2 matches the declared default. The stable inline shorthand omits Patron and Midboss from mode 1; do not use it as a full mode definition.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -718,9 +722,9 @@
   },
   "ConVars/citadel_hud_objective_health_idle_timeout": {
     "subsystem": "HUD / UI",
-    "purpose": "Sets the idle timeout in seconds for hiding objective health on the HUD after damage, according to Valve’s help.",
-    "rationale": "OptimizationLock set 0 through 3.8; 3.9 removed the active line and keeps it commented with a note that 0 caused issues with patron health bars. Both configs follow 3.9, so Valve's default 7 applies.",
-    "tradeoffs": "Now a disabled example only. The default hides an objective's HUD health after 7 seconds without damage, per the help; the inherited 0 may have had special semantics the dump does not document.",
+    "purpose": "Timeout for hiding objective health after damage. The captured help does not specify units.",
+    "rationale": "OptimizationLock 3.9 disabled the old request of 0 after reported Patron bar issues. Both configs keep it disabled.",
+    "tradeoffs": "Registered default 7. The effective timeout and any special handling of zero need testing.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -760,7 +764,7 @@
     "subsystem": "Camera / input",
     "purpose": "Name suggests melee camera-shake magnitude; no descriptive help or explicit units are present.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Both request 0, but the variables are server-module-only. A local file cannot control a remote server’s choice. The duration default is 0.1, not the inline 0.55.",
+    "tradeoffs": "Both requests are 0. The registered amplitude default is 0.55 and duration is 0.1. No evidence of control over a remote server.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -773,7 +777,7 @@
     "subsystem": "Camera / input",
     "purpose": "Name suggests melee camera-shake duration; no descriptive help or explicit units are present.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Both request 0, but the variables are server-module-only. A local file cannot control a remote server’s choice. The duration default is 0.1, not the inline 0.55.",
+    "tradeoffs": "Both requests are 0. The registered amplitude default is 0.55 and duration is 0.1. No evidence of control over a remote server.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -1023,7 +1027,8 @@
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/ghempy53/deadlock-config/pull/60"
     ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
+    "test_status": "Owner probe on 2026-11-03, build 6842. Local Hideout read true, matching the request after normalization. No current or online readback.",
+    "local_readback_6842": "true"
   },
   "ConVars/citadel_unit_status_allies_see_thru_walls": {
     "subsystem": "HUD / UI",
@@ -1042,7 +1047,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name/upstream comment indicate delay before the damage-delta bar begins decaying; Valve provides no detailed help or explicit units.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Commented only; declared default is 0.3, not inline 0.5. No current HUD change is established.",
+    "tradeoffs": "Commented only; declared default is 0.3, not the 0.5 in stable. No current HUD change is established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -1055,7 +1060,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name/upstream comment indicate damage-delta bar decay speed; detailed scaling is undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Commented only; declared default is 3, not inline 0.5. No current HUD change is established.",
+    "tradeoffs": "Commented only; declared default is 3, not the 0.5 in stable. No current HUD change is established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -1138,7 +1143,7 @@
     "subsystem": "Runtime / gameplay presentation",
     "purpose": "Name suggests using potentially visible sets for players. OptimizationLock 4.0's comment says true culls players at certain distances, which can get in the way of very long-range shots; that is upstream's description, not a verified mechanism.",
     "rationale": "Inherited true from OptimizationLock through 3.9. OptimizationLock 4.0 (21fcc62, on main 48f2ed1) moved the line into the user-facing preferences block and set it to false, which is Valve's registered default, because of the long-range culling it describes; both configs take false. The 4.0 comment was internally inconsistent about which value it recommends; 4.1 (ff494a9) rewords it to suggest true only for players who do not need very long-range shots. Its value, false, is what is adopted.",
-    "tradeoffs": "Server-module-only and developmentonly, so it can act only on servers the owner's PC runs (hideout, Sandbox, bot games), not on Valve's match servers. false is the registered default, so the line now requests no change from Valve's value. It is not an established client culling optimization either way.",
+    "tradeoffs": "The request matches the registered default. Local server use and visibility at range remain uncertain. There is no evidence of configuring a remote server or cutting client costs.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -1147,7 +1152,7 @@
       "https://github.com/Sqooky/OptimizationLock/commit/21fcc624b6de605493f804cdd08eee2960428c72",
       "https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static file, dump and upstream review only. No in-game test; on a local server, players at long range should stay visible."
+    "test_status": "Compare the same long sight line on a local server and online. No current visibility test."
   },
   "ConVars/citadel_video_preset": {
     "subsystem": "Runtime / gameplay presentation",
@@ -1311,14 +1316,16 @@
   },
   "ConVars/cl_interp": {
     "subsystem": "Networking / interpolation",
-    "purpose": "Commented interpolation-time example absent from the pinned dump.",
+    "purpose": "A command to report effective interpolation time. The client also contains a diagnostic that cl_interp cannot be changed. The disabled 0.01 is not evidence of a writable delay.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "No current setting effect is established. Do not use a CS2/Source 1 formula to treat 0.01 as a verified Deadlock interpolation delay.",
+    "tradeoffs": "Disabled example only. No argument handling or performance benefit established.",
     "applicability": "",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
+    "confidence": "High for command registration. Execution through a value assignment remains unverified.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L1361",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L21528"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -1459,7 +1466,7 @@
   "ConVars/cl_ragdoll_limit": {
     "subsystem": "Physics / spatial updates",
     "purpose": "Caps the number of displayed ragdolls; Valve documents -1 as unlimited.",
-    "rationale": "Inherited requested 0 retained with the accepted baseline. The inline default -1 is stale: the pinned declared default is 20.",
+    "rationale": "Inherited requested 0 retained with the accepted baseline. The stable inline default -1 is stale: the pinned declared default is 20.",
     "tradeoffs": "Zero requests a zero-ragdoll limit; timing/retirement details and gameplay readability still need testing. This differs from disabling the underlying physics system.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
@@ -1467,13 +1474,13 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 20 over the file request. Current precedence untested."
   },
   "ConVars/cl_resend": {
     "subsystem": "Networking / interpolation",
     "purpose": "Delay in seconds before resending a connection attempt.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Commented 15 would wait longer between connect retries if applied. This does not establish protection from kicks/timeouts during an established connection as the inline note suggests.",
+    "tradeoffs": "The disabled 15-second example exceeds the declared maximum of 2. Retry timing during connection does not demonstrate protection from later disconnects.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -1634,7 +1641,7 @@
     "subsystem": "Animation / cloth",
     "purpose": "Name suggests choosing tick-based cloth updates; Valve’s dump does not describe what false selects.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "The inline note does not explain the requested 0. It cannot be presented as disabling cloth or as a measured CPU saving; visual cadence and frame-time effects need a controlled test.",
+    "tradeoffs": "The stable inline note does not explain the requested 0. It cannot be presented as disabling cloth or as a measured CPU saving; visual cadence and frame-time effects need a controlled test.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -1673,7 +1680,7 @@
     "subsystem": "Networking / interpolation",
     "purpose": "Maximum milliseconds of user commands the server allows a client to buffer.",
     "rationale": "Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.",
-    "tradeoffs": "Retains stock 120. The inline 64 Hz conversion is an arithmetic example, not evidence that current matches run at that tick rate; the field is replicated.",
+    "tradeoffs": "Retains stock 120. The stable inline 64 Hz conversion is an arithmetic example, not evidence that current matches run at that tick rate; the field is replicated.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -1765,14 +1772,16 @@
   },
   "ConVars/enable_priority_boost": {
     "subsystem": "Runtime / gameplay presentation",
-    "purpose": "Not present in the pinned dump; the old name/comment suggests a system-performance control, but current registration and behavior are unresolved.",
+    "purpose": "Command with ambiguous intent. Both enable_priority_boost and disable_priority_boost have help describing disabling focus-based priority boost.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "No evidence from this snapshot supports power, scheduling, or performance claims. Absence is not proof of removal.",
+    "tradeoffs": "Disabled example only. No argument handling or performance benefit established.",
     "applicability": "",
-    "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
+    "confidence": "High for command registration. Execution through a value assignment remains unverified.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L1872",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L1790"
     ],
     "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
   },
@@ -1857,7 +1866,7 @@
       "https://github.com/ghempy53/deadlock-config/pull/73",
       "https://github.com/ghempy53/deadlock-config/pull/79"
     ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000 over the file request. The launch option then produced and saved 0. Current precedence untested."
   },
   "ConVars/fps_max_ui": {
     "subsystem": "Runtime / gameplay presentation",
@@ -1874,7 +1883,7 @@
       "https://github.com/ghempy53/deadlock-config/pull/73",
       "https://github.com/ghempy53/deadlock-config/pull/79"
     ],
-    "test_status": "Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000 over the file request. The launch option then produced and saved 0. Current precedence untested."
   },
   "ConVars/fx_drawmetalspark": {
     "subsystem": "Runtime / gameplay presentation",
@@ -1918,7 +1927,7 @@
   "ConVars/ik_fabrik_align_chain": {
     "subsystem": "Animation / cloth",
     "purpose": "Name suggests controlling FABRIK chain alignment; Valve provides no specific help, so precise algorithm and side effects remain unknown.",
-    "rationale": "Retained 1 equals the declared true default. The inherited inline comment says it disables alignment, which contradicts the boolean value; no disabling claim is justified.",
+    "rationale": "Retained 1 equals the declared true default. The inherited stable comment says it disables alignment, which contradicts the boolean value; no disabling claim is justified.",
     "tradeoffs": "Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
@@ -2110,7 +2119,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests allowing UI transitions; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2150,7 +2159,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests disabling UI blur; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2163,7 +2172,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests disabling UI box shadows; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2189,7 +2198,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests disabling a UI quad drawing path; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2216,7 +2225,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests a secondary UI layout pass; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2283,7 +2292,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests maximum UI text-shadow strength; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2296,7 +2305,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests UI panel occlusion; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2336,7 +2345,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests minimum temporary UI composition-layer dimension; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2362,7 +2371,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Name suggests culling updates to in-world UI panels; Valve supplies no detailed help, so exact consumers and behavior remain undocumented.",
     "rationale": "Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.",
-    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established. A commented example has no active effect.",
+    "tradeoffs": "Changing UI composition can affect appearance or stale/missing information. Upstream visual observations are not reproduced, and no measured savings are established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for snapshot comparison; low for functional meaning and applied runtime effect.",
     "evidence": [
@@ -2483,7 +2492,7 @@
     "subsystem": "Physics / spatial updates",
     "purpose": "Caps breakable prop pieces created per frame; Valve documents -1 as using the model default.",
     "rationale": "Owner explicitly retained requested 0 with the October 15 baseline. This is a debris-reduction preference, not a guaranteed performance improvement.",
-    "tradeoffs": "Zero requests no generated breakable pieces; it does not mean one piece as the inline note says. Replication may prevent the local request from deciding online behavior.",
+    "tradeoffs": "The help specifies -1 for model defaults. The piece count at zero and online behavior remain unknown.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -2666,7 +2675,7 @@
   "ConVars/skeleton_instance_lod_optimization": {
     "subsystem": "Animation / cloth",
     "purpose": "Valve describes an internal LOD-mask computation that forces every LOD group’s bones to compute; the name alone is misleading.",
-    "rationale": "An active true line was inherited from OptimizationLock through 4.0; OptimizationLock 4.1 (ff494a9) removed it and both configs followed on 2026-11-30. Only the inherited disabled false line remains, so neither config requests a value and Valve's registered default false applies. No owner benchmark or original rationale was recorded for the old true.",
+    "rationale": "An active true line was inherited from OptimizationLock through 4.0; OptimizationLock 4.1 (ff494a9) removed it and both configs followed on 2026-11-30. Only the inherited disabled false line remains, so neither config requests a value and the live value is unknown. No owner benchmark or original rationale was recorded for the old true.",
     "tradeoffs": "Nothing is requested now; the disabled false equals the registered default. The earlier true could not be described as simply fewer bones or faster animation, and it was registered replicated, so its online effect was never established.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
@@ -2759,7 +2768,7 @@
       "https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e",
       "https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-PROBE-2026-11-03.md"
     ],
-    "test_status": "Static file, dump and upstream review only (2026-11-04 sync). No in-game test or measured FPS/latency result."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 0.001 over the file request. The file requested 0.05 then and requests 0.01 now. Current precedence untested."
   },
   "ConVars/snd_report_audio_nan": {
     "subsystem": "Audio / voice",
@@ -2902,7 +2911,7 @@
   },
   "ConVars/snd_steamaudio_dimensions_grid_height_max": {
     "subsystem": "Audio / voice",
-    "purpose": "Maximum height in meters above the initial probe layer where extra probes can be added.",
+    "purpose": "Maximum height from the ground in meters for adding probes above the initial layer.",
     "rationale": "Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.",
     "tradeoffs": "Retains stock 100. Primarily probe-generation data; no runtime performance improvement follows from this pin.",
     "applicability": "No renderer-specific applicability found.",
@@ -3111,7 +3120,7 @@
     "subsystem": "Audio / voice",
     "purpose": "Number of threads used for real-time Steam Audio reflection processing.",
     "rationale": "Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.",
-    "tradeoffs": "Requested 4 differs from declared 2; the inline default 4 is stale. More audio threads do not guarantee better frame times, especially if the reflection path is inactive.",
+    "tradeoffs": "Requested 4 differs from declared 2; the stable inline default 4 is stale. More audio threads do not guarantee better frame times, especially if the reflection path is inactive.",
     "applicability": "No renderer-specific applicability found.",
     "confidence": "High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect.",
     "evidence": [
@@ -3606,33 +3615,35 @@
     "purpose": "Upstream comment: hides player names from health bars. Registered default false; requested true.",
     "rationale": "Added by OptimizationLock 3.7; stable takes it with the 3.7.1 sync at the owner's request. Original individual rationale is not documented.",
     "tradeoffs": "If honored, hero names no longer appear over health bars, reducing at-a-glance target identification. No performance gain is measured.",
-    "applicability": "",
+    "applicability": "The menu binds the separate citadel_unit_status_hero_name_mode (2 for None). Interaction with this request is unverified.",
     "confidence": "High for captured registration/default/flags; low for semantics and applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6"
+      "https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1190"
     ],
     "test_status": "Static file, dump and upstream review only (2026-10-27 sync). No in-game test or measured FPS/latency result."
   },
   "ConVars/citadel_unit_status_max_distance_scale": {
     "subsystem": "HUD / UI",
-    "purpose": "By its name, the health-bar overlay scale at and beyond citadel_unit_status_max_distance_distance (800); default 1, requested 1.3 (first 1.2). The overlay includes the health number, whose 18px font is fixed in Valve's CSS, so scaling the overlay is the gameinfo route to a larger number.",
+    "purpose": "Likely a distance scale for the health overlay. The base health value label uses 18px in unit_status_v2.css. How the engine scales the label with the overlay remains open.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "If the guess is right, far health bars and their numbers grow about 30 percent and can cover more of the target in crowded fights. Damage numbers no longer follow this scale (citadel_damage_text_follow_healthbar_scale false). If near bars change or nothing changes, the semantics differ from the name.",
+    "tradeoffs": "The intended larger overlay may cover more of the target. Check close and distant bots with the same HUD settings.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css#L1340"
     ],
     "test_status": "Static review; first values owner-tested in game, current values untested: check health numbers at range and damage-number size near and far."
   },
   "ConVars/citadel_unit_status_offset_player_z_offset_adjustment": {
     "subsystem": "HUD / UI",
-    "purpose": "Valve help: Z offset for all characters, independent of the model offset; default 16, requested 48 (first 32). Raises hero health bars, their health numbers and, through citadel_damage_text_follow_healthbar_pos, the damage numbers.",
+    "purpose": "Character Z adjustment independent of model offset. The owner raised the request from 32 to 48 to move the health bar and number up.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Bars sit higher above heads, which can clear the model in crowded fights but separates the bar further from the target.",
+    "tradeoffs": "If honored, more separation can improve readability or obscure a different target. Damage number interaction remains untested.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3644,7 +3655,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Valve help: how much to offset damage numbers above when near the camera; default 130, requested 134: first 150, then 16 lower to offset the bar rising another 16.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Lifts close-range damage numbers further above the target; whether it adds to the health-bar-following position is unverified.",
+    "tradeoffs": "Intended to compensate for the higher bar. How this combines with health bar following remains unverified.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3656,7 +3667,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Valve help: how much to offset damage numbers above when far from the camera; default 200, requested 214: first 230, then 16 lower to offset the bar rising another 16.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Lifts long-range damage numbers further above the target; whether it adds to the health-bar-following position is unverified.",
+    "tradeoffs": "Intended to compensate for the higher bar. How this combines with health bar following remains unverified.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3668,7 +3679,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Undocumented horizontal offset for bullet damage numbers; default 30, requested 45. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.",
+    "tradeoffs": "Intended to move these numbers right. Direction, units and final position need a visual check.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3680,7 +3691,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Undocumented horizontal offset for ability damage numbers; default 20, requested 35. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.",
+    "tradeoffs": "Intended to move these numbers right. Direction, units and final position need a visual check.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3692,7 +3703,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Undocumented horizontal offset for melee damage numbers; default 20, requested 35. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.",
+    "tradeoffs": "Intended to move these numbers right. Direction, units and final position need a visual check.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3704,7 +3715,7 @@
     "subsystem": "HUD / UI",
     "purpose": "Undocumented horizontal offset for pure damage numbers; default 25, requested 40. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.",
-    "tradeoffs": "Moves this damage type's numbers further right. Units are unstated; if they move left, the sign convention is the opposite.",
+    "tradeoffs": "Intended to move these numbers right. Direction, units and final position need a visual check.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags; low for the inferred direction and applied runtime effect.",
     "evidence": [
@@ -3714,22 +3725,24 @@
   },
   "ConVars/citadel_damage_text_dynamic_emphasis": {
     "subsystem": "HUD / UI",
-    "purpose": "Valve help: dynamically emphasize a damage number above citadel_damage_text_dynamic_emphasis_percent (0.25) of the target's max health; default true, requested false. Emphasized hits scale to 150 percent in Valve's hud_event_indicator.css.",
+    "purpose": "Requests no dynamic emphasis for damage above a fraction of target max health. The associated threshold defaults to 0.25. Some fountain emphasis styles specify 150% scaling. Their selection by this ConVar is unverified.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.",
-    "tradeoffs": "Big hits no longer pop larger, so a burst that removes a quarter of a hero's health is less conspicuous. Fonts themselves are fixed in CSS.",
+    "tradeoffs": "Large hits may be less conspicuous. Check the same single hit above and below the threshold in Sandbox.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags and declared purpose; low for applied runtime effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css#L1459",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L2221"
     ],
     "test_status": "Static review; the current value is untested in game in this combination."
   },
   "ConVars/citadel_damage_text_follow_healthbar_scale": {
     "subsystem": "HUD / UI",
-    "purpose": "Valve help: damage text follows the victim's health-bar scale; default true, requested false so the enlarged health bar no longer enlarges damage numbers.",
+    "purpose": "Controls whether damage text follows the victim’s health bar scale. False requests independent scaling. Resulting size needs a visual check.",
     "rationale": "Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.",
-    "tradeoffs": "Damage numbers stop inheriting citadel_unit_status_max_distance_scale. Their scale when not following is undocumented: if the health-bar scale is below 1 up close, standalone numbers could be larger up close. Offsets measured against the bar may also shift slightly.",
+    "tradeoffs": "If honored, damage text may stay smaller at distance or grow larger close up. Compare near and far at fixed HUD scale.",
     "applicability": "",
     "confidence": "High for captured registration/default/flags and declared purpose; low for the resulting size.",
     "evidence": [
@@ -3740,7 +3753,7 @@
   },
   "ConVars/panorama_min_comp_layer_cache_cost": {
     "subsystem": "HUD / UI",
-    "purpose": "Name and upstream comment: minimum cost (size) of a Panorama element before its composition layer is cached; 0 caches everything. The dump gives no help text; registered default 4096, flags defensive developmentonly hidden.",
+    "purpose": "Apparent minimum cost for caching a Panorama composition layer. The dump gives no cost units or guarantee that zero caches every layer.",
     "rationale": "Added by OptimizationLock 3.8; both configs take it with the 3.8 sync at the owner's request (stable first, experimental the same day).",
     "tradeoffs": "Upstream reports roughly 300 MB more VRAM. More caching could reduce HUD repaint work, or add memory pressure; neither is measured here.",
     "applicability": "",

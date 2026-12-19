@@ -22,7 +22,7 @@ python3 utils/check.py --config both
   Preserve intentionally pinned values pending an authorized change.
 - Guarded-section/top-level drift is a compatibility finding, not authorization to overwrite those sections. Both
   current configs inherit engine edits. Neither is a guaranteed matchmaking fallback; current stock is the control.
-- The custom block after `END OF CONFIG` is not all stock tail. Use the parsed `rate` range-block boundary and compare
+- Do not assume all lines after `END OF CONFIG` are stock. Use the parsed `rate` range-block boundary and compare
   actual entries. Do not delete entries merely because they are absent from current stock.
 - `archive`, `replicated`, `cheat` and `developmentonly` flags require contextual runtime tests; no global claim of
   startup effectiveness or menu precedence is justified by those flags alone.

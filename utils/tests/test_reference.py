@@ -66,6 +66,63 @@ class ReferenceTests(unittest.TestCase):
                         with self.subTest(page=page.name, topic=topic):
                             self.assertLessEqual(len(re.findall(topic, line)), 1, line)
 
+    def test_direct_settings_ignore_numbered_prose_and_agree_with_inventory(self):
+        sample = 'GameInfo {\nConVars {\n// Option 4 reportedly wrote auto_threads\n// real 4 // example\n}\n}'
+        self.assertEqual([s.name for s in gi.settings(sample.splitlines())], ["real"])
+        for text in [sample] + [file.read_text(encoding="utf-8") for file in reference.CONFIGS.values()]:
+            rows, _ = reference.inventory(text)
+            actual = [(s.name, s.value, s.active, s.line) for s in gi.settings(text.splitlines())]
+            expected = [(r["path"].split("/")[1], r["value"], r["active"], r["line"]) for r in rows
+                        if r["path"].startswith("ConVars/") and r["path"].count("/") == 1]
+            self.assertEqual(actual, expected)
+
+    def test_assessment_requires_evidence_for_the_route(self):
+        cv = {"default": "1", "flags": ["cheat"], "min": "0", "max": "2", "description": ""}
+        snapshot = {"convars": {"x": cv}}
+
+        def assess(*values, stock=False, observed=None):
+            rows = [{"active": True, "value": v} for v in values]
+            return reference.classify("ConVars/x", rows, snapshot, stock, observed)
+
+        self.assertEqual(assess("1"), "unresolved")
+        self.assertEqual(assess("1", observed="true"), "conditionally effective")
+        self.assertEqual(assess("0", observed="true"), "unresolved")
+        self.assertEqual(assess("1", "true", stock=True), "conditionally effective")
+        self.assertEqual(assess("0", "1", stock=True), "unresolved")
+        self.assertEqual(assess("3", stock=True), "unresolved")
+        cv["flags"].append("gameinfo_cannot_override")
+        self.assertEqual(assess("1", stock=True), "blocked through gameinfo")
+        disabled = [{"active": False, "value": "1"}]
+        self.assertEqual(reference.classify("ConVars/x", disabled, snapshot, True), "disabled")
+        self.assertEqual(reference.classify("ConVars/y", [{"active": True, "value": "1"}],
+                                            snapshot, True), "unresolved")
+
+    def test_occurrence_assessments_and_command_evidence(self):
+        manifest = json.loads(reference.MANIFEST.read_text(encoding="utf-8"))
+        snapshot = json.loads(reference.SNAPSHOT.read_text(encoding="utf-8"))
+        pages, coverage = reference.outputs(manifest, snapshot)
+        self.assertEqual(len(snapshot["blocked"]), snapshot["blocked_total"])
+        for name, cv in snapshot["convars"].items():
+            self.assertEqual(name in snapshot["blocked"], "gameinfo_cannot_override" in cv["flags"])
+        for variant in reference.CONFIGS:
+            counts = coverage["counts"][variant]
+            self.assertEqual(sum(counts["active_direct_assessments"].values()), counts["active_direct_names"])
+        for r in coverage["inventory"]:
+            self.assertEqual(r["assessment"] == "disabled", not r["active"])
+        for name in snapshot["commands"].keys() - snapshot["convars"].keys():
+            path = "ConVars/" + name
+            page = pages[reference.DATA / "generated" / (reference.group(path) + ".md")]
+            section = page.split(f"## `{path}`", 1)[1].split("\n## ", 1)[0]
+            self.assertIn("Console command", section)
+            self.assertNotIn("**Valve registration:", section)
+
+    def test_supplementary_sources_are_hash_checked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "extra.txt").write_bytes(b"replacement")
+            manifest = {"files": {}, "supplementary_evidence": {"extra.txt": {"sha256": "mismatch"}}}
+            with self.assertRaisesRegex(ValueError, "extra.txt"):
+                reference.read_sources(manifest, directory)
+
     def test_refresh_rejects_changed_source_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory) / "source.txt"

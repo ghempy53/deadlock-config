@@ -1,11 +1,12 @@
 # Repository maintenance guidance
 
-Current as of the **2026-12-16 OptimizationLock sync**. Loaded by `.claude/CLAUDE.md`; applies to repository
+Current as of the **2026-12-19 [config audit](AUDIT.md)**. Loaded by `.claude/CLAUDE.md`; applies to repository
 maintenance regardless of assistant. The owner's current request overrides workflow suggestions here.
 
 ## Current files and owner decisions
 
-- Stable and experimental are byte-identical: OptimizationLock **4.2** (main `2358252`, synced December 16) plus
+- Stable and experimental have identical settings. Experimental corrects comments only.
+  Both use OptimizationLock **4.2** (main `2358252`, synced December 16) plus
   the owner settings in [CONFIGS.md](CONFIGS.md), which is the current owner-decision, status and open-check record.
   Both intentionally retain upstream engine-section edits and duplicates.
 - Valve data is pinned to build **6913** (GameTracking `f01138f`, repinned 2026-12-12). Both active files and all
@@ -16,13 +17,13 @@ maintenance regardless of assistant. The owner's current request overrides workf
 - Never recommend FPS caps or scaling/DLSS changes; those preferences are settled.
 - Preserve on every upstream pull: `fps_max 0`, `fps_max_ui 0`, Steam Input off, mip bias 1, texture pool 6400,
   bilinear filtering, the disabled resolution-cap override, the disabled `r_particle_min_timestep` (owner fire-particle
-  bisect, October 17), `r_aspectratio 2.54` (110 FOV equivalent with the slider at 90; value = 1.778 x tan(FOV/2)),
+  bisect, October 17), `r_aspectratio 2.54` (110 target under an unverified 16:9 model at slider 90, value = 1.778 x tan(FOV/2)),
   the section 3.1 HUD readability block (health-bar scale and height, damage-number offsets, emphasis and
   health-bar-scale following off) and the disabled soul-orb debug drawing (`citadel_orb_debug_draw_state`).
-- Owner-tested November 3 on build 6842 ([runtime probe](research/OWNER-PROBE-2026-11-03.md)): a value saved in
-  `machine_convars.vcfg` beats this file for `archive` ConVars, so uncapped needs the launch options
+- Owner-tested November 3 on build 6842 ([runtime probe](research/OWNER-PROBE-2026-11-03.md)): five names matched values saved in
+  `machine_convars.vcfg`. The owner reached zero on both frame limits using the launch options
   `+fps_max 0 +fps_max_ui 0`, now in the owner's launch line. Two `gameinfo_cannot_override` lines read Valve's
-  defaults. Plain and `cheat` lines applied in a local session; online values are untested.
+  defaults. Two control and two `cheat` values matched locally. Online values are untested.
 - The owner reported a 90-degree hero-FOV cap in Sandbox (not reproduced); the 16:9 model behind 2.54 is an open
   question with a test in IN-GAME-SETTINGS. Inherited damage/HUD lines remain; do not say all damage-number settings
   are default. The owner accepts the inherited visibility and camera trade-offs (October 15).

@@ -234,7 +234,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -306,7 +306,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -572,7 +572,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -704,7 +704,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -772,7 +772,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/particle_cluster_use_collision_hulls": {
-    "purpose": "Registered replicated particle-cluster collision-hull switch. No evidence supports the inline claim that it controls particles passing through each other.",
+    "purpose": "Registered replicated particle-cluster collision-hull switch. No evidence supports the stable inline claim that it controls particles passing through each other.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.",
     "tradeoffs": "Changing particle quality or scheduling can affect ability readability and effect timing as well as CPU/GPU work. No general FPS or latency benefit was measured.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -809,25 +809,26 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_arealights": {
-    "purpose": "Area-light rendering switch. Absent from the dump, the video presets and the video menu since build 6905, where the presets write r_citadel_shader_quality and the menu's Area Lights toggle became the Shader detail setting; its status is unresolved.",
+    "purpose": "Former Area Lights toggle. Missing from the ConVar dump, video presets and menu since 6905. The 6913 client still contains setting.r_arealights beside setting.r_citadel_shader_quality. A legacy string, migration or continued use are possible. No alias established.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Until build 6905 the video presets assigned this name in the setting.* namespace (false for presets 0-1, true for 2-3).",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_0.txt",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_3.txt",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L44567"
     ],
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_aspectratio": {
-    "purpose": "Registered aspect-ratio override, developmentonly with default 0. Both configs request 2.54 so the in-game FOV slider at 90 covers the horizontal view of 110 FOV on a 16:9 display, with the image squeezed horizontally.",
-    "rationale": "The owner removed the FOV slider mod on 2026-10-27 and asked for the aspect override at a 110 FOV equivalent, superseding the PR77/PR84 FOV-mod preference in both files. The value is 16/9 x tan(110/2) / tan(90/2) = 2.539, assuming the projection keeps vertical FOV and widens horizontal coverage with the aspect value. That model reproduces the deadlockgame.wiki table (2.0 = 96.7, 2.4 = 106.9, 3.0 = 118.7); neither source is an engine measurement. The inherited upstream comment table (2.15 = 90, 2.49 = 100) does not fit that model and was replaced. OptimizationLock main 2358252 (December 14) requests 2.30, about 104.6 by the same formula (2.15 at the 4.2 release, 2.5 before).",
-    "tradeoffs": "Wider horizontal view with a horizontally squeezed image; HUD, crosshair and ADS presentation may also change. With the slider below 90 the result is narrower: value = 1.778 x tan(target/2) / tan(slider/2). No frame-time measurement is available.",
+    "purpose": "Apparent aspect ratio override. The owner targets about 110 horizontal degrees at slider 90 under a 16:9 projection model. The dump supplies no angle conversion.",
+    "rationale": "Owner request after removing the FOV mod on 2026-10-27. Assuming fixed vertical coverage and a 16:9 horizontal reference, (16/9) × tan(55°) / tan(45°) rounds to 2.54. The owner retained it through upstream changes to 2.15 and 2.30.",
+    "tradeoffs": "Possible horizontal squeeze and changes to HUD, ADS or crosshair presentation. The projection convention is unverified.",
     "applicability": "Client rendering path. The owner plays DX11; Vulkan equivalence is unverified.",
     "confidence": "High for captured registration/flags; medium for the projection formula; low for the exact in-game FOV until measured.",
     "evidence": [
@@ -839,14 +840,14 @@
       "https://github.com/ghempy53/deadlock-config/pull/77",
       "https://github.com/ghempy53/deadlock-config/pull/84"
     ],
-    "test_status": "Static review and arithmetic only. Untested in game: with the slider at 90, compare the view against the mod at 110."
+    "test_status": "Arithmetic only. At slider 90, check a distant centered landmark after a 55-degree yaw change. See the camera test in IN-GAME-SETTINGS."
   },
   "ConVars/r_async_compute_fog": {
     "purpose": "Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -878,7 +879,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_citadel_clip_sphere_min_opacity": {
-    "purpose": "Registered client camera clipping-opacity control. The declared default is 0.4, not the inline 40; exact range and effect are undocumented.",
+    "purpose": "Registered client camera clipping-opacity control. The declared default is 0.4, not the stable inline 40; exact range and effect are undocumented.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -894,7 +895,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -923,14 +924,15 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
+    "test_status": "Owner probe on 2026-11-03, build 6842. Local Hideout read true, matching the request after normalization. No current or online readback.",
+    "local_readback_6842": "true"
   },
   "ConVars/r_citadel_enable_pano_world_blur": {
     "purpose": "Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1016,7 +1018,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1052,7 +1054,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Changing particle quality or scheduling can affect ability readability and effect timing as well as CPU/GPU work. No general FPS or latency benefit was measured.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1114,7 +1116,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1140,7 +1142,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1152,7 +1154,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1288,7 +1290,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1476,14 +1478,15 @@
       "https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05"
     ],
-    "test_status": "Static file, dump and upstream review only (2026-11-02 sync). No in-game test or measured FPS/latency result."
+    "test_status": "Owner probe on 2026-11-03, build 6842. Local Hideout read 6800, matching the request after normalization. No current or online readback.",
+    "local_readback_6842": "6800"
   },
   "ConVars/r_force_zprepass": {
     "purpose": "Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1503,7 +1506,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_grass_end_fade": {
-    "purpose": "Appears to set the end of grass fading. The dump has no units/help and declares 3000, not the inline 300.",
+    "purpose": "Appears to set the end of grass fading. The dump has no units/help and declares 3000, not the stable inline 300.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -1527,7 +1530,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_grass_start_fade": {
-    "purpose": "Appears to set the start of grass fading. The dump has no units/help and declares 2000, not the inline 0.",
+    "purpose": "Appears to set the start of grass fading. The dump has no units/help and declares 2000, not the stable inline 0.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -1627,7 +1630,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1697,7 +1700,7 @@
     "test_status": "Static file, dump and upstream review only (2026-11-02 sync). No in-game test or measured FPS/latency result."
   },
   "ConVars/r_max_portal_render_targets": {
-    "purpose": "Registered portal render-target limit. The captured default is 2, not the inline 0; zero semantics and exact Doorman behavior remain unverified.",
+    "purpose": "Registered portal render-target limit. The captured default is 2, not the stable inline 0; zero semantics and exact Doorman behavior remain unverified.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -1725,7 +1728,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1737,7 +1740,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.",
     "tradeoffs": "Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1774,7 +1777,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Changing particle quality or scheduling can affect ability readability and effect timing as well as CPU/GPU work. No general FPS or latency benefit was measured.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -1945,7 +1948,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_post_bloom": {
-    "purpose": "Registered post-process bloom switch used by the captured video presets. Its declared default is false, unlike the inline claim of 1.",
+    "purpose": "Registered post-process bloom switch used by the captured video presets. Its declared default is false, unlike the stable inline claim of 1.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Lighting/shadow reductions can alter visibility, depth cues, and effect readability. A requested reduction is not proof the relevant pass is disabled or cheaper.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Captured video presets assign this same name in the setting.* namespace. Check values after startup and after changing video settings; this data does not prove unconditional last-writer precedence.",
@@ -2052,7 +2055,8 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
+    "test_status": "Owner probe on 2026-11-03, build 6842. Local Hideout read 2.4, matching the request after normalization. No current or online readback.",
+    "local_readback_6842": "2.4"
   },
   "ConVars/r_skinning_enabled": {
     "purpose": "Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.",
@@ -2139,7 +2143,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_texture_budget_threshold": {
-    "purpose": "Sets the fraction of the memory budget at which the texture pool is reduced; 0.7 means 70 percent. The captured declared default is 0.9, not the inline 0.8.",
+    "purpose": "Sets the fraction of the memory budget at which the texture pool is reduced; 0.7 means 70 percent. The captured declared default is 0.9, not the stable inline 0.8.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -2164,7 +2168,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/r_texture_lod_scale": {
-    "purpose": "Scales the requested texture size, but gameinfo_cannot_override blocks this configuration override in the captured build.",
+    "purpose": "Scales the requested texture size. The declared restriction rules out a supported gameinfo override.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
@@ -2173,7 +2177,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Read 1, consistent with the declared restriction. Current enforcement untested."
   },
   "ConVars/r_texture_nonstreaming_load": {
     "purpose": "Allows immediate mip loading when texture headers arrive, where possible, to combine I/O and reduce loading latency. This does not disable all streaming.",
@@ -2250,7 +2254,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -2393,7 +2397,7 @@
     "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
   },
   "ConVars/rtx_texture_resolution": {
-    "purpose": "Sets the texture resolution requested by the ray tracer. The captured declared default is numeric 512, not the inline true.",
+    "purpose": "Sets the texture resolution requested by the ray tracer. The captured declared default is numeric 512, not the stable inline true.",
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Texture detail, sampling quality, memory pressure, and streaming I/O can trade against each other. Neither a larger pool nor coarser mips proves an FPS improvement; these are not guaranteed to be GPU-only costs.",
     "applicability": "Only relevant when the corresponding ray-tracing infrastructure runs. Presence in this dump does not establish enabled gameplay ray tracing on either renderer.",
@@ -2434,7 +2438,7 @@
     "rationale": "Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.",
     "tradeoffs": "Culling and LOD changes can cause pop-in or hide small geometry. Fewer culling checks can also increase drawing; benefit depends on the scene and active path.",
     "applicability": "Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified.",
-    "confidence": "High for captured registration/flags; low for detailed purpose and runtime effect.",
+    "confidence": "High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
@@ -2583,7 +2587,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "test_status": "Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit."
+    "test_status": "Owner Hideout probe on 2026-11-03, build 6842. Read false, consistent with the declared restriction. Current enforcement untested."
   },
   "ConVars/sc_dithered_lod_transition_amt": {
     "purpose": "Sets the portion of the transition between two LODs over which dithering is used.",
@@ -3141,7 +3145,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt",
       "https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md"
     ],
-    "test_status": "Owner log 2026-11-03 (build 6842, DX11): the index-buffer pool started at 134.22 MB, which is 128 MiB (stock 32 would be 33.55 MB), so the value is applied; it doubled once to 268.44 MB when the hideout loaded every hero model. No performance comparison was made."
+    "test_status": "Owner DX11 log from build 6842 on 2026-11-03 reported 134.22 MB at startup, consistent with 128 MiB, then 268.44 MB in the Hideout. No paired stock control or measured benefit."
   },
   "RenderSystem/LowLatency": {
     "purpose": "Startup rendering-system low-latency key also present in stock. Its relationship with r_low_latency and device-specific modes is not explained by the gameinfo file.",
@@ -3294,7 +3298,7 @@
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
   "RenderSystem/VulkanOnlyTestProbability": {
-    "purpose": "Startup Vulkan-test-probability key present in stock. Units and the mapping of 1 to a probability are not documented in the captured file; the inline 1-percent claim remains unverified.",
+    "purpose": "Startup Vulkan-test-probability key present in stock. Units and the mapping of 1 to a probability are not documented in the captured file; the stable inline 1-percent claim remains unverified.",
     "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. Valve stock also contains this key; the reference records whether the configured value differs. A stock gameinfo value is not an engine-declared default.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
     "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. Vulkan-specific by name; the owner currently uses DX11, so this is not evidence of a DX11 benefit.",
@@ -3334,12 +3338,13 @@
     "purpose": "Names a required Vulkan subgroup/wave-operation capability. Stock retains it; the config is not a compatibility guarantee for unsupported devices.",
     "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. Valve stock also contains this key; the reference records whether the configured value differs. A stock gameinfo value is not an engine-declared default.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
-    "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. Vulkan-specific by name; the owner currently uses DX11, so this is not evidence of a DX11 benefit.",
+    "applicability": "A Vulkan diagnostic references subgroup support at creation. No DX11 effect established.",
     "confidence": "High for stock presence; low for undocumented semantics and effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemvulkan_strings.txt#L1818"
     ],
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
@@ -3542,7 +3547,7 @@
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
   "SceneSystem/FogCachedShadowTileSizeTools": {
-    "purpose": "Names tools-mode cached-fog-shadow tile size; current stock is 128, unlike the inline default 0. The config requests 0; meaning and validity of zero are unverified.",
+    "purpose": "Names tools-mode cached-fog-shadow tile size; current stock is 128, unlike the stable inline default 0. The config requests 0; meaning and validity of zero are unverified.",
     "rationale": "Introduced with the build-6810 engine update. PR80 explicitly retained OptimizationLock's zero values rather than stock 2048/2048/128; this was a preservation decision, not a test of match-rendering savings.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
     "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. The name explicitly targets tools; a gameplay performance effect is not established.",
@@ -3636,7 +3641,7 @@
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
   "SceneSystem/LayerBatchThresholdFullsort": {
-    "purpose": "Candidate startup full-sort batching threshold, absent from stock. The bare matching string does not prove its path is a recognized gameinfo override or that it overrides the similarly named ConVar.",
+    "purpose": "Apparent full-sort batching threshold. No exact key in stock or the nine checked string tables. The similarly named sc_layer_batch_threshold_fullsort has two conflicting requests. Their interaction is unknown.",
     "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. It is absent from current stock; a string or a CS2-derived comment does not establish a supported Deadlock override.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
     "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully.",
@@ -3746,12 +3751,13 @@
     "purpose": "Candidate SceneSystem option named SparseShadowTrees. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.",
     "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. It is absent from current stock; a string or a CS2-derived comment does not establish a supported Deadlock override.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
-    "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully.",
+    "applicability": "A client diagnostic names this path for building or removing sparse shadow trees. Normal gameplay use remains unverified.",
     "confidence": "Medium for exact captured key-path presence; low for semantics and effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L24902"
     ],
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
@@ -3998,12 +4004,13 @@
     "purpose": "Selects the shipped BC6H environment-map format. Format selection alone does not establish HDR display output.",
     "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. Valve stock also contains this key; the reference records whether the configured value differs. A stock gameinfo value is not an engine-declared default.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
-    "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully.",
+    "applicability": "A diagnostic mentions DXT5 fallback for an unknown format. Trigger conditions untested.",
     "confidence": "High for stock presence; low for undocumented semantics and effect.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
-      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt"
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/scenesystem_strings.txt#L4963"
     ],
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
@@ -4085,11 +4092,12 @@
     "purpose": "Candidate light-propagation-volume edge-blending control. Upstream's CS2 shader comment does not establish Deadlock behavior.",
     "rationale": "Retained from the OptimizationLock-derived engine sections to preserve the owner's chosen configuration. Original individual rationale is not documented beyond upstream comments. It is absent from current stock; a string or a CS2-derived comment does not establish a supported Deadlock override.",
     "tradeoffs": "No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.",
-    "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully.",
+    "applicability": "The client contains the exact path. This establishes a name match only.",
     "confidence": "Low: string-only or upstream-only evidence; effect unverified.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L34530"
     ],
     "test_status": "Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run."
   },
@@ -4180,8 +4188,8 @@
   },
   "Particles/MixedResolution/Slices": {
     "purpose": "Nested mixed-resolution particle slice count requested 16; absent from stock. The particle DLL string is Particles/MixedResoluion/Slices (Valve spelling, no t after the u), so the path this file writes does not match the captured reader string.",
-    "rationale": "Added by OptimizationLock 3.7; the configs keep upstream's spelling because correcting it would activate an untested setting. Original individual rationale is not documented.",
-    "tradeoffs": "Probably inert as written. If the engine does read it, the slice count could change mixed-resolution particle quality.",
+    "rationale": "Kept exactly as inherited. Changing the spelling could change behavior. The reader remains unresolved.",
+    "tradeoffs": "The string mismatch does not rule out another reader. If honored, the count might affect mixed-resolution rendering.",
     "applicability": "Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully.",
     "confidence": "Medium for the string mismatch; low for runtime effect.",
     "evidence": [
@@ -4238,10 +4246,10 @@
   },
   "ConVars/r_citadel_shader_quality": {
     "purpose": "Valve's shader quality level: 0 low, 1 medium, 2 high (help: area lights, cubemaps on rough surfaces). Registered at build 6905 with default 2 and range 0-2; from that build Valve's video presets 0-3 write 0, 1, 2, 2 here where they previously wrote r_arealights and shaderquality.",
-    "rationale": "OptimizationLock 4.2 (5b2cb63) added 0 in its misc testing block, calling the ConVar re-added; both configs took it in the 4.2 sync on 2026-12-12. 0 is the value Valve's lowest preset uses. The inline default 0 tag is upstream's and wrong: the dump declares 2.",
-    "tradeoffs": "Low drops the shading paths the help names, so area lighting and reflections on rough surfaces look flatter; any GPU saving is unmeasured. The same build stopped registering r_arealights and removed it from the presets, so this probably replaces it (inference).",
-    "applicability": "Client rendering path; registered clientdll developmentonly, so the retail console cannot read it back. Since build 6905 the video menu's Shader detail setting (Low, Med, High) writes this name as 0, 1, 2, replacing the Area Lights toggle, and the presets write it too. Owner-tested 2026-12-12 (build 6913): changing the menu setting changes the rendered result, so the menu governs this ConVar once the game is running; whether a different saved menu value beats this request at startup is untested. The owner keeps the menu at Low, matching this request. DX11/Vulkan equivalence unverified.",
-    "confidence": "High for registration, help, menu binding and preset values; owner-reported for menu precedence while running; low for startup precedence and cost.",
+    "rationale": "OptimizationLock 4.2 (5b2cb63) added 0 in its misc testing block, calling the ConVar re-added; both configs took it in the 4.2 sync on 2026-12-12. 0 is the value Valve's lowest preset uses. The stable inline default 0 tag is upstream's and wrong: the dump declares 2.",
+    "tradeoffs": "Lighting and rough-surface reflections may change with quality. No individual pass or GPU saving was isolated. The former Area Lights control disappeared from the menu, but a client string remains.",
+    "applicability": "Shader detail binds Low, Med and High to 0, 1 and 2. The owner observed a visual response. This does not establish a live readback or startup precedence.",
+    "confidence": "High for registration, menu binding and preset values. Cost and gameinfo control remain open.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt",
       "https://github.com/Sqooky/OptimizationLock/blob/3829767a256503c70fdf41994157fa328d31fd8f/Sqooky%27s%20.gi/gameinfo.gi",

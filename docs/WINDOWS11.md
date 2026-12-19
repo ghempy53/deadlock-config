@@ -1,6 +1,6 @@
 # Windows 11, driver and BIOS guidance
 
-Reviewed **2026-12-07**. The owner's recorded setup is a Ryzen 7 9800X3D with SMT on
+Reviewed **2026-12-19**. The owner's recorded setup is a Ryzen 7 9800X3D with SMT on
 (Task Manager: 8 cores, 16 logical processors), RTX 5070 12 GB,
 32 GB DDR5-6000 EXPO, 2560×1440 at 270 Hz, **DX11, Reflex On and uncapped FPS**. These are owner preferences and
 reported configuration, not measurements collected here. Keep them fixed when testing the game files.
@@ -23,8 +23,8 @@ reported configuration, not measurements collected here. Keep them fixed when te
 ## NVIDIA settings
 
 - Keep the owner's G-SYNC/V-Sync choices, Reflex On and uncapped FPS. Do not recommend a cap or an upscaler change as
-  a substitute for the requested config investigation. The running frame limit is the saved archived value, not what
-  `gameinfo.gi` writes: uncapped needs the launch options `+fps_max 0 +fps_max_ui 0` (owner-tested 2026-11-03;
+  a substitute for the requested config investigation. Both frame limits matched the saved 1000 on the tested profile.
+  The owner obtained zero with `+fps_max 0 +fps_max_ui 0` (owner-tested 2026-11-03;
   [INSTALL.md](INSTALL.md#launch-options-and-renderers)).
 - Leave driver Low Latency Mode at its existing/default value when using Reflex. NVIDIA documents Reflex taking
   precedence over Ultra Low Latency mode; this explains why forcing both is not a separate proven improvement.

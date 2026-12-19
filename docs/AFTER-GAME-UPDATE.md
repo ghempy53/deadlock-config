@@ -14,9 +14,10 @@ can contain an obsolete `PGIVersion`.
    to broader parser coverage. Preserve active settings unless the owner explicitly authorizes a behavior change.
 3. Download `DumpSource2/convars.txt`, `game/citadel/gameinfo.gi`, `game/citadel/steam.inf` at that Valve-mirror
    commit; download `Sqooky's .gi/gameinfo.gi` and README at that upstream commit. Record URLs, commits, build/date
-   and SHA-256 values in `docs/reference/sources.json`. Review separately pinned preset/string sources in the
-   subsystem reports; the main generator does not update those reports automatically.
-4. Run `utils/convars.py diff OLD_SHA NEW_SHA`. Review defaults, bounds, flags, help and added/missing names.
+   and SHA-256 values in `docs/reference/sources.json`. Also pin `commands.txt`, the settings and Hero Testing layouts, and all
+   supplementary sources (presets, strings, CSS, default configuration and upstream license). Preserve the prior comparison
+   pins for the period under review. Refresh checks each current input against its manifest hash.
+4. Run `python3 utils/convars.py --config both diff OLD_SHA NEW_SHA`. Review defaults, bounds, flags, help and added/missing names.
    A missing name is a research question, not authority to delete it. Investigate console help/other modules.
 5. Run `python3 utils/reference.py --refresh`. It fetches only manifest URLs, verifies hashes and extracts the
    snapshot. Review `snapshot.json`, update durable `docs/reference/*.json` annotations and regenerate with
@@ -26,10 +27,10 @@ can contain an obsolete `PGIVersion`.
    edited guarded sections (Engine2 since 3.8). Do not silently restore stock or copy upstream to satisfy archived
    rules. Matching the PGI token alone does not prove matchmaking compatibility. Review mod mounts too.
 7. Use upstream for provenance. Consult [owner decisions](CONFIGS.md) and merged PRs. Preserve uncapped FPS, Steam Input
-   off, aspect ratio 2.54 in both configs (110 FOV equivalent), the section 3.1 HUD block, disabled
+   off, aspect ratio 2.54 in both configs (target 110 under a projection assumption), the section 3.1 HUD block, disabled
    particle-minimum-timestep overrides, the disabled soul-orb debug drawing (`citadel_orb_debug_draw_state`), and
    current texture choices until the owner changes them.
-8. Update reference, current docs and blocked list with the same pins, and replace superseded statements. Append a
+8. Regenerate the reference and blocked list together. Update the audit, current docs and any changed classification evidence. Append a
    dated `CHANGES.txt` entry; do not turn inherited claims into purported measurements. Keep proposed behavior
    changes separate and give each a test plan.
 
@@ -63,8 +64,8 @@ authorized. Hidden/unqueryable variables stay unverified: silence is not proof o
 Repeat the [2026-11-03 runtime probe](research/OWNER-PROBE-2026-11-03.md) after a patch. It covers two control
 lines, five archived, two `cheat` and two `gameinfo_cannot_override` lines: one name per line in
 `game/citadel/cfg/probe.cfg`, then `exec probe` in the Hideout and again in a matchmade game. Read
-`machine_convars.vcfg` before and after with the game closed. A change from the recorded results means precedence
-or enforcement changed.
+`machine_convars.vcfg` before and after with the game closed. If results differ, compare config requests, profiles, options and session type
+before attributing a difference to enforcement or load order.
 
 Check matchmaking, ability readability, camera/FOV (aspect ratio 2.54), fire/heal particles and audio cues. Measure performance
 with repeated alternating runs and frame-time captures under comparable workloads. Bot/local results cannot

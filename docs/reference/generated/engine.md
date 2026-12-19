@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-16; Valve-data mirror build 6913. 327 unique setting paths.
+Research date 2026-12-19; Valve-data mirror build 6913. 327 unique setting paths.
 
 ## Contents
 
@@ -339,6 +339,8 @@ Research date 2026-12-16; Valve-data mirror build 6913. 327 unique setting paths
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `60` (active, [L552](../../../stable-config/gameinfo.gi#L552)) |
@@ -362,6 +364,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `AnimationSystem/DisableAnimationScript`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -387,6 +391,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L549](../../../stable-config/gameinfo.gi#L549)) |
@@ -410,6 +416,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `AnimationSystem/ServerPoseRecipeHistorySize`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -435,6 +443,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Selects whether the DirectX resource compiler uses WARP according to the key name; content-building configuration, not the game renderer switch.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L194](../../../stable-config/gameinfo.gi#L194)) |
@@ -458,6 +468,8 @@ Selects whether the DirectX resource compiler uses WARP according to the key nam
 ## `Engine2/Capable64Bit`
 
 Engine initialization metadata. The name indicates the requested capability/policy, but its exact current-build consumer and performance effect are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -483,6 +495,8 @@ Engine initialization metadata. The name indicates the requested capability/poli
 
 Engine initialization metadata. The name indicates a defensive console-command policy, but its exact current-build consumer and performance effect are undocumented; the exact key string is absent from the inspected engine2, materialsystem2 and rendersystem string tables, so the consumer is unresolved rather than proven absent.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L185](../../../stable-config/gameinfo.gi#L185)) |
@@ -506,6 +520,8 @@ Engine initialization metadata. The name indicates a defensive console-command p
 ## `Engine2/DisableLoadingPlaque`
 
 Engine initialization metadata. The name indicates the requested capability/policy, but its exact current-build consumer and performance effect are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -531,6 +547,8 @@ Engine initialization metadata. The name indicates the requested capability/poli
 
 Engine initialization metadata. The name indicates the requested capability/policy, but its exact current-build consumer and performance effect are undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L175](../../../stable-config/gameinfo.gi#L175)) |
@@ -554,6 +572,8 @@ Engine initialization metadata. The name indicates the requested capability/poli
 ## `Engine2/LocalServerClientAccess`
 
 Local-server/client access policy key. The exact policy is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -579,6 +599,8 @@ Local-server/client access policy key. The exact policy is not documented in the
 
 Map-coordinate limit metadata, retained as 32768. Axis/sign interpretation and enforcement are undocumented in the file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `32768` (active, [L189](../../../stable-config/gameinfo.gi#L189)) |
@@ -602,6 +624,8 @@ Map-coordinate limit metadata, retained as 32768. Axis/sign interpretation and e
 ## `Engine2/PauseOnCtrlConsole`
 
 Stock comment says this disables the setpause action normally issued when CTRL is held while toggling the console.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -627,6 +651,8 @@ Stock comment says this disables the setpause action normally issued when CTRL i
 
 Engine initialization metadata. The name indicates the requested capability/policy, but its exact current-build consumer and performance effect are undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L183](../../../stable-config/gameinfo.gi#L183)) |
@@ -650,6 +676,8 @@ Engine initialization metadata. The name indicates the requested capability/poli
 ## `Engine2/RenderingPipeline/DistanceField`
 
 Declares a distance-field capability in the rendering pipeline. It is not a proof that every distance-field effect is enabled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -675,6 +703,8 @@ Declares a distance-field capability in the rendering pipeline. It is not a proo
 
 Declares MSAA support capability as disabled for the rendering pipeline. It is not a user anti-aliasing-quality recommendation.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L180](../../../stable-config/gameinfo.gi#L180)) |
@@ -698,6 +728,8 @@ Declares MSAA support capability as disabled for the rendering pipeline. It is n
 ## `Engine2/URLName`
 
 Engine initialization metadata. The name indicates the requested capability/policy, but its exact current-build consumer and performance effect are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -723,6 +755,8 @@ Engine initialization metadata. The name indicates the requested capability/poli
 
 Identifies the legacy user-settings path namespace as MOD.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `MOD` (active, [L87](../../../stable-config/gameinfo.gi#L87)) |
@@ -746,6 +780,8 @@ Identifies the legacy user-settings path namespace as MOD.
 ## `FileSystem/SearchPaths/Game`
 
 Ordered content search paths: citadel/custom, citadel/addons, citadel, then core. Stock lists only citadel and core. These repeated entries are a path list; do not collapse them to a last value. Mod contents and actual conflict resolution require runtime inspection.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -771,6 +807,8 @@ Ordered content search paths: citadel/custom, citadel/addons, citadel, then core
 
 Mounts citadel_lv only in low-violence mode, according to the stock file comment. Its presence alone does not show that low-violence mode is enabled.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `citadel_lv` (active, [L77](../../../stable-config/gameinfo.gi#L77)) |
@@ -794,6 +832,8 @@ Mounts citadel_lv only in low-violence mode, according to the stock file comment
 ## `FileSystem/SearchPaths/Game_UILanguage`
 
 Mounts localized UI content when a UI language is selected. The stock comments specify that localized images use the UI language rather than audio language. Both active files repeat this entry.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -819,6 +859,8 @@ Mounts localized UI content when a UI language is selected. The stock comments s
 
 Sets the MOD search-path namespace to citadel.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `citadel` (active, [L79](../../../stable-config/gameinfo.gi#L79)) |
@@ -842,6 +884,8 @@ Sets the MOD search-path namespace to citadel.
 ## `FileSystem/SearchPaths/Write`
 
 Sets the write-path namespace to citadel.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -867,6 +911,8 @@ Sets the write-path namespace to citadel.
 
 Selects USRLOCAL as the user-settings path namespace. Stock and both configs retain it; changing it to MOD is not an approved video-settings workaround.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `USRLOCAL` (active, [L88](../../../stable-config/gameinfo.gi#L88)) |
@@ -890,6 +936,8 @@ Selects USRLOCAL as the user-settings path namespace. Stock and both configs ret
 ## `GameData`
 
 Names the citadel.fgd game-definition file used by content tools.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -915,6 +963,8 @@ Names the citadel.fgd game-definition file used by content tools.
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L229](../../../stable-config/gameinfo.gi#L229)) |
@@ -938,6 +988,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 ## `Hammer/DefaultMinDrawVolumeSize`
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -963,6 +1015,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `16384` (active, [L231](../../../stable-config/gameinfo.gi#L231)) |
@@ -986,6 +1040,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 ## `Hammer/DefaultPointEntity`
 
 Sets info_player_start as the default point entity used by the map editor; it does not alter player spawns in a shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1011,6 +1067,8 @@ Sets info_player_start as the default point entity used by the map editor; it do
 
 Sets trigger_multiple as the default solid entity used by the map editor; it does not modify entities in an already compiled map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `trigger_multiple` (active, [L223](../../../stable-config/gameinfo.gi#L223)) |
@@ -1034,6 +1092,8 @@ Sets trigger_multiple as the default solid entity used by the map editor; it doe
 ## `Hammer/GameFeatureSet`
 
 Selects Citadel as Hammer's game feature set. The file does not enumerate the enabled editor features.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1059,6 +1119,8 @@ Selects Citadel as Hammer's game feature set. The file does not enumerate the en
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L239](../../../stable-config/gameinfo.gi#L239)) |
@@ -1082,6 +1144,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 ## `Hammer/LoadScriptEntities`
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1107,6 +1171,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 
 Names func_nav_markup for editor navigation markup. The exact editor workflow is not described by the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `func_nav_markup` (active, [L225](../../../stable-config/gameinfo.gi#L225)) |
@@ -1130,6 +1196,8 @@ Names func_nav_markup for editor navigation markup. The exact editor workflow is
 ## `Hammer/OverlayBoxSize`
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1155,6 +1223,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 
 Selects ToolsVis for editor rendering, matching the developer material visualization mode. This is distinct from the gameplay renderer API.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `ToolsVis` (active, [L228](../../../stable-config/gameinfo.gi#L228)) |
@@ -1178,6 +1248,8 @@ Selects ToolsVis for editor rendering, matching the developer material visualiza
 ## `Hammer/ShadowAtlasHeight`
 
 Sets the editor shadow-atlas height key to stock 16384. The name suggests texture dimensions, but exact allocations and units are not documented in this source.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1203,6 +1275,8 @@ Sets the editor shadow-atlas height key to stock 16384. The name suggests textur
 
 Sets the editor shadow-atlas width key to stock 16384. The name suggests texture dimensions, but exact allocations and units are not documented in this source.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `16384` (active, [L240](../../../stable-config/gameinfo.gi#L240)) |
@@ -1226,6 +1300,8 @@ Sets the editor shadow-atlas width key to stock 16384. The name suggests texture
 ## `Hammer/SteamAudioEnabled`
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1251,6 +1327,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L237](../../../stable-config/gameinfo.gi#L237)) |
@@ -1274,6 +1352,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 ## `Hammer/TileGridBlendDefaultColor`
 
 Provides the editor tile-grid blend default color as the three-component value 0 255 0. Component encoding/range is not specified by the file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1299,6 +1379,8 @@ Provides the editor tile-grid blend default color as the three-component value 0
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L232](../../../stable-config/gameinfo.gi#L232)) |
@@ -1322,6 +1404,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 ## `Hammer/TileMeshesEnabled`
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1347,6 +1431,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 
 Selects the editor's time-sliced shadow-map rendering option by name. Update cadence and gameplay applicability are not documented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L242](../../../stable-config/gameinfo.gi#L242)) |
@@ -1370,6 +1456,8 @@ Selects the editor's time-sliced shadow-map rendering option by name. Update cad
 ## `Hammer/UseAnalyticGrid`
 
 Map-editor configuration. The key names an editor capability, default, or preview parameter; the pinned game file does not specify its detailed consumer, units, or range. No effect on shipped match FPS is established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1395,6 +1483,8 @@ Map-editor configuration. The key names an editor capability, default, or previe
 
 Declares use of baked lighting for the editor's game feature set. Editing this does not rebuild existing lightmaps.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L235](../../../stable-config/gameinfo.gi#L235)) |
@@ -1418,6 +1508,8 @@ Declares use of baked lighting for the editor's game feature set. Editing this d
 ## `Hammer/fgd`
 
 Names citadel.fgd as Hammer's entity/game-data definition file. Valve's comment makes the path relative to the game path.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1443,6 +1535,8 @@ Names citadel.fgd as Hammer's entity/game-data definition file. Valve's comment 
 
 Requests assertions for duplicate localization tokens; exact shipping-build handling is not documented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L28](../../../stable-config/gameinfo.gi#L28)) |
@@ -1466,6 +1560,8 @@ Requests assertions for duplicate localization tokens; exact shipping-build hand
 ## `MaterialEditor/DefaultShader`
 
 Sets the material editor's default shader name to environment_texture_set. This is an editing default, not a switch that replaces materials in a running match; detailed editor behavior is not documented here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1491,6 +1587,8 @@ Sets the material editor's default shader name to environment_texture_set. This 
 
 Lists developer visualization modes ToolsVis and ToolsWireframe. Repeated dev keys are list entries, not evidence of ConVar assignment precedence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `ToolsVis` (active, [L107](../../../stable-config/gameinfo.gi#L107)); `ToolsWireframe` (active, [L108](../../../stable-config/gameinfo.gi#L108)) |
@@ -1514,6 +1612,8 @@ Lists developer visualization modes ToolsVis and ToolsWireframe. Repeated dev ke
 ## `MaterialSystem2/RenderModes/game`
 
 Lists game material render modes (Default, Forward, Deferred, Outline, Depth, FrontDepth, ShadowSilhouette). Repeated game keys form a list here; treating only the last occurrence as effective would lose modes.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1539,6 +1639,8 @@ Lists game material render modes (Default, Forward, Deferred, Outline, Depth, Fr
 
 Declares ToolsUtil for tool scene objects, as described in Valve's stock comment; this is not a match-performance switch.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `ToolsUtil` (active, [L110](../../../stable-config/gameinfo.gi#L110)) |
@@ -1561,7 +1663,9 @@ Declares ToolsUtil for tool scene objects, as described in Valve's stock comment
 <a id="setting-memory-estimatedmaxcpumemusagemb"></a>
 ## `Memory/EstimatedMaxCPUMemUsageMB`
 
-Estimated CPU-memory metadata in MB by name. The value 1 differs from stock; it is not evidence of a one-MB allocator cap or reduced usage.
+Estimated maximum CPU memory in MB by name. Stock and both configs write 1. No allocator limit or actual memory footprint follows from this estimate.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1572,7 +1676,7 @@ Estimated CPU-memory metadata in MB by name. The value 1 differs from stock; it 
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Inherited upstream value. No measurement or documented reason establishes that reducing an estimate to 1 improves performance.
+**Why retained / provenance:** Retains the stock estimate also present in upstream. No tuning rationale documented.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
@@ -1585,7 +1689,9 @@ Estimated CPU-memory metadata in MB by name. The value 1 differs from stock; it 
 <a id="setting-memory-estimatedmingpumemusagemb"></a>
 ## `Memory/EstimatedMinGPUMemUsageMB`
 
-Estimated minimum GPU-memory metadata in MB by name. Setting 1 is not evidence of reducing actual VRAM use.
+Estimated minimum GPU memory in MB by name. Stock and both configs write 1. No allocator limit or actual memory footprint follows from this estimate.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1596,7 +1702,7 @@ Estimated minimum GPU-memory metadata in MB by name. Setting 1 is not evidence o
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Inherited upstream value. No measurement or documented reason establishes that reducing an estimate to 1 improves performance.
+**Why retained / provenance:** Retains the stock estimate also present in upstream. No tuning rationale documented.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
@@ -1610,6 +1716,8 @@ Estimated minimum GPU-memory metadata in MB by name. Setting 1 is not evidence o
 ## `Memory/ShowInsufficientPageFileMessageBox`
 
 Controls whether an insufficient-page-file message box is shown, as named. Retaining it does not change Windows page-file allocation.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1635,6 +1743,8 @@ Controls whether an insufficient-page-file message box is shown, as named. Retai
 
 Controls the low-virtual-memory message box, as named. It does not change available virtual memory.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1326](../../../stable-config/gameinfo.gi#L1326)) |
@@ -1658,6 +1768,8 @@ Controls the low-virtual-memory message box, as named. It does not change availa
 ## `ModelDoc/features`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1683,6 +1795,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `models_gamedata.fgd` (active, [L558](../../../stable-config/gameinfo.gi#L558)) |
@@ -1706,6 +1820,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `NVNGX/AppID`
 
 NGX application identifier retained from stock. This is not Deadlock's Steam app ID.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1731,6 +1847,8 @@ NGX application identifier retained from stock. This is not Deadlock's Steam app
 
 NGX capability declaration retained from stock. It does not select a user scaling mode.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L170](../../../stable-config/gameinfo.gi#L170)) |
@@ -1754,6 +1872,8 @@ NGX capability declaration retained from stock. It does not select a user scalin
 ## `NavSystem/NavCellHeight`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1779,6 +1899,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1.5` (active, [L530](../../../stable-config/gameinfo.gi#L530)) |
@@ -1802,6 +1924,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `NavSystem/NavDetailSampleDistance`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1827,6 +1951,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2.0` (active, [L543](../../../stable-config/gameinfo.gi#L543)) |
@@ -1850,6 +1976,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `NavSystem/NavEdgeMaxError`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1875,6 +2003,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1200` (active, [L539](../../../stable-config/gameinfo.gi#L539)) |
@@ -1898,6 +2028,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `NavSystem/NavHullsPreset`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1923,6 +2055,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `20` (active, [L538](../../../stable-config/gameinfo.gi#L538)) |
@@ -1946,6 +2080,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `NavSystem/NavRegionMinSize`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1971,6 +2107,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `81.0` (active, [L544](../../../stable-config/gameinfo.gi#L544)) |
@@ -1994,6 +2132,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `NavSystem/NavTileSize`
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2019,6 +2159,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `4` (active, [L541](../../../stable-config/gameinfo.gi#L541)) |
@@ -2043,6 +2185,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 
 Artificial jitter mode in BetaUniverse; disabled low example and active off. The stock comment records a developer diagnostic choice, not a player networking recommendation.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `low` (disabled, [L127](../../../stable-config/gameinfo.gi#L127)); `off` (active, [L131](../../../stable-config/gameinfo.gi#L131)) |
@@ -2056,7 +2200,7 @@ Artificial jitter mode in BetaUniverse; disabled low example and active off. The
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -2066,6 +2210,8 @@ Artificial jitter mode in BetaUniverse; disabled low example and active off. The
 ## `NetworkSystem/BetaUniverse/FakeLag`
 
 Artificial-lag configuration under BetaUniverse. Stock retains 40 here; that nesting does not establish that production matchmaking adds 40 ms.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2091,6 +2237,8 @@ Artificial-lag configuration under BetaUniverse. Stock retains 40 here; that nes
 
 Artificial packet-loss configuration under BetaUniverse. Stock retains .1; units and production applicability are not established by the file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `.1` (active, [L124](../../../stable-config/gameinfo.gi#L124)) |
@@ -2115,6 +2263,8 @@ Artificial packet-loss configuration under BetaUniverse. Stock retains .1; units
 
 Artificial reordering delay in BetaUniverse. Disabled 10 is historical; active 0 is stock. Units and production use are undocumented here.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `10` (disabled, [L126](../../../stable-config/gameinfo.gi#L126)); `0` (active, [L130](../../../stable-config/gameinfo.gi#L130)) |
@@ -2128,7 +2278,7 @@ Artificial reordering delay in BetaUniverse. Disabled 10 is historical; active 0
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -2138,6 +2288,8 @@ Artificial reordering delay in BetaUniverse. Disabled 10 is historical; active 0
 ## `NetworkSystem/BetaUniverse/FakeReorderPct`
 
 Artificial packet-reordering setting in BetaUniverse. The disabled .05 example coexists with active 0; disabled text is not another assignment.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2152,7 +2304,7 @@ Artificial packet-reordering setting in BetaUniverse. The disabled .05 example c
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -2162,6 +2314,8 @@ Artificial packet-reordering setting in BetaUniverse. The disabled .05 example c
 ## `NetworkSystem/SkipRedundantChangeCallbacks`
 
 Name suggests skipping redundant network change callbacks. Stock retains 1; detailed callback semantics and performance impact are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2187,6 +2341,8 @@ Name suggests skipping redundant network change callbacks. Stock retains 1; deta
 
 Declares the project gameinfo version token. Both active files match the pinned stock token; this does not establish matchmaking acceptance of other edits.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `48C04ECAFC6448F8D3F41F0AA3A15D065501751CF45FBE32DF6CB951BC4F7F6E` (active, [L24](../../../stable-config/gameinfo.gi#L24)) |
@@ -2210,6 +2366,8 @@ Declares the project gameinfo version token. Both active files match the pinned 
 ## `Particles/BindlessParticleShader`
 
 Stock particle bindless-shader option retained at 1. The captured file does not document hardware fallback policy.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2235,6 +2393,8 @@ Stock particle bindless-shader option retained at 1. The captured file does not 
 
 Particle budget key requested 1 and absent from stock. The exact path occurs in the particle DLL strings; by name a trace budget.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L575](../../../stable-config/gameinfo.gi#L575)) |
@@ -2258,6 +2418,8 @@ Particle budget key requested 1 and absent from stock. The exact path occurs in 
 ## `Particles/Budget_InterectionTests`
 
 Particle budget key requested 1 and absent from stock. The exact path, including Valve's spelling Interection, occurs in the particle DLL strings; by name an intersection-test budget.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2283,6 +2445,8 @@ Particle budget key requested 1 and absent from stock. The exact path, including
 
 Particle budget key requested 1 and absent from stock. The exact path occurs in the particle DLL strings; by name a render-time budget in microseconds.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L576](../../../stable-config/gameinfo.gi#L576)) |
@@ -2306,6 +2470,8 @@ Particle budget key requested 1 and absent from stock. The exact path occurs in 
 ## `Particles/Budget_SimulationUS`
 
 Particle budget key requested 1 and absent from stock. The exact path occurs in the particle DLL strings; by name a simulation-time budget in microseconds.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2331,6 +2497,8 @@ Particle budget key requested 1 and absent from stock. The exact path occurs in 
 
 Candidate mixed-resolution particle option, absent from stock. The inspected particle strings do not establish this exact gameinfo reader; no actual resolution reduction was verified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L573](../../../stable-config/gameinfo.gi#L573)) |
@@ -2354,6 +2522,8 @@ Candidate mixed-resolution particle option, absent from stock. The inspected par
 ## `Particles/EnableParticleShaderFeatureBranching`
 
 Stock particle shader-feature-branching option retained at 1. The name suggests shader-path selection, not a measured improvement.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2379,6 +2549,8 @@ Stock particle shader-feature-branching option retained at 1. The name suggests 
 
 Stock particle feature string non_homogenous_forward_layer_only. Accepted feature vocabulary and precise rendering effects are not documented by the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `non_homogenous_forward_layer_only` (active, [L568](../../../stable-config/gameinfo.gi#L568)) |
@@ -2402,6 +2574,8 @@ Stock particle feature string non_homogenous_forward_layer_only. Accepted featur
 ## `Particles/Float16HDRBackBuffer`
 
 Stock particle 16-bit floating-point HDR backbuffer option. Internal HDR processing is distinct from HDR monitor output.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2427,6 +2601,8 @@ Stock particle 16-bit floating-point HDR backbuffer option. Internal HDR process
 
 Particle option requested 1 and absent from stock. The exact path occurs in the particle DLL strings; by name it enables GPU particle simulation.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L585](../../../stable-config/gameinfo.gi#L585)) |
@@ -2450,6 +2626,8 @@ Particle option requested 1 and absent from stock. The exact path occurs in the 
 ## `Particles/GameSupportsLegacyShaders`
 
 Disabled particle option. The key name occurs in the particle DLL strings; absent from stock.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2475,6 +2653,8 @@ Disabled particle option. The key name occurs in the particle DLL strings; absen
 
 Bare MPropertyFlattenIntoParentRow appears in the particle strings among property metadata. This does not establish that Particles/MPropertyFlattenIntoParentRow is a startup control or affects rendering.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L579](../../../stable-config/gameinfo.gi#L579)) |
@@ -2499,6 +2679,8 @@ Bare MPropertyFlattenIntoParentRow appears in the particle strings among propert
 
 Nested mixed-resolution particle slice count requested 16; absent from stock. The particle DLL string is Particles/MixedResoluion/Slices (Valve spelling, no t after the u), so the path this file writes does not match the captured reader string.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `16` (active, [L588](../../../stable-config/gameinfo.gi#L588)) |
@@ -2508,9 +2690,9 @@ Nested mixed-resolution particle slice count requested 16; absent from stock. Th
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Added by OptimizationLock 3.7; the configs keep upstream's spelling because correcting it would activate an untested setting. Original individual rationale is not documented.
+**Why retained / provenance:** Kept exactly as inherited. Changing the spelling could change behavior. The reader remains unresolved.
 
-**Benefits and trade-offs:** Probably inert as written. If the engine does read it, the slice count could change mixed-resolution particle quality.
+**Benefits and trade-offs:** The string mismatch does not rule out another reader. If honored, the count might affect mixed-resolution rendering.
 
 **Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2522,6 +2704,8 @@ Nested mixed-resolution particle slice count requested 16; absent from stock. Th
 ## `Particles/PET_SupportFadingOpaqueModels`
 
 Stock feature flag whose name suggests support for fading opaque particle models. The captured file does not describe PET scope or runtime effects.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2547,6 +2731,8 @@ Stock feature flag whose name suggests support for fading opaque particle models
 
 Candidate particle trace-offset policy with an exact Particles/ path in the captured strings. The meaning of the boolean and performance effect remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L580](../../../stable-config/gameinfo.gi#L580)) |
@@ -2570,6 +2756,8 @@ Candidate particle trace-offset policy with an exact Particles/ path in the capt
 ## `Particles/ParticlesFoggedByDefault`
 
 Bare particle fog-default name appears in the strings, but a recognized gameinfo path and current rendering effect are unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2595,6 +2783,8 @@ Bare particle fog-default name appears in the strings, but a recognized gameinfo
 
 Bare PerVertexLighting appears in several rendering modules; that alone does not prove the Particles/ path is a supported configuration reader.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L582](../../../stable-config/gameinfo.gi#L582)) |
@@ -2618,6 +2808,8 @@ Bare PerVertexLighting appears in several rendering modules; that alone does not
 ## `Particles/PostSimulate`
 
 Bare PostSimulate appears in particle strings, but it may name an internal method or operation. Its presence alone does not establish a gameinfo toggle.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2643,6 +2835,8 @@ Bare PostSimulate appears in particle strings, but it may name an internal metho
 
 Configuration metadata whose exact semantics are not documented in the captured gameinfo file; recognition and effect need direct evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L594](../../../stable-config/gameinfo.gi#L594)) |
@@ -2666,6 +2860,8 @@ Configuration metadata whose exact semantics are not documented in the captured 
 ## `RenderPipelineAliases`
 
 Empty render-pipeline alias section retained from stock. It declares no alias mappings.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2691,6 +2887,8 @@ Empty render-pipeline alias section retained from stock. It declares no alias ma
 
 Appears to allow immediate texture loads with a partial mip chain; its exact path occurs in both renderer string dumps. Interaction with streaming and I/O remains unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L160](../../../stable-config/gameinfo.gi#L160)) |
@@ -2714,6 +2912,8 @@ Appears to allow immediate texture loads with a partial mip chain; its exact pat
 ## `RenderSystem/ExecuteQueuedCommandBuffers`
 
 Render-system key requested 0 and absent from stock. The name occurs only in the Vulkan render DLL strings.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2739,6 +2939,8 @@ Render-system key requested 0 and absent from stock. The name occurs only in the
 
 Candidate graphics-pipeline-library option inherited from upstream; absent from stock and not established as a recognized gameinfo key by the inspected dumps. The upstream shader-cache anecdote is not a general rule.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L139](../../../stable-config/gameinfo.gi#L139)) |
@@ -2763,6 +2965,8 @@ Candidate graphics-pipeline-library option inherited from upstream; absent from 
 
 By the key name, sizes the rendering index-buffer pool in MB. Current stock specifies 32; this config requests 128. Allocation behavior and benefit are undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `128` (active, [L140](../../../stable-config/gameinfo.gi#L140)) |
@@ -2778,7 +2982,7 @@ By the key name, sizes the rendering index-buffer pool in MB. Current stock spec
 
 **Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for stock presence; low for undocumented semantics and effect. Owner log 2026-11-03 (build 6842, DX11): the index-buffer pool started at 134.22 MB, which is 128 MiB (stock 32 would be 33.55 MB), so the value is applied; it doubled once to 268.44 MB when the hideout loaded every hero model. No performance comparison was made.
+**Evidence / test status:** High for stock presence; low for undocumented semantics and effect. Owner DX11 log from build 6842 on 2026-11-03 reported 134.22 MB at startup, consistent with 128 MiB, then 268.44 MB in the Hideout. No paired stock control or measured benefit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md).
 
@@ -2786,6 +2990,8 @@ By the key name, sizes the rendering index-buffer pool in MB. Current stock spec
 ## `RenderSystem/LowLatency`
 
 Startup rendering-system low-latency key also present in stock. Its relationship with r_low_latency and device-specific modes is not explained by the gameinfo file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2811,6 +3017,8 @@ Startup rendering-system low-latency key also present in stock. Its relationship
 
 Appears to limit preloaded texture resolution. The exact path occurs in both DX11 and Vulkan strings, but no declared default, units, or zero semantics are supplied. A DLL string does not mean the option has no default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L159](../../../stable-config/gameinfo.gi#L159)) |
@@ -2834,6 +3042,8 @@ Appears to limit preloaded texture resolution. The exact path occurs in both DX1
 ## `RenderSystem/MinDXLevel`
 
 Render-system initialization key whose name suggests a minimum DirectX feature level; the gameinfo consumer is unresolved. The inspected DX11 and Vulkan render-system string tables contain setting.MinDXLevel (a device-support key) and a message that DXLevel below 110 is unsupported, but not this bare key.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2859,6 +3069,8 @@ Render-system initialization key whose name suggests a minimum DirectX feature l
 
 By the key name, sets a minimum texture-streaming pool size in MB; stock specifies 1024 and both configs 500. Interaction with r_texture_pool_size and dynamic budgeting requires runtime measurement.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `500` (active, [L142](../../../stable-config/gameinfo.gi#L142)) |
@@ -2882,6 +3094,8 @@ By the key name, sets a minimum texture-streaming pool size in MB; stock specifi
 ## `RenderSystem/MinStreamingPoolSizeMBTools`
 
 By the key name, supplies the tools-mode minimum streaming pool in MB. Both this config and stock specify 2048; ordinary-client impact is not established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2907,6 +3121,8 @@ By the key name, supplies the tools-mode minimum streaming pool in MB. Both this
 
 Candidate sampleable-depth swapchain option. The inspected Vulkan strings expose SwapChainSampleableStencil, which is a different key; this does not establish an alias or recognition of the depth key.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L144](../../../stable-config/gameinfo.gi#L144)) |
@@ -2930,6 +3146,8 @@ Candidate sampleable-depth swapchain option. The inspected Vulkan strings expose
 ## `RenderSystem/Use32BitDepthBuffer`
 
 Selects a 32-bit depth-buffer option by name. Stock and config both use zero; exact format/fallback choices are not documented here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2955,6 +3173,8 @@ Selects a 32-bit depth-buffer option by name. Stock and config both use zero; ex
 
 Selects a 32-bit depth-buffer option without stencil by name. Stock and config both use zero; this is a rendering format policy, not an evidenced optimization.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L146](../../../stable-config/gameinfo.gi#L146)) |
@@ -2978,6 +3198,8 @@ Selects a 32-bit depth-buffer option without stencil by name. Stock and config b
 ## `RenderSystem/UseReverseDepth`
 
 Enables the reverse-depth option present in stock. Exact precision and compatibility behavior are not described by the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3003,6 +3225,8 @@ Enables the reverse-depth option present in stock. Exact precision and compatibi
 
 Names an additional Vulkan shader-cache file. Captured renderer strings contain the exact key path; cache loading and precedence were not tested.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `vulkan_shader_cache.foz` (active, [L148](../../../stable-config/gameinfo.gi#L148)) |
@@ -3026,6 +3250,8 @@ Names an additional Vulkan shader-cache file. Captured renderer strings contain 
 ## `RenderSystem/VulkanDefrag`
 
 Vulkan defragmentation option retained at stock 1. Its scheduling and interaction with r_vma_defrag_algorithm are not documented here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3051,6 +3277,8 @@ Vulkan defragmentation option retained at stock 1. Its scheduling and interactio
 
 Vulkan mutable-swapchain startup option retained at stock 1; captured data does not document a measured benefit or all compatibility constraints.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L150](../../../stable-config/gameinfo.gi#L150)) |
@@ -3073,7 +3301,9 @@ Vulkan mutable-swapchain startup option retained at stock 1; captured data does 
 <a id="setting-rendersystem-vulkanonlytestprobability"></a>
 ## `RenderSystem/VulkanOnlyTestProbability`
 
-Startup Vulkan-test-probability key present in stock. Units and the mapping of 1 to a probability are not documented in the captured file; the inline 1-percent claim remains unverified.
+Startup Vulkan-test-probability key present in stock. Units and the mapping of 1 to a probability are not documented in the captured file; the stable inline 1-percent claim remains unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3099,6 +3329,8 @@ Startup Vulkan-test-probability key present in stock. Units and the mapping of 1
 
 Candidate Linux Vulkan-only selection key, absent from stock. Recognition and current Linux selection policy were not established by the inspected renderer dumps.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L152](../../../stable-config/gameinfo.gi#L152)) |
@@ -3122,6 +3354,8 @@ Candidate Linux Vulkan-only selection key, absent from stock. Recognition and cu
 ## `RenderSystem/VulkanRequireDescriptorIndexing`
 
 Names a required Vulkan descriptor-indexing capability. Disabling a requirement is not evidence of safe hardware fallback support.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3147,6 +3381,8 @@ Names a required Vulkan descriptor-indexing capability. Disabling a requirement 
 
 Vulkan device requirement requested false and absent from stock. A Vulkan DLL error string says device creation fails when float16/int8/16-bit storage features are missing and VulkanRequireSM6 is set.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L162](../../../stable-config/gameinfo.gi#L162)) |
@@ -3171,6 +3407,8 @@ Vulkan device requirement requested false and absent from stock. A Vulkan DLL er
 
 Names a required Vulkan subgroup/wave-operation capability. Stock retains it; the config is not a compatibility guarantee for unsupported devices.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L154](../../../stable-config/gameinfo.gi#L154)) |
@@ -3184,16 +3422,18 @@ Names a required Vulkan subgroup/wave-operation capability. Stock retains it; th
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
-**Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. Vulkan-specific by name; the owner currently uses DX11, so this is not evidence of a DX11 benefit. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** A Vulkan diagnostic references subgroup support at creation. No DX11 effect established. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for stock presence; low for undocumented semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemvulkan_strings.txt#L1818).
 
 <a id="setting-rendersystem-vulkanstagingpmbsizelimitmb"></a>
 ## `RenderSystem/VulkanStagingPMBSizeLimitMB`
 
 By name, limits Vulkan staging-buffer memory in MB. Stock requests 384 while the configs request 768; a larger allowance does not prove reduced stutter.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3219,6 +3459,8 @@ By name, limits Vulkan staging-buffer memory in MB. Stock requests 384 while the
 
 By name, controls use of a Steam application Vulkan shader cache; exact cache policy is not documented by the captured strings.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L156](../../../stable-config/gameinfo.gi#L156)) |
@@ -3242,6 +3484,8 @@ By name, controls use of a Steam application Vulkan shader cache; exact cache po
 ## `RenderSystem/VulkanSteamDownloadedShaderCache`
 
 By name, controls use of downloaded Steam Vulkan shader-cache data; exact loading and invalidation behavior remain unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3267,6 +3511,8 @@ By name, controls use of downloaded Steam Vulkan shader-cache data; exact loadin
 
 Candidate Steam Vulkan-cache switch. It is absent from stock and no matching path was found in the inspected rendering string dumps; current recognition remains unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L158](../../../stable-config/gameinfo.gi#L158)) |
@@ -3290,6 +3536,8 @@ Candidate Steam Vulkan-cache switch. It is absent from stock and no matching pat
 ## `ResourceCompiler/BakedLighting/ImportanceVolumeTransitionRegion`
 
 Sets the distance over which baked-lighting charts transition from high to low resolution, according to Valve's stock comment. Units are not specified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3315,6 +3563,8 @@ Sets the distance over which baked-lighting charts transition from high to low r
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L344](../../../stable-config/gameinfo.gi#L344)) |
@@ -3338,6 +3588,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/BakedLighting/LightmapChannels/debug_chart_color`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3363,6 +3615,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L333](../../../stable-config/gameinfo.gi#L333)) |
@@ -3386,6 +3640,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/BakedLighting/LightmapChannels/directional_irradiance_sh2_dc`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3411,6 +3667,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Selects DXT1 compression for the baked directional-irradiance luminance channel. This is a build output format, not the player's texture-quality menu choice.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `DXT1` (active, [L339](../../../stable-config/gameinfo.gi#L339)) |
@@ -3434,6 +3692,8 @@ Selects DXT1 compression for the baked directional-irradiance luminance channel.
 ## `ResourceCompiler/BakedLighting/LightmapGutterSize`
 
 Sets the lightmap gutter size; Valve's stock comment identifies bicubic filtering as its reason. Units and the implementation are not detailed in the file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3459,6 +3719,8 @@ Sets the lightmap gutter size; Valve's stock comment identifies bicubic filterin
 
 By name, selects use of static light probes in baked-lighting compilation. Stock and both configs use zero; the alternative lighting behavior is undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L343](../../../stable-config/gameinfo.gi#L343)) |
@@ -3482,6 +3744,8 @@ By name, selects use of static light probes in baked-lighting compilation. Stock
 ## `ResourceCompiler/BakedLighting/Version`
 
 Selects baked-lighting version 5. PR80 records the build-6810 update from version 4 and replacement of the directional-irradiance RGB channel layout with the luminance channel; this is a content-format/build setting.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3507,6 +3771,8 @@ Selects baked-lighting version 5. PR80 records the build-6810 update from versio
 
 Enables the lightmapping map-build step; Valve's stock comment explicitly identifies compile-time lightmapping. Changing this does not rebake a shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L279](../../../stable-config/gameinfo.gi#L279)) |
@@ -3530,6 +3796,8 @@ Enables the lightmapping map-build step; Valve's stock comment explicitly identi
 ## `ResourceCompiler/DefaultMapBuilders/envmap`
 
 Disables the environment-map build step. Valve's retained stock comment attributes this to an assertion/build issue, rather than a gameplay performance preference.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3555,6 +3823,8 @@ Disables the environment-map build step. Valve's retained stock comment attribut
 
 Enables generation of navigation-mesh data during map compilation, as described by the stock comment.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L281](../../../stable-config/gameinfo.gi#L281)) |
@@ -3578,6 +3848,8 @@ Enables generation of navigation-mesh data during map compilation, as described 
 ## `ResourceCompiler/DefaultMapBuilders/sacustomdata`
 
 Enables baking Steam Audio custom data during map compilation, as described by the stock comment.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3603,6 +3875,8 @@ Enables baking Steam Audio custom data during map compilation, as described by t
 
 Disables the default Steam Audio pathing-baking step; this is a build pipeline selection, not a runtime audio setting.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L283](../../../stable-config/gameinfo.gi#L283)) |
@@ -3626,6 +3900,8 @@ Disables the default Steam Audio pathing-baking step; this is a build pipeline s
 ## `ResourceCompiler/DefaultMapBuilders/sareverb`
 
 Disables the default Steam Audio reverb-baking step; this is a build pipeline selection, not a runtime reverb toggle.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3651,6 +3927,8 @@ Disables the default Steam Audio reverb-baking step; this is a build pipeline se
 
 Selects Vulkan for resource-compiler map builds. It does not force the played game to Vulkan and is present in current stock and upstream.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L273](../../../stable-config/gameinfo.gi#L273)) |
@@ -3674,6 +3952,8 @@ Selects Vulkan for resource-compiler map builds. It does not force the played ga
 ## `ResourceCompiler/GameSpecificPostMapBuildSteps/pve_nav_cache`
 
 Enables the post-build cache of locations used by PVE directors to spawn things, as described by the stock comment.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3699,6 +3979,8 @@ Enables the post-build cache of locations used by PVE directors to spawn things,
 
 By name, selects index-buffer encoding during compilation. The file does not define the encoding algorithm or runtime cost.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L301](../../../stable-config/gameinfo.gi#L301)) |
@@ -3722,6 +4004,8 @@ By name, selects index-buffer encoding during compilation. The file does not def
 ## `ResourceCompiler/MeshCompiler/EncodeVertexBuffer`
 
 By name, selects vertex-buffer encoding during compilation. The encoded format and decode cost are not documented by this file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3747,6 +4031,8 @@ By name, selects vertex-buffer encoding during compilation. The encoded format a
 
 Selects vertex-buffer encoding level 3. The file does not define the scale or the resulting size/compile-time trade-off.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L300](../../../stable-config/gameinfo.gi#L300)) |
@@ -3770,6 +4056,8 @@ Selects vertex-buffer encoding level 3. The file does not define the scale or th
 ## `ResourceCompiler/MeshCompiler/EncodeVertexBufferVersion`
 
 Selects vertex-buffer encoding version 1 for compilation. It is a format selector rather than a gameplay quality level; compatibility details are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3795,6 +4083,8 @@ Selects vertex-buffer encoding version 1 for compilation. It is a format selecto
 
 By name, enables mesh compilation optimized for meshlets. The captured file does not describe the algorithm or establish a player-side performance gain.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L295](../../../stable-config/gameinfo.gi#L295)) |
@@ -3818,6 +4108,8 @@ By name, enables mesh compilation optimized for meshlets. The captured file does
 ## `ResourceCompiler/MeshCompiler/SplitDepthStream`
 
 By name, selects a separate depth stream when compiling meshes. Data layout and runtime consequences are not documented in this source.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3843,6 +4135,8 @@ By name, selects a separate depth stream when compiling meshes. Data layout and 
 
 Requests 64 triangles per meshlet during mesh compilation. Valve's stock comment states the current maximum valid value is 126; this is not a runtime mesh-detail slider.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `64` (active, [L296](../../../stable-config/gameinfo.gi#L296)) |
@@ -3866,6 +4160,8 @@ Requests 64 triangles per meshlet during mesh compilation. Valve's stock comment
 ## `ResourceCompiler/MeshCompiler/UseMikkTSpace`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3891,6 +4187,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L410](../../../stable-config/gameinfo.gi#L410)) |
@@ -3914,6 +4212,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SoundStackScripts/CompileStacksStrict`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3939,6 +4239,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L387](../../../stable-config/gameinfo.gi#L387)) |
@@ -3962,6 +4264,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/BakeMaterials`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3987,6 +4291,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L386](../../../stable-config/gameinfo.gi#L386)) |
@@ -4010,6 +4316,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/DimensionsOutsideThreshold`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4035,6 +4343,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L382](../../../stable-config/gameinfo.gi#L382)) |
@@ -4058,6 +4368,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/FilterUsingVolumes`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4083,6 +4395,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Audio-bake probe grid mode: stock comment maps 0 to automatic everywhere, 1 to automatic within probe-generation volumes, and 2 to manual. This config retains 0.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L380](../../../stable-config/gameinfo.gi#L380)) |
@@ -4106,6 +4420,8 @@ Audio-bake probe grid mode: stock comment maps 0 to automatic everywhere, 1 to a
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/GridSpacing`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4131,6 +4447,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1.5` (active, [L384](../../../stable-config/gameinfo.gi#L384)) |
@@ -4154,6 +4472,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/OcclusionPathing`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4179,6 +4499,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L390](../../../stable-config/gameinfo.gi#L390)) |
@@ -4202,6 +4524,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/OcclusionReflectionBounces`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4227,6 +4551,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `16384` (active, [L391](../../../stable-config/gameinfo.gi#L391)) |
@@ -4250,6 +4576,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/CustomDataDefaults/RebakeOption`
 
 Audio-bake mode: stock comment maps 0 to cleanup, 1 to manual, 2 to automatic. This is tool configuration rather than a per-match audio update rate.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4275,6 +4603,8 @@ Audio-bake mode: stock comment maps 0 to cleanup, 1 to manual, 2 to automatic. T
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L369](../../../stable-config/gameinfo.gi#L369)) |
@@ -4298,6 +4628,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/PathingDefaults/FilterUsingVolumes`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4323,6 +4655,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Audio-bake probe grid mode: stock comment maps 0 to automatic everywhere, 1 to automatic within probe-generation volumes, and 2 to manual. This config retains 0.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L367](../../../stable-config/gameinfo.gi#L367)) |
@@ -4346,6 +4680,8 @@ Audio-bake probe grid mode: stock comment maps 0 to automatic everywhere, 1 to a
 ## `ResourceCompiler/SteamAudio/PathingDefaults/GridSpacing`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4371,6 +4707,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1.5` (active, [L371](../../../stable-config/gameinfo.gi#L371)) |
@@ -4394,6 +4732,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/PathingDefaults/NumVisSamples`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4419,6 +4759,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1000.0` (active, [L376](../../../stable-config/gameinfo.gi#L376)) |
@@ -4442,6 +4784,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/PathingDefaults/ProbeVisRadius`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4467,6 +4811,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.1` (active, [L375](../../../stable-config/gameinfo.gi#L375)) |
@@ -4490,6 +4836,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/PathingDefaults/RebakeOption`
 
 Audio-bake mode: stock comment maps 0 to cleanup, 1 to manual, 2 to automatic. This is tool configuration rather than a per-match audio update rate.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4515,6 +4863,8 @@ Audio-bake mode: stock comment maps 0 to cleanup, 1 to manual, 2 to automatic. T
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L405](../../../stable-config/gameinfo.gi#L405)) |
@@ -4538,6 +4888,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ProbeGenerationVolumeDefaults/FilterUsingVolumes`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4563,6 +4915,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1.5` (active, [L399](../../../stable-config/gameinfo.gi#L399)) |
@@ -4586,6 +4940,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ProbeGenerationVolumeDefaults/HeightSpacing`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4611,6 +4967,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3.0` (active, [L398](../../../stable-config/gameinfo.gi#L398)) |
@@ -4634,6 +4992,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ProbeGenerationVolumeDefaults/UseForCustomData`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4659,6 +5019,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L402](../../../stable-config/gameinfo.gi#L402)) |
@@ -4682,6 +5044,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ProbeGenerationVolumeDefaults/UseForReverb`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4707,6 +5071,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L360](../../../stable-config/gameinfo.gi#L360)) |
@@ -4730,6 +5096,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ReverbDefaults/ClusteringCubemapResolution`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4755,6 +5123,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `10.0` (active, [L363](../../../stable-config/gameinfo.gi#L363)) |
@@ -4778,6 +5148,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ReverbDefaults/ClusteringEnabled`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4803,6 +5175,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L353](../../../stable-config/gameinfo.gi#L353)) |
@@ -4826,6 +5200,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ReverbDefaults/FilterUsingVolumes`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4851,6 +5227,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Audio-bake probe grid mode: stock comment maps 0 to automatic everywhere, 1 to automatic within probe-generation volumes, and 2 to manual. This config retains 0.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L351](../../../stable-config/gameinfo.gi#L351)) |
@@ -4874,6 +5252,8 @@ Audio-bake probe grid mode: stock comment maps 0 to automatic everywhere, 1 to a
 ## `ResourceCompiler/SteamAudio/ReverbDefaults/GridSpacing`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4899,6 +5279,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1.5` (active, [L355](../../../stable-config/gameinfo.gi#L355)) |
@@ -4922,6 +5304,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ReverbDefaults/IRDuration`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4947,6 +5331,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `64` (active, [L358](../../../stable-config/gameinfo.gi#L358)) |
@@ -4970,6 +5356,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/SteamAudio/ReverbDefaults/NumRays`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4995,6 +5383,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Audio-bake mode: stock comment maps 0 to cleanup, 1 to manual, 2 to automatic. This is tool configuration rather than a per-match audio update rate.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L356](../../../stable-config/gameinfo.gi#L356)) |
@@ -5018,6 +5408,8 @@ Audio-bake mode: stock comment maps 0 to cleanup, 1 to manual, 2 to automatic. T
 ## `ResourceCompiler/TextureCompiler/AllowNP2Textures`
 
 By name, allows textures with non-power-of-two dimensions during compilation. The captured file does not describe format-specific restrictions.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5043,6 +5435,8 @@ By name, allows textures with non-power-of-two dimensions during compilation. Th
 
 By name, allows mip generation for Panorama textures during compilation. This is not a live UI-resolution slider.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L438](../../../stable-config/gameinfo.gi#L438)) |
@@ -5066,6 +5460,8 @@ By name, allows mip generation for Panorama textures during compilation. This is
 ## `ResourceCompiler/TextureCompiler/CompressMinRatio`
 
 Commented candidate minimum compression-ratio setting for texture compilation. It is inactive and the ratio units/threshold interpretation remain unknown.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5091,6 +5487,8 @@ Commented candidate minimum compression-ratio setting for texture compilation. I
 
 Commented candidate for compressing texture mips on disk during compilation. It is inactive; format and loading effects remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L434](../../../stable-config/gameinfo.gi#L434)) |
@@ -5114,6 +5512,8 @@ Commented candidate for compressing texture mips on disk during compilation. It 
 ## `ResourceCompiler/TextureCompiler/Compressor`
 
 Commented candidate naming lz4 as a texture compiler compressor. It is inactive here; recognized choices and effects are not verified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5139,6 +5539,8 @@ Commented candidate naming lz4 as a texture compiler compressor. It is inactive 
 
 Commented candidate default maximum texture resolution for public tools. It is inactive; supported values and compilation behavior are unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2048` (disabled, [L436](../../../stable-config/gameinfo.gi#L436)) |
@@ -5162,6 +5564,8 @@ Commented candidate default maximum texture resolution for public tools. It is i
 ## `ResourceCompiler/VDataLocalization/GameOutputPath`
 
 Sets the output resource path for game VData localization produced by the compiler.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5187,6 +5591,8 @@ Sets the output resource path for game VData localization produced by the compil
 
 Sets the Citadel_VData_ prefix used by generated VData localization tokens.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `Citadel_VData_` (active, [L428](../../../stable-config/gameinfo.gi#L428)) |
@@ -5210,6 +5616,8 @@ Sets the Citadel_VData_ prefix used by generated VData localization tokens.
 ## `ResourceCompiler/VisBuilder/MaxVisClusters`
 
 Names the maximum visibility-cluster count for map compilation. It does not change the visibility data already shipped in a compiled map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5235,6 +5643,8 @@ Names the maximum visibility-cluster count for map compilation. It does not chan
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `128.0` (active, [L419](../../../stable-config/gameinfo.gi#L419)) |
@@ -5258,6 +5668,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/VisBuilder/PreMergeOpenSpaceMaxDimension`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5283,6 +5695,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `8.0` (active, [L421](../../../stable-config/gameinfo.gi#L421)) |
@@ -5306,6 +5720,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/VisBuilder/PreMergeSmallRegionsSizeThreshold`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5331,6 +5747,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L314](../../../stable-config/gameinfo.gi#L314)) |
@@ -5354,6 +5772,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/WorldRendererBuilder/BakePrecomputedDepthPyramids`
 
 By name, selects precomputed depth-pyramid baking within the fog-shadow compilation options. Stock and both configs use zero; consumers and format are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5379,6 +5799,8 @@ By name, selects precomputed depth-pyramid baking within the fog-shadow compilat
 
 Enables compilation of precomputed static shadows for fog, according to the stock group comment. This does not generate new shadow data when merely launching a shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L319](../../../stable-config/gameinfo.gi#L319)) |
@@ -5402,6 +5824,8 @@ Enables compilation of precomputed static shadows for fog, according to the stoc
 ## `ResourceCompiler/WorldRendererBuilder/BakePrecomputedShadowsForDirectionalLights`
 
 By name, selects whether directional lights receive precomputed shadow baking. Stock and both configs use zero; precise scope is not described.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5427,6 +5851,8 @@ By name, selects whether directional lights receive precomputed shadow baking. S
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L315](../../../stable-config/gameinfo.gi#L315)) |
@@ -5450,6 +5876,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/WorldRendererBuilder/MaxCullingBoundsGroups`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5475,6 +5903,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `96` (active, [L311](../../../stable-config/gameinfo.gi#L311)) |
@@ -5498,6 +5928,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/WorldRendererBuilder/MergeTranslucents`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5523,6 +5955,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Names a minimum triangle count for clustered meshes during compilation. The resulting grouping algorithm and runtime effects are undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `8192` (active, [L308](../../../stable-config/gameinfo.gi#L308)) |
@@ -5546,6 +5980,8 @@ Names a minimum triangle count for clustered meshes during compilation. The resu
 ## `ResourceCompiler/WorldRendererBuilder/MinimumVerticesPerClusteredMesh`
 
 Names a minimum vertex count for clustered meshes during compilation. The resulting grouping algorithm and runtime effects are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5571,6 +6007,8 @@ Names a minimum vertex count for clustered meshes during compilation. The result
 
 Names a minimum volume for clustered meshes; the stock comment describes 8192 as roughly a 20-by-20-by-20 cube. It does not define world-unit scale or the complete clustering rule.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `8192` (active, [L310](../../../stable-config/gameinfo.gi#L310)) |
@@ -5594,6 +6032,8 @@ Names a minimum volume for clustered meshes; the stock comment describes 8192 as
 ## `ResourceCompiler/WorldRendererBuilder/PrecomputedShadowmapAtlas`
 
 Enables the precomputed-shadow atlas. Valve's stock comment says this allows precomputed shadows without bindless rendering, including DX11; this concerns generated content.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5619,6 +6059,8 @@ Enables the precomputed-shadow atlas. Valve's stock comment says this allows pre
 
 Sets the border key for the precomputed-shadow atlas to 1. Exact units and filter requirements are not specified by the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L323](../../../stable-config/gameinfo.gi#L323)) |
@@ -5642,6 +6084,8 @@ Sets the border key for the precomputed-shadow atlas to 1. Exact units and filte
 ## `ResourceCompiler/WorldRendererBuilder/PrecomputedShadowmapResolutionDefault`
 
 Default precomputed fog-shadow tile resolution for map building; stock says it should match SceneSystem/FogCachedShadowTileSizeTools. Both configs inherit upstream 0 rather than stock 128; meaning/support of 0 is unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5667,6 +6111,8 @@ Default precomputed fog-shadow tile resolution for map building; stock says it s
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L313](../../../stable-config/gameinfo.gi#L313)) |
@@ -5690,6 +6136,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 ## `ResourceCompiler/WorldRendererBuilder/VisibilityGuidedMeshClustering`
 
 Resource compilation/build configuration. The key names a compiler, bake, or encoding parameter; absent further evidence, its detailed semantics and units are unknown. Editing a compiler default does not rebake the shipped map.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5715,6 +6163,8 @@ Resource compilation/build configuration. The key names a compiler, bake, or enc
 
 Names the cascaded-shadow-map resolution; stock requests 2048 and this config 0. The meaning and validity of zero are not documented here.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L478](../../../stable-config/gameinfo.gi#L478)) |
@@ -5738,6 +6188,8 @@ Names the cascaded-shadow-map resolution; stock requests 2048 and this config 0.
 ## `SceneSystem/ComputeShaderSkinning`
 
 Enables the stock compute-shader skinning option. It is a rendering mechanism rather than evidence of changed animation semantics.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5763,6 +6215,8 @@ Enables the stock compute-shader skinning option. It is a rendering mechanism ra
 
 Stock cubemap-fog startup option, changed from 1 to 0. Its relationship with blocked fog ConVars and actual rendering is unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L479](../../../stable-config/gameinfo.gi#L479)) |
@@ -5786,6 +6240,8 @@ Stock cubemap-fog startup option, changed from 1 to 0. Its relationship with blo
 ## `SceneSystem/DefaultShadowTextureHeight`
 
 Names default shadow-texture height; stock 6144 is changed to 0. Zero semantics, allocations, and visual effect require observation.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5811,6 +6267,8 @@ Names default shadow-texture height; stock 6144 is changed to 0. Zero semantics,
 
 Names default shadow-texture width; stock 6144 is changed to 0. Zero semantics, allocations, and visual effect require observation.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L481](../../../stable-config/gameinfo.gi#L481)) |
@@ -5834,6 +6292,8 @@ Names default shadow-texture width; stock 6144 is changed to 0. Zero semantics, 
 ## `SceneSystem/DisableLateAllocatedTransformBuffer`
 
 Candidate disabling switch for a late-allocated transform buffer. Its exact path appears in the dump; its default and trade-off are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5859,6 +6319,8 @@ Candidate disabling switch for a late-allocated transform buffer. Its exact path
 
 Candidate SceneSystem option named DynamicShadowResolution. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L483](../../../stable-config/gameinfo.gi#L483)) |
@@ -5882,6 +6344,8 @@ Candidate SceneSystem option named DynamicShadowResolution. The precise behavior
 ## `SceneSystem/FogCachedShadowAtlasHeightTools`
 
 Names tools-mode cached-fog-shadow atlas height; stock 2048 becomes 0. This is a tools-specific key, not evidence of runtime match shadow savings.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5907,6 +6371,8 @@ Names tools-mode cached-fog-shadow atlas height; stock 2048 becomes 0. This is a
 
 Names tools-mode cached-fog-shadow atlas width; stock 2048 becomes 0. This is a tools-specific key, not evidence of runtime match shadow savings.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L485](../../../stable-config/gameinfo.gi#L485)) |
@@ -5930,6 +6396,8 @@ Names tools-mode cached-fog-shadow atlas width; stock 2048 becomes 0. This is a 
 ## `SceneSystem/FogCachedShadowTileMaxFilterRadius`
 
 Names a maximum filtering radius for cached-fog-shadow tiles; a captured exact path supports the name, not its units or zero semantics.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5955,6 +6423,8 @@ Names a maximum filtering radius for cached-fog-shadow tiles; a captured exact p
 
 Runtime cached-fog-shadow tile-size candidate whose exact path is captured in scenesystem strings, but which is absent from stock. Its default and zero semantics remain unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L487](../../../stable-config/gameinfo.gi#L487)) |
@@ -5977,7 +6447,9 @@ Runtime cached-fog-shadow tile-size candidate whose exact path is captured in sc
 <a id="setting-scenesystem-fogcachedshadowtilesizetools"></a>
 ## `SceneSystem/FogCachedShadowTileSizeTools`
 
-Names tools-mode cached-fog-shadow tile size; current stock is 128, unlike the inline default 0. The config requests 0; meaning and validity of zero are unverified.
+Names tools-mode cached-fog-shadow tile size; current stock is 128, unlike the stable inline default 0. The config requests 0; meaning and validity of zero are unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6003,6 +6475,8 @@ Names tools-mode cached-fog-shadow tile size; current stock is 128, unlike the i
 
 Selects the shipped R11G11B10F framebuffer-copy format. This is an internal buffer format, not a monitor capability setting.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `R11G11B10F` (active, [L488](../../../stable-config/gameinfo.gi#L488)) |
@@ -6026,6 +6500,8 @@ Selects the shipped R11G11B10F framebuffer-copy format. This is an internal buff
 ## `SceneSystem/GpuLightBinner`
 
 Selects the stock GPU light-binner path. The capture does not describe an alternative or a per-device improvement.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6051,6 +6527,8 @@ Selects the stock GPU light-binner path. The capture does not describe an altern
 
 Candidate SceneSystem option named GpuLightBinnerBinLPVs. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L506](../../../stable-config/gameinfo.gi#L506)) |
@@ -6074,6 +6552,8 @@ Candidate SceneSystem option named GpuLightBinnerBinLPVs. The precise behavior, 
 ## `SceneSystem/GpuLightBinnerSunLightFastPath`
 
 Names the shipped sunlight fast-path option for the GPU light binner. Stock retention is not measured evidence of a speedup.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6099,6 +6579,8 @@ Names the shipped sunlight fast-path option for the GPU light binner. Stock rete
 
 Candidate internal HDR-framebuffer choice whose exact path appears in scenesystem strings. It is absent from stock; its implied boolean behavior and relationship to sc_hdr_enabled_override require runtime verification.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L491](../../../stable-config/gameinfo.gi#L491)) |
@@ -6123,6 +6605,8 @@ Candidate internal HDR-framebuffer choice whose exact path appears in scenesyste
 
 Candidate SceneSystem option named HairShading. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L507](../../../stable-config/gameinfo.gi#L507)) |
@@ -6145,7 +6629,9 @@ Candidate SceneSystem option named HairShading. The precise behavior, valid valu
 <a id="setting-scenesystem-layerbatchthresholdfullsort"></a>
 ## `SceneSystem/LayerBatchThresholdFullsort`
 
-Candidate startup full-sort batching threshold, absent from stock. The bare matching string does not prove its path is a recognized gameinfo override or that it overrides the similarly named ConVar.
+Apparent full-sort batching threshold. No exact key in stock or the nine checked string tables. The similarly named sc_layer_batch_threshold_fullsort has two conflicting requests. Their interaction is unknown.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6171,6 +6657,8 @@ Candidate startup full-sort batching threshold, absent from stock. The bare matc
 
 Candidate SceneSystem option named LightCookieAllocGranularity. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L508](../../../stable-config/gameinfo.gi#L508)) |
@@ -6194,6 +6682,8 @@ Candidate SceneSystem option named LightCookieAllocGranularity. The precise beha
 ## `SceneSystem/LightCookieMinAllocSize`
 
 Candidate SceneSystem option named LightCookieMinAllocSize. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6219,6 +6709,8 @@ Candidate SceneSystem option named LightCookieMinAllocSize. The precise behavior
 
 Names a minimum late-allocated vertex-cache buffer size in MB; the exact key path is captured, but a declared default and performance consequence are unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `64` (active, [L493](../../../stable-config/gameinfo.gi#L493)) |
@@ -6242,6 +6734,8 @@ Names a minimum late-allocated vertex-cache buffer size in MB; the exact key pat
 ## `SceneSystem/NonTexturedGradientFog`
 
 Stock gradient-fog startup option, changed from 1 to 0. Disabling its name alone does not prove all gradient fog disappears.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6267,6 +6761,8 @@ Stock gradient-fog startup option, changed from 1 to 0. Disabling its name alone
 
 Candidate SceneSystem option named ParticleBufferSize. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2048` (active, [L510](../../../stable-config/gameinfo.gi#L510)) |
@@ -6290,6 +6786,8 @@ Candidate SceneSystem option named ParticleBufferSize. The precise behavior, val
 ## `SceneSystem/PunctualContactShadows`
 
 Candidate SceneSystem option named PunctualContactShadows. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6315,6 +6813,8 @@ Candidate SceneSystem option named PunctualContactShadows. The precise behavior,
 
 Candidate SceneSystem option named ShadowmapMaxFilterRadius. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L512](../../../stable-config/gameinfo.gi#L512)) |
@@ -6339,6 +6839,8 @@ Candidate SceneSystem option named ShadowmapMaxFilterRadius. The precise behavio
 
 Candidate SceneSystem option named SparseShadowTrees. The precise behavior, valid values, and default are not documented by the pinned stock file. An exact path occurs in a captured engine string dump, supporting the key name but not proving it is read or effective.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L513](../../../stable-config/gameinfo.gi#L513)) |
@@ -6352,16 +6854,18 @@ Candidate SceneSystem option named SparseShadowTrees. The precise behavior, vali
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
-**Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** A client diagnostic names this path for building or removing sparse shadow trees. Normal gameplay use remains unverified. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Medium for exact captured key-path presence; low for semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L24902).
 
 <a id="setting-scenesystem-sunlightmanagercount"></a>
 ## `SceneSystem/SunLightManagerCount`
 
 Names the sunlight manager count, retained at stock 0. Zero's special meaning is not documented; do not infer that sunlight is disabled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6387,6 +6891,8 @@ Names the sunlight manager count, retained at stock 0. Zero's special meaning is
 
 Tools counterpart of the sunlight manager-count setting, retained at stock 0; special-value behavior is undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L496](../../../stable-config/gameinfo.gi#L496)) |
@@ -6410,6 +6916,8 @@ Tools counterpart of the sunlight manager-count setting, retained at stock 0; sp
 ## `SceneSystem/SunLightMaxCascadeSize`
 
 Names a sunlight cascade-size limit, changed from stock 4 to 2. Units and interpretation are not supplied by this gameinfo file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6435,6 +6943,8 @@ Names a sunlight cascade-size limit, changed from stock 4 to 2. Units and interp
 
 Selects Depth as the sunlight shadow render mode, matching stock.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `Depth` (active, [L498](../../../stable-config/gameinfo.gi#L498)) |
@@ -6458,6 +6968,8 @@ Selects Depth as the sunlight shadow render mode, matching stock.
 ## `SceneSystem/Tonemapping`
 
 Stock scene tone-mapping option set to 0. That value does not establish that no later or game-specific tonemapping pass exists.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6483,6 +6995,8 @@ Stock scene tone-mapping option set to 0. That value does not establish that no 
 
 Names transform-texture row capacity, retained at stock 1024; actual resource allocation and effect are unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1024` (active, [L500](../../../stable-config/gameinfo.gi#L500)) |
@@ -6506,6 +7020,8 @@ Names transform-texture row capacity, retained at stock 1024; actual resource al
 ## `SceneSystem/TransformTextureRowCountToolsMode`
 
 Names tools-mode transform-texture row capacity, retained at stock 6144; no ordinary-match performance effect was established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6531,6 +7047,8 @@ Names tools-mode transform-texture row capacity, retained at stock 6144; no ordi
 
 Stock volumetric-fog startup option, changed from 1 to 0. The actual effect under the current runtime and other fog switches remains unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L502](../../../stable-config/gameinfo.gi#L502)) |
@@ -6554,6 +7072,8 @@ Stock volumetric-fog startup option, changed from 1 to 0. The actual effect unde
 ## `SceneSystem/WellKnownLightCookies/blank`
 
 Maps the blank light-cookie name to Valve's texture resource path; this is a resource binding, not a numeric tuning switch.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6579,6 +7099,8 @@ Maps the blank light-cookie name to Valve's texture resource path; this is a res
 
 Maps the flashlight light-cookie name to Valve's texture resource path; this is a resource binding, not a numeric tuning switch.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `materials/effects/lightcookies/flashlight.vtex` (active, [L521](../../../stable-config/gameinfo.gi#L521)) |
@@ -6602,6 +7124,8 @@ Maps the flashlight light-cookie name to Valve's texture resource path; this is 
 ## `SoundSystem/SteamAudioEnabled`
 
 Enables the Steam Audio subsystem at the gameinfo level. Individual reverb/pathing ConVars still have separate values.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6627,6 +7151,8 @@ Enables the Steam Audio subsystem at the gameinfo level. Individual reverb/pathi
 
 Platform-time selection for the audio subsystem, inferred from the key. Exact timing semantics are undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L201](../../../stable-config/gameinfo.gi#L201)) |
@@ -6650,6 +7176,8 @@ Platform-time selection for the audio subsystem, inferred from the key. Exact ti
 ## `SoundSystem/WaveDataCacheSizeMB`
 
 Wave-data cache size in MB according to the key name; retained stock value 256. This is not the texture pool.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6675,6 +7203,8 @@ Wave-data cache size in MB according to the key name; retained stock value 256. 
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `src1_3d` (active, [L247](../../../stable-config/gameinfo.gi#L247)) |
@@ -6698,6 +7228,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `SoundTool/SoundEventBaseOptions/Base.Announcer.VO.2d`
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6723,6 +7255,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `` (active, [L254](../../../stable-config/gameinfo.gi#L254)) |
@@ -6746,6 +7280,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `SoundTool/SoundEventBaseOptions/Base.Hero.VO.3d`
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6771,6 +7307,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `` (active, [L256](../../../stable-config/gameinfo.gi#L256)) |
@@ -6794,6 +7332,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `SoundTool/SoundEventBaseOptions/Base.Hero.VO.Dash.3d`
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6819,6 +7359,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `` (active, [L262](../../../stable-config/gameinfo.gi#L262)) |
@@ -6842,6 +7384,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `SoundTool/SoundEventBaseOptions/Base.Hero.VO.Effort.3d`
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6867,6 +7411,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `` (active, [L261](../../../stable-config/gameinfo.gi#L261)) |
@@ -6890,6 +7436,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `SoundTool/SoundEventBaseOptions/Base.Hero.VO.Pain.3d`
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6915,6 +7463,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `` (active, [L253](../../../stable-config/gameinfo.gi#L253)) |
@@ -6938,6 +7488,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `SoundTool/SoundEventBaseOptions/Base.Hero.VO.Ultimate.3d`
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6963,6 +7515,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 
 Sound authoring configuration. Named Base.* entries declare available sound-event bases; empty strings here are intentional entries. Runtime mixing behavior is not established by this list.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `` (active, [L252](../../../stable-config/gameinfo.gi#L252)) |
@@ -6986,6 +7540,8 @@ Sound authoring configuration. Named Base.* entries declare available sound-even
 ## `Sounds/HierarchicalEncodingFiles`
 
 Audio encoding-file hierarchy switch. Exact runtime versus content-build behavior is undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7011,6 +7567,8 @@ Audio encoding-file hierarchy switch. Exact runtime versus content-build behavio
 
 Content-import conversion flag. It does not establish that Source 1 runtime tweaks apply to Deadlock.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L444](../../../stable-config/gameinfo.gi#L444)) |
@@ -7034,6 +7592,8 @@ Content-import conversion flag. It does not establish that Source 1 runtime twea
 ## `SupportedLanguages/brazilian`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7059,6 +7619,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L34](../../../stable-config/gameinfo.gi#L34)) |
@@ -7082,6 +7644,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/english`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7107,6 +7671,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L36](../../../stable-config/gameinfo.gi#L36)) |
@@ -7130,6 +7696,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/german`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7155,6 +7723,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L39](../../../stable-config/gameinfo.gi#L39)) |
@@ -7178,6 +7748,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/italian`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7203,6 +7775,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L40](../../../stable-config/gameinfo.gi#L40)) |
@@ -7226,6 +7800,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/koreana`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7251,6 +7827,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L42](../../../stable-config/gameinfo.gi#L42)) |
@@ -7274,6 +7852,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/polish`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7299,6 +7879,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L44](../../../stable-config/gameinfo.gi#L44)) |
@@ -7322,6 +7904,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/schinese`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7347,6 +7931,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L46](../../../stable-config/gameinfo.gi#L46)) |
@@ -7370,6 +7956,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/thai`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7395,6 +7983,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `3` (active, [L48](../../../stable-config/gameinfo.gi#L48)) |
@@ -7418,6 +8008,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 ## `SupportedLanguages/ukrainian`
 
 Declares this language in the supported-language table. The stock value 3 is retained; the meaning of its numeric bitmask is not documented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7443,6 +8035,8 @@ Declares this language in the supported-language table. The stock value 3 is ret
 
 Names the engine used by the tools environment.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `Source 2` (active, [L210](../../../stable-config/gameinfo.gi#L210)) |
@@ -7466,6 +8060,8 @@ Names the engine used by the tools environment.
 ## `ToolsEnvironment/ToolsDir`
 
 Location of SDK tools; the stock comment says it is relative to the mod path.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7491,6 +8087,8 @@ Location of SDK tools; the stock comment says it is relative to the mod path.
 
 Candidate WorldRenderer option named AggregateInstanceStream. The precise behavior, valid values, and default are not documented by the pinned stock file. A bare matching string is not evidence of a gameinfo reader; current recognition and effect remain unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L466](../../../stable-config/gameinfo.gi#L466)) |
@@ -7514,6 +8112,8 @@ Candidate WorldRenderer option named AggregateInstanceStream. The precise behavi
 ## `WorldRenderer/AggregateRTProxyDesc`
 
 Candidate WorldRenderer option named AggregateRTProxyDesc. The precise behavior, valid values, and default are not documented by the pinned stock file. A bare matching string is not evidence of a gameinfo reader; current recognition and effect remain unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7539,6 +8139,8 @@ Candidate WorldRenderer option named AggregateRTProxyDesc. The precise behavior,
 
 Candidate WorldRenderer option named AggregateSceneObjectDesc. The precise behavior, valid values, and default are not documented by the pinned stock file. A bare matching string is not evidence of a gameinfo reader; current recognition and effect remain unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L468](../../../stable-config/gameinfo.gi#L468)) |
@@ -7562,6 +8164,8 @@ Candidate WorldRenderer option named AggregateSceneObjectDesc. The precise behav
 ## `WorldRenderer/AggregateVertexColorStream`
 
 Candidate WorldRenderer option named AggregateVertexColorStream. The precise behavior, valid values, and default are not documented by the pinned stock file. A bare matching string is not evidence of a gameinfo reader; current recognition and effect remain unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7587,6 +8191,8 @@ Candidate WorldRenderer option named AggregateVertexColorStream. The precise beh
 
 Selects the Citadel bindless scene-object descriptor name. This is stock game-specific rendering integration, not a standalone quality preset.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `CitadelBindlessDesc` (active, [L451](../../../stable-config/gameinfo.gi#L451)) |
@@ -7610,6 +8216,8 @@ Selects the Citadel bindless scene-object descriptor name. This is stock game-sp
 ## `WorldRenderer/EnvironmentMapCacheSize`
 
 Candidate runtime environment-map cache size, absent from stock; units and current recognition as a startup key remain unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7635,6 +8243,8 @@ Candidate runtime environment-map cache size, absent from stock; units and curre
 
 Names the tools environment-map cache size. The config requests 2 against stock 300; units and ordinary-client effect remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2` (active, [L452](../../../stable-config/gameinfo.gi#L452)) |
@@ -7658,6 +8268,8 @@ Names the tools environment-map cache size. The config requests 2 against stock 
 ## `WorldRenderer/EnvironmentMapColorSpace`
 
 Selects linear environment-map color space, as shipped. The captured file does not enumerate all valid values.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7683,6 +8295,8 @@ Selects linear environment-map color space, as shipped. The captured file does n
 
 Sets the environment-map face-size key to stock 256. Pixels are a name/context inference; capture/runtime consumption is not documented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `256` (active, [L454](../../../stable-config/gameinfo.gi#L454)) |
@@ -7707,6 +8321,8 @@ Sets the environment-map face-size key to stock 256. Pixels are a name/context i
 
 Selects the shipped BC6H environment-map format. Format selection alone does not establish HDR display output.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `BC6H` (active, [L455](../../../stable-config/gameinfo.gi#L455)) |
@@ -7720,16 +8336,18 @@ Selects the shipped BC6H environment-map format. Format selection alone does not
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
-**Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** A diagnostic mentions DXT5 fallback for an unknown format. Trigger conditions untested. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for stock presence; low for undocumented semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/scenesystem_strings.txt#L4963).
 
 <a id="setting-worldrenderer-environmentmapmipprocessor"></a>
 ## `WorldRenderer/EnvironmentMapMipProcessor`
 
 Selects the shipped GGXCubeMapBlur environment-map mip processor. Its exact offline/runtime execution context is not described here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7755,6 +8373,8 @@ Selects the shipped GGXCubeMapBlur environment-map mip processor. Its exact offl
 
 Selects the environment-map preview format. Stock uses BC6H; the commented RGBA16161616F alternative came from upstream CS2 discussion and has no verified Deadlock benefit.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `BC6H` (active, [L457](../../../stable-config/gameinfo.gi#L457)); `RGBA16161616F` (disabled, [L465](../../../stable-config/gameinfo.gi#L465)) |
@@ -7768,7 +8388,7 @@ Selects the environment-map preview format. Stock uses BC6H; the commented RGBA1
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
-**Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for stock presence; low for undocumented semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
@@ -7778,6 +8398,8 @@ Selects the environment-map preview format. Stock uses BC6H; the commented RGBA1
 ## `WorldRenderer/EnvironmentMapRenderSize`
 
 Sets the environment-map render-size key to shipped 1024. Neither changing this nor retaining it is demonstrated to be without downsides.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7803,6 +8425,8 @@ Sets the environment-map render-size key to shipped 1024. Neither changing this 
 
 Selects environment-map cube-array use at the shipped value 1. Alternative-resource compatibility is unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L459](../../../stable-config/gameinfo.gi#L459)) |
@@ -7826,6 +8450,8 @@ Selects environment-map cube-array use at the shipped value 1. Alternative-resou
 ## `WorldRenderer/EnvironmentMaps`
 
 Enables environment maps at the shipped value 1; the file does not document dependencies or a separate performance claim.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7851,6 +8477,8 @@ Enables environment maps at the shipped value 1; the file does not document depe
 
 Controls grass shadow casting by name and an exact captured key path; stock uses 1 while both configs request 0.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L461](../../../stable-config/gameinfo.gi#L461)) |
@@ -7875,6 +8503,8 @@ Controls grass shadow casting by name and an exact captured key path; stock uses
 
 Candidate light-propagation-volume edge-blending control. Upstream's CS2 shader comment does not establish Deadlock behavior.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L471](../../../stable-config/gameinfo.gi#L471)) |
@@ -7888,16 +8518,18 @@ Candidate light-propagation-volume edge-blending control. Upstream's CS2 shader 
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
-**Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** The client contains the exact path. This establishes a name match only. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Low: string-only or upstream-only evidence; effect unverified. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L34530).
 
 <a id="setting-game"></a>
 ## `game`
 
 Identifies the game/content directory as citadel.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7923,6 +8555,8 @@ Identifies the game/content directory as citadel.
 
 Marks this test map in the hidden-maps list. Exact shipping menu visibility is unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L17](../../../stable-config/gameinfo.gi#L17)) |
@@ -7946,6 +8580,8 @@ Marks this test map in the hidden-maps list. Exact shipping menu visibility is u
 ## `hidden_maps/test_speakers`
 
 Marks this test map in the hidden-maps list. Exact shipping menu visibility is unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -7971,6 +8607,8 @@ Marks this test map in the hidden-maps list. Exact shipping menu visibility is u
 
 Crosshair-related top-level metadata. The current HUD consumer is undocumented; it is not evidence that all crosshairs are disabled.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L13](../../../stable-config/gameinfo.gi#L13)) |
@@ -7994,6 +8632,8 @@ Crosshair-related top-level metadata. The current HUD consumer is undocumented; 
 ## `nodegraph`
 
 Nodegraph-related top-level metadata. Current runtime applicability is undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -8019,6 +8659,8 @@ Nodegraph-related top-level metadata. Current runtime applicability is undocumen
 
 Legacy-style high-model metadata. Recognition and effect in current Deadlock are unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L12](../../../stable-config/gameinfo.gi#L12)) |
@@ -8042,6 +8684,8 @@ Legacy-style high-model metadata. Recognition and effect in current Deadlock are
 ## `nomodels`
 
 Legacy-style top-level game metadata. The exact consumer and meaning of this flag in current Deadlock are undocumented in the captured file.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -8067,6 +8711,8 @@ Legacy-style top-level game metadata. The exact consumer and meaning of this fla
 
 Performance-wizard metadata. Whether a current Deadlock UI uses this flag is unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L20](../../../stable-config/gameinfo.gi#L20)) |
@@ -8090,6 +8736,8 @@ Performance-wizard metadata. Whether a current Deadlock UI uses this flag is unk
 ## `pulse/pulse_enabled`
 
 Enables the Pulse feature by name; which shipping systems consume this gameinfo switch is undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -8115,6 +8763,8 @@ Enables the Pulse feature by name; which shipping systems consume this gameinfo 
 
 Sets the game title metadata.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `Citadel` (active, [L9](../../../stable-config/gameinfo.gi#L9)) |
@@ -8139,6 +8789,8 @@ Sets the game title metadata.
 
 Top-level tone-mapping metadata. This is distinct from rendering ConVars; an active effect on the current render pipeline is not established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L21](../../../stable-config/gameinfo.gi#L21)) |
@@ -8162,6 +8814,8 @@ Top-level tone-mapping metadata. This is distinct from rendering ConVars; an act
 ## `type`
 
 Declares the game type as multiplayer_only; it does not configure an online server.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |

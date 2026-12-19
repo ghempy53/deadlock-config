@@ -1,7 +1,7 @@
 DEADLOCK gameinfo.gi - changes to the current configs
 Base: OptimizationLock 3.7.1 hotfix (main @ cbb7041) plus the owner settings in docs/CONFIGS.md. Experimental was
-reset to a byte-identical copy of stable on 2026-10-27 and stable took experimental's HUD block the same day; every
-change since applies to both files, which are byte-identical. Line numbers refer to experimental-config/gameinfo.gi.
+reset to a byte-identical copy of stable on 2026-10-27 and stable took experimental's HUD block the same day; the
+settings still match. Experimental carries corrected comments. Line numbers refer to experimental-config/gameinfo.gi.
 Earlier history (October 3 to 27: the 3.5.2 fork, the restarts, frozen v1.0 to v1.4, the fire-particle bisect and
 the doc-only and no-change upstream checks) was removed on 2026-12-07; it remains in git history and merged PRs.
 
@@ -337,3 +337,13 @@ OPTIMIZATIONLOCK MAIN 2358252 SYNC, NO CONFIG CHANGE (2026-12-16, OptimizationLo
 
 NOTES
   - Changes go in dated sections above NOTES, one line N row per convar.
+
+EXPERIMENTAL COMMENT AUDIT AND REFERENCE REFRESH (2026-12-19)
+  Build 6913, source 11337474, GameTracking f01138fa6ce761352d3e3cc76661d6b9731602ad.
+  No new capture since the previous verification. OptimizationLock main @ 2358252 unchanged.
+  Corrected 49 mismatched default tags including disabled examples, removed unsupported default
+  claims for missing names, and distinguished stock values, command examples, menu controls and
+  runtime limits. Rechecked the full tail. See docs/AUDIT.md for evidence and remaining tests.
+  No command, active or disabled value, duplicate, section, or order changed. Line numbers unchanged.
+  Stable retained byte for byte. Experimental SHA-256 a60117ec0de5f7cd04af8e6e58d44f82dadc964682034f3b2c0204bfed81c467.
+  Static checks only. No current game session, Windows install test or benchmark.

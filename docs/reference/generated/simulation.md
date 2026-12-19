@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-16; Valve-data mirror build 6913. 134 unique setting paths.
+Research date 2026-12-19; Valve-data mirror build 6913. 134 unique setting paths.
 
 ## Contents
 
@@ -146,6 +146,8 @@ Research date 2026-12-16; Valve-data mirror build 6913. 134 unique setting paths
 
 Caps AI jobs executed serially within a frame; Valve help declares -1 unlimited. The requested 1 is a scheduling/work cap, not a CPU thread count.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1036](../../../stable-config/gameinfo.gi#L1036)) |
@@ -172,7 +174,9 @@ Caps AI jobs executed serially within a frame; Valve help declares -1 unlimited.
 <a id="setting-convars-ai_disable"></a>
 ## `ConVars/ai_disable`
 
-Commented example absent from the pinned dump. ai_disabled exists, but that does not prove this spelling was renamed or is an alias.
+A command described as bypassing AI logic to idle NPCs. The similarly named ai_disabled is separately registered as a variable.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -181,22 +185,24 @@ Commented example absent from the pinned dump. ai_disabled exists, but that does
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `1` (disabled, [L1124](https://github.com/Sqooky/OptimizationLock/blob/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/Sqooky%27s%20.gi/gameinfo.gi#L1124)) |
 
-**Valve registration:** No matching record in the pinned dump; absence does not prove removal.
+**[Console command](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt)** `cheat gamedll`. Bi-passes all AI logic routines and puts all NPCs into their idle animations.  Can be used to get NPCs out of your way and to test effect of AI logic routines on frame rate
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** No active effect from this comment; do not enable based on similarity to another engine or spelling.
+**Benefits and trade-offs:** Disabled example only. No argument handling or performance benefit established.
 
-**Applicability and effectiveness:** Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** The command registration supplies no variable default or range. Execution through this section is unverified. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for command registration. Execution through a value assignment remains unverified. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L115).
 
 <a id="setting-convars-ai_disabled"></a>
 ## `ConVars/ai_disabled`
 
 Registered AI-disable switch with no detailed help. Upstream reports that its test value stops NPC animation; that observation is not reproduced here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -226,6 +232,8 @@ Registered AI-disable switch with no detailed help. Upstream reports that its te
 
 The name suggests AI foot-sweep processing; Valve supplies no explanatory help in this snapshot. Exact work, conditions, and side effects are unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1038](../../../stable-config/gameinfo.gi#L1038)) |
@@ -253,6 +261,8 @@ The name suggests AI foot-sweep processing; Valve supplies no explanatory help i
 ## `ConVars/ai_gather_conditions_async`
 
 Valve console help: Allow gathering of conditions to be done asynchronously.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -282,6 +292,8 @@ Valve console help: Allow gathering of conditions to be done asynchronously.
 
 The name suggests automatic AI level-of-detail selection; Valve supplies no explanatory help in this snapshot. Exact work, conditions, and side effects are unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L1040](../../../stable-config/gameinfo.gi#L1040)) |
@@ -309,6 +321,8 @@ The name suggests automatic AI level-of-detail selection; Valve supplies no expl
 ## `ConVars/ai_motor_max_state_time_active`
 
 Undocumented AI motor state timer registered in the game/server module with a cheat flag; default 6, requested 0.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -338,6 +352,8 @@ Undocumented AI motor state timer registered in the game/server module with a ch
 
 The name suggests an AI check-stand optimization; Valve supplies no explanatory help in this snapshot. Exact work, conditions, and side effects are unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1041](../../../stable-config/gameinfo.gi#L1041)) |
@@ -365,6 +381,8 @@ The name suggests an AI check-stand optimization; Valve supplies no explanatory 
 ## `ConVars/ai_think_interval`
 
 Controls the interval between NPC think updates at normal AI detail. The dump gives an interval but no explicit unit, so seconds are an inference from naming and usage, not verified here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -394,6 +412,8 @@ Controls the interval between NPC think updates at normal AI detail. The dump gi
 
 Controls the interval between NPC think updates at low AI detail. The dump gives an interval but no explicit unit, so seconds are an inference from naming and usage, not verified here.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1043](../../../stable-config/gameinfo.gi#L1043)) |
@@ -421,6 +441,8 @@ Controls the interval between NPC think updates at low AI detail. The dump gives
 ## `ConVars/ai_think_interval_lod_med`
 
 Controls the interval between NPC think updates at medium AI detail. The dump gives an interval but no explicit unit, so seconds are an inference from naming and usage, not verified here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -450,6 +472,8 @@ Controls the interval between NPC think updates at medium AI detail. The dump gi
 
 Controls the interval between NPC think updates at very low AI detail. The dump gives an interval but no explicit unit, so seconds are an inference from naming and usage, not verified here.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2` (active, [L1045](../../../stable-config/gameinfo.gi#L1045)) |
@@ -477,6 +501,8 @@ Controls the interval between NPC think updates at very low AI detail. The dump 
 ## `ConVars/ai_use_async_ragdoll_fixup`
 
 The name suggests asynchronous AI ragdoll correction; Valve supplies no explanatory help in this snapshot. Exact work, conditions, and side effects are unknown.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -506,6 +532,8 @@ The name suggests asynchronous AI ragdoll correction; Valve supplies no explanat
 
 Name suggests always doing a full spatial partition update; no detailed help is provided. The active value is present in Valve’s own stock gameinfo.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1309](../../../stable-config/gameinfo.gi#L1309)) |
@@ -533,6 +561,8 @@ Name suggests always doing a full spatial partition update; no detailed help is 
 ## `ConVars/animgraph_enable_dirty_netvar_optimization`
 
 Name suggests avoiding redundant animation-graph network-variable work. The pinned dump registers it without descriptive help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -562,6 +592,8 @@ Name suggests avoiding redundant animation-graph network-variable work. The pinn
 
 Commented parallel-animation example absent from this dump. Current name, registration, and availability remain unknown; do not infer it works from an older Source engine.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L1019](../../../stable-config/gameinfo.gi#L1019)) |
@@ -585,6 +617,8 @@ Commented parallel-animation example absent from this dump. Current name, regist
 ## `ConVars/animgraph_enable_parallel_preupdate`
 
 Commented parallel-animation example absent from this dump. Current name, registration, and availability remain unknown; do not infer it works from an older Source engine.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -610,6 +644,8 @@ Commented parallel-animation example absent from this dump. Current name, regist
 
 Not present in the pinned dump; the old name/comment suggests a system-performance control, but current registration and behavior are unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L803](../../../stable-config/gameinfo.gi#L803)) |
@@ -634,6 +670,8 @@ Not present in the pinned dump; the old name/comment suggests a system-performan
 
 Controls how quickly third-person camera offsets move toward ideal angles.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L693](../../../stable-config/gameinfo.gi#L693)) |
@@ -651,7 +689,7 @@ Controls how quickly third-person camera offsets move toward ideal angles.
 
 **Benefits and trade-offs:** Requested 0 may affect camera convergence; whether Deadlock’s hero camera uses this inherited path is unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -661,6 +699,8 @@ Controls how quickly third-person camera offsets move toward ideal angles.
 ## `ConVars/cam_idealdist`
 
 Name suggests ideal third-person camera distance; no explanatory Valve help is present.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -679,7 +719,7 @@ Name suggests ideal third-person camera distance; no explanatory Valve help is p
 
 **Benefits and trade-offs:** Commented only; whether the current hero camera uses this setting is unknown.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -689,6 +729,8 @@ Name suggests ideal third-person camera distance; no explanatory Valve help is p
 ## `ConVars/cam_ideallag`
 
 Controls lag while the third-person offset follows ideal angles.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -707,9 +749,9 @@ Controls lag while the third-person offset follows ideal angles.
 
 **Benefits and trade-offs:** Requested 0 targets lag in this specific camera path; it does not prove reduced input latency in Deadlock.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 4 over the file request. Current precedence untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -717,6 +759,8 @@ Controls lag while the third-person offset follows ideal angles.
 ## `ConVars/cc_captiontrace`
 
 Reports missing captions: 0 none, 1 console, 2 HUD.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -746,6 +790,8 @@ Reports missing captions: 0 none, 1 console, 2 HUD.
 
 Selects particle aggregation. The dump registers the switch without explaining its grouping algorithm; stock gameinfo already requests it.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L811](../../../stable-config/gameinfo.gi#L811)); `true` (active, [L1297](../../../stable-config/gameinfo.gi#L1297)) |
@@ -774,6 +820,8 @@ Selects particle aggregation. The dump registers the switch without explaining i
 
 Asynchronous user-command send switch inferred from its name; the pinned dump supplies no help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L794](../../../stable-config/gameinfo.gi#L794)); `false` (active, [L1191](../../../stable-config/gameinfo.gi#L1191)) |
@@ -791,7 +839,7 @@ Asynchronous user-command send switch inferred from its name; the pinned dump su
 
 **Benefits and trade-offs:** Do not enable the commented example on the assumption it smooths network jitter; that conflicts with Valve’s own stock rationale.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -801,6 +849,8 @@ Asynchronous user-command send switch inferred from its name; the pinned dump su
 ## `ConVars/cl_async_usercmd_send_disabled_recvmargin_min`
 
 Absent from the dump but present in Valve stock. The stock comment describes extra receive margin when async sending is disabled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -825,6 +875,8 @@ Absent from the dump but present in Valve stock. The stock comment describes ext
 ## `ConVars/cl_batch_entity_list_ops_during_latch`
 
 Batches entity-list insertions/removals during interpolation latching; Valve identifies avoiding mutex contention as the intent.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -854,6 +906,8 @@ Batches entity-list insertions/removals during interpolation latching; Valve ide
 
 Name suggests enabling a client bone-cache optimization; Valve provides no further help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1060](../../../stable-config/gameinfo.gi#L1060)) |
@@ -881,6 +935,8 @@ Name suggests enabling a client bone-cache optimization; Valve provides no furth
 ## `ConVars/cl_clock_buffer_ticks`
 
 Adds ticks of clock-synchronization receive margin to smooth packet loss. Valve help calls this a replacement for cl_interp_ratio/cl_interp.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -910,6 +966,8 @@ Adds ticks of clock-synchronization receive margin to smooth packet loss. Valve 
 
 Ragdoll-disable toggle with no descriptive Valve help; requested 0 retains its false default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L766](../../../stable-config/gameinfo.gi#L766)) |
@@ -938,6 +996,8 @@ Ragdoll-disable toggle with no descriptive Valve help; requested 0 retains its f
 
 Absent from the dump; the name suggests an eye occlusion feature, but current registration/use is unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L874](../../../stable-config/gameinfo.gi#L874)) |
@@ -961,6 +1021,8 @@ Absent from the dump; the name suggests an eye occlusion feature, but current re
 ## `ConVars/cl_fasttempentcollision`
 
 Registered temporary-entity collision-related setting; the dump gives no help defining the numeric value.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -990,6 +1052,8 @@ Registered temporary-entity collision-related setting; the dump gives no help de
 
 Valve help: whether PostDataUpdatePreserved callbacks run for entities that had no changes but are still in the PVS. Default true, requested false.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L875](../../../stable-config/gameinfo.gi#L875)) |
@@ -1018,6 +1082,8 @@ Valve help: whether PostDataUpdatePreserved callbacks run for entities that had 
 
 Enables raw keyboard input.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L961](../../../stable-config/gameinfo.gi#L961)) |
@@ -1044,7 +1110,9 @@ Enables raw keyboard input.
 <a id="setting-convars-cl_interp"></a>
 ## `ConVars/cl_interp`
 
-Commented interpolation-time example absent from the pinned dump.
+A command to report effective interpolation time. The client also contains a diagnostic that cl_interp cannot be changed. The disabled 0.01 is not evidence of a writable delay.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1053,22 +1121,24 @@ Commented interpolation-time example absent from the pinned dump.
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `0.01` (disabled, [L971](https://github.com/Sqooky/OptimizationLock/blob/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/Sqooky%27s%20.gi/gameinfo.gi#L971)) |
 
-**Valve registration:** No matching record in the pinned dump; absence does not prove removal.
+**[Console command](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt)** `clientdll release`. Read the effective client simulation interpolation amount in terms of time.
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** No current setting effect is established. Do not use a CS2/Source 1 formula to treat 0.01 as a verified Deadlock interpolation delay.
+**Benefits and trade-offs:** Disabled example only. No argument handling or performance benefit established.
 
-**Applicability and effectiveness:** Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** The command registration supplies no variable default or range. Execution through this section is unverified. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for command registration. Execution through a value assignment remains unverified. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L1361); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L21528).
 
 <a id="setting-convars-cl_interp_parallel"></a>
 ## `ConVars/cl_interp_parallel`
 
 Runs interpolation concurrently for entities without children.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1098,6 +1168,8 @@ Runs interpolation concurrently for entities without children.
 
 Valve’s legacy-style help describes interpolation as this ratio divided by cl_updaterate; its clock-buffer help also says that mechanism replaces ratio/interp.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L797](../../../stable-config/gameinfo.gi#L797)); `0` (active, [L1190](../../../stable-config/gameinfo.gi#L1190)) |
@@ -1115,7 +1187,7 @@ Valve’s legacy-style help describes interpolation as this ratio divided by cl_
 
 **Benefits and trade-offs:** These competing descriptions do not establish the active implementation. Zero must not be advertised as zero interpolation/latency; runtime packet/interpolation capture is needed.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1125,6 +1197,8 @@ Valve’s legacy-style help describes interpolation as this ratio divided by cl_
 ## `ConVars/cl_max_particle_pvs_aabb_edge_length`
 
 Appears to bound particle visibility volumes; the dump does not describe the algorithm or units. Stock gameinfo already supplies a value.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1154,6 +1228,8 @@ Appears to bound particle visibility volumes; the dump does not describe the alg
 
 Selects a particle batch mode. The current dump supplies no enum documentation; upstream comments are not a verified range.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L812](../../../stable-config/gameinfo.gi#L812)) |
@@ -1181,6 +1257,8 @@ Selects a particle batch mode. The current dump supplies no enum documentation; 
 ## `ConVars/cl_particle_fallback_base`
 
 Sets the base contribution to choosing cheaper particle effects under load.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1210,6 +1288,8 @@ Sets the base contribution to choosing cheaper particle effects under load.
 
 Scales the choice of cheaper particle fallback effects under load.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `10` (active, [L814](../../../stable-config/gameinfo.gi#L814)) |
@@ -1237,6 +1317,8 @@ Scales the choice of cheaper particle fallback effects under load.
 ## `ConVars/cl_particle_max_count`
 
 Appears to cap particle count; exact scope and the meaning of zero are not described in the current dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1266,6 +1348,8 @@ Appears to cap particle count; exact scope and the meaning of zero are not descr
 
 Controls how aggressively newly created particle systems fall back after their simulation exceeds the configured time threshold.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `100` (active, [L815](../../../stable-config/gameinfo.gi#L815)) |
@@ -1294,6 +1378,8 @@ Controls how aggressively newly created particle systems fall back after their s
 
 Sets the particle simulation time threshold before newly created systems begin using cheaper fallback versions; the name identifies milliseconds.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L816](../../../stable-config/gameinfo.gi#L816)); `0.3` (disabled, [L963](../../../stable-config/gameinfo.gi#L963)) |
@@ -1311,7 +1397,7 @@ Sets the particle simulation time threshold before newly created systems begin u
 
 **Benefits and trade-offs:** Changing particle quality or scheduling can affect ability readability and effect timing as well as CPU/GPU work. No general FPS or latency benefit was measured.
 
-**Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
@@ -1321,6 +1407,8 @@ Sets the particle simulation time threshold before newly created systems begin u
 ## `ConVars/cl_phys_animated_hierarchy`
 
 Name suggests animated physics hierarchy handling; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1350,6 +1438,8 @@ Name suggests animated physics hierarchy handling; the dump has no descriptive h
 
 Chooses fixed client tick interval assumptions for physics substeps; false recalculates substeps from elapsed time each client tick.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L877](../../../stable-config/gameinfo.gi#L877)) |
@@ -1378,6 +1468,8 @@ Chooses fixed client tick interval assumptions for physics substeps; false recal
 
 Master enable for client physics simulation, per Valve help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L612](../../../stable-config/gameinfo.gi#L612)); `false` (disabled, [L964](../../../stable-config/gameinfo.gi#L964)) |
@@ -1395,7 +1487,7 @@ Master enable for client physics simulation, per Valve help.
 
 **Benefits and trade-offs:** Do not confuse the false commented example with the active value or claim physics is currently disabled.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1405,6 +1497,8 @@ Master enable for client physics simulation, per Valve help.
 ## `ConVars/cl_phys_networked_start_sleep`
 
 Name suggests starting networked physics bodies asleep; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1434,6 +1528,8 @@ Name suggests starting networked physics bodies asleep; the dump has no descript
 
 Allows dynamic physics bodies to sleep when eligible.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L1063](../../../stable-config/gameinfo.gi#L1063)) |
@@ -1461,6 +1557,8 @@ Allows dynamic physics bodies to sleep when eligible.
 ## `ConVars/cl_poll_network_early`
 
 When true, polls network messages every frame rather than every tick.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1490,6 +1588,8 @@ When true, polls network messages every frame rather than every tick.
 
 Name suggests the default ragdoll scale, but the dump does not define units, application stage, or zero behavior.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1064](../../../stable-config/gameinfo.gi#L1064)) |
@@ -1518,6 +1618,8 @@ Name suggests the default ragdoll scale, but the dump does not define units, app
 
 Caps the number of displayed ragdolls; Valve documents -1 as unlimited.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L767](../../../stable-config/gameinfo.gi#L767)) |
@@ -1531,13 +1633,13 @@ Caps the number of displayed ragdolls; Valve documents -1 as unlimited.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Inherited requested 0 retained with the accepted baseline. The inline default -1 is stale: the pinned declared default is 20.
+**Why retained / provenance:** Inherited requested 0 retained with the accepted baseline. The stable inline default -1 is stale: the pinned declared default is 20.
 
 **Benefits and trade-offs:** Zero requests a zero-ragdoll limit; timing/retirement details and gameplay readability still need testing. This differs from disabling the underlying physics system.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 20 over the file request. Current precedence untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -1545,6 +1647,8 @@ Caps the number of displayed ragdolls; Valve documents -1 as unlimited.
 ## `ConVars/cl_resend`
 
 Delay in seconds before resending a connection attempt.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1559,9 +1663,11 @@ Delay in seconds before resending a connection attempt.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**Outside declared bounds** 15. Rejection or clamping unverified.
+
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** Commented 15 would wait longer between connect retries if applied. This does not establish protection from kicks/timeouts during an established connection as the inline note suggests.
+**Benefits and trade-offs:** The disabled 15-second example exceeds the declared maximum of 2. Retry timing during connection does not demonstrate protection from later disconnects.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1573,6 +1679,8 @@ Delay in seconds before resending a connection attempt.
 ## `ConVars/cl_retire_low_priority_lights`
 
 Allows higher-priority dynamic lights to replace lower-priority ones.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1602,6 +1710,8 @@ Allows higher-priority dynamic lights to replace lower-priority ones.
 
 Name/upstream comments identify drawing splash effects; no detailed Valve help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L778](../../../stable-config/gameinfo.gi#L778)) |
@@ -1629,6 +1739,8 @@ Name/upstream comments identify drawing splash effects; no detailed Valve help.
 ## `ConVars/cl_simulate_dormant_entities`
 
 Name suggests simulating dormant client entities; exact dormancy conditions and behavior are not documented in the dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1658,6 +1770,8 @@ Name suggests simulating dormant client entities; exact dormancy conditions and 
 
 Skips game animations when enabled, according to Valve help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L965](../../../stable-config/gameinfo.gi#L965)) |
@@ -1685,6 +1799,8 @@ Skips game animations when enabled, according to Valve help.
 ## `ConVars/cl_smoothtime`
 
 Time in seconds for smoothing the client view after a prediction error.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1714,6 +1830,8 @@ Time in seconds for smoothing the client view after a prediction error.
 
 Multiplied by the tick interval and added to cl_tickpacket_recvmargin_desired to produce the desired receive margin.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1187](../../../stable-config/gameinfo.gi#L1187)) |
@@ -1741,6 +1859,8 @@ Multiplied by the tick interval and added to cl_tickpacket_recvmargin_desired to
 ## `ConVars/cl_tickpacket_recvmargin_desired`
 
 Target user-command arrival margin in milliseconds before the server needs the command.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1770,6 +1890,8 @@ Target user-command arrival margin in milliseconds before the server needs the c
 
 Number of update packets per second requested from the server; a request is not proof the server sends that many.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `128` (disabled, [L795](../../../stable-config/gameinfo.gi#L795)); `128` (active, [L1315](../../../stable-config/gameinfo.gi#L1315)) |
@@ -1787,7 +1909,7 @@ Number of update packets per second requested from the server; a request is not 
 
 **Benefits and trade-offs:** Do not infer a 128 Hz simulation tick rate or actual snapshot delivery from this value alone.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1797,6 +1919,8 @@ Number of update packets per second requested from the server; a request is not 
 ## `ConVars/cl_usesocketsforloopback`
 
 For local listen-server connections, uses the network stack and 127.0.0.1 instead of the engine loopback route, enabling fake lag/loss testing.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1826,6 +1950,8 @@ For local listen-server connections, uses the network stack and 127.0.0.1 instea
 
 Enables closed captions; requested false matches the declared default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L726](../../../stable-config/gameinfo.gi#L726)) |
@@ -1839,11 +1965,13 @@ Enables closed captions; requested false matches the declared default.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
+**UI binding** [popup_settings.xml L1382](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1382). Check saved and live values after changing this control.
+
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
 **Benefits and trade-offs:** Captions may convey audio information. No performance improvement is established by disabling them.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1853,6 +1981,8 @@ Enables closed captions; requested false matches the declared default.
 ## `ConVars/cloth_filter_transform_stateless`
 
 Selects the stateless FilterTransform variant for cloth; the stock value 0 keeps it disabled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1882,6 +2012,8 @@ Selects the stateless FilterTransform variant for cloth; the stock value 0 keeps
 
 Name suggests choosing tick-based cloth updates; Valve’s dump does not describe what false selects.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L771](../../../stable-config/gameinfo.gi#L771)) |
@@ -1897,7 +2029,7 @@ Name suggests choosing tick-based cloth updates; Valve’s dump does not describ
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** The inline note does not explain the requested 0. It cannot be presented as disabling cloth or as a measured CPU saving; visual cadence and frame-time effects need a controlled test.
+**Benefits and trade-offs:** The stable inline note does not explain the requested 0. It cannot be presented as disabling cloth or as a measured CPU saving; visual cadence and frame-time effects need a controlled test.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1909,6 +2041,8 @@ Name suggests choosing tick-based cloth updates; Valve’s dump does not describ
 ## `ConVars/cpu_level`
 
 Valve console help: CPU Level - Default: High
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1938,6 +2072,8 @@ Valve console help: CPU Level - Default: High
 
 Maximum milliseconds of user commands the server allows a client to buffer.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `120` (active, [L1183](../../../stable-config/gameinfo.gi#L1183)) |
@@ -1953,7 +2089,7 @@ Maximum milliseconds of user commands the server allows a client to buffer.
 
 **Why retained / provenance:** Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.
 
-**Benefits and trade-offs:** Retains stock 120. The inline 64 Hz conversion is an arithmetic example, not evidence that current matches run at that tick rate; the field is replicated.
+**Benefits and trade-offs:** Retains stock 120. The stable inline 64 Hz conversion is an arithmetic example, not evidence that current matches run at that tick rate; the field is replicated.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1965,6 +2101,8 @@ Maximum milliseconds of user commands the server allows a client to buffer.
 ## `ConVars/debug_draw_enable`
 
 Global debug-draw-related switch, but Valve provides no further help; exact consumers are unknown.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1994,6 +2132,8 @@ Global debug-draw-related switch, but Valve provides no further help; exact cons
 
 Not present in the pinned dump; the old name/comment suggests a system-performance control, but current registration and behavior are unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1147](../../../stable-config/gameinfo.gi#L1147)) |
@@ -2018,6 +2158,8 @@ Not present in the pinned dump; the old name/comment suggests a system-performan
 
 The name and upstream label indicate bone-driven flex/deformation control; Valve provides no detailed help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L772](../../../stable-config/gameinfo.gi#L772)) |
@@ -2035,7 +2177,7 @@ The name and upstream label indicate bone-driven flex/deformation control; Valve
 
 **Benefits and trade-offs:** Requested 0 may change model deformation if honored. Which heroes/features use it and whether it saves work remain unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2044,7 +2186,9 @@ The name and upstream label indicate bone-driven flex/deformation control; Valve
 <a id="setting-convars-enable_priority_boost"></a>
 ## `ConVars/enable_priority_boost`
 
-Not present in the pinned dump; the old name/comment suggests a system-performance control, but current registration and behavior are unresolved.
+Command with ambiguous intent. Both enable_priority_boost and disable_priority_boost have help describing disabling focus-based priority boost.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2053,22 +2197,24 @@ Not present in the pinned dump; the old name/comment suggests a system-performan
 | Stock gameinfo override | Not assigned |
 | OptimizationLock pinned upstream | `true` (disabled, [L980](https://github.com/Sqooky/OptimizationLock/blob/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/Sqooky%27s%20.gi/gameinfo.gi#L980)) |
 
-**Valve registration:** No matching record in the pinned dump; absence does not prove removal.
+**[Console command](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt)** `defensive developmentonly`. Disable focus based priority boost
 
 **Why retained / provenance:** Intentionally commented documentation/example; it contributes no active assignment. Original per-setting reason for retaining the example is not documented beyond upstream comments.
 
-**Benefits and trade-offs:** No evidence from this snapshot supports power, scheduling, or performance claims. Absence is not proof of removal.
+**Benefits and trade-offs:** Disabled example only. No argument handling or performance benefit established.
 
-**Applicability and effectiveness:** Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** The command registration supplies no variable default or range. Execution through this section is unverified. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
+**Evidence / test status:** High for command registration. Execution through a value assignment remains unverified. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L1872); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L1790).
 
 <a id="setting-convars-engine_accurate_input_processing_delta_time"></a>
 ## `ConVars/engine_accurate_input_processing_delta_time`
 
 Uses time since the preceding input-processing pass when processing input several times within a frame.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2098,6 +2244,8 @@ Uses time since the preceding input-processing pass when processing input severa
 
 When low-latency mode is active, selects whether its sleep occurs after client simulation on tick frames.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L678](../../../stable-config/gameinfo.gi#L678)) |
@@ -2125,6 +2273,8 @@ When low-latency mode is active, selects whether its sleep occurs after client s
 ## `ConVars/engine_max_ticks_to_simulate`
 
 Limits simulation ticks processed per frame. Valve explicitly states that exceeding the cap makes simulation fall behind real time.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2154,6 +2304,8 @@ Limits simulation ticks processed per frame. Valve explicitly states that exceed
 
 Valve console help: Draw a line between a rendered joint and its parent.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L1016](../../../stable-config/gameinfo.gi#L1016)) |
@@ -2181,6 +2333,8 @@ Valve console help: Draw a line between a rendered joint and its parent.
 ## `ConVars/ent_joint_names`
 
 Valve console help: Draw the name of a rendered joint.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2210,6 +2364,8 @@ Valve console help: Draw the name of a rendered joint.
 
 Draws metal-spark effects.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1149](../../../stable-config/gameinfo.gi#L1149)) |
@@ -2237,6 +2393,8 @@ Draws metal-spark effects.
 ## `ConVars/gpu_level`
 
 Valve console help: GPU Level - Default: High
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2266,6 +2424,8 @@ Valve console help: GPU Level - Default: High
 
 Valve console help: Memory Level - Default: High
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L806](../../../stable-config/gameinfo.gi#L806)) |
@@ -2294,6 +2454,8 @@ Valve console help: Memory Level - Default: High
 
 Name suggests controlling FABRIK chain alignment; Valve provides no specific help, so precise algorithm and side effects remain unknown.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L773](../../../stable-config/gameinfo.gi#L773)) |
@@ -2307,7 +2469,7 @@ Name suggests controlling FABRIK chain alignment; Valve provides no specific hel
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Retained 1 equals the declared true default. The inherited inline comment says it disables alignment, which contradicts the boolean value; no disabling claim is justified.
+**Why retained / provenance:** Retained 1 equals the declared true default. The inherited stable comment says it disables alignment, which contradicts the boolean value; no disabling claim is justified.
 
 **Benefits and trade-offs:** Possible pose, foot-contact, slope, or motion changes need visual comparison. The flags are replicated, so an online local override cannot be assumed. No isolated FPS benefit or absence of animation artifacts is established.
 
@@ -2321,6 +2483,8 @@ Name suggests controlling FABRIK chain alignment; Valve provides no specific hel
 ## `ConVars/ik_final_fixup_enable`
 
 Name suggests controlling a final IK correction pass; Valve provides no specific help, so precise algorithm and side effects remain unknown.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2350,6 +2514,8 @@ Name suggests controlling a final IK correction pass; Valve provides no specific
 
 Enables instant-replay recording.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L967](../../../stable-config/gameinfo.gi#L967)) |
@@ -2377,6 +2543,8 @@ Enables instant-replay recording.
 ## `ConVars/iv_parallel_restore`
 
 Name suggests concurrent restoration of interpolated variables; the dump provides no help. Valve’s stock gameinfo explicitly enables it.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2406,6 +2574,8 @@ Name suggests concurrent restoration of interpolated variables; the dump provide
 
 The name identifies a minimap update rate in hertz, but the dump supplies no further help about the update path.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2` (active, [L656](../../../stable-config/gameinfo.gi#L656)) |
@@ -2433,6 +2603,8 @@ The name identifies a minimap update rate in hertz, but the dump supplies no fur
 ## `ConVars/minimap_update_rate_hz`
 
 The name identifies a minimap update rate in hertz, but the dump supplies no further help about the update path.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2462,6 +2634,8 @@ The name identifies a minimap update rate in hertz, but the dump supplies no fur
 
 Name suggests drawing movement statistics; no descriptive help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L969](../../../stable-config/gameinfo.gi#L969)) |
@@ -2489,6 +2663,8 @@ Name suggests drawing movement statistics; no descriptive help.
 ## `ConVars/music_hideout_debug_enabled`
 
 Displays Hideout music-manager debug information.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2518,6 +2694,8 @@ Displays Hideout music-manager debug information.
 
 Camera-related navigation-editor toggle; exact mode is not described.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L701](../../../stable-config/gameinfo.gi#L701)) |
@@ -2545,6 +2723,8 @@ Camera-related navigation-editor toggle; exact mode is not described.
 ## `ConVars/nav_gen_connect_dist_a`
 
 Name suggests a navigation-generation connection distance; exact units/algorithm are not documented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2574,6 +2754,8 @@ Name suggests a navigation-generation connection distance; exact units/algorithm
 
 Name suggests asynchronous navigation-obstruction updates; no detailed help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L1152](../../../stable-config/gameinfo.gi#L1152)) |
@@ -2601,6 +2783,8 @@ Name suggests asynchronous navigation-obstruction updates; no detailed help.
 ## `ConVars/net_gather_child_fields_only`
 
 Restricts GatherSendProxyResults traversal to struct and array fields instead of scalar fields.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2630,6 +2814,8 @@ Restricts GatherSendProxyResults traversal to struct and array fields instead of
 
 Name suggests parallel physics invalidation; no detailed help is provided. The active value is present in Valve’s own stock gameinfo.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L1025](../../../stable-config/gameinfo.gi#L1025)); `1` (active, [L1311](../../../stable-config/gameinfo.gi#L1311)) |
@@ -2647,7 +2833,7 @@ Name suggests parallel physics invalidation; no detailed help is provided. The a
 
 **Benefits and trade-offs:** Retained stock behavior; correctness, work distribution, and online replicated value are not established by this audit.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Only the active occurrences request a value. The disabled examples do not cancel them. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2657,6 +2843,8 @@ Name suggests parallel physics invalidation; no detailed help is provided. The a
 ## `ConVars/parallel_update_surrounding_bounds_in_spatial_partition_update`
 
 Name suggests parallel surrounding-bounds updates; no detailed help is provided. The active value is present in Valve’s own stock gameinfo.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2686,6 +2874,8 @@ Name suggests parallel surrounding-bounds updates; no detailed help is provided.
 
 Registered replicated particle-cluster drawing switch. Exact cluster scope and online authority remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L1024](../../../stable-config/gameinfo.gi#L1024)) |
@@ -2712,7 +2902,9 @@ Registered replicated particle-cluster drawing switch. Exact cluster scope and o
 <a id="setting-convars-particle_cluster_use_collision_hulls"></a>
 ## `ConVars/particle_cluster_use_collision_hulls`
 
-Registered replicated particle-cluster collision-hull switch. No evidence supports the inline claim that it controls particles passing through each other.
+Registered replicated particle-cluster collision-hull switch. No evidence supports the stable inline claim that it controls particles passing through each other.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2742,6 +2934,8 @@ Registered replicated particle-cluster collision-hull switch. No evidence suppor
 
 Name suggests aggregate world physics compounds; no detailed help is provided. The active value is present in Valve’s own stock gameinfo.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1312](../../../stable-config/gameinfo.gi#L1312)) |
@@ -2769,6 +2963,8 @@ Name suggests aggregate world physics compounds; no detailed help is provided. T
 ## `ConVars/phys_batch_ray_test`
 
 Name suggests batched physics ray testing; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2798,6 +2994,8 @@ Name suggests batched physics ray testing; the dump has no descriptive help. Exa
 
 Name suggests culling physics contacts against internal mesh edges; the dump gives no help text. Valve added it to its own stock gameinfo tail at build 6905.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1314](../../../stable-config/gameinfo.gi#L1314)) |
@@ -2825,6 +3023,8 @@ Name suggests culling physics contacts against internal mesh edges; the dump giv
 ## `ConVars/phys_dynamic_scaling`
 
 Physics dynamic-scaling switch with no explanatory help. A false example is intentionally disabled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2854,6 +3054,8 @@ Physics dynamic-scaling switch with no explanatory help. A false example is inte
 
 Name suggests threaded cloth-bone updates; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L1021](../../../stable-config/gameinfo.gi#L1021)) |
@@ -2881,6 +3083,8 @@ Name suggests threaded cloth-bone updates; the dump has no descriptive help. Exa
 ## `ConVars/phys_threaded_kinematic_bone_update`
 
 Name suggests threaded kinematic-bone updates; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2910,6 +3114,8 @@ Name suggests threaded kinematic-bone updates; the dump has no descriptive help.
 
 Name suggests threaded transform updates; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L1023](../../../stable-config/gameinfo.gi#L1023)) |
@@ -2938,6 +3144,8 @@ Name suggests threaded transform updates; the dump has no descriptive help. Exac
 
 Caps breakable prop pieces created per frame; Valve documents -1 as using the model default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L775](../../../stable-config/gameinfo.gi#L775)) |
@@ -2953,7 +3161,7 @@ Caps breakable prop pieces created per frame; Valve documents -1 as using the mo
 
 **Why retained / provenance:** Owner explicitly retained requested 0 with the October 15 baseline. This is a debris-reduction preference, not a guaranteed performance improvement.
 
-**Benefits and trade-offs:** Zero requests no generated breakable pieces; it does not mean one piece as the inline note says. Replication may prevent the local request from deciding online behavior.
+**Benefits and trade-offs:** The help specifies -1 for model defaults. The piece count at zero and online behavior remain unknown.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -2965,6 +3173,8 @@ Caps breakable prop pieces created per frame; Valve documents -1 as using the mo
 ## `ConVars/ragdoll_parallel_pose_control`
 
 Name suggests parallel ragdoll pose control; the dump has no descriptive help. Exact scheduling and interaction with current Deadlock physics are unresolved.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2994,6 +3204,8 @@ Name suggests parallel ragdoll pose control; the dump has no descriptive help. E
 
 Structured gameinfo default metadata for rate; this is not a separate ConVar named default. Declares a game-specific default override, distinct from the console registration default.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `786432` (active, [L1172](../../../stable-config/gameinfo.gi#L1172)) |
@@ -3011,7 +3223,7 @@ Structured gameinfo default metadata for rate; this is not a separate ConVar nam
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -3021,6 +3233,8 @@ Structured gameinfo default metadata for rate; this is not a separate ConVar nam
 ## `ConVars/rate/max`
 
 Structured gameinfo max metadata for rate; this is not a separate ConVar named max. Declares an upper bound override.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3039,7 +3253,7 @@ Structured gameinfo max metadata for rate; this is not a separate ConVar named m
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
@@ -3049,6 +3263,8 @@ Structured gameinfo max metadata for rate; this is not a separate ConVar named m
 ## `ConVars/rate/min`
 
 Structured gameinfo min metadata for rate; this is not a separate ConVar named min. Declares a lower bound override for rate (registered archive userinfo, default 80000).
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3067,7 +3283,7 @@ Structured gameinfo min metadata for rate; this is not a separate ConVar named m
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
-**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Applies to the parent ConVar registration/settings object. Exact load order versus saved values is unverified. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only. Whether a saved rate below 133120 is raised at startup is untested.
 
@@ -3077,6 +3293,8 @@ Structured gameinfo min metadata for rate; this is not a separate ConVar named m
 ## `ConVars/rope_collide`
 
 Valve console help: Collide rope with the world
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3106,6 +3324,8 @@ Valve console help: Collide rope with the world
 
 Valve console help: How much to enlarge ropes in screen space for antialiasing effect
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1122](../../../stable-config/gameinfo.gi#L1122)) |
@@ -3133,6 +3353,8 @@ Valve console help: How much to enlarge ropes in screen space for antialiasing e
 ## `ConVars/rope_smooth_maxalpha`
 
 Valve console help: Alpha for rope antialiasing effect
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3162,6 +3384,8 @@ Valve console help: Alpha for rope antialiasing effect
 
 Name suggests the screen-space width associated with maximum smoothing alpha, but Valve provides no explanatory help or zero semantics.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1124](../../../stable-config/gameinfo.gi#L1124)) |
@@ -3189,6 +3413,8 @@ Name suggests the screen-space width associated with maximum smoothing alpha, bu
 ## `ConVars/rope_smooth_minalpha`
 
 Valve console help: Alpha for rope antialiasing effect
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3218,6 +3444,8 @@ Valve console help: Alpha for rope antialiasing effect
 
 Valve console help: When using smoothing, this is the min screenspace width it lets a rope shrink to
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1126](../../../stable-config/gameinfo.gi#L1126)) |
@@ -3245,6 +3473,8 @@ Valve console help: When using smoothing, this is the min screenspace width it l
 ## `ConVars/rope_subdiv`
 
 Valve console help: Rope subdivision amount
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3274,6 +3504,8 @@ Valve console help: Rope subdivision amount
 
 Valve console help: Don't use CPU applying small wind gusts to ropes when they're past this distance.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1128](../../../stable-config/gameinfo.gi#L1128)) |
@@ -3301,6 +3533,8 @@ Valve console help: Don't use CPU applying small wind gusts to ropes when they'r
 ## `ConVars/rtx_dynamic_blas`
 
 Allows dynamic ray-tracing acceleration structures for geometry using compute-shader skinning. This does not establish that current Deadlock gameplay uses ray tracing.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3330,6 +3564,8 @@ Allows dynamic ray-tracing acceleration structures for geometry using compute-sh
 
 Reuses dynamic ray-tracing acceleration structures when geometry has not changed; relevance depends on an active ray-tracing path.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L854](../../../stable-config/gameinfo.gi#L854)) |
@@ -3358,6 +3594,8 @@ Reuses dynamic ray-tracing acceleration structures when geometry has not changed
 
 Uses default ray-hit shaders instead of specialized shaders for ray-traced geometry. Active gameplay use of that path remains unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L855](../../../stable-config/gameinfo.gi#L855)) |
@@ -3384,7 +3622,9 @@ Uses default ray-hit shaders instead of specialized shaders for ray-traced geome
 <a id="setting-convars-rtx_texture_resolution"></a>
 ## `ConVars/rtx_texture_resolution`
 
-Sets the texture resolution requested by the ray tracer. The captured declared default is numeric 512, not the inline true.
+Sets the texture resolution requested by the ray tracer. The captured declared default is numeric 512, not the stable inline true.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3414,6 +3654,8 @@ Sets the texture resolution requested by the ray tracer. The captured declared d
 
 Valve describes an internal LOD-mask computation that forces every LOD group’s bones to compute; the name alone is misleading.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L1010](../../../stable-config/gameinfo.gi#L1010)) |
@@ -3427,7 +3669,7 @@ Valve describes an internal LOD-mask computation that forces every LOD group’s
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** An active true line was inherited from OptimizationLock through 4.0; OptimizationLock 4.1 (ff494a9) removed it and both configs followed on 2026-11-30. Only the inherited disabled false line remains, so neither config requests a value and Valve's registered default false applies. No owner benchmark or original rationale was recorded for the old true.
+**Why retained / provenance:** An active true line was inherited from OptimizationLock through 4.0; OptimizationLock 4.1 (ff494a9) removed it and both configs followed on 2026-11-30. Only the inherited disabled false line remains, so neither config requests a value and the live value is unknown. No owner benchmark or original rationale was recorded for the old true.
 
 **Benefits and trade-offs:** Nothing is requested now; the disabled false equals the registered default. The earlier true could not be described as simply fewer bones or faster animation, and it was registered replicated, so its online effect was never established.
 
@@ -3441,6 +3683,8 @@ Valve describes an internal LOD-mask computation that forces every LOD group’s
 ## `ConVars/subtick_buttons_enabled`
 
 Registered input-button timing switch with no explanatory help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3470,6 +3714,8 @@ Registered input-button timing switch with no explanatory help.
 
 Name suggests a server entity visibility/PVS control; the dump has no explanatory help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1157](../../../stable-config/gameinfo.gi#L1157)) |
@@ -3497,6 +3743,8 @@ Name suggests a server entity visibility/PVS control; the dump has no explanator
 ## `ConVars/sv_lagcomp_filterbyviewangle`
 
 Filters lag-compensation targets by player view angle when enabled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3526,6 +3774,8 @@ Filters lag-compensation targets by player view angle when enabled.
 
 Maximum lag-compensation window, in seconds.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.500` (active, [L1178](../../../stable-config/gameinfo.gi#L1178)) |
@@ -3553,6 +3803,8 @@ Maximum lag-compensation window, in seconds.
 ## `ConVars/sv_maxunlag_player`
 
 If positive, caps lag compensation for other human pawns after sv_maxunlag, according to Valve.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3582,6 +3834,8 @@ If positive, caps lag compensation for other human pawns after sv_maxunlag, acco
 
 Minimum bandwidth rate allowed by the server; 0 is unlimited according to the dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `133120` (active, [L1177](../../../stable-config/gameinfo.gi#L1177)) |
@@ -3609,6 +3863,8 @@ Minimum bandwidth rate allowed by the server; 0 is unlimited according to the du
 ## `ConVars/sv_parallel_checktransmit`
 
 Threaded entity transmit/PVS checking: 1 for listen servers, 2 for dedicated servers.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3638,6 +3894,8 @@ Threaded entity transmit/PVS checking: 1 for listen servers, 2 for dedicated ser
 
 Name suggests a server entity visibility/PVS control; the dump has no explanatory help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1158](../../../stable-config/gameinfo.gi#L1158)) |
@@ -3665,6 +3923,8 @@ Name suggests a server entity visibility/PVS control; the dump has no explanator
 ## `ConVars/thread_pool_option`
 
 Selects an engine thread-pool option; Valve’s help does not define the numeric modes.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3694,6 +3954,8 @@ Selects an engine thread-pool option; Valve’s help does not define the numeric
 
 Controls whether broadcast/TV intermediate frames use delta storage. Valve explicitly states delta storage uses more CPU and substantially less memory.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1159](../../../stable-config/gameinfo.gi#L1159)) |
@@ -3721,6 +3983,8 @@ Controls whether broadcast/TV intermediate frames use delta storage. Valve expli
 ## `ConVars/update_all_keyframed_in_spatial_partition_update`
 
 Name suggests updating all keyframed objects during spatial partition updates; no detailed help is provided. The active value is present in Valve’s own stock gameinfo.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3750,6 +4014,8 @@ Name suggests updating all keyframed objects during spatial partition updates; n
 
 Valve console help: Draw alien blood
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L785](../../../stable-config/gameinfo.gi#L785)) |
@@ -3767,7 +4033,7 @@ Valve console help: Draw alien blood
 
 **Benefits and trade-offs:** Requested 0 suppresses the corresponding blood/gib category if used. Deadlock hero/effect mapping to legacy human/alien categories is not documented; no FPS benefit is measured.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -3777,6 +4043,8 @@ Valve console help: Draw alien blood
 ## `ConVars/violence_agibs`
 
 Valve console help: Show alien gib entities
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3795,7 +4063,7 @@ Valve console help: Show alien gib entities
 
 **Benefits and trade-offs:** Requested 0 suppresses the corresponding blood/gib category if used. Deadlock hero/effect mapping to legacy human/alien categories is not documented; no FPS benefit is measured.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -3805,6 +4073,8 @@ Valve console help: Show alien gib entities
 ## `ConVars/violence_hblood`
 
 Valve console help: Draw human blood
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3823,7 +4093,7 @@ Valve console help: Draw human blood
 
 **Benefits and trade-offs:** Requested 0 suppresses the corresponding blood/gib category if used. Deadlock hero/effect mapping to legacy human/alien categories is not documented; no FPS benefit is measured.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -3833,6 +4103,8 @@ Valve console help: Draw human blood
 ## `ConVars/violence_hgibs`
 
 Valve console help: Show human gib entities
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3851,7 +4123,7 @@ Valve console help: Show human gib entities
 
 **Benefits and trade-offs:** Requested 0 suppresses the corresponding blood/gib category if used. Deadlock hero/effect mapping to legacy human/alien categories is not documented; no FPS benefit is measured.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 

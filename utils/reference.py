@@ -17,6 +17,7 @@ import sys
 import urllib.request
 
 import gi
+import convars
 
 ROOT = gi.REPO
 DATA = ROOT / "docs/reference"
@@ -80,7 +81,7 @@ def dumps(obj):
 
 def read_sources(manifest, local_dir=None):
     sources = {}
-    for name, entry in manifest["files"].items():
+    for name, entry in {**manifest["files"], **manifest.get("supplementary_evidence", {})}.items():
         if local_dir:
             data = (Path(local_dir) / name).read_bytes()
         else:
@@ -97,10 +98,27 @@ def make_snapshot(manifest, local_dir):
     paths = {r["path"] for file in CONFIGS.values() for r in inventory(file.read_text(encoding="utf-8"))[0]}
     names = {p.split("/")[1] for p in paths if p.startswith("ConVars/")}
     dump = gi.parse_dump(raw["convars.txt"])
-    # Only relevant dump entries are stored; all stock/upstream occurrences remain for provenance.
+    commands = gi.parse_dump(raw["commands.txt"])
+    bindings = defaultdict(list)
+    for file in ("popup_settings.xml", "hud_hero_testing.xml"):
+        for line, text in enumerate(raw[file].splitlines(), 1):
+            for name in re.findall(r'\bconvar="([^"]+)"', text):
+                if name in names:
+                    bindings[name].append([file, line])
+    presets = defaultdict(dict)
+    for level in range(4):
+        for path, value, _ in gi.flatten(gi.parse_kv(raw[f"video_defaults_{level}.txt"])):
+            name = path[-1].removeprefix("setting.")
+            if name in names:
+                presets[name][str(level)] = value
+    # Keep relevant registrations, the full blocked list and all stock/upstream occurrences.
     cvs = {name: {"default": cv.default, "flags": sorted(cv.flags), "min": cv.min, "max": cv.max,
                   "description": cv.description} for name, cv in dump.items() if name in names}
     return {"manifest_sha256": digest(MANIFEST.read_bytes()), "convars": cvs,
+            "commands": {name: {"flags": sorted(cmd.flags), "description": cmd.description}
+                         for name, cmd in commands.items() if name in names},
+            "bindings": bindings, "presets": presets,
+            "blocked": {n: c.default for n, c in dump.items() if "gameinfo_cannot_override" in c.flags},
             "stock": inventory(raw["stock-gameinfo.gi"])[0],
             "upstream": inventory(raw["upstream-gameinfo.gi"])[0],
             "blocked_total": sum("gameinfo_cannot_override" in c.flags for c in dump.values()),
@@ -145,7 +163,7 @@ def occurrences(rows, relative=None):
     return "; ".join(result)
 
 
-def applicability(cv, path, entries):
+def applicability(cv, path, entries, command=None):
     """Caveats derived from the snapshot and files. Annotations hold only setting-specific applicability, so a
     flag change after a game patch updates these notes without stale annotation prose."""
     notes = []
@@ -163,13 +181,15 @@ def applicability(cv, path, entries):
         else:
             notes.append("No client/server module scope is established by these flags alone.")
         if "archive" in flags:
-            notes.append("Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that "
-                         f"has saved it ({PROBE}, five names); a profile with nothing saved is untested.")
+            notes.append("A saved value may supersede the file. Five archive names matched saved values on one profile "
+                         f"({PROBE}). Check launch options and persistence separately.")
         if flags & {"cheat", "developmentonly"}:
             note = "Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions."
             if "cheat" in flags:
                 note += f" Two cheat-flagged lines read this file's values in a local session ({PROBE}); online values are untested."
             notes.append(note)
+    elif command:
+        notes.append("The command registration supplies no variable default or range. Execution through this section is unverified.")
     elif path.startswith("ConVars/"):
         notes.append("Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved.")
     else:
@@ -177,12 +197,63 @@ def applicability(cv, path, entries):
     if any(sum(r["active"] for r in rs) > 1 for rs in entries):
         notes.append("Multiple active occurrences are preserved; no engine winner is assumed." if path.startswith("ConVars/")
                      else "Repeated keys are preserved in file order; search/render paths are ordered lists, not duplicate scalar ConVars.")
+    if any(r["active"] for rs in entries for r in rs) and any(not r["active"] for rs in entries for r in rs):
+        notes.append("Only the active occurrences request a value. The disabled examples do not cancel them.")
     if not any(r["active"] for rs in entries for r in rs):
         present = [name for name, rs in zip(CONFIGS, entries) if rs]
         where = "both current files" if len(present) == len(entries) else f"{present[0]}; not present in the other file"
         notes.append(f"Disabled in {where}: the written example makes no assignment. Other configuration layers may supply a value.")
     notes.append("Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.")
     return " ".join(notes)
+
+
+def classify(path, rows, snapshot, has_stock, local_readback=None):
+    """Classify an active path once per variant. Registration alone leaves the file route open."""
+    active = [r["value"] for r in rows if r["active"]]
+    if not active:
+        return "disabled" if rows else "not present"
+    if path.startswith("ConVars/"):
+        name = path.split("/")[1]
+        cv = snapshot["convars"].get(name)
+        if not cv:
+            return "unresolved"
+        if "gameinfo_cannot_override" in cv["flags"]:
+            return "blocked through gameinfo"
+        if path.count("/") == 1:
+            if len({gi.normalize(v) for v in active}) > 1 or any(
+                    not convars.in_range(v, gi.ConVar(name=name, **cv)) for v in active):
+                return "unresolved"
+            if local_readback is not None and gi.normalize(local_readback) == gi.normalize(active[0]):
+                return "conditionally effective"
+    return "conditionally effective" if has_stock else "unresolved"
+
+
+def blocked_report(manifest, snapshot, maps):
+    blocked = snapshot["blocked"]
+    url = manifest["files"]["convars.txt"]["url"]
+    lines = ["# ConVars flagged gameinfo_cannot_override", "",
+             f"Checked {manifest['research_date']} against build **{manifest['build']}**. "
+             f"[Captured dump]({url}) · [Audit and tests](AUDIT.md) · [Evidence rules](SETTING-REFERENCE.md).", "",
+             "The flag prohibits a gameinfo override. It says nothing about availability through other routes. "
+             "Enforcement was not tested on this build. In the [6842 Hideout probe](research/OWNER-PROBE-2026-11-03.md), "
+             "r_texture_lod_scale and sc_disable_spotlight_shadows read their registered defaults. "
+             "That observation alone cannot establish the cause or justify deletion.", "",
+             "## Config occurrences", "",
+             "| Name | Declared default | Stable | Experimental |", "| --- | --- | --- | --- |"]
+    for name, default in blocked.items():
+        path = "ConVars/" + name
+        if any(path in maps[v] for v in CONFIGS):
+            display = cell(default) if default else '""'
+            values = [occurrences(maps[v][path], f"../{v}-config/gameinfo.gi") for v in CONFIGS]
+            lines.append(f"| [`{name}`](reference/generated/{group(path)}.md#{anchor(path)}) | "
+                         f"`{display}` | {' | '.join(values)} |")
+    lines += ["", f"## Complete pinned list ({len(blocked)})", "",
+              "| Name | Declared default |", "| --- | --- |"]
+    for name, default in blocked.items():
+        value = cell(default) if default else '""'
+        lines.append(f"| `{name}` | `{value}` |")
+    lines += ["", "Generated by `python3 utils/reference.py`. See [refresh instructions](AFTER-GAME-UPDATE.md)."]
+    return "\n".join(lines) + "\n"
 
 
 def outputs(manifest, snapshot):
@@ -216,7 +287,11 @@ def outputs(manifest, snapshot):
         maps[kind] = defaultdict(list)
         for r in rows:
             maps[kind][r["path"]].append(r)
-    pages = {}
+    pages = {ROOT / "docs/BLOCKED-CONVARS.md": blocked_report(manifest, snapshot, maps)}
+    ratings = {variant: {p: classify(p, maps[variant][p], snapshot,
+                                     any(r["active"] for r in maps["stock"][p]),
+                                     metadata[p].get("local_readback_6842"))
+                         for p in paths} for variant in CONFIGS}
     counts = {}
     links = {k: f"../../../{k}-config/gameinfo.gi" for k in CONFIGS}
     stock_url = manifest["files"]["stock-gameinfo.gi"]["url"].replace("raw.githubusercontent.com", "github.com").replace("/" + manifest["valve_commit"] + "/", "/blob/" + manifest["valve_commit"] + "/")
@@ -232,7 +307,12 @@ def outputs(manifest, snapshot):
             meta = metadata[path]
             cv_name = path.split("/")[1] if path.startswith("ConVars/") else None
             cv = snapshot["convars"].get(cv_name) if cv_name else None
+            command = snapshot["commands"].get(cv_name)
+            rating = " · ".join(f"{k.capitalize()} — {ratings[k][path]}" for k in CONFIGS)
+            if ratings["stable"][path] == ratings["experimental"][path]:
+                rating = ratings["stable"][path]
             out += ["", f'<a id="{anchor(path)}"></a>', f"## `{path}`", "", meta["purpose"], "",
+                    f"**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** {rating}.", "",
                     "| Source | Assignments in source order |", "| --- | --- |",
                     f"| Stable | {occurrences(maps['stable'][path], links['stable'])} |",
                     f"| Experimental | {occurrences(maps['experimental'][path], links['experimental'])} |",
@@ -244,11 +324,27 @@ def outputs(manifest, snapshot):
                 out += [f"**{registration}:** default `{cell(cv['default'])}`; bounds `{bounds}`; flags `{cell(' '.join(cv['flags']) or '(none listed)')}`. [Captured console metadata]({dump_url}).",
                         "", "**Console help:** " + (cv["description"] or "No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown."), "",
                         "**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.", ""]
+                if path.count("/") == 1:
+                    outside = sorted({r["value"] for v in CONFIGS for r in maps[v][path]
+                                      if not convars.in_range(r["value"], gi.ConVar(name=cv_name, **cv))})
+                    if outside:
+                        out += [f"**Outside declared bounds** {', '.join(outside)}. Rejection or clamping unverified.", ""]
+            elif command:
+                url = manifest["files"]["commands.txt"]["url"]
+                out += [f"**[Console command]({url})** `{' '.join(command['flags'])}`. {command['description']}", ""]
             else:
                 out += ["**Valve registration:** " + ("No matching record in the pinned dump; absence does not prove removal." if cv_name else "Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them."), ""]
+            for filename, line in snapshot["bindings"].get(cv_name, []):
+                file = (manifest["files"].get(filename) or manifest["supplementary_evidence"][filename])
+                url = file["url"].replace("raw.githubusercontent.com", "github.com").replace(
+                    "/" + manifest["valve_commit"] + "/", "/blob/" + manifest["valve_commit"] + "/")
+                out += [f"**UI binding** [{filename} L{line}]({url}#L{line}). Check saved and live values after changing this control.", ""]
+            if cv_name in snapshot["presets"]:
+                values = " · ".join(f"{level} → `{value}`" for level, value in snapshot["presets"][cv_name].items())
+                out += [f"**[Video preset requests](../sources.json)** {values}. Startup precedence unverified.", ""]
             out += ["**Why retained / provenance:** " + meta["rationale"], "",
                     "**Benefits and trade-offs:** " + meta["tradeoffs"], "",
-                    "**Applicability and effectiveness:** " + " ".join(filter(None, [meta["applicability"], applicability(cv, path, [maps['stable'][path], maps['experimental'][path]])])), "",
+                    "**Applicability and effectiveness:** " + " ".join(filter(None, [meta["applicability"], applicability(cv, path, [maps['stable'][path], maps['experimental'][path]], command)])), "",
                     "**Evidence / test status:** " + meta["confidence"].rstrip(". ") + ". " + meta["test_status"], "",
                     "**Sources:** " + "; ".join(f"[evidence {i}]({url})" for i, url in enumerate(meta["evidence"], 1)) + "."]
         pages[DATA / "generated" / f"{category}.md"] = "\n".join(out) + "\n"
@@ -256,8 +352,15 @@ def outputs(manifest, snapshot):
     inventory_rows = []
     for variant, (rows, sections) in current.items():
         for r in rows:
-            inventory_rows.append({"variant": variant, **r})
-        counts[variant] = {"active_occurrences": sum(r["active"] for r in rows),
+            inventory_rows.append({"variant": variant, **r,
+                                   "assessment": ratings[variant][r["path"]] if r["active"] else "disabled"})
+        direct = [p for p in paths if p.startswith("ConVars/") and p.count("/") == 1
+                  and any(r["active"] for r in maps[variant][p])]
+        counts[variant] = {"active_direct_names": len(direct),
+                           "active_direct_assessments": Counter(ratings[variant][p] for p in direct),
+                           "active_path_assessments": Counter(ratings[variant][p] for p in paths
+                                                              if any(r["active"] for r in maps[variant][p])),
+                           "active_occurrences": sum(r["active"] for r in rows),
                            "active_scalar_occurrences": sum(r["active"] and r["kind"] == "scalar" for r in rows),
                            "empty_sections": sum(r["kind"] == "empty section" for r in rows),
                            "active_direct_convars": sum(r["active"] and r["path"].startswith("ConVars/") and r["path"].count("/") == 1 for r in rows),
