@@ -6,7 +6,7 @@ Use [`DeadlockConfig-Update`](../README.md) for the current stable file (`-Ex` f
 2. Back up the existing `gameinfo.gi` outside that folder, with the game build and date in the filename. The update
    command does **not** make a backup.
 3. Copy the desired `stable-config/gameinfo.gi` or `experimental-config/gameinfo.gi` over the installed file.
-   They are currently identical; see [CONFIGS.md](CONFIGS.md).
+   They differ only in comments. See [CONFIGS.md](CONFIGS.md).
 4. Restart Deadlock. Check for gameinfo/KeyValues parse errors and confirm the expected renderer, video settings,
    HUD and mods. A clean launch does not establish matchmaking compatibility or effective ConVar values.
 
@@ -24,9 +24,9 @@ The owner's supported test baseline is **Windows 11, DX11, Reflex On, uncapped F
 option retained by owner choice. Do not remove that option merely because a renderer is described as the default.
 Record launch options with every comparison. Upstream launch-option lists are provenance, not evidence of benefit.
 
-Uncapped FPS also needs `+fps_max 0 +fps_max_ui 0` in the launch options on any profile that has saved a frame
-limit. The configs' `fps_max 0` only sets a default, and a saved value wins (owner-tested 2026-11-03,
-[runtime probe](research/OWNER-PROBE-2026-11-03.md)). The owner's current line is
+Keep `+fps_max 0 +fps_max_ui 0` in the owner’s launch options. On build 6842 the file alone left
+both limits at the saved 1000. With the options they read 0 and the game saved 0
+([owner probe](research/OWNER-PROBE-2026-11-03.md)). The owner’s recorded line is
 `-dx11 -condebug -high -fullscreen -threads 16 +fps_max 0 +fps_max_ui 0`.
 
 The files include some Vulkan-specific settings, but their presence does not verify Vulkan behavior. No
@@ -41,6 +41,6 @@ install on 2026-11-03). Back it up with the config and record menu settings. Do 
 `UserSettingsPathID` as a tuning step.
 
 The same folder holds `machine_convars.vcfg`, where the game saves `archive` ConVars, including the frame limits.
-The owner's install had both files there on 2026-11-03. For archived ConVars the saved value wins over
-`gameinfo.gi` and is written back on exit (owner-tested). Edit it only with the game closed, and back it up first.
+The owner's install had both files there on 2026-11-03. Five archived values matched the saved file on that profile.
+Precedence for other names remains open. Edit it only with the game closed, and back it up first.
 The order among `video.txt`, menu changes and the other layers still requires runtime observation.

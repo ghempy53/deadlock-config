@@ -21,7 +21,7 @@ CACHE = Path(__file__).resolve().parent / ".cache"
 # Sections named by the historical matchmaking warning; drift is diagnostic, not a current runtime test.
 GUARDED = ("Engine2", "MaterialSystem2", "NetworkSystem", "Particles", "RenderSystem", "SceneSystem", "WorldRenderer")
 
-# Upstream banner: current files contain documentation AND more custom assignments before the actual stock tail.
+# An upstream banner can precede more custom assignments. Find the actual stock tail structurally.
 END_OF_CONFIG = "END OF CONFIG"
 SV_DOC_MARKER = "SV commands we cannot change"
 
@@ -189,7 +189,7 @@ def settings(lines: list[str]) -> list[Setting]:
     Nested rate bounds and version/default blocks are metadata, not ConVar names.
     Duplicate assignments remain separate; this parser makes no precedence claim.
     The stock-tail boundary is the inherited rate range block, not END OF CONFIG:
-    current files contain another custom block between that comment and the tail.
+    some revisions have had custom assignments between the comment and the tail.
     """
     text = "\n".join(lines)
     section = gameinfo_root(text).section("ConVars")
@@ -225,7 +225,8 @@ def settings(lines: list[str]) -> list[Setting]:
             region = "tweak"
         m = SETTING_RE.match(raw)
         nodes = direct.get(line, [])
-        disabled = m is not None and m.group("off") is not None and depths[line] == parent_depth + 1
+        disabled = (m is not None and m.group("off") is not None and depths[line] == parent_depth + 1
+                    and (not m.group("rest").strip() or m.group("rest").lstrip().startswith("//")))
         if not nodes and not disabled:
             continue
         rest = m.group("rest").strip() if m else ""

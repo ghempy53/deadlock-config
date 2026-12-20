@@ -683,8 +683,8 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L672",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L1516"
     ],
-    "purpose": "Estimated CPU-memory metadata in MB by name. The value 1 differs from stock; it is not evidence of a one-MB allocator cap or reduced usage.",
-    "rationale": "Inherited upstream value. No measurement or documented reason establishes that reducing an estimate to 1 improves performance.",
+    "purpose": "Estimated maximum CPU memory in MB by name. Stock and both configs write 1. No allocator limit or actual memory footprint follows from this estimate.",
+    "rationale": "Retains the stock estimate also present in upstream. No tuning rationale documented.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
   },
@@ -695,8 +695,8 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L673",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L1517"
     ],
-    "purpose": "Estimated minimum GPU-memory metadata in MB by name. Setting 1 is not evidence of reducing actual VRAM use.",
-    "rationale": "Inherited upstream value. No measurement or documented reason establishes that reducing an estimate to 1 improves performance.",
+    "purpose": "Estimated minimum GPU memory in MB by name. Stock and both configs write 1. No allocator limit or actual memory footprint follows from this estimate.",
+    "rationale": "Retains the stock estimate also present in upstream. No tuning rationale documented.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
   },

@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-16; Valve-data mirror build 6913. 227 unique setting paths.
+Research date 2026-12-19; Valve-data mirror build 6913. 227 unique setting paths.
 
 ## Contents
 
@@ -239,6 +239,8 @@ Research date 2026-12-16; Valve-data mirror build 6913. 227 unique setting paths
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L931](../../../stable-config/gameinfo.gi#L931)) |
@@ -266,6 +268,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/csm_cascade1_override_dist`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -295,6 +299,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L933](../../../stable-config/gameinfo.gi#L933)) |
@@ -322,6 +328,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/csm_cascade3_override_dist`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -351,6 +359,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered shadow caster/receiver distance control whose help calls it the default pushback. Units and exact behavior remain unverified.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L935](../../../stable-config/gameinfo.gi#L935)) |
@@ -378,6 +388,8 @@ Registered shadow caster/receiver distance control whose help calls it the defau
 ## `ConVars/csm_max_num_cascades_override`
 
 Overrides how many cascades sunlight shadows use; the help does not establish that fewer cascades necessarily improve this configuration.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -407,6 +419,8 @@ Overrides how many cascades sunlight shadows use; the help does not establish th
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L937](../../../stable-config/gameinfo.gi#L937)) |
@@ -434,6 +448,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/csm_res_override_0`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -463,6 +479,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L939](../../../stable-config/gameinfo.gi#L939)) |
@@ -490,6 +508,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/csm_res_override_2`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -519,6 +539,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L941](../../../stable-config/gameinfo.gi#L941)) |
@@ -547,6 +569,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L878](../../../stable-config/gameinfo.gi#L878)) |
@@ -562,7 +586,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -570,6 +594,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/csm_viewmodel_max_shadow_dist`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -599,6 +625,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L880](../../../stable-config/gameinfo.gi#L880)) |
@@ -626,6 +654,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/csm_viewmodel_nearz`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -655,6 +685,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L942](../../../stable-config/gameinfo.gi#L942)) |
@@ -682,6 +714,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/fog_enable`
 
 Enables fog. The cheat flag and interaction with separate gameinfo-blocked fog switches require runtime verification.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -711,6 +745,8 @@ Enables fog. The cheat flag and interaction with separate gameinfo-blocked fog s
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1067](../../../stable-config/gameinfo.gi#L1067)) |
@@ -726,7 +762,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -734,6 +770,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/lb_barnlight_shadowmap_scale`
 
 Scales computed barn-light shadowmap size. The behavior of zero is not explained by the help, so zero must not be promoted to a verified disable switch.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -763,6 +801,8 @@ Scales computed barn-light shadowmap size. The behavior of zero is not explained
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1068](../../../stable-config/gameinfo.gi#L1068)) |
@@ -790,6 +830,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/lb_csm_cascade_size_override`
 
 Overrides the width and height of individual cascaded shadow maps; this is a size value, not merely a boolean enable switch.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -819,6 +861,8 @@ Overrides the width and height of individual cascaded shadow maps; this is a siz
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1069](../../../stable-config/gameinfo.gi#L1069)) |
@@ -846,6 +890,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 ## `ConVars/lb_csm_distance_fade_override`
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -875,6 +921,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L735](../../../stable-config/gameinfo.gi#L735)) |
@@ -902,6 +950,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/lb_csm_draw_translucent`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -931,6 +981,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Enables the companion override choosing which cascades render static objects.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L737](../../../stable-config/gameinfo.gi#L737)) |
@@ -958,6 +1010,8 @@ Enables the companion override choosing which cascades render static objects.
 ## `ConVars/lb_csm_override_staticgeo_cascades_value`
 
 Supplies the static-geometry cascade override value when the companion switch is enabled. The declared default is -1, while the config uses the text true; boolean-to-integer parsing and the valid selection encoding are not established here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -987,6 +1041,8 @@ Supplies the static-geometry cascade override value when the companion switch is
 
 Adjusts shader depth bias for shadow receivers. Valve help notes interaction with render-state bias; zero is not evidence of improved performance.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1071](../../../stable-config/gameinfo.gi#L1071)) |
@@ -1014,6 +1070,8 @@ Adjusts shader depth bias for shadow receivers. Valve help notes interaction wit
 ## `ConVars/lb_csm_receiver_plane_depth_bias_transmissive_backface`
 
 Adjusts depth bias for transmissive back-face geometry receiving shadows.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1043,6 +1101,8 @@ Adjusts depth bias for transmissive back-face geometry receiving shadows.
 
 Registered control related to cubemap normalization. Stock gameinfo sets 1 with a comment identifying the intent as disabling cubemap brightening; the implementation is not described.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1305](../../../stable-config/gameinfo.gi#L1305)) |
@@ -1070,6 +1130,8 @@ Registered control related to cubemap normalization. Stock gameinfo sets 1 with 
 ## `ConVars/lb_cubemap_normalization_roughness_begin`
 
 Registered cubemap-normalization roughness control with no explanatory help. A verified roughness mapping or benefit was not found.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1099,6 +1161,8 @@ Registered cubemap-normalization roughness control with no explanatory help. A v
 
 Adjusts shadow penumbra according to light size.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1074](../../../stable-config/gameinfo.gi#L1074)) |
@@ -1127,6 +1191,8 @@ Adjusts shadow penumbra according to light size.
 
 Sets the base dynamic-shadow resolution for a light occupying the screen. Smaller requested maps imply less detail if honored; no speedup was measured.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `16` (active, [L739](../../../stable-config/gameinfo.gi#L739)) |
@@ -1139,6 +1205,8 @@ Sets the base dynamic-shadow resolution for a light occupying the screen. Smalle
 **Console help:** Base resolution for dynamic shadowmap sizing.  Shadowmap size of a screen sized light
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**Outside declared bounds** 16. Rejection or clamping unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -1154,6 +1222,8 @@ Sets the base dynamic-shadow resolution for a light occupying the screen. Smalle
 ## `ConVars/lb_dynamic_shadow_resolution_quantization`
 
 Sets the quantization of computed dynamic-shadow sizes. The help does not establish which sizes are allocated for current scenes.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1183,6 +1253,8 @@ Sets the quantization of computed dynamic-shadow sizes. The help does not establ
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L947](../../../stable-config/gameinfo.gi#L947)) |
@@ -1210,6 +1282,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 ## `ConVars/lb_enable_dynamic_lights`
 
 Controls dynamic light rendering. The requested true value also matches the declared default, but the captured gameinfo_cannot_override flag blocks overriding it here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1239,6 +1313,8 @@ Controls dynamic light rendering. The requested true value also matches the decl
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L968](../../../stable-config/gameinfo.gi#L968)) |
@@ -1266,6 +1342,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 ## `ConVars/lb_enable_fog_mixed_shadows`
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1295,6 +1373,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1077](../../../stable-config/gameinfo.gi#L1077)) |
@@ -1323,6 +1403,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1078](../../../stable-config/gameinfo.gi#L1078)) |
@@ -1338,7 +1420,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -1346,6 +1428,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/lb_enable_shadow_casting`
 
 Allows stationary and dynamic lights to cast shadows. Its absence from the gameinfo blocklist does not by itself verify this setting takes effect.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1375,6 +1459,8 @@ Allows stationary and dynamic lights to cast shadows. Its absence from the gamei
 
 Controls stationary or mixed lights. The captured gameinfo_cannot_override flag blocks overriding it here.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L674](../../../stable-config/gameinfo.gi#L674)) |
@@ -1402,6 +1488,8 @@ Controls stationary or mixed lights. The captured gameinfo_cannot_override flag 
 ## `ConVars/lb_max_visible_barn_lights_override`
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1431,6 +1519,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1080](../../../stable-config/gameinfo.gi#L1080)) |
@@ -1458,6 +1548,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 ## `ConVars/lb_precomputed_shadowmap_enable`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1487,6 +1579,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 The captured Valve help documents this control in lighting, shadows or post-processing. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L1082](../../../stable-config/gameinfo.gi#L1082)) |
@@ -1514,6 +1608,8 @@ The captured Valve help documents this control in lighting, shadows or post-proc
 ## `ConVars/lb_shadow_texture_height_override`
 
 The captured Valve help documents this control in texture streaming, sampling or lightmap resources. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1543,6 +1639,8 @@ The captured Valve help documents this control in texture streaming, sampling or
 
 The captured Valve help documents this control in texture streaming, sampling or lightmap resources. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `16` (active, [L1084](../../../stable-config/gameinfo.gi#L1084)) |
@@ -1571,6 +1669,8 @@ The captured Valve help documents this control in texture streaming, sampling or
 
 Controls the subsurface sample count. The dump does not document the rendering path or a visual-quality floor.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L741](../../../stable-config/gameinfo.gi#L741)) |
@@ -1583,6 +1683,8 @@ Controls the subsurface sample count. The dump does not document the rendering p
 **Console help:** Subsurface sample count
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**Outside declared bounds** 0. Rejection or clamping unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -1598,6 +1700,8 @@ Controls the subsurface sample count. The dump does not document the rendering p
 ## `ConVars/lb_sun_csm_size_cull_threshold_texels`
 
 Sets the shadow-map size threshold, in texels, below which an object is culled.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1627,6 +1731,8 @@ Sets the shadow-map size threshold, in texels, below which an object is culled.
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L751](../../../stable-config/gameinfo.gi#L751)) |
@@ -1642,7 +1748,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -1650,6 +1756,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/mat_colorcorrection`
 
 Registered color-correction switch. No documented performance benefit is attached to retaining the default enabled value.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1679,6 +1787,8 @@ Registered color-correction switch. No documented performance benefit is attache
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L752](../../../stable-config/gameinfo.gi#L752)) |
@@ -1706,6 +1816,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/mat_tonemap_bloom_scale`
 
 Registered bloom-scale control with default -1 and no help. Special values and interaction with the separate bloom switches remain unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1735,6 +1847,8 @@ Registered bloom-scale control with default -1 and no help. Special values and i
 
 The captured Valve help documents this control in rendering. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.01` (disabled, [L834](../../../stable-config/gameinfo.gi#L834)) |
@@ -1747,6 +1861,10 @@ The captured Valve help documents this control in rendering. No additional Deadl
 **Console help:** Scale down the main viewport (to reduce GPU impact on CPU profiling)
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L924](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L924). Check saved and live values after changing this control.
+
+**UI binding** [popup_settings.xml L927](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L927). Check saved and live values after changing this control.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.
 
@@ -1762,6 +1880,8 @@ The captured Valve help documents this control in rendering. No additional Deadl
 ## `ConVars/r_add_views_in_pre_output`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1791,6 +1911,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 The captured Valve help documents this control in scene traversal, visibility or geometry detail. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.01` (active, [L1087](../../../stable-config/gameinfo.gi#L1087)) |
@@ -1817,7 +1939,9 @@ The captured Valve help documents this control in scene traversal, visibility or
 <a id="setting-convars-r_arealights"></a>
 ## `ConVars/r_arealights`
 
-Area-light rendering switch. Absent from the dump, the video presets and the video menu since build 6905, where the presets write r_citadel_shader_quality and the menu's Area Lights toggle became the Shader detail setting; its status is unresolved.
+Former Area Lights toggle. Missing from the ConVar dump, video presets and menu since 6905. The 6913 client still contains setting.r_arealights beside setting.r_citadel_shader_quality. A legacy string, migration or continued use are possible. No alias established.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1834,14 +1958,16 @@ Area-light rendering switch. Absent from the dump, the video presets and the vid
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Until build 6905 the video presets assigned this name in the setting.* namespace (false for presets 0-1, true for 2-3). Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_0.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_3.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_0.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_3.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml); [evidence 7](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt#L44567).
 
 <a id="setting-convars-r_aspectratio"></a>
 ## `ConVars/r_aspectratio`
 
-Registered aspect-ratio override, developmentonly with default 0. Both configs request 2.54 so the in-game FOV slider at 90 covers the horizontal view of 110 FOV on a 16:9 display, with the image squeezed horizontally.
+Apparent aspect ratio override. The owner targets about 110 horizontal degrees at slider 90 under a 16:9 projection model. The dump supplies no angle conversion.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1856,13 +1982,13 @@ Registered aspect-ratio override, developmentonly with default 0. Both configs r
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** The owner removed the FOV slider mod on 2026-10-27 and asked for the aspect override at a 110 FOV equivalent, superseding the PR77/PR84 FOV-mod preference in both files. The value is 16/9 x tan(110/2) / tan(90/2) = 2.539, assuming the projection keeps vertical FOV and widens horizontal coverage with the aspect value. That model reproduces the deadlockgame.wiki table (2.0 = 96.7, 2.4 = 106.9, 3.0 = 118.7); neither source is an engine measurement. The inherited upstream comment table (2.15 = 90, 2.49 = 100) does not fit that model and was replaced. OptimizationLock main 2358252 (December 14) requests 2.30, about 104.6 by the same formula (2.15 at the 4.2 release, 2.5 before).
+**Why retained / provenance:** Owner request after removing the FOV mod on 2026-10-27. Assuming fixed vertical coverage and a 16:9 horizontal reference, (16/9) × tan(55°) / tan(45°) rounds to 2.54. The owner retained it through upstream changes to 2.15 and 2.30.
 
-**Benefits and trade-offs:** Wider horizontal view with a horizontally squeezed image; HUD, crosshair and ADS presentation may also change. With the slider below 90 the result is narrower: value = 1.778 x tan(target/2) / tan(slider/2). No frame-time measurement is available.
+**Benefits and trade-offs:** Possible horizontal squeeze and changes to HUD, ADS or crosshair presentation. The projection convention is unverified.
 
 **Applicability and effectiveness:** Client rendering path. The owner plays DX11; Vulkan equivalence is unverified. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; medium for the projection formula; low for the exact in-game FOV until measured. Static review and arithmetic only. Untested in game: with the slider at 90, compare the view against the mod at 110.
+**Evidence / test status:** High for captured registration/flags; medium for the projection formula; low for the exact in-game FOV until measured. Arithmetic only. At slider 90, check a distant centered landmark after a 55-degree yaw change. See the camera test in IN-GAME-SETTINGS.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/blob/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/Sqooky%27s%20.gi/gameinfo.gi); [evidence 4](https://deadlockgame.wiki/settings/fov/); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/59); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/77); [evidence 7](https://github.com/ghempy53/deadlock-config/pull/84).
 
@@ -1870,6 +1996,8 @@ Registered aspect-ratio override, developmentonly with default 0. Both configs r
 ## `ConVars/r_async_compute_fog`
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1886,7 +2014,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -1894,6 +2022,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/r_character_decal_monitor_render_res`
 
 Registered resolution control associated with the character decal monitor. The dump does not establish whether ordinary gameplay uses this path.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1923,6 +2053,8 @@ Registered resolution control associated with the character decal monitor. The d
 
 Sets the character decal texture resolution. Very small requested resolutions may degrade character markings; the captured minimum is authoritative for declared range, not proof of allocation.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `4` (active, [L780](../../../stable-config/gameinfo.gi#L780)) |
@@ -1935,6 +2067,8 @@ Sets the character decal texture resolution. Very small requested resolutions ma
 **Console help:** Resolution of character decal texture.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**Outside declared bounds** 4. Rejection or clamping unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -1949,7 +2083,9 @@ Sets the character decal texture resolution. Very small requested resolutions ma
 <a id="setting-convars-r_citadel_clip_sphere_min_opacity"></a>
 ## `ConVars/r_citadel_clip_sphere_min_opacity`
 
-Registered client camera clipping-opacity control. The declared default is 0.4, not the inline 40; exact range and effect are undocumented.
+Registered client camera clipping-opacity control. The declared default is 0.4, not the stable inline 40; exact range and effect are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -1979,6 +2115,8 @@ Registered client camera clipping-opacity control. The declared default is 0.4, 
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L886](../../../stable-config/gameinfo.gi#L886)) |
@@ -1994,7 +2132,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2002,6 +2140,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_citadel_depthoffield_enable`
 
 Citadel depth-of-field enable switch. The captured dump blocks gameinfo overrides, independently of r_depth_of_field.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2031,6 +2171,8 @@ Citadel depth-of-field enable switch. The captured dump blocks gameinfo override
 
 Disables particle lights except where a particle renderer operation explicitly overrides that choice. It does not promise to disable every particle light.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L817](../../../stable-config/gameinfo.gi#L817)) |
@@ -2050,7 +2192,7 @@ Disables particle lights except where a particle renderer operation explicitly o
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Client registration is captured; it does not establish startup load order or effectiveness. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Owner probe on 2026-11-03, build 6842. Local Hideout read true, matching the request after normalization. No current or online readback.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2058,6 +2200,8 @@ Disables particle lights except where a particle renderer operation explicitly o
 ## `ConVars/r_citadel_enable_pano_world_blur`
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2074,7 +2218,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2082,6 +2226,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_citadel_fog_quality`
 
 Sets the Citadel fog quality selector used by the captured video presets. The current dump does not enumerate quality behavior.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2095,6 +2241,10 @@ Sets the Citadel fog quality selector used by the captured video presets. The cu
 **Console help:** Fog Quality
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L986](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L986). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `0` · 1 → `0` · 2 → `1` · 3 → `1`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -2110,6 +2260,8 @@ Sets the Citadel fog quality selector used by the captured video presets. The cu
 ## `ConVars/r_citadel_fsr_enable_mip_bias`
 
 Applies a negative mip bias while rendering with FSR. Its effect depends on the chosen upscaling path, not just the presence of the line.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2139,6 +2291,8 @@ Applies a negative mip bias while rendering with FSR. Its effect depends on the 
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L887](../../../stable-config/gameinfo.gi#L887)) |
@@ -2166,6 +2320,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_citadel_gpu_culling`
 
 Selects Citadel GPU culling. The config requests the declared default true, and the captured flag prevents gameinfo overrides.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2195,6 +2351,8 @@ Selects Citadel GPU culling. The config requests the declared default true, and 
 
 Selects two-pass GPU culling. The captured flag blocks gameinfo overrides; upstream frametime comments are observations, not universal results.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L977](../../../stable-config/gameinfo.gi#L977)) |
@@ -2222,6 +2380,8 @@ Selects two-pass GPU culling. The captured flag blocks gameinfo overrides; upstr
 ## `ConVars/r_citadel_gpu_preview_denoise_passes`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2251,6 +2411,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L978](../../../stable-config/gameinfo.gi#L978)) |
@@ -2266,7 +2428,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2274,6 +2436,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_citadel_npr_outlines`
 
 Controls NPR outlines; the captured gameinfo_cannot_override flag prevents the commented override from being applied through gameinfo.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2303,6 +2467,8 @@ Controls NPR outlines; the captured gameinfo_cannot_override flag prevents the c
 
 Sets maximum NPR-outline rendering distance; the captured flag prevents gameinfo overrides.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L980](../../../stable-config/gameinfo.gi#L980)) |
@@ -2331,6 +2497,8 @@ Sets maximum NPR-outline rendering distance; the captured flag prevents gameinfo
 
 Candidate particle rendering or simulation scheduling control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L818](../../../stable-config/gameinfo.gi#L818)) |
@@ -2346,7 +2514,7 @@ Candidate particle rendering or simulation scheduling control inherited in the c
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2354,6 +2522,8 @@ Candidate particle rendering or simulation scheduling control inherited in the c
 ## `ConVars/r_citadel_selection_outline2_alpha`
 
 Sets selection-outline alpha; the captured flag prevents gameinfo overrides.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2383,6 +2553,8 @@ Sets selection-outline alpha; the captured flag prevents gameinfo overrides.
 
 Valve's shader quality level: 0 low, 1 medium, 2 high (help: area lights, cubemaps on rough surfaces). Registered at build 6905 with default 2 and range 0-2; from that build Valve's video presets 0-3 write 0, 1, 2, 2 here where they previously wrote r_arealights and shaderquality.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1143](../../../stable-config/gameinfo.gi#L1143)) |
@@ -2396,13 +2568,17 @@ Valve's shader quality level: 0 low, 1 medium, 2 high (help: area lights, cubema
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** OptimizationLock 4.2 (5b2cb63) added 0 in its misc testing block, calling the ConVar re-added; both configs took it in the 4.2 sync on 2026-12-12. 0 is the value Valve's lowest preset uses. The inline default 0 tag is upstream's and wrong: the dump declares 2.
+**UI binding** [popup_settings.xml L962](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L962). Check saved and live values after changing this control.
 
-**Benefits and trade-offs:** Low drops the shading paths the help names, so area lighting and reflections on rough surfaces look flatter; any GPU saving is unmeasured. The same build stopped registering r_arealights and removed it from the presets, so this probably replaces it (inference).
+**[Video preset requests](../sources.json)** 0 → `0` · 1 → `1` · 2 → `2` · 3 → `2`. Startup precedence unverified.
 
-**Applicability and effectiveness:** Client rendering path; registered clientdll developmentonly, so the retail console cannot read it back. Since build 6905 the video menu's Shader detail setting (Low, Med, High) writes this name as 0, 1, 2, replacing the Area Lights toggle, and the presets write it too. Owner-tested 2026-12-12 (build 6913): changing the menu setting changes the rendered result, so the menu governs this ConVar once the game is running; whether a different saved menu value beats this request at startup is untested. The owner keeps the menu at Low, matching this request. DX11/Vulkan equivalence unverified. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Why retained / provenance:** OptimizationLock 4.2 (5b2cb63) added 0 in its misc testing block, calling the ConVar re-added; both configs took it in the 4.2 sync on 2026-12-12. 0 is the value Valve's lowest preset uses. The stable inline default 0 tag is upstream's and wrong: the dump declares 2.
 
-**Evidence / test status:** High for registration, help, menu binding and preset values; owner-reported for menu precedence while running; low for startup precedence and cost. Owner-reported 2026-12-12 on build 6913 (DX11): with Shader detail at Low the lighting looks fine, and changing the menu value changes the rendered result. No frame-time capture; startup precedence against a different saved menu value untested.
+**Benefits and trade-offs:** Lighting and rough-surface reflections may change with quality. No individual pass or GPU saving was isolated. The former Area Lights control disappeared from the menu, but a client string remains.
+
+**Applicability and effectiveness:** Shader detail binds Low, Med and High to 0, 1 and 2. The owner observed a visual response. This does not establish a live readback or startup precedence. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+
+**Evidence / test status:** High for registration, menu binding and preset values. Cost and gameinfo control remain open. Owner-reported 2026-12-12 on build 6913 (DX11): with Shader detail at Low the lighting looks fine, and changing the menu value changes the rendered result. No frame-time capture; startup precedence against a different saved menu value untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/3829767a256503c70fdf41994157fa328d31fd8f/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_3.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt).
 
@@ -2410,6 +2586,8 @@ Valve's shader quality level: 0 low, 1 medium, 2 high (help: area lights, cubema
 ## `ConVars/r_citadel_shadow_caching`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2439,6 +2617,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Selects shadow quality used in video presets. The declared default is 1; a menu or saved setting can supply another requested value.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L744](../../../stable-config/gameinfo.gi#L744)) |
@@ -2451,6 +2631,10 @@ Selects shadow quality used in video presets. The declared default is 1; a menu 
 **Console help:** Shadow Quality
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L978](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L978). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `0` · 1 → `1` · 2 → `2` · 3 → `3`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -2466,6 +2650,8 @@ Selects shadow quality used in video presets. The declared default is 1; a menu 
 ## `ConVars/r_citadel_shadowdb`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2495,6 +2681,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1094](../../../stable-config/gameinfo.gi#L1094)) |
@@ -2510,7 +2698,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2518,6 +2706,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/r_citadel_ssao_quality`
 
 Registered AO quality selector also present in video presets. Exact quality-level implementation is not documented by this dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2531,6 +2721,10 @@ Registered AO quality selector also present in video presets. Exact quality-leve
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L969](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L969). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `0` · 1 → `0` · 2 → `3` · 3 → `4`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -2547,6 +2741,8 @@ Registered AO quality selector also present in video presets. Exact quality-leve
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1095](../../../stable-config/gameinfo.gi#L1095)) |
@@ -2562,7 +2758,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2570,6 +2766,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/r_citadel_ssao_thin_occluder_compensation`
 
 Candidate lighting, shadows or post-processing control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2586,7 +2784,7 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2594,6 +2792,8 @@ Candidate lighting, shadows or post-processing control inherited in the config, 
 ## `ConVars/r_citadel_sun_shadow_slope_scale_depth_bias`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2623,6 +2823,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered dashboard quality selector also present in video presets. The dump declares a boolean default, so a general numeric quality scale is not established.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L730](../../../stable-config/gameinfo.gi#L730)) |
@@ -2635,6 +2837,8 @@ Registered dashboard quality selector also present in video presets. The dump de
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**[Video preset requests](../sources.json)** 0 → `0` · 1 → `0` · 2 → `1` · 3 → `1`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -2650,6 +2854,8 @@ Registered dashboard quality selector also present in video presets. The dump de
 ## `ConVars/r_decals`
 
 Registered decal count control replicated between game and client. It is intentionally commented in this file; server ownership and zero semantics require checking.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2679,6 +2885,8 @@ Registered decal count control replicated between game and client. It is intenti
 
 Registered default decal fade-duration control, replicated between game and client. The dump does not specify units in its help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L1014](../../../stable-config/gameinfo.gi#L1014)) |
@@ -2707,6 +2915,8 @@ Registered default decal fade-duration control, replicated between game and clie
 
 Registered depth-of-field switch used in the captured video presets; it is separate from the blocked Citadel-specific depth-of-field switch.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L781](../../../stable-config/gameinfo.gi#L781)) |
@@ -2719,6 +2929,10 @@ Registered depth-of-field switch used in the captured video presets; it is separ
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L1008](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1008). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `false` · 1 → `false` · 2 → `true` · 3 → `true`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -2734,6 +2948,8 @@ Registered depth-of-field switch used in the captured video presets; it is separ
 ## `ConVars/r_distancefield_enable`
 
 Enables distance-field rendering. This switch does not document every dependent shading feature or a measured cost.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2763,6 +2979,8 @@ Enables distance-field rendering. This switch does not document every dependent 
 
 Registered visibility switch. Upstream warns about invisible boxes; the precise algorithm is undocumented here.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L982](../../../stable-config/gameinfo.gi#L982)) |
@@ -2790,6 +3008,8 @@ Registered visibility switch. Upstream warns about invisible boxes; the precise 
 ## `ConVars/r_draw3dskybox`
 
 Registered 3D-skybox switch. A verified gameplay-specific effect or cost was not found in the help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2819,6 +3039,8 @@ Registered 3D-skybox switch. A verified gameplay-specific effect or cost was not
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L984](../../../stable-config/gameinfo.gi#L984)) |
@@ -2846,6 +3068,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_draw_instances`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2875,6 +3099,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L986](../../../stable-config/gameinfo.gi#L986)) |
@@ -2890,7 +3116,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -2898,6 +3124,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_draw_particle_children_with_parents`
 
 Controls whether particle children draw with their parents: -1 uses gameinfo, 0 selects no, and 1 selects yes. It is not a generic switch for removing decorative children.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2927,6 +3155,8 @@ Controls whether particle children draw with their parents: -1 uses gameinfo, 0 
 
 Enables decal rendering. Disabling decals can remove gameplay indicators; the retained commented tweak has no effect by itself.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (disabled, [L987](../../../stable-config/gameinfo.gi#L987)) |
@@ -2954,6 +3184,8 @@ Enables decal rendering. Disabling decals can remove gameplay indicators; the re
 ## `ConVars/r_drawropes`
 
 Registered client rope-rendering switch with no help; it must not be assumed to affect every traversal or ability cable.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -2983,6 +3215,8 @@ Registered client rope-rendering switch with no help; it must not be assumed to 
 
 Enables the 2D skybox. The current dump prevents gameinfo overrides.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L988](../../../stable-config/gameinfo.gi#L988)) |
@@ -3010,6 +3244,8 @@ Enables the 2D skybox. The current dump prevents gameinfo overrides.
 ## `ConVars/r_drawtracers`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3039,6 +3275,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Toggles first-person weapon tracer visibility. It is archived, so persisted user settings can also matter.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L890](../../../stable-config/gameinfo.gi#L890)) |
@@ -3056,7 +3294,7 @@ Toggles first-person weapon tracer visibility. It is archived, so persisted user
 
 **Benefits and trade-offs:** Potential cost and visual trade-offs depend on the active rendering path and scene. No current per-setting frame-time, memory, or visual measurement is available.
 
-**Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Client registration is captured; it does not establish startup load order or effectiveness. Archive flag: a value saved in machine_convars.vcfg overrides this request on a profile that has saved it (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md), five names); a profile with nothing saved is untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Client registration is captured; it does not establish startup load order or effectiveness. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
@@ -3066,6 +3304,8 @@ Toggles first-person weapon tracer visibility. It is archived, so persisted user
 ## `ConVars/r_drawviewmodel`
 
 Enables viewmodel rendering. This does not change the world model or establish the effect on every hero.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3095,6 +3335,8 @@ Enables viewmodel rendering. This does not change the world model or establish t
 
 Enables software command lists for DX11 instead of deferred contexts. This explicitly targets DX11.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L990](../../../stable-config/gameinfo.gi#L990)) |
@@ -3123,6 +3365,8 @@ Enables software command lists for DX11 instead of deferred contexts. This expli
 
 Registered bloom-effect switch used by the captured video presets; its exact relation to post-process bloom is undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L782](../../../stable-config/gameinfo.gi#L782)) |
@@ -3135,6 +3379,10 @@ Registered bloom-effect switch used by the captured video presets; its exact rel
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L1002](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1002). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `false` · 1 → `false` · 2 → `true` · 3 → `true`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -3150,6 +3398,8 @@ Registered bloom-effect switch used by the captured video presets; its exact rel
 ## `ConVars/r_enable_cubemap_fog`
 
 Enables cubemap fog; the captured flag blocks changing it through gameinfo.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3179,6 +3429,8 @@ Enables cubemap fog; the captured flag blocks changing it through gameinfo.
 
 Enables gradient fog; the captured flag blocks changing it through gameinfo.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1097](../../../stable-config/gameinfo.gi#L1097)) |
@@ -3206,6 +3458,8 @@ Enables gradient fog; the captured flag blocks changing it through gameinfo.
 ## `ConVars/r_enable_rigid_animation`
 
 Registered rigid-animation switch with no detailed help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3235,6 +3489,8 @@ Registered rigid-animation switch with no detailed help.
 
 Enables volume fog; the captured flag blocks changing it through gameinfo.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1098](../../../stable-config/gameinfo.gi#L1098)) |
@@ -3262,6 +3518,8 @@ Enables volume fog; the captured flag blocks changing it through gameinfo.
 ## `ConVars/r_extra_render_frames`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3291,6 +3549,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Scales requested texture size for geometry lacking precomputed UV density; the captured flag blocks gameinfo overrides.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `8` (disabled, [L1031](../../../stable-config/gameinfo.gi#L1031)) |
@@ -3319,6 +3579,8 @@ Scales requested texture size for geometry lacking precomputed UV density; the c
 
 Overrides the far clipping plane; -1 uses env_fog_controller. Closer clipping can remove distant geometry rather than merely reduce detail.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `6800` (active, [L623](../../../stable-config/gameinfo.gi#L623)) |
@@ -3338,7 +3600,7 @@ Overrides the far clipping plane; -1 uses env_fog_controller. Closer clipping ca
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Static file, dump and upstream review only (2026-11-02 sync). No in-game test or measured FPS/latency result.
+**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Owner probe on 2026-11-03, build 6842. Local Hideout read 6800, matching the request after normalization. No current or online readback.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05).
 
@@ -3346,6 +3608,8 @@ Overrides the far clipping plane; -1 uses env_fog_controller. Closer clipping ca
 ## `ConVars/r_force_zprepass`
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3362,7 +3626,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -3370,6 +3634,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_frame_sync_enable`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3397,7 +3663,9 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 <a id="setting-convars-r_grass_end_fade"></a>
 ## `ConVars/r_grass_end_fade`
 
-Appears to set the end of grass fading. The dump has no units/help and declares 3000, not the inline 300.
+Appears to set the end of grass fading. The dump has no units/help and declares 3000, not the stable inline 300.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3427,6 +3695,8 @@ Appears to set the end of grass fading. The dump has no units/help and declares 
 
 Sets grass quality: 0 off, 1 low, 2 medium, 3 high, 4 ultra.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L908](../../../stable-config/gameinfo.gi#L908)) |
@@ -3453,7 +3723,9 @@ Sets grass quality: 0 off, 1 low, 2 medium, 3 high, 4 ultra.
 <a id="setting-convars-r_grass_start_fade"></a>
 ## `ConVars/r_grass_start_fade`
 
-Appears to set the start of grass fading. The dump has no units/help and declares 2000, not the inline 0.
+Appears to set the start of grass fading. The dump has no units/help and declares 2000, not the stable inline 0.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3483,6 +3755,8 @@ Appears to set the start of grass fading. The dump has no units/help and declare
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L893](../../../stable-config/gameinfo.gi#L893)) |
@@ -3510,6 +3784,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_hair_indirect_transmittance`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3539,6 +3815,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1100](../../../stable-config/gameinfo.gi#L1100)) |
@@ -3566,6 +3844,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/r_haircull_percent`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3595,6 +3875,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1102](../../../stable-config/gameinfo.gi#L1102)) |
@@ -3622,6 +3904,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_late_particle_job_sync`
 
 Registered particle synchronization switch. The dump does not describe how it changes overlap, waits, or effect timing.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3651,6 +3935,8 @@ Registered particle synchronization switch. The dump does not describe how it ch
 
 Registered replicated light-flicker switch. Its presence in a local file does not establish authority over an online server.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L1012](../../../stable-config/gameinfo.gi#L1012)) |
@@ -3679,6 +3965,8 @@ Registered replicated light-flicker switch. Its presence in a local file does no
 
 Candidate texture streaming, sampling or lightmap resources control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L757](../../../stable-config/gameinfo.gi#L757)) |
@@ -3694,7 +3982,7 @@ Candidate texture streaming, sampling or lightmap resources control inherited in
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -3702,6 +3990,8 @@ Candidate texture streaming, sampling or lightmap resources control inherited in
 ## `ConVars/r_lightmap_size`
 
 Sets the maximum lightmap resolution. It does not directly state the resolution of every baked lighting texture.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3731,6 +4021,8 @@ Sets the maximum lightmap resolution. It does not directly state the resolution 
 
 Sets a separate maximum for directional-irradiance lightmaps; -1 follows r_lightmap_size. The special meaning of zero is not documented in the help.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L759](../../../stable-config/gameinfo.gi#L759)) |
@@ -3758,6 +4050,8 @@ Sets a separate maximum for directional-irradiance lightmaps; -1 follows r_light
 ## `ConVars/r_limit_particle_job_duration`
 
 Registered switch whose name suggests a particle-job time limit. The duration, scheduling policy, and visual consequences are not described by Valve help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3787,6 +4081,8 @@ Registered switch whose name suggests a particle-job time limit. The duration, s
 
 Selects NVIDIA Low Latency or AMD Anti-Lag 2: 0 off, 1 on, 2 NVIDIA-only on plus boost. Exact device support and interactions with frame limits require measurement.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (disabled, [L867](../../../stable-config/gameinfo.gi#L867)) |
@@ -3799,6 +4095,8 @@ Selects NVIDIA Low Latency or AMD Anti-Lag 2: 0 off, 1 on, 2 NVIDIA-only on plus
 **Console help:** NVIDIA Low Latency/AMD Anti-Lag 2 (0 = off, 1 = on, 2 = NV-only, on + boost)
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L1023](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1023). Check saved and live values after changing this control.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository. This is intentionally commented documentation or a candidate experiment, not an active assignment.
 
@@ -3814,6 +4112,8 @@ Selects NVIDIA Low Latency or AMD Anti-Lag 2: 0 off, 1 on, 2 NVIDIA-only on plus
 ## `ConVars/r_mapextents`
 
 Sets the maximum map dimension used to determine the far clipping plane. Interaction with r_farz is not established here.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3841,7 +4141,9 @@ Sets the maximum map dimension used to determine the far clipping plane. Interac
 <a id="setting-convars-r_max_portal_render_targets"></a>
 ## `ConVars/r_max_portal_render_targets`
 
-Registered portal render-target limit. The captured default is 2, not the inline 0; zero semantics and exact Doorman behavior remain unverified.
+Registered portal render-target limit. The captured default is 2, not the stable inline 0; zero semantics and exact Doorman behavior remain unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3871,6 +4173,8 @@ Registered portal render-target limit. The captured default is 2, not the inline
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1104](../../../stable-config/gameinfo.gi#L1104)) |
@@ -3898,6 +4202,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_morphing_enabled`
 
 Name suggests enabling morph deformation; there is no detailed Valve help in the pinned dump.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3927,6 +4233,8 @@ Name suggests enabling morph deformation; there is no detailed Valve help in the
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L760](../../../stable-config/gameinfo.gi#L760)) |
@@ -3942,7 +4250,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -3950,6 +4258,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_opaque`
 
 Candidate rendering control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -3966,7 +4276,7 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -3974,6 +4284,8 @@ Candidate rendering control inherited in the config, but absent from the pinned 
 ## `ConVars/r_particle_allowprerender`
 
 Registered particle pre-render switch with no detailed help. The name does not establish that enabling it wastes speculative work.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4003,6 +4315,8 @@ Registered particle pre-render switch with no detailed help. The name does not e
 
 Selects particle collection batching. Valve stock gameinfo already enables it; the dump does not quantify a performance effect.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L822](../../../stable-config/gameinfo.gi#L822)); `1` (active, [L1298](../../../stable-config/gameinfo.gi#L1298)) |
@@ -4031,6 +4345,8 @@ Selects particle collection batching. Valve stock gameinfo already enables it; t
 
 Candidate particle rendering or simulation scheduling control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L615](../../../stable-config/gameinfo.gi#L615)) |
@@ -4046,7 +4362,7 @@ Candidate particle rendering or simulation scheduling control inherited in the c
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -4054,6 +4370,8 @@ Candidate particle rendering or simulation scheduling control inherited in the c
 ## `ConVars/r_particle_fixedrandomseeds`
 
 Uses repeatable random seeds for easier particle debugging. This is documented as a debugging aid, not a performance optimization.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4083,6 +4401,8 @@ Uses repeatable random seeds for easier particle debugging. This is documented a
 
 Skips culling for particle systems larger than the threshold in all dimensions; those systems are drawn anyway. Lowering this threshold can skip more CPU culling rather than hide more particles.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `900` (active, [L616](../../../stable-config/gameinfo.gi#L616)) |
@@ -4110,6 +4430,8 @@ Skips culling for particle systems larger than the threshold in all dimensions; 
 ## `ConVars/r_particle_max_texture_layers`
 
 Appears to limit texture layers in particle rendering; the current dump has no explanatory help or documented special-value semantics.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4139,6 +4461,8 @@ Appears to limit texture layers in particle rendering; the current dump has no e
 
 Imposes a minimum particle simulation interval. Valve help says more frequent simulation uses interpolation; 0.00241 seconds corresponds to about 415 intervals per second. Zero removes this positive minimum, without proving that every effect simulates exactly once per rendered frame.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.00241` (disabled, [L825](../../../stable-config/gameinfo.gi#L825)) |
@@ -4166,6 +4490,8 @@ Imposes a minimum particle simulation interval. Valve help says more frequent si
 ## `ConVars/r_particle_mixed_resolution_viewstart`
 
 Registered distance-like control for mixed-resolution particle rendering; units, activation conditions, and near/far behavior are undocumented.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4195,6 +4521,8 @@ Registered distance-like control for mixed-resolution particle rendering; units,
 
 Registered particle rendering or simulation scheduling control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L895](../../../stable-config/gameinfo.gi#L895)) |
@@ -4222,6 +4550,8 @@ Registered particle rendering or simulation scheduling control with no explanato
 ## `ConVars/r_particle_model_new8`
 
 Registered particle rendering or simulation scheduling control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4251,6 +4581,8 @@ Registered particle rendering or simulation scheduling control with no explanato
 
 Appears to control how many particle models are assigned per thread; no algorithm or range is documented in this dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `64` (active, [L826](../../../stable-config/gameinfo.gi#L826)) |
@@ -4278,6 +4610,8 @@ Appears to control how many particle models are assigned per thread; no algorith
 ## `ConVars/r_particle_newinput`
 
 Enables an input path in particle operators. Valve help does not describe its timing, visual, or performance consequences.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4307,6 +4641,8 @@ Enables an input path in particle operators. Valve help does not describe its ti
 
 Appears to skip a particle post-simulation stage. Which operations are skipped, and whether they matter to current effects, remain undocumented.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L827](../../../stable-config/gameinfo.gi#L827)) |
@@ -4334,6 +4670,8 @@ Appears to skip a particle post-simulation stage. Which operations are skipped, 
 ## `ConVars/r_particle_timescale`
 
 Appears to scale particle simulation time. It is not a verified harmless quality control; effect timing could diverge from gameplay.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4363,6 +4701,8 @@ Appears to scale particle simulation time. It is not a verified harmless quality
 
 Appears to scale spawns from particle physics operators. The scope and exact zero semantics are not documented in the current dump.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L828](../../../stable-config/gameinfo.gi#L828)) |
@@ -4391,6 +4731,8 @@ Appears to scale spawns from particle physics operators. The scope and exact zer
 
 Registered partial-visibility switch. Its name does not establish that it disables the entire pixel-visibility system or removes ray casts.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L898](../../../stable-config/gameinfo.gi#L898)) |
@@ -4417,7 +4759,9 @@ Registered partial-visibility switch. Its name does not establish that it disabl
 <a id="setting-convars-r_post_bloom"></a>
 ## `ConVars/r_post_bloom`
 
-Registered post-process bloom switch used by the captured video presets. Its declared default is false, unlike the inline claim of 1.
+Registered post-process bloom switch used by the captured video presets. Its declared default is false, unlike the stable inline claim of 1.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4431,6 +4775,10 @@ Registered post-process bloom switch used by the captured video presets. Its dec
 **Console help:** No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L999](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L999). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `false` · 1 → `true` · 2 → `true` · 3 → `true`. Startup precedence unverified.
 
 **Why retained / provenance:** Retained from OptimizationLock lineage. The pinned upstream file contains this key; its comments record intended rationale or experiments, not evidence that the setting improves this repository.
 
@@ -4446,6 +4794,8 @@ Registered post-process bloom switch used by the captured video presets. Its dec
 ## `ConVars/r_propsmaxdist`
 
 Sets a maximum visible distance; which prop categories respond and the distance units are not specified by the short help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4475,6 +4825,8 @@ Sets a maximum visible distance; which prop categories respond and the distance 
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L899](../../../stable-config/gameinfo.gi#L899)) |
@@ -4502,6 +4854,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_renderdoc_auto_shader_pdbs`
 
 Generates shader debug information automatically when making a RenderDoc capture; changing it does not establish a normal-gameplay improvement.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4531,6 +4885,8 @@ Generates shader debug information automatically when making a RenderDoc capture
 
 Enables sun lighting rendering; visibility and lighting consequences must be checked if a changed value is actually honored.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L761](../../../stable-config/gameinfo.gi#L761)) |
@@ -4558,6 +4914,8 @@ Enables sun lighting rendering; visibility and lighting consequences must be che
 ## `ConVars/r_ropetranslucent`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4587,6 +4945,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Enables rendering debug overlays.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L994](../../../stable-config/gameinfo.gi#L994)) |
@@ -4614,6 +4974,8 @@ Enables rendering debug overlays.
 ## `ConVars/r_size_cull_threshold`
 
 Sets a screen-size percentage below which objects are culled. Higher thresholds may remove smaller visible objects sooner; the help does not promise gameplay readability.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4643,6 +5005,8 @@ Sets a screen-size percentage below which objects are culled. Higher thresholds 
 
 Sets a shadow-map size percentage below which objects are culled from the shadow pass.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `2.4` (active, [L745](../../../stable-config/gameinfo.gi#L745)) |
@@ -4662,7 +5026,7 @@ Sets a shadow-map size percentage below which objects are culled from the shadow
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Owner probe on 2026-11-03, build 6842. Local Hideout read 2.4, matching the request after normalization. No current or online readback.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -4670,6 +5034,8 @@ Sets a shadow-map size percentage below which objects are culled from the shadow
 ## `ConVars/r_skinning_enabled`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4699,6 +5065,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L901](../../../stable-config/gameinfo.gi#L901)) |
@@ -4726,6 +5094,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 ## `ConVars/r_smooth_morph_normals`
 
 Name suggests normal smoothing for morph deformation; the dump gives no further help.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4755,6 +5125,8 @@ Name suggests normal smoothing for morph deformation; the dump gives no further 
 
 Enables screen-space ambient occlusion, a screen-based shading effect that adds local occlusion darkening.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L762](../../../stable-config/gameinfo.gi#L762)) |
@@ -4782,6 +5154,8 @@ Enables screen-space ambient occlusion, a screen-based shading effect that adds 
 ## `ConVars/r_ssao_blur`
 
 Registered blur switch for screen-space ambient occlusion. The help does not establish its pipeline cost or dependence on other AO switches.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4811,6 +5185,8 @@ Registered blur switch for screen-space ambient occlusion. The help does not est
 
 Registered ambient-occlusion strength control. Zero suggests no contribution, but the dump does not say that zero skips the AO render pass.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L763](../../../stable-config/gameinfo.gi#L763)) |
@@ -4838,6 +5214,8 @@ Registered ambient-occlusion strength control. Zero suggests no contribution, bu
 ## `ConVars/r_strip_invisible_during_sceneobject_update`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4867,6 +5245,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Allows the texture streaming budget to respond to GPU memory use. A requested pool size therefore need not remain a fixed allocation.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1109](../../../stable-config/gameinfo.gi#L1109)) |
@@ -4893,7 +5273,9 @@ Allows the texture streaming budget to respond to GPU memory use. A requested po
 <a id="setting-convars-r_texture_budget_threshold"></a>
 ## `ConVars/r_texture_budget_threshold`
 
-Sets the fraction of the memory budget at which the texture pool is reduced; 0.7 means 70 percent. The captured declared default is 0.9, not the inline 0.8.
+Sets the fraction of the memory budget at which the texture pool is reduced; 0.7 means 70 percent. The captured declared default is 0.9, not the stable inline 0.8.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4923,6 +5305,8 @@ Sets the fraction of the memory budget at which the texture pool is reduced; 0.7
 
 Sets seconds between texture-memory-budget updates; a larger interval checks less often, without proving lower frame times.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.5` (active, [L705](../../../stable-config/gameinfo.gi#L705)) |
@@ -4949,7 +5333,9 @@ Sets seconds between texture-memory-budget updates; a larger interval checks les
 <a id="setting-convars-r_texture_lod_scale"></a>
 ## `ConVars/r_texture_lod_scale`
 
-Scales the requested texture size, but gameinfo_cannot_override blocks this configuration override in the captured build.
+Scales the requested texture size. The declared restriction rules out a supported gameinfo override.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -4970,7 +5356,7 @@ Scales the requested texture size, but gameinfo_cannot_override blocks this conf
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Flagged gameinfo_cannot_override: this file is not an authorized override for this ConVar. Two such lines read Valve's defaults at runtime (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for captured registration/flags; moderate for purpose; runtime effect unverified. Owner Hideout probe on 2026-11-03, build 6842. Read 1, consistent with the declared restriction. Current enforcement untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -4978,6 +5364,8 @@ Scales the requested texture size, but gameinfo_cannot_override blocks this conf
 ## `ConVars/r_texture_nonstreaming_load`
 
 Allows immediate mip loading when texture headers arrive, where possible, to combine I/O and reduce loading latency. This does not disable all streaming.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5007,6 +5395,8 @@ Allows immediate mip loading when texture headers arrive, where possible, to com
 
 Sets the texture pool reduction rate in MB per second when over budget. This rate controls response to pressure, not the total pool size.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `512` (active, [L1112](../../../stable-config/gameinfo.gi#L1112)) |
@@ -5034,6 +5424,8 @@ Sets the texture pool reduction rate in MB per second when over budget. This rat
 ## `ConVars/r_texture_pool_size`
 
 Requests the total texture pool size in MB. This is a texture budget, not total VRAM consumption or a reservation guaranteeing every mip stays resident.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5063,6 +5455,8 @@ Requests the total texture pool size in MB. This is a texture budget, not total 
 
 Caps the top mip resolution requested for streamed textures. Its declared default is 2147483647; the current line requesting 128 is disabled. The dump declares a minimum of 512, so 128 is outside its declared range, not a measured runtime clamp in this audit.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `128` (disabled, [L1114](../../../stable-config/gameinfo.gi#L1114)) |
@@ -5075,6 +5469,8 @@ Caps the top mip resolution requested for streamed textures. Its declared defaul
 **Console help:** Maximum resolution for top mip level in streaming textures
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**Outside declared bounds** 128. Rejection or clamping unverified.
 
 **Why retained / provenance:** Owner retained the disabled 128 request after the particle bisect and carried the uncapped-by-this-line choice into stable in PR73. Do not re-enable it merely to match upstream.
 
@@ -5091,6 +5487,8 @@ Caps the top mip resolution requested for streamed textures. Its declared defaul
 
 Biases the mip level requested by texture streaming. Positive values favor coarser mip levels; this is not a guaranteed fixed resolution for every texture.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L706](../../../stable-config/gameinfo.gi#L706)) |
@@ -5103,6 +5501,10 @@ Biases the mip level requested by texture streaming. Positive values favor coars
 **Console help:** Biases the mip level the texture streaming system choses to stream for each texture.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
+
+**UI binding** [popup_settings.xml L992](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L992). Check saved and live values after changing this control.
+
+**[Video preset requests](../sources.json)** 0 → `2` · 1 → `1` · 2 → `0` · 3 → `0`. Startup precedence unverified.
 
 **Why retained / provenance:** Owner request on 2026-10-27 for slightly better textures: one step from 2 to 1 in both configs, the value captured preset 1 uses. Captured preset 0 uses 2, preset 1 uses 1, presets 2 and 3 use 0; preset data alone does not establish menu labels or runtime precedence.
 
@@ -5119,6 +5521,8 @@ Biases the mip level requested by texture streaming. Positive values favor coars
 
 Candidate texture streaming, sampling or lightmap resources control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.01` (active, [L1115](../../../stable-config/gameinfo.gi#L1115)) |
@@ -5134,7 +5538,7 @@ Candidate texture streaming, sampling or lightmap resources control inherited in
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -5142,6 +5546,8 @@ Candidate texture streaming, sampling or lightmap resources control inherited in
 ## `ConVars/r_texturefilteringquality`
 
 Chooses texture sampling: 0 bilinear, 1 trilinear, 2/3/4/5 anisotropic 2x/4x/8x/16x. Filtering is distinct from streamed mip resolution and pool capacity.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5171,6 +5577,8 @@ Chooses texture sampling: 0 bilinear, 1 trilinear, 2/3/4/5 anisotropic 2x/4x/8x/
 
 Enables translucent geometry rendering; disabling it can hide effects, not just remove a cosmetic pass.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L996](../../../stable-config/gameinfo.gi#L996)) |
@@ -5198,6 +5606,8 @@ Enables translucent geometry rendering; disabling it can hide effects, not just 
 ## `ConVars/r_update_particles_on_render_only_frames`
 
 By its name, permits particle updates on frames that render without a game tick. The dump has no help; enabling it cannot be described as necessarily reducing particle work.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5227,6 +5637,8 @@ By its name, permits particle updates on frames that render without a game tick.
 
 Selects Vulkan memory defragmentation: 0 Fast, 1 Balanced, 2 Full, 3 Extensive. This renderer-specific enum does not prove a long-match FPS improvement.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L852](../../../stable-config/gameinfo.gi#L852)) |
@@ -5254,6 +5666,8 @@ Selects Vulkan memory defragmentation: 0 Fast, 1 Balanced, 2 Full, 3 Extensive. 
 ## `ConVars/r_wait_on_present`
 
 Registered rendering control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5283,6 +5697,8 @@ Registered rendering control with no explanatory help in the pinned dump. Its ex
 
 Registered environment animation or vegetation control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1116](../../../stable-config/gameinfo.gi#L1116)) |
@@ -5310,6 +5726,8 @@ Registered environment animation or vegetation control with no explanatory help 
 ## `ConVars/r_world_wind_frequency_trees`
 
 Registered environment animation or vegetation control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5339,6 +5757,8 @@ Registered environment animation or vegetation control with no explanatory help 
 
 Registered environment animation or vegetation control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L830](../../../stable-config/gameinfo.gi#L830)) |
@@ -5366,6 +5786,8 @@ Registered environment animation or vegetation control with no explanatory help 
 ## `ConVars/sc_aggregate_bvh_threshold`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5395,6 +5817,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 The captured Valve help documents this control in scene traversal, visibility or geometry detail. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L998](../../../stable-config/gameinfo.gi#L998)) |
@@ -5423,6 +5847,8 @@ The captured Valve help documents this control in scene traversal, visibility or
 
 Candidate scene traversal, visibility or geometry detail control inherited in the config, but absent from the pinned ConVar dump. Current registration, meaning, and effect remain unknown; absence from one dump does not establish removal.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (active, [L1131](../../../stable-config/gameinfo.gi#L1131)) |
@@ -5438,7 +5864,7 @@ Candidate scene traversal, visibility or geometry detail control inherited in th
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Absent from this dump snapshot; removal, renaming, module coverage and recognition remain unresolved. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -5446,6 +5872,8 @@ Candidate scene traversal, visibility or geometry detail control inherited in th
 ## `ConVars/sc_aggregate_indirect_draw_compaction_threshold`
 
 Sets the indirect-draw count threshold at which compaction is performed.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5475,6 +5903,8 @@ Sets the indirect-draw count threshold at which compaction is performed.
 
 Uses mesh shaders instead of draw calls when available. Availability depends on the renderer and device; this is not evidence that DX11 uses mesh shaders.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L847](../../../stable-config/gameinfo.gi#L847)); `false` (disabled, [L999](../../../stable-config/gameinfo.gi#L999)) |
@@ -5502,6 +5932,8 @@ Uses mesh shaders instead of draw calls when available. Availability depends on 
 ## `ConVars/sc_aggregate_rtproxy_instanced_geo`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5531,6 +5963,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (disabled, [L849](../../../stable-config/gameinfo.gi#L849)) |
@@ -5558,6 +5992,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 ## `ConVars/sc_aggregate_show_outside_vis`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5587,6 +6023,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Allows dithered transitions between detail levels; disabling it can change how transitions look if the path is used.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L838](../../../stable-config/gameinfo.gi#L838)) |
@@ -5614,6 +6052,8 @@ Allows dithered transitions between detail levels; disabling it can change how t
 ## `ConVars/sc_cache_envmap_lpv_lookup`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5643,6 +6083,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Sets the screen size where clutter reaches full density.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.5` (active, [L1133](../../../stable-config/gameinfo.gi#L1133)) |
@@ -5670,6 +6112,8 @@ Sets the screen size where clutter reaches full density.
 ## `ConVars/sc_clutter_density_none_size`
 
 Sets the screen size where clutter disappears. The configured 1 exceeds the configured full-density 0.5; behavior of that ordering is unverified.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5699,6 +6143,8 @@ Sets the screen size where clutter disappears. The configured 1 exceeds the conf
 
 Enables clutter drawing. Hiding clutter is the intended reduction in visible detail; any FPS benefit remains unmeasured.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L784](../../../stable-config/gameinfo.gi#L784)) |
@@ -5726,6 +6172,8 @@ Enables clutter drawing. Hiding clutter is the intended reduction in visible det
 ## `ConVars/sc_disable_procedural_layer_rendering`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5755,6 +6203,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `1` (active, [L1135](../../../stable-config/gameinfo.gi#L1135)) |
@@ -5774,7 +6224,7 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 **Applicability and effectiveness:** Intended for the client rendering path; exact DX11/Vulkan equivalence is unverified. Flagged gameinfo_cannot_override: this file is not an authorized override for this ConVar. Two such lines read Valve's defaults at runtime (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Static source and history review only; no game launch, matchmaking check, renderer comparison, or benchmark during this audit.
+**Evidence / test status:** High for captured registration/flags; low for detailed purpose and runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Read false, consistent with the declared restriction. Current enforcement untested.
 
 **Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
 
@@ -5782,6 +6232,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 ## `ConVars/sc_dithered_lod_transition_amt`
 
 Sets the portion of the transition between two LODs over which dithering is used.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5811,6 +6263,8 @@ Sets the portion of the transition between two LODs over which dithering is used
 
 Registered force-batching switch with no help. The name is not evidence that batching is safe for every material.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L868](../../../stable-config/gameinfo.gi#L868)) |
@@ -5838,6 +6292,8 @@ Registered force-batching switch with no help. The name is not evidence that bat
 ## `ConVars/sc_hdr_enabled_override`
 
 Selects internal HDR rendering: -1 default, 0 NoHdr, 1 Hdr, 2 Hdr 1010102, 3 Hdr 111110. This concerns rendering buffers; it is not synonymous with HDR output to an HDR-capable monitor.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5867,6 +6323,8 @@ Selects internal HDR rendering: -1 default, 0 NoHdr, 1 Hdr, 2 Hdr 1010102, 3 Hdr
 
 The captured Valve help documents this control in scene traversal, visibility or geometry detail. No additional Deadlock-specific implementation detail was established beyond the help reproduced in the reference.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1138](../../../stable-config/gameinfo.gi#L1138)) |
@@ -5894,6 +6352,8 @@ The captured Valve help documents this control in scene traversal, visibility or
 ## `ConVars/sc_instanced_mesh_gpu_density_culling`
 
 Selects density culling when that culling feature is available. Disabling a culling method is not automatically less rendering work.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5923,6 +6383,8 @@ Selects density culling when that culling feature is available. Disabling a cull
 
 Biases LOD selection for instanced meshes. The help does not provide the mathematical mapping or establish that every mesh is affected.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0.001` (disabled, [L835](../../../stable-config/gameinfo.gi#L835)) |
@@ -5950,6 +6412,8 @@ Biases LOD selection for instanced meshes. The help does not provide the mathema
 ## `ConVars/sc_instanced_mesh_lod_bias_shadow`
 
 Biases instanced-mesh LOD selection in shadow maps.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -5979,6 +6443,8 @@ Biases instanced-mesh LOD selection in shadow maps.
 
 Enables motion-vector support for instanced meshes. Motion vectors can serve several rendering paths; the help does not limit their use to motion blur.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L839](../../../stable-config/gameinfo.gi#L839)) |
@@ -6006,6 +6472,8 @@ Enables motion-vector support for instanced meshes. Motion vectors can serve sev
 ## `ConVars/sc_instanced_mesh_opaque_fade`
 
 Enables fading support for instanced meshes.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6035,6 +6503,8 @@ Enables fading support for instanced meshes.
 
 Biases size-based culling for instanced meshes; the help does not provide its exact scale.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `10` (disabled, [L833](../../../stable-config/gameinfo.gi#L833)) |
@@ -6062,6 +6532,8 @@ Biases size-based culling for instanced meshes; the help does not provide its ex
 ## `ConVars/sc_instanced_mesh_size_cull_bias_shadow`
 
 Biases size-based culling for instanced meshes in shadow maps.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6091,6 +6563,8 @@ Biases size-based culling for instanced meshes in shadow maps.
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `256` (active, [L841](../../../stable-config/gameinfo.gi#L841)) |
@@ -6118,6 +6592,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 ## `ConVars/sc_layer_batch_threshold_fullsort`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6147,6 +6623,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1140](../../../stable-config/gameinfo.gi#L1140)) |
@@ -6174,6 +6652,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 ## `ConVars/sc_screen_size_lod_scale_override`
 
 Appears to override the screen-size LOD scale; the dump gives no formula or special-value semantics.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6203,6 +6683,8 @@ Appears to override the screen-size LOD scale; the dump gives no formula or spec
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `true` (disabled, [L1002](../../../stable-config/gameinfo.gi#L1002)) |
@@ -6230,6 +6712,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 ## `ConVars/sc_throw_away_all_layers`
 
 Registered scene traversal, visibility or geometry detail control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6259,6 +6743,8 @@ Registered scene traversal, visibility or geometry detail control with no explan
 
 Disables sparse shadow tree runtime layers for debugging; Valve warns that eligible geometry can be excluded if that system is otherwise enabled.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1156](../../../stable-config/gameinfo.gi#L1156)) |
@@ -6286,6 +6772,8 @@ Disables sparse shadow tree runtime layers for debugging; Valve warns that eligi
 ## `ConVars/sparseshadowtree_disable_for_viewmodel`
 
 Disables sparse shadow tree generation/runtime for the viewmodel and uses the original cascaded shadows instead.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6315,6 +6803,8 @@ Disables sparse shadow tree generation/runtime for the viewmodel and uses the or
 
 Enables runtime sparse shadow trees for static geometry rendered into shadow cascades.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L747](../../../stable-config/gameinfo.gi#L747)) |
@@ -6342,6 +6832,8 @@ Enables runtime sparse shadow trees for static geometry rendered into shadow cas
 ## `ConVars/sparseshadowtree_leaf_precision_viewmodel`
 
 Sets depth-compression precision in sparse shadow tree leaf nodes for the viewmodel.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6371,6 +6863,8 @@ Sets depth-compression precision in sparse shadow tree leaf nodes for the viewmo
 
 Chooses sunlight PVS versus sky PVS for sunlight views. Setting zero does not itself mean sun lighting is disabled.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L1161](../../../stable-config/gameinfo.gi#L1161)) |
@@ -6398,6 +6892,8 @@ Chooses sunlight PVS versus sky PVS for sunlight views. Setting zero does not it
 ## `ConVars/volume_fog_enable_jitter`
 
 Registered lighting, shadows or post-processing control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |
@@ -6427,6 +6923,8 @@ Registered lighting, shadows or post-processing control with no explanatory help
 
 Registered internal fog-texture HDR switch with no help. Internal buffer precision is distinct from the monitor HDR setting.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `false` (active, [L789](../../../stable-config/gameinfo.gi#L789)) |
@@ -6455,6 +6953,8 @@ Registered internal fog-texture HDR switch with no help. Internal buffer precisi
 
 Registered environment animation or vegetation control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
 
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
+
 | Source | Assignments in source order |
 | --- | --- |
 | Stable | `0` (active, [L1162](../../../stable-config/gameinfo.gi#L1162)) |
@@ -6482,6 +6982,8 @@ Registered environment animation or vegetation control with no explanatory help 
 ## `ConVars/wind_system_temporal_smoothing`
 
 Registered environment animation or vegetation control with no explanatory help in the pinned dump. Its exact behavior, special values, and practical effect remain unverified; the variable name alone is insufficient evidence.
+
+**[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
 | Source | Assignments in source order |
 | --- | --- |

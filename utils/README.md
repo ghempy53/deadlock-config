@@ -59,13 +59,13 @@ python3 utils/convars.py --config both diff OLD_FULL_SHA NEW_FULL_SHA
 python3 utils/stock_diff.py --config both --stock /path/to/stock-gameinfo.gi
 ```
 
-The ConVar audit checks every direct assignment, including the custom block after `END OF CONFIG` and the stock
-tail. Nested `rate/min`, `rate/default`, `rate/max` and version/default blocks are metadata; they are covered by
+The ConVar audit checks every direct assignment, including everything after `END OF CONFIG`.
+The current tail starts with the `rate` block. Earlier versions could include custom lines before it. Nested `rate/min`, `rate/default`, `rate/max` and version/default blocks are metadata; they are covered by
 structural comparisons and the complete reference, not invented as ConVar names.
 
 `gameinfo_cannot_override` and values outside declared ranges are errors. Absent names, default-tag mismatches and
 `gamedll`-only registrations are warnings. So is an `archive`-flagged active line whose value differs from Valve's
-default: on a profile that has saved that name, the saved value wins (owner-tested 2026-11-03,
+default. Five names matched saved values in one local profile (owner-tested 2026-11-03,
 [runtime probe](../docs/research/OWNER-PROBE-2026-11-03.md)). Absence from one dump does not prove removal; flags do not establish
 runtime application. Scope labels describe captured registration. Exit 0 does not certify a config as effective.
 
@@ -93,7 +93,7 @@ assertion that either active config exactly matches that revision. Use explicit 
 ```sh
 python3 utils/nondefaults.py --ref f01138fa6ce761352d3e3cc76661d6b9731602ad \
   --dump /path/to/convars.txt --stock /path/to/stock-gameinfo.gi --build 6913 \
-  --date 2026-12-16 --upstream-ref 235825230e0d1a2402fc4ce26ca2de7af5a38c0e
+  --date 2026-12-19 --upstream-ref 235825230e0d1a2402fc4ce26ca2de7af5a38c0e
 ```
 
 Omit local inputs to download that exact capture. `--stdout` prints without writing. The generator requires a full
@@ -116,14 +116,19 @@ python3 utils/reference.py --refresh                  # fetch and verify the sou
 python3 utils/reference.py --refresh --source-dir DIR # same hash checks against local captured files
 ```
 
-`docs/reference/sources.json` pins source URLs, full commits, build/date and file hashes. Refresh verifies those
-bytes and writes `snapshot.json`; it does not automatically choose new upstream commits or update explanatory
+`docs/reference/sources.json` pins source URLs, full commits, build/date and file hashes. Refresh verifies the
+current `files` and `supplementary_evidence` bytes and writes `snapshot.json`. Historical hashes in
+`comparison` describe the audit window and are separate from refresh. The command does not automatically choose new upstream commits or update explanatory
 annotations. To research a new build, explicitly revise that manifest with the new capture, refresh, review the
 snapshot, update the annotation files and regenerate. Keep one snapshot across the entire review.
 
 The complete generator inventories every active scalar, disabled candidate, repeated assignment, nested metadata
 field and empty section, including non-ConVar engine and mod paths. `coverage.json` records the exact config hashes,
-occurrences and section inventory. Generated subsystem pages reuse the durable JSON explanations. A missing or stale
+occurrences and section inventory. Generated subsystem pages reuse the durable JSON explanations.
+Each active path receives a conservative [assessment](../docs/SETTING-REFERENCE.md#classification).
+The generator matches command records separately, scans the two pinned layouts for literal `convar` attributes,
+and extracts declarations from the four video presets. It also regenerates [the blocked list](../docs/BLOCKED-CONVARS.md).
+For local refresh use the manifest filenames, including all supplementary files, in a single directory. A missing or stale
 metadata path must be reconciled; no command modifies either config. `--check` is offline and does not write.
 
 ## Limits and exit codes

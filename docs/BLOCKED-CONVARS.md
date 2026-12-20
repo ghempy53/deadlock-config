@@ -1,47 +1,40 @@
 # ConVars flagged gameinfo_cannot_override
 
-Checked 2026-12-12 against the pinned Valve-data capture, build **6913**: **127 registered names** carry
-this flag ([GameTracking dump, full commit f01138fa6ce761352d3e3cc76661d6b9731602ad](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt),
-a **third-party mirror** of Valve console metadata).
+Checked 2026-12-19 against build **6913**. [Captured dump](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt) · [Audit and tests](AUDIT.md) · [Evidence rules](SETTING-REFERENCE.md).
 
-The flag declares that gameinfo is not an allowed override route. It does not mean the feature is unavailable or
-that a menu/server cannot set it. No bypass is proposed. Enforcement was owner-tested on 2026-11-03 for two active
-lines (build 6842, local Hideout): `r_texture_lod_scale 8` read 1 and `sc_disable_spotlight_shadows 1` read false,
-both Valve's defaults ([runtime probe](research/OWNER-PROBE-2026-11-03.md)). Issue #89 reports the same for
-`r_shadows` and `r_drawskybox`. Treat the other flagged lines that request a non-default value as very likely
-ineffective; they were not queried.
+The flag prohibits a gameinfo override. It says nothing about availability through other routes. Enforcement was not tested on this build. In the [6842 Hideout probe](research/OWNER-PROBE-2026-11-03.md), r_texture_lod_scale and sc_disable_spotlight_shadows read their registered defaults. That observation alone cannot establish the cause or justify deletion.
 
-Both current files contain the same **16** active flagged names. They are inherited entries kept as upstream
-writes them, not permission to delete or retune them. `citadel_hud_objective_health_debug_show_midboss` gained the
-flag at build 6882; both configs write its default `false`, so nothing changed. Build 6905 added two flagged names,
-`lb_envmap_baked_texture_array` and `r_citadel_snow`; neither config sets them. Disabled flagged examples are in the
-[complete reference](SETTING-REFERENCE.md).
+## Config occurrences
 
-## Active flagged names
+| Name | Declared default | Stable | Experimental |
+| --- | --- | --- | --- |
+| [`citadel_hud_objective_health_debug_show_midboss`](reference/generated/interface.md#setting-convars-citadel_hud_objective_health_debug_show_midboss) | `false` | `false` (active, [L648](../stable-config/gameinfo.gi#L648)) | `false` (active, [L648](../experimental-config/gameinfo.gi#L648)) |
+| [`citadel_player_outline_enemies`](reference/generated/interface.md#setting-convars-citadel_player_outline_enemies) | `true` | `false` (active, [L1056](../stable-config/gameinfo.gi#L1056)) | `false` (active, [L1056](../experimental-config/gameinfo.gi#L1056)) |
+| [`lb_enable_baked_shadows`](reference/generated/rendering.md#setting-convars-lb_enable_baked_shadows) | `true` | `false` (disabled, [L947](../stable-config/gameinfo.gi#L947)) | `false` (disabled, [L947](../experimental-config/gameinfo.gi#L947)) |
+| [`lb_enable_dynamic_lights`](reference/generated/rendering.md#setting-convars-lb_enable_dynamic_lights) | `true` | `true` (active, [L613](../stable-config/gameinfo.gi#L613)) | `true` (active, [L613](../experimental-config/gameinfo.gi#L613)) |
+| [`lb_enable_envmaps`](reference/generated/rendering.md#setting-convars-lb_enable_envmaps) | `true` | `false` (disabled, [L968](../stable-config/gameinfo.gi#L968)) | `false` (disabled, [L968](../experimental-config/gameinfo.gi#L968)) |
+| [`lb_enable_fog_mixed_shadows`](reference/generated/rendering.md#setting-convars-lb_enable_fog_mixed_shadows) | `true` | `false` (active, [L1076](../stable-config/gameinfo.gi#L1076)) | `false` (active, [L1076](../experimental-config/gameinfo.gi#L1076)) |
+| [`lb_enable_lights`](reference/generated/rendering.md#setting-convars-lb_enable_lights) | `true` | `0` (active, [L1077](../stable-config/gameinfo.gi#L1077)) | `0` (active, [L1077](../experimental-config/gameinfo.gi#L1077)) |
+| [`lb_enable_stationary_lights`](reference/generated/rendering.md#setting-convars-lb_enable_stationary_lights) | `true` | `false` (active, [L674](../stable-config/gameinfo.gi#L674)) | `false` (active, [L674](../experimental-config/gameinfo.gi#L674)) |
+| [`lb_max_visible_barn_lights_override`](reference/generated/rendering.md#setting-convars-lb_max_visible_barn_lights_override) | `-1` | `1` (active, [L1079](../stable-config/gameinfo.gi#L1079)) | `1` (active, [L1079](../experimental-config/gameinfo.gi#L1079)) |
+| [`lb_mixed_shadows`](reference/generated/rendering.md#setting-convars-lb_mixed_shadows) | `true` | `false` (active, [L1080](../stable-config/gameinfo.gi#L1080)) | `false` (active, [L1080](../experimental-config/gameinfo.gi#L1080)) |
+| [`lb_shadow_map_cull_empty_mixed`](reference/generated/rendering.md#setting-convars-lb_shadow_map_cull_empty_mixed) | `false` | `true` (active, [L1082](../stable-config/gameinfo.gi#L1082)) | `true` (active, [L1082](../experimental-config/gameinfo.gi#L1082)) |
+| [`r_citadel_depthoffield_enable`](reference/generated/rendering.md#setting-convars-r_citadel_depthoffield_enable) | `false` | `false` (active, [L1090](../stable-config/gameinfo.gi#L1090)) | `false` (active, [L1090](../experimental-config/gameinfo.gi#L1090)) |
+| [`r_citadel_gpu_culling`](reference/generated/rendering.md#setting-convars-r_citadel_gpu_culling) | `true` | `true` (active, [L851](../stable-config/gameinfo.gi#L851)) | `true` (active, [L851](../experimental-config/gameinfo.gi#L851)) |
+| [`r_citadel_gpu_culling_two_pass`](reference/generated/rendering.md#setting-convars-r_citadel_gpu_culling_two_pass) | `true` | `false` (disabled, [L977](../stable-config/gameinfo.gi#L977)) | `false` (disabled, [L977](../experimental-config/gameinfo.gi#L977)) |
+| [`r_citadel_npr_outlines`](reference/generated/rendering.md#setting-convars-r_citadel_npr_outlines) | `true` | `false` (disabled, [L979](../stable-config/gameinfo.gi#L979)) | `false` (disabled, [L979](../experimental-config/gameinfo.gi#L979)) |
+| [`r_citadel_npr_outlines_max_dist`](reference/generated/rendering.md#setting-convars-r_citadel_npr_outlines_max_dist) | `1000` | `1` (disabled, [L980](../stable-config/gameinfo.gi#L980)) | `1` (disabled, [L980](../experimental-config/gameinfo.gi#L980)) |
+| [`r_citadel_selection_outline2_alpha`](reference/generated/rendering.md#setting-convars-r_citadel_selection_outline2_alpha) | `0.8` | `0.2` (disabled, [L981](../stable-config/gameinfo.gi#L981)) | `0.2` (disabled, [L981](../experimental-config/gameinfo.gi#L981)) |
+| [`r_drawskybox`](reference/generated/rendering.md#setting-convars-r_drawskybox) | `true` | `true` (disabled, [L988](../stable-config/gameinfo.gi#L988)) | `true` (disabled, [L988](../experimental-config/gameinfo.gi#L988)) |
+| [`r_enable_cubemap_fog`](reference/generated/rendering.md#setting-convars-r_enable_cubemap_fog) | `true` | `false` (active, [L1096](../stable-config/gameinfo.gi#L1096)) | `false` (active, [L1096](../experimental-config/gameinfo.gi#L1096)) |
+| [`r_enable_gradient_fog`](reference/generated/rendering.md#setting-convars-r_enable_gradient_fog) | `true` | `false` (active, [L1097](../stable-config/gameinfo.gi#L1097)) | `false` (active, [L1097](../experimental-config/gameinfo.gi#L1097)) |
+| [`r_enable_volume_fog`](reference/generated/rendering.md#setting-convars-r_enable_volume_fog) | `true` | `false` (active, [L1098](../stable-config/gameinfo.gi#L1098)) | `false` (active, [L1098](../experimental-config/gameinfo.gi#L1098)) |
+| [`r_fallback_texture_lod_scale`](reference/generated/rendering.md#setting-convars-r_fallback_texture_lod_scale) | `2` | `8` (disabled, [L1031](../stable-config/gameinfo.gi#L1031)) | `8` (disabled, [L1031](../experimental-config/gameinfo.gi#L1031)) |
+| [`r_texture_lod_scale`](reference/generated/rendering.md#setting-convars-r_texture_lod_scale) | `1` | `8` (active, [L1110](../stable-config/gameinfo.gi#L1110)) | `8` (active, [L1110](../experimental-config/gameinfo.gi#L1110)) |
+| [`sc_disable_procedural_layer_rendering`](reference/generated/rendering.md#setting-convars-sc_disable_procedural_layer_rendering) | `false` | `false` (disabled, [L1001](../stable-config/gameinfo.gi#L1001)) | `false` (disabled, [L1001](../experimental-config/gameinfo.gi#L1001)) |
+| [`sc_disable_spotlight_shadows`](reference/generated/rendering.md#setting-convars-sc_disable_spotlight_shadows) | `false` | `1` (active, [L1135](../stable-config/gameinfo.gi#L1135)) | `1` (active, [L1135](../experimental-config/gameinfo.gi#L1135)) |
 
-| Name | Stable | Experimental |
-| --- | --- | --- |
-| `citadel_hud_objective_health_debug_show_midboss` | active | active |
-| `citadel_player_outline_enemies` | active | active |
-| `lb_enable_dynamic_lights` | active | active |
-| `lb_enable_fog_mixed_shadows` | active | active |
-| `lb_enable_lights` | active | active |
-| `lb_enable_stationary_lights` | active | active |
-| `lb_max_visible_barn_lights_override` | active | active |
-| `lb_mixed_shadows` | active | active |
-| `lb_shadow_map_cull_empty_mixed` | active | active |
-| `r_citadel_depthoffield_enable` | active | active |
-| `r_citadel_gpu_culling` | active | active |
-| `r_enable_cubemap_fog` | active | active |
-| `r_enable_gradient_fog` | active | active |
-| `r_enable_volume_fog` | active | active |
-| `r_texture_lod_scale` | active | active |
-| `sc_disable_spotlight_shadows` | active | active |
-
-## Complete pinned list
-
-This is a flag inventory, not a list of all ineffective tweaks. Missing-dump entries, server authority, saved
-settings, unsupported keys and conflicting assignments require separate investigation.
+## Complete pinned list (127)
 
 | Name | Declared default |
 | --- | --- |
@@ -173,14 +166,4 @@ settings, unsupported keys and conflicting assignments require separate investig
 | `sc_show_vt_stats` | `false` |
 | `sv_cheats` | `false` |
 
-## Refresh
-
-Use the same exact commit for dump, stock file and build metadata. With the downloaded dump:
-
-```sh
-python3 utils/convars.py --dump /path/to/convars.txt --config both audit
-```
-
-Recompute the full flag list from `gi.parse_dump`, compare it with this page, and update the reference manifest,
-snapshot and annotations through [AFTER-GAME-UPDATE.md](AFTER-GAME-UPDATE.md). Equal counts alone do not prove
-equal membership.
+Generated by `python3 utils/reference.py`. See [refresh instructions](AFTER-GAME-UPDATE.md).

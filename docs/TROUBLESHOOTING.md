@@ -20,8 +20,8 @@ Messages from [`DeadlockConfig-Update`](../README.md):
 
 | Message | Cause |
 | --- | --- |
-| `Deadlock (game\citadel folder) not found in any Steam library.` | Steam or Deadlock is not installed for this Windows user. |
-| A 404 error | The config file is missing on `main`. |
+| `Deadlock (game\citadel folder) not found in any Steam library.` | The script did not find the expected folder in the Steam library paths it could read. |
+| A 404 error | Check the requested repository, revision and path. |
 | `Could not resolve main to a commit` (warning) | The API was unreachable, rate limited, or returned an invalid SHA. The install uses the branch URL with unknown cache age. |
 | `A parameter cannot be found that matches parameter name ...` | The option is unavailable in this copy, or was removed. The command accepts only `-Ex` and `-SelfUpdate`. To refresh the command, run `DeadlockConfig-Update -SelfUpdate` (or repeat step 1 of the README) and open a new terminal. |
 | `Download is not a gameinfo.gi` | The download failed the basic content checks. The installed file was not copied over. |
@@ -44,8 +44,8 @@ Repository history associates odd double-quote counts in comments with this mana
 files pass the repository's parity check; this is not a test of every manager version.
 
 Deadlock Mod Manager merged a fix titled *preserve custom gameinfo search paths*
-([PR #1271](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/1271), November 7) after its latest
-stable release, v2.3.0 (November 1); as of 2026-12-07 the fix is only in nightly pre-releases. These configs add `citadel/custom` and `citadel/addons` mounts, so
+([PR #1271](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/1271), November 7) after [v2.3.0](https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/tag/v2.3.0)
+(November 1), still the latest stable release checked December 19. These configs add `citadel/custom` and `citadel/addons` mounts, so
 with v2.3.0 check the installed file after a modded launch: run `DeadlockConfig-Update` again and look for
 *(unchanged)* in its green line.
 
@@ -71,12 +71,12 @@ may matter, but their precedence is not established by this repository's text pa
 is unresolved, not proven removed. Never interpret an offline bot FPS improvement as an online result.
 
 To read running values, put one ConVar name per line in `game/citadel/cfg/probe.cfg`, run `exec probe` and read
-the `[Console] name = value` replies. Names joined with semicolons print nothing. Owner-tested 2026-11-03
+the `[Console] name = value` replies. Issue #89 reported silence for semicolon-separated queries. The owner’s 2026-11-03 observations were local
 ([runtime probe](research/OWNER-PROBE-2026-11-03.md)):
-- An `archive` ConVar shows the value saved in `machine_convars.vcfg`, not this file. For the frame limit, use the
+- Five `archive` names matched `machine_convars.vcfg`. For the frame limit, use the
   launch options `+fps_max 0 +fps_max_ui 0`; the menu sliders stop at 1000.
-- A `gameinfo_cannot_override` line shows Valve's default. That is expected, not a broken install.
-- `developmentonly` names print nothing or `Unknown command` (issue #89), which proves neither removal nor effect.
+- Two `gameinfo_cannot_override` names read their registered defaults. Current enforcement remains untested.
+- Separately, [issue #89](https://github.com/ghempy53/deadlock-config/issues/89) reported silence or `Unknown command` for restricted names. This cannot establish removal or effect.
 
 Keep the owner's uncapped DX11 setup. Renderer and OS tuning are covered, with evidence limits, in
 [INSTALL.md](INSTALL.md) and [WINDOWS11.md](WINDOWS11.md).

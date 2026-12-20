@@ -1,9 +1,340 @@
 {
   "build": 6913,
+  "comparison": {
+    "captures": [
+      {
+        "build": 6864,
+        "changed_sha256": {
+          "commands.txt": "7e191b65a6eb305abddf476ae06877e4a349abb3279e2a0b225c0aeda67cf408",
+          "convars.txt": "9163ebb202d3a757d0c1553eee85e295e32a294011f18f151596760691f695d7",
+          "gameinfo.gi": "7a2d04f33d6a9e44bc655c7ac92785b2a13ca06371ae328d0ec215bab3a3d191",
+          "popup_settings.xml": "adf260ac9e5d1cb91652aff1cde8b3bfc40253149be356365abb32ccdd7462fb",
+          "steam.inf": "02dc863058bd820da528e998ea71e5d956154ad2ff0b7488d952d7679b48dadb"
+        },
+        "commit": "554634163b8c55d4e3fde34fe1a277357bcd3d98",
+        "source": "11254827",
+        "utc": "2026-11-18T22:38:56Z"
+      },
+      {
+        "build": 6864,
+        "changed_sha256": {},
+        "commit": "8e7a86aac3fc547d33b02169b352e812702e1d4c",
+        "source": "11254827",
+        "utc": "2026-11-20T09:16:23Z"
+      },
+      {
+        "build": 6865,
+        "changed_sha256": {
+          "convars.txt": "56fb625bb236719442109b50ae918879c85a472d9dfa76f1b7ce340a29393fc8",
+          "steam.inf": "9dfe5179c53483865b50025ca2c86e65f8b8c1af7ff030bd84983df6278e4855"
+        },
+        "commit": "c68b966d918d30dd5c8efa302ffde233de70ad0e",
+        "source": "11267433",
+        "utc": "2026-11-23T19:41:44Z"
+      },
+      {
+        "build": 6866,
+        "changed_sha256": {
+          "convars.txt": "097e8cea199f0192d0aa369ec1a1367f1274ee47573f2c817f056986e1ea2c66",
+          "steam.inf": "fc06a25b109a97942ef0f58008567b626401e6303b8d5808e0294cfb2d88e77d"
+        },
+        "commit": "dca492d664e77bdef97eeb80bbcbf0b749df651a",
+        "source": "11272128",
+        "utc": "2026-11-24T20:01:05Z"
+      },
+      {
+        "build": 6868,
+        "changed_sha256": {
+          "steam.inf": "276b0d91de5a95e6e38fcd07f6e0004c4edc3a5e8656c0e1a6d818640f4ddefa"
+        },
+        "commit": "e835dad025d2d4ec7ef126aa13863d1df25d726d",
+        "source": "11273873",
+        "utc": "2026-11-24T23:43:16Z"
+      },
+      {
+        "build": 6871,
+        "changed_sha256": {
+          "commands.txt": "04c22c5796e3799ce1f237d5a46c3deae68fe83c26acb5db96234762b0909a9e",
+          "convars.txt": "5da6ab5aeab7627a430c13d8fe5ecd4e20fb75b0de80bc192aa55d4b454bea77",
+          "steam.inf": "e3a109a26c43d2dea80d96c4e6e92571e8f4632983d62b178bb07da09beb675f"
+        },
+        "commit": "77b862290ad3050cafd2e9c3f47e0532e9d6dcfd",
+        "source": "11279959",
+        "utc": "2026-11-26T17:24:05Z"
+      },
+      {
+        "build": 6872,
+        "changed_sha256": {
+          "steam.inf": "026c831163785588fb082b0a7c81697e7a2e92a997e44f98866fa00deb01277e"
+        },
+        "commit": "78fb3ee986fcc6f14409841b3f9e76f25aa393ca",
+        "source": "11280609",
+        "utc": "2026-11-27T05:07:34Z"
+      },
+      {
+        "build": 6873,
+        "changed_sha256": {
+          "steam.inf": "2f3ef038c4925399def4bfe421614995ae593ad15cbd52feac3d36ebf96fc455"
+        },
+        "commit": "5af9a052650ea6f47437041cbca686d88d8913d0",
+        "source": "11280634",
+        "utc": "2026-11-27T05:29:43Z"
+      },
+      {
+        "build": 6875,
+        "changed_sha256": {
+          "steam.inf": "dadf94c9196cde4963908ec4ddbef7ec678c2d15a7f5e5f8e44ccc9d174fd10d"
+        },
+        "commit": "6d9ccf2531f8b097e7b97908765eda6f1b501de1",
+        "source": "11280706",
+        "utc": "2026-11-27T06:41:32Z"
+      },
+      {
+        "build": 6877,
+        "changed_sha256": {
+          "convars.txt": "18fe80edf8030cb9f8071cb52ef1940b4471d8496f7526cc940144e30f504e72",
+          "steam.inf": "df6e99f19b35b873087baa40edc1d08cb4ef0c14b24ccd4d63c36ce059c3a53e"
+        },
+        "commit": "d2920730705cecb154a751dc6959787b98992580",
+        "source": "11280971",
+        "utc": "2026-11-27T15:02:01Z"
+      },
+      {
+        "build": 6880,
+        "changed_sha256": {
+          "convars.txt": "c1338df3580753d823fd5f1adbd4819cc526b89494a5dfa7ea1d6ff5e8d00479",
+          "steam.inf": "abb6047ba6d75a66b294c34a80f76850533f51d18f07295e5ad1abbc0d7f30db"
+        },
+        "commit": "38f122b60950338aacba5d62fabfd83a7d5bc3fb",
+        "source": "11281134",
+        "utc": "2026-11-27T17:03:37Z"
+      },
+      {
+        "build": 6882,
+        "changed_sha256": {
+          "convars.txt": "2b258e0108d02ce04ab9d5a06c90894be7f893f92535d93e76cd6168f659f47e",
+          "steam.inf": "e85a5e36bae95575a27e458bc14502e69dd20b49acc23ce8b12e8da18ea6b46d"
+        },
+        "commit": "09f9017193cc65084ef86aff45b7b3458fb2db0c",
+        "source": "11282085",
+        "utc": "2026-11-28T02:35:31Z"
+      },
+      {
+        "build": 6883,
+        "changed_sha256": {
+          "steam.inf": "983617691e93ecf5fdc85c90de0806acfcb070eeca66ca1796d19d8b73179500"
+        },
+        "commit": "2a1c8eab9ccf60b13a602cce3b1299b4880cc586",
+        "source": "11282490",
+        "utc": "2026-11-28T17:10:48Z"
+      },
+      {
+        "build": 6889,
+        "changed_sha256": {
+          "convars.txt": "40717d6063c266a3ddd7de2f00ba607e4e6c7baec10708494119bc936d9dcde9",
+          "steam.inf": "f7eee4516c894ef187423b3dbd64d435a1b7ca9889e3b214c702e0808641b68d"
+        },
+        "commit": "580cde9aec07ccddd1ae63366ba5e836b0e1d153",
+        "source": "11284255",
+        "utc": "2026-11-30T02:06:01Z"
+      },
+      {
+        "build": 6890,
+        "changed_sha256": {
+          "steam.inf": "fb1813b04cf71e529d4f60af9c6590b33778a17b770c8c72282f066ec1d13e69"
+        },
+        "commit": "cc5743b6987030a2afec4f7f1bddefe5b4510732",
+        "source": "11284857",
+        "utc": "2026-11-30T15:25:25Z"
+      },
+      {
+        "build": 6891,
+        "changed_sha256": {
+          "steam.inf": "bfb49ece15eab2285e338bad3fc0935ba649f5490e3b1dbf356bf1834987b909"
+        },
+        "commit": "fa8be5c2272c70971b3838fe00b0bb5d9e99407e",
+        "source": "11287645",
+        "utc": "2026-11-30T22:48:00Z"
+      },
+      {
+        "build": 6894,
+        "changed_sha256": {
+          "steam.inf": "ab38f0ff585999e675d80c97945df7e3ebc4c9fe8ad9ab531ce6280353324689"
+        },
+        "commit": "8de0b7c31084164b89ad4b3fbdc533145e224abb",
+        "source": "11292275",
+        "utc": "2026-12-01T21:52:21Z"
+      },
+      {
+        "build": 6895,
+        "changed_sha256": {
+          "steam.inf": "589c6b0490a7d68bfe6f9aace96a7c169f25a594600df5b03db4eb5db1f26aa1"
+        },
+        "commit": "23282b5ce8d57fc8455c529f34a33486dce18b3c",
+        "source": "11292625",
+        "utc": "2026-12-02T17:17:47Z"
+      },
+      {
+        "build": 6897,
+        "changed_sha256": {
+          "popup_settings.xml": "fc3a095d776011ae3f0ae021fba8032bcbd7d264b9b4d136e6dcf31de9a2e4b0",
+          "steam.inf": "1c32e56b95c2ea6616fbfad856d240d0b67777aa80ba9e4e02d96d64bc2e4684"
+        },
+        "commit": "39b80b69e0c36139faef4cceb71abf2f9303db44",
+        "source": "11308769",
+        "utc": "2026-12-04T21:40:41Z"
+      },
+      {
+        "build": 6899,
+        "changed_sha256": {
+          "convars.txt": "af1d9b88676f58aa8a0c60536e6e1c51433b3a1fbeab8e1b8dc7c3946009c949",
+          "steam.inf": "cd188d51c5e0870f4e1aded246f0b67d9fd0d194c436d75fb2185b3900e533b0"
+        },
+        "commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
+        "preset_sha256": {
+          "video_defaults_0.txt": "94db7235757e9223e846908095bfe379ab883d51a98584c04e00bf6e639954c1",
+          "video_defaults_1.txt": "c47aab6a3bc4dad82c9b735f4f9873889a056ae22657eafc4a6460afa5a1bd84",
+          "video_defaults_2.txt": "68b1ca93023f3def74a03f9466c6a5ea26eb73614c9851cd7e534df43ff8d6a8",
+          "video_defaults_3.txt": "4858e218e9529e81d591de9a28204e0f0fb74e5346f8b4382935ec890f53a9ba"
+        },
+        "source": "11312395",
+        "utc": "2026-12-07T00:20:32Z"
+      },
+      {
+        "build": 6905,
+        "changed_sha256": {
+          "commands.txt": "c2cd2f39c0ecbd343523009d03a7a0512b4f262e78182db790cd9d0f32f16df6",
+          "convars.txt": "36830f459b1896b8cddf700f41e2060f544659499a2734d1f1b4876eaebc64f9",
+          "gameinfo.gi": "3ee477b7ecb7a9f86c7822168fef1cc794a5bdfd54738b61d5ec910ac8a25a1c",
+          "popup_settings.xml": "d5cbaa1120a7dd5e7f58849c4521b185a772835f4f55e81329c47a9a8078b4ee",
+          "steam.inf": "cbc7415e4f4ff219540ae290704141db503d4800a61759e6e23fd84204ead145"
+        },
+        "commit": "37c2518b18fb51058f81f08dbe153e1a8cfa2e63",
+        "preset_sha256": {
+          "video_defaults_0.txt": "70a3015f5b561e7a101ee7209b66b06ba4f1eed607c5071121fa136b2f13c7f5",
+          "video_defaults_1.txt": "4cc9dbbd656fea4f90bcb8f8cab8a5bfa8564543fd9eb63beaca1d2ade61d649",
+          "video_defaults_2.txt": "a2e0f50683fa1cd1f9d0d400caf1d0e934dae931680fe4882161360ae00e1e09",
+          "video_defaults_3.txt": "0075b7ee4b48b14b95598960101a545c701e13a29d02f5c7e35ce2bfc6e87599"
+        },
+        "source": "11331222",
+        "utc": "2026-12-10T20:25:16Z"
+      },
+      {
+        "build": 6909,
+        "changed_sha256": {
+          "steam.inf": "6bb0f846625cdfad820491bde86b4abd26f1053337232b4ef7c93f7cb15a917a"
+        },
+        "commit": "ddfb25af194da8cad0328db996d842e45e3d9688",
+        "source": "11332906",
+        "utc": "2026-12-11T01:03:59Z"
+      },
+      {
+        "build": 6911,
+        "changed_sha256": {
+          "steam.inf": "cbb5c1267c7c5c81b6ba1d8d32dde1e0719232596dd56bb03e148cc922c7a9e9"
+        },
+        "commit": "e169fa2d57a8c3a0d973dece37ca50b68d8c5b63",
+        "source": "11334691",
+        "utc": "2026-12-11T21:36:29Z"
+      },
+      {
+        "build": 6912,
+        "changed_sha256": {
+          "steam.inf": "ff8ca74345e75a5b3a9906005a43b5029e73d8032103b29b2dca7f251ebc2094"
+        },
+        "commit": "74d348a4dfdcf9d3d382a77989992f34ca3fcfab",
+        "source": "11336369",
+        "utc": "2026-12-11T23:38:12Z"
+      },
+      {
+        "build": 6913,
+        "changed_sha256": {
+          "steam.inf": "1273ea8cc4eb41bd337fe66f5e5c42fa6aa7478012e0ca8c49e42f7fe80593a8"
+        },
+        "commit": "f01138fa6ce761352d3e3cc76661d6b9731602ad",
+        "source": "11337474",
+        "utc": "2026-12-12T04:30:53Z"
+      }
+    ],
+    "game_history": "https://api.github.com/repos/SteamTracking/GameTracking-Deadlock/commits?since=2026-11-18T00:00:00Z&until=2026-12-19T23:34:00Z&per_page=100",
+    "start_utc": "2026-11-19T00:00:00Z",
+    "through_utc": "2026-12-19T23:34:00Z",
+    "upstream": [
+      {
+        "commit": "48f2ed1f4c2235bdcde665f3ae0c47c62b904eca",
+        "gameinfo_sha256": "ee003ebf1af459d3ee7352ef3da7c2e7abc255199a2206b74383773d865cd058",
+        "utc": "2026-11-18T19:14:26Z"
+      },
+      {
+        "commit": "b29993a80c01c4bea79273f0a035e93bad4607d1",
+        "gameinfo_sha256": "ee003ebf1af459d3ee7352ef3da7c2e7abc255199a2206b74383773d865cd058",
+        "utc": "2026-11-20T01:04:58Z"
+      },
+      {
+        "commit": "0f0bd065160c8ad4f18aeaae34c509af1d2df602",
+        "gameinfo_sha256": "ee003ebf1af459d3ee7352ef3da7c2e7abc255199a2206b74383773d865cd058",
+        "utc": "2026-11-21T05:26:59Z"
+      },
+      {
+        "commit": "c636bda3de1bfa5c06faa7a12f03d30aebd59401",
+        "gameinfo_sha256": "ee003ebf1af459d3ee7352ef3da7c2e7abc255199a2206b74383773d865cd058",
+        "utc": "2026-11-24T00:08:17Z"
+      },
+      {
+        "commit": "ef73b6848607e29200e038346b39822a00877178",
+        "gameinfo_sha256": "ee003ebf1af459d3ee7352ef3da7c2e7abc255199a2206b74383773d865cd058",
+        "utc": "2026-11-27T19:58:26Z"
+      },
+      {
+        "commit": "ff494a9732b94ec84a1228ddfe1f475d93cb9aaf",
+        "gameinfo_sha256": "f938ecddf60ecb5caa25d4fa2feae6357d4cb9465a91bffca743b932e2916eed",
+        "utc": "2026-11-30T15:48:10Z"
+      },
+      {
+        "commit": "895b7d43ff35ce7dd7f1eeb900fd0fb20988a755",
+        "gameinfo_sha256": "f938ecddf60ecb5caa25d4fa2feae6357d4cb9465a91bffca743b932e2916eed",
+        "utc": "2026-11-30T16:21:07Z"
+      },
+      {
+        "commit": "5b2cb63cd13b9ecc04298912ac7dca83b17314ef",
+        "gameinfo_sha256": "ed6513a4d89e90eb773b1a461daee1a47e450f2581b5147ee3cfe07bca12bbae",
+        "utc": "2026-12-11T22:20:03Z"
+      },
+      {
+        "commit": "1a58c3eb1fc482e6c2f359ec40bbe16130cdda73",
+        "gameinfo_sha256": "ed6513a4d89e90eb773b1a461daee1a47e450f2581b5147ee3cfe07bca12bbae",
+        "utc": "2026-12-11T22:48:59Z"
+      },
+      {
+        "commit": "8f7639f665b2a829f3e25da7adc99472347da657",
+        "gameinfo_sha256": "7126a48ff4b8478459ab6ad33dc158b2bfb19274466197ce14ad1aaddf017778",
+        "utc": "2026-12-12T01:11:52Z"
+      },
+      {
+        "commit": "3829767a256503c70fdf41994157fa328d31fd8f",
+        "gameinfo_sha256": "f72f0085acee1238ef93e9a99e7dff743cbdf0a7f5500f793aa10b86d31cbdd3",
+        "utc": "2026-12-12T01:12:38Z"
+      },
+      {
+        "commit": "235825230e0d1a2402fc4ce26ca2de7af5a38c0e",
+        "gameinfo_sha256": "bf784fa056475fe4e12b2a8460f9cefc8bc48ae0033f21a570ab998de49c186b",
+        "utc": "2026-12-14T21:00:04Z"
+      }
+    ],
+    "upstream_history": "https://api.github.com/repos/Sqooky/OptimizationLock/commits?since=2026-11-18T00:00:00Z&until=2026-12-19T23:34:00Z&per_page=100"
+  },
   "files": {
+    "commands.txt": {
+      "sha256": "c2cd2f39c0ecbd343523009d03a7a0512b4f262e78182db790cd9d0f32f16df6",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt"
+    },
     "convars.txt": {
       "sha256": "36830f459b1896b8cddf700f41e2060f544659499a2734d1f1b4876eaebc64f9",
       "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
+    },
+    "popup_settings.xml": {
+      "sha256": "d5cbaa1120a7dd5e7f58849c4521b185a772835f4f55e81329c47a9a8078b4ee",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml"
     },
     "steam.inf": {
       "sha256": "1273ea8cc4eb41bd337fe66f5e5c42fa6aa7478012e0ca8c49e42f7fe80593a8",
@@ -23,14 +354,34 @@
     }
   },
   "previous_valve_commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
-  "refresh_note": "2026-12-16: upstream repinned to OptimizationLock main 2358252 (4.2, December 14), whose only change since 3829767 raises its r_aspectratio from 2.15 to 2.30; both configs keep the owner's 2.54 and are unchanged. Valve data stays at build 6913, source revision 11337474 (GameTracking f01138fa6ce761352d3e3cc76661d6b9731602ad, repinned 2026-12-12 from build 6899 at 741383d8ab9953c63d42ebff59b51ea180805e1f), still the latest capture. Build 6905 added phys_cull_internal_mesh_contacts 1 to the stock gameinfo.gi tail (PGIVersion unchanged) and registered r_citadel_shader_quality; both configs carry both. The dump since 6899 adds 17 ConVars, changes 3 and lacks 13, four of which both configs set (citadel_hideout_ball_show_juggle_count, citadel_hideout_ball_show_juggle_fx, citadel_show_minimap_reveal_indicators, r_arealights); absence is unresolved.",
-  "repository_commit": "3b516c607e8a1cc585d894bd5f3f76bdb080fb2d",
-  "research_date": "2026-12-16",
+  "refresh_note": "Both remote heads rechecked. Same 6913 capture as the last verification. Previous distinct game pin was 6899. See docs/AUDIT.md for the Nov 19–Dec 19 comparison, provenance and limitations.",
+  "repository_commit": "64b28e5f4344ae63323f3cecb5669b4eda91f036",
+  "research_date": "2026-12-19",
   "source_revision": "11337474",
   "supplementary_evidence": {
+    "citadel_main_english.txt": {
+      "sha256": "f8c6dfe5aaae00e9f9f02ff0f8f45dd67442c59b61781460f0f8521ad55b6138",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt"
+    },
+    "client_strings.txt": {
+      "sha256": "42652629e9829804da64a03180c3b6a50145bdd478bba38ce4d2578734c0648c",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt"
+    },
     "engine2_strings.txt": {
       "sha256": "ce576fb379809b5fcaca6fabd34d36db30fbe09a027b61c1c0c45bd61f55b0e6",
       "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/engine2_strings.txt"
+    },
+    "hud_event_indicator.css": {
+      "sha256": "3fc1a4ab6df12be6890ff60cad592659efe61b256efda636b41d472a709e4c36",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css"
+    },
+    "hud_hero_testing.xml": {
+      "sha256": "61588a0ae40d64592cff5584b52e82299d34e3d1f6bda56776b63c9bb81ba107",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/hud_hero_testing.xml"
+    },
+    "machine_convars_default.vcfg": {
+      "sha256": "30b132aac81662e1d4afbff4cee080b0883115f3b1fb0854c537dcce98c9fa81",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/cfg/machine_convars_default.vcfg"
     },
     "materialsystem2_strings.txt": {
       "sha256": "53e0af358f1eb06d7f052deafab52cde3608a1e7ba9f8e38e9e78043e3d4362c",
@@ -51,6 +402,18 @@
     "scenesystem_strings.txt": {
       "sha256": "18d3176ba1f777a0a0586a36c54105ad68408c698205cf2161f2bb0d8082c5b7",
       "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/scenesystem_strings.txt"
+    },
+    "server_strings.txt": {
+      "sha256": "607714edac83402e91f5d8cf2470fa0cd68469e82ebaa479dc662a7cdd15a849",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/server_strings.txt"
+    },
+    "unit_status_v2.css": {
+      "sha256": "e2340184718203521ae8cbc5b4b7f9745ff2be64e5133b8388013d855fc74152",
+      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css"
+    },
+    "upstream-LICENSE": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/235825230e0d1a2402fc4ce26ca2de7af5a38c0e/LICENSE"
     },
     "video_defaults_0.txt": {
       "sha256": "70a3015f5b561e7a101ee7209b66b06ba4f1eed607c5071121fa136b2f13c7f5",
@@ -74,6 +437,8 @@
     }
   },
   "upstream_commit": "235825230e0d1a2402fc4ce26ca2de7af5a38c0e",
+  "upstream_commit_utc": "2026-12-14T21:00:04Z",
+  "valve_capture_utc": "2026-12-12T04:30:53Z",
   "valve_commit": "f01138fa6ce761352d3e3cc76661d6b9731602ad",
   "valve_provenance": "SteamTracking is a third-party mirror of captured Valve files and console help, not Valve publication or source code."
 }

@@ -1,8 +1,8 @@
 # Documentation
 
 Start with [CONFIGS.md](CONFIGS.md) for what the files are and what is still untested, or the
-[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-16**: both configs are
-OptimizationLock **4.2** and byte-identical; Valve data is pinned to build **6913**.
+[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-19** against build **6913**.
+Both configs use OptimizationLock **4.2** with the same settings. Experimental corrects comments.
 
 ## Using the configs
 
@@ -10,7 +10,7 @@ OptimizationLock **4.2** and byte-identical; Valve data is pinned to build **691
 | --- | --- |
 | [Install and update](../README.md) | `DeadlockConfig-Update` setup, install and self-update; add `-Ex` for experimental |
 | [Current status and owner decisions](CONFIGS.md) | Provenance, owner settings, open in-game checks and structural caveats |
-| [Complete reference](SETTING-REFERENCE.md) | All 853 setting paths across both configs, including disabled tweaks, engine keys and mod paths |
+| [Complete reference](SETTING-REFERENCE.md) | All 855 setting paths across both configs, including disabled tweaks, engine keys and mod paths |
 | [Install and rollback](INSTALL.md) | Manual install, backups, Steam restoration, launch options and saved settings |
 | [In-game settings](IN-GAME-SETTINGS.md) | Saved values versus this file, textures, camera/FOV and HUD |
 | [Troubleshooting](TROUBLESHOOTING.md) | Update-command errors, matchmaking, Mod Manager, HUD and ineffective settings |
@@ -22,9 +22,10 @@ OptimizationLock **4.2** and byte-identical; Valve data is pinned to build **691
 
 | Document | Purpose |
 | --- | --- |
+| [Build 6913 audit](AUDIT.md) | Update history, evidence, control classifications, validation and open tests |
 | [Changelog](CHANGES.txt) | Config changes since the October 27 base, newest last |
 | [2026-11-03 owner test](research/OWNER-TEST-2026-11-03.md) | Hideout, Sandbox and one matchmade Street Brawl on build 6842, with log analysis |
-| [2026-11-03 runtime probe](research/OWNER-PROBE-2026-11-03.md) | Saved archived values beat gameinfo, blocked lines ignored, uncapped needs launch options |
+| [2026-11-03 runtime probe](research/OWNER-PROBE-2026-11-03.md) | Five saved values, two restricted lines and frame-limit launch options in the Hideout |
 | [After a patch](AFTER-GAME-UPDATE.md) | Reproducible source, default and flag refresh for both configs |
 | [Maintainer guidance](CLAUDE.md) | Current rules for maintenance work |
 | [Utilities](../utils/README.md) | Commands, coverage, offline inputs, exit codes and tests |
