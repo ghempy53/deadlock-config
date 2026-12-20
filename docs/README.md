@@ -1,7 +1,7 @@
 # Documentation
 
 Start with [CONFIGS.md](CONFIGS.md) for what the files are and what is still untested, or the
-[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-19** against build **6913**.
+[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-20 UTC** against build **6913**.
 Both configs use OptimizationLock **4.2** with the same settings. Experimental corrects comments.
 
 ## Using the configs
@@ -15,7 +15,7 @@ Both configs use OptimizationLock **4.2** with the same settings. Experimental c
 | [In-game settings](IN-GAME-SETTINGS.md) | Saved values versus this file, textures, camera/FOV and HUD |
 | [Troubleshooting](TROUBLESHOOTING.md) | Update-command errors, matchmaking, Mod Manager, HUD and ineffective settings |
 | [Windows, driver and BIOS](WINDOWS11.md) | Owner baseline and evidence limits for platform tuning |
-| [Stable nondefault subset](STABLE-NONDEFAULT-CONVARS.md) | Generated quick comparison against Valve defaults |
+| [Stable nondefault subset](STABLE-NONDEFAULT-CONVARS.md) | Registered differences, stock matches and unknown defaults |
 | [Flagged ConVars](BLOCKED-CONVARS.md) | Current `gameinfo_cannot_override` list and the lines both configs carry |
 
 ## Evidence and maintenance
@@ -27,7 +27,7 @@ Both configs use OptimizationLock **4.2** with the same settings. Experimental c
 | [2026-11-03 owner test](research/OWNER-TEST-2026-11-03.md) | Hideout, Sandbox and one matchmade Street Brawl on build 6842, with log analysis |
 | [2026-11-03 runtime probe](research/OWNER-PROBE-2026-11-03.md) | Five saved values, two restricted lines and frame-limit launch options in the Hideout |
 | [After a patch](AFTER-GAME-UPDATE.md) | Reproducible source, default and flag refresh for both configs |
-| [Maintainer guidance](CLAUDE.md) | Current rules for maintenance work |
+| [Maintainer guidance](../AGENTS.md) | Local skills and owner rules, with an [editing and validation checklist](CLAUDE.md) |
 | [Utilities](../utils/README.md) | Commands, coverage, offline inputs, exit codes and tests |
 | [Source manifest](reference/sources.json) | Full commits, build and hashes of the pinned Valve and upstream data |
 | [Coverage inventory](reference/coverage.json) | Every occurrence, state, source line and current config hash |

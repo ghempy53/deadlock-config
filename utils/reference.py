@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the complete setting reference from pinned evidence and durable annotations.
 
+python3 utils/reference.py --lookup NAME  # one exact setting, offline
 python3 utils/reference.py --refresh  # fetch and hash-check the declared snapshots
 python3 utils/reference.py            # offline regeneration
 python3 utils/reference.py --check    # offline coverage and stale-output check
@@ -15,9 +16,11 @@ from pathlib import Path
 import re
 import sys
 import urllib.request
+from xml.parsers import expat
 
 import gi
 import convars
+import nondefaults
 
 ROOT = gi.REPO
 DATA = ROOT / "docs/reference"
@@ -26,48 +29,34 @@ SNAPSHOT = DATA / "snapshot.json"
 CONFIGS = {k: ROOT / f"{k}-config/gameinfo.gi" for k in ("stable", "experimental")}
 # Owner runtime evidence cited by generated flag caveats; the link is relative to docs/reference/generated/.
 PROBE = "owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)"
-# Deliberately strict: excludes prose, recognizes quoted/unquoted numeric disabled keys.
-DISABLED = re.compile(r'^\s*//\s*([A-Za-z_][\w.]*)\s+(?:"([^"]*)"|([-+]?\d+(?:\.\d+)?|true|false))\s*(?://.*)?$')
+REQUIRED = {
+    "commands.txt", "convars.txt", "steam.inf", "stock-gameinfo.gi", "upstream-gameinfo.gi",
+    "upstream-README.md", "upstream-LICENSE", "popup_settings.xml", "hud_hero_testing.xml",
+    "machine_convars_default.vcfg", "hud_event_indicator.css", "unit_status_v2.css", "citadel_main_english.txt",
+    *(f"video_defaults_{i}.txt" for i in range(4)),
+    *(f"{name}_strings.txt" for name in ("client", "server", "engine2", "particles", "materialsystem2",
+                                       "rendersystemdx11", "rendersystemvulkan", "scenesystem", "worldrenderer")),
+}
 
 
 def inventory(text):
-    """Preserve all scalar occurrences, disabled lines, nested keys and empty sections."""
+    """Preserve scalar and empty section order, including inline sections."""
     root = gi.gameinfo_root(text)
-    rows = [{"path": "/".join(p), "value": v, "line": n, "active": True, "kind": "scalar"}
-            for p, v, n in gi.flatten(root)]
-    sections = []
+    rows, sections = [], []
 
-    def visit(node, path):
+    def visit(node, prefix):
         for c in node.children:
+            path = prefix + c.key
             if c.value is None:
-                p = path + [c.key]
-                sections.append({"path": "/".join(p), "line": c.line})
-                if not c.children:
-                    rows.append({"path": "/".join(p), "value": "{}", "line": c.line,
-                                 "active": True, "kind": "empty section"})
-                visit(c, p)
-    visit(root, [])
-    by_line = defaultdict(list)
-    for token in gi.tokenize(text):
-        by_line[token[1]].append(token)
-    stack, pending = [], None
-    for n, line in enumerate(text.splitlines(), 1):
-        match = DISABLED.match(line)
-        if match and stack and stack[0] == "GameInfo":
-            key, quoted, bare = match.groups()
-            rows.append({"path": "/".join(stack[1:] + [key]), "value": quoted if quoted is not None else bare,
-                         "line": n, "active": False, "kind": "scalar"})
-        for token, _, quoted in by_line[n]:
-            if token == "{" and not quoted:
-                stack.append(pending)
-                pending = None
-            elif token == "}" and not quoted:
-                stack.pop()
-                pending = None
-            elif pending is None:
-                pending = token
-            else:
-                pending = None
+                sections.append({"path": path, "line": c.line})
+                if c.children:
+                    visit(c, path + "/")
+                    continue
+            rows.append({"path": path, "value": "{}" if c.value is None else c.value, "line": c.line,
+                         "active": True, "kind": "empty section" if c.value is None else "scalar"})
+    visit(root, "")
+    for path, value, n in gi.disabled_entries(root, text.splitlines()):
+        rows.append({"path": "/".join(path), "value": value, "line": n, "active": False, "kind": "scalar"})
     return sorted(rows, key=lambda r: r["line"]), sections
 
 
@@ -79,14 +68,59 @@ def dumps(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
 
 
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+
+def validate_manifest(manifest):
+    for key in ("valve_commit", "upstream_commit", "upstream_adopted_commit"):
+        if not re.fullmatch("[0-9a-f]{40}", manifest[key]):
+            raise ValueError(f"Expected a full commit for {key}")
+    files, extras = manifest["files"], manifest["supplementary_evidence"]
+    if files.keys() & extras.keys():
+        raise ValueError("Duplicate filename in source manifest")
+    entries = {**files, **extras}
+    if missing := REQUIRED - entries.keys():
+        raise ValueError(f"Missing source files: {sorted(missing)}")
+    for name, entry in entries.items():
+        upstream = name.startswith("upstream-")
+        repo = "Sqooky/OptimizationLock" if upstream else "SteamTracking/GameTracking-Deadlock"
+        ref = manifest["upstream_commit" if upstream else "valve_commit"]
+        source_name = name.removeprefix("stock-").removeprefix("upstream-")
+        if (Path(name).name != name or not entry["url"].endswith("/" + source_name)
+                or not entry["url"].startswith(f"https://raw.githubusercontent.com/{repo}/{ref}/")
+                or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])):
+            raise ValueError(f"{name}: invalid hash or URL outside the declared source pin")
+
+
+def check_build(manifest, steam):
+    pairs = (line.split("=", 1) for line in steam.splitlines() if "=" in line)
+    fields = unique_keys(pairs)
+    for name, value in (("ClientVersion", manifest["build"]), ("ServerVersion", manifest["build"]),
+                        ("SourceRevision", manifest["source_revision"]), ("appID", "1422450")):
+        if fields.get(name) != str(value):
+            raise ValueError(f"steam.inf: {name} does not match manifest ({value})")
+
+
 def read_sources(manifest, local_dir=None):
     sources = {}
     for name, entry in {**manifest["files"], **manifest.get("supplementary_evidence", {})}.items():
-        if local_dir:
+        if local_dir is not None:
             data = (Path(local_dir) / name).read_bytes()
         else:
             with urllib.request.urlopen(entry["url"], timeout=45) as response:
                 data = response.read()
+        if not data.strip():
+            raise ValueError(f"{name}: empty source")
         if digest(data) != entry["sha256"]:
             raise ValueError(f"{name}: SHA-256 mismatch; do not mix snapshots")
         sources[name] = data.decode("utf-8")
@@ -94,27 +128,47 @@ def read_sources(manifest, local_dir=None):
 
 
 def make_snapshot(manifest, local_dir):
+    validate_manifest(manifest)
     raw = read_sources(manifest, local_dir)
+    check_build(manifest, raw["steam.inf"])
     paths = {r["path"] for file in CONFIGS.values() for r in inventory(file.read_text(encoding="utf-8"))[0]}
     names = {p.split("/")[1] for p in paths if p.startswith("ConVars/")}
-    dump = gi.parse_dump(raw["convars.txt"])
-    commands = gi.parse_dump(raw["commands.txt"])
+    dump = gi.parse_dump(raw["convars.txt"], require_help=True)
+    commands = gi.parse_dump(raw["commands.txt"], commands=True, require_help=True)
+    for file, records in (("convars.txt", dump), ("commands.txt", commands)):
+        if len(records) != manifest["registration_counts"][file]:
+            raise ValueError(f"{file}: registration count differs from manifest")
     bindings = defaultdict(list)
     for file in ("popup_settings.xml", "hud_hero_testing.xml"):
-        for line, text in enumerate(raw[file].splitlines(), 1):
-            for name in re.findall(r'\bconvar="([^"]+)"', text):
-                if name in names:
-                    bindings[name].append([file, line])
+        parser = expat.ParserCreate()
+
+        def start_tag(tag, attrs):
+            name = attrs.get("convar")
+            if name in names:
+                bindings[name].append([file, parser.CurrentLineNumber])
+
+        parser.StartElementHandler = start_tag
+        parser.Parse(raw[file], True)
     presets = defaultdict(dict)
     for level in range(4):
-        for path, value, _ in gi.flatten(gi.parse_kv(raw[f"video_defaults_{level}.txt"])):
+        file = f"video_defaults_{level}.txt"
+        root = gi.parse_kv(raw[file])
+        config = root.section("config")
+        if len(root.children) != 1 or not config or not any(c.key.startswith("setting.") and c.value is not None
+                                                           for c in config.children):
+            raise ValueError(f"{file}: missing or ambiguous preset data")
+        for path, value, _ in gi.flatten(config):
             name = path[-1].removeprefix("setting.")
             if name in names:
+                if str(level) in presets[name]:
+                    raise ValueError(f"{file}: duplicate preset for {name}")
                 presets[name][str(level)] = value
     # Keep relevant registrations, the full blocked list and all stock/upstream occurrences.
     cvs = {name: {"default": cv.default, "flags": sorted(cv.flags), "min": cv.min, "max": cv.max,
-                  "description": cv.description} for name, cv in dump.items() if name in names}
+                  "description": cv.description, **({"enum": cv.enum} if cv.enum else {})}
+           for name, cv in dump.items() if name in names}
     return {"manifest_sha256": digest(MANIFEST.read_bytes()), "convars": cvs,
+            "unregistered": sorted(names - dump.keys() - commands.keys()), "command_total": len(commands),
             "commands": {name: {"flags": sorted(cmd.flags), "description": cmd.description}
                          for name, cmd in commands.items() if name in names},
             "bindings": bindings, "presets": presets,
@@ -186,7 +240,7 @@ def applicability(cv, path, entries, command=None):
         if flags & {"cheat", "developmentonly"}:
             note = "Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions."
             if "cheat" in flags:
-                note += f" Two cheat-flagged lines read this file's values in a local session ({PROBE}); online values are untested."
+                note += f" Two local readbacks matched cheat-flagged requests in the tested 3.8 file ({PROBE}). Online values are untested."
             notes.append(note)
     elif command:
         notes.append("The command registration supplies no variable default or range. Execution through this section is unverified.")
@@ -207,12 +261,19 @@ def applicability(cv, path, entries, command=None):
     return " ".join(notes)
 
 
+def direct_scalar(row):
+    path = row["path"]
+    return row["kind"] == "scalar" and path.startswith("ConVars/") and path.count("/") == 1
+
+
 def classify(path, rows, snapshot, has_stock, local_readback=None):
     """Classify an active path once per variant. Registration alone leaves the file route open."""
     active = [r["value"] for r in rows if r["active"]]
     if not active:
         return "disabled" if rows else "not present"
     if path.startswith("ConVars/"):
+        if any(r.get("kind") == "empty section" for r in rows):
+            return "unresolved"
         name = path.split("/")[1]
         cv = snapshot["convars"].get(name)
         if not cv:
@@ -223,7 +284,8 @@ def classify(path, rows, snapshot, has_stock, local_readback=None):
             if len({gi.normalize(v) for v in active}) > 1 or any(
                     not convars.in_range(v, gi.ConVar(name=name, **cv)) for v in active):
                 return "unresolved"
-            if local_readback is not None and gi.normalize(local_readback) == gi.normalize(active[0]):
+            if (local_readback is not None and gi.normalize(local_readback) == gi.normalize(active[0])
+                    and gi.normalize(local_readback) != gi.normalize(cv["default"])):
                 return "conditionally effective"
     return "conditionally effective" if has_stock else "unresolved"
 
@@ -259,13 +321,15 @@ def blocked_report(manifest, snapshot, maps):
 def outputs(manifest, snapshot):
     current = {k: inventory(p.read_text(encoding="utf-8")) for k, p in CONFIGS.items()}
     paths = sorted({r["path"] for rows, _ in current.values() for r in rows})
+    if len(set(map(anchor, paths))) != len(paths):
+        raise ValueError("Two setting paths produce the same Markdown anchor")
     if paths != snapshot["covered_paths"]:
         raise ValueError("Config inventory changed: refresh the pinned snapshot and annotations before generating")
     metadata = {}
     for file in sorted(DATA.glob("*.json")):
         if file.name in ("sources.json", "snapshot.json", "coverage.json"):
             continue
-        for path, record in json.loads(file.read_text(encoding="utf-8")).items():
+        for path, record in load_json(file).items():
             if path in metadata:
                 raise ValueError(f"Duplicate metadata for {path} in {file.name}")
             metadata[path] = record
@@ -324,6 +388,8 @@ def outputs(manifest, snapshot):
                 out += [f"**{registration}:** default `{cell(cv['default'])}`; bounds `{bounds}`; flags `{cell(' '.join(cv['flags']) or '(none listed)')}`. [Captured console metadata]({dump_url}).",
                         "", "**Console help:** " + (cv["description"] or "No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown."), "",
                         "**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.", ""]
+                if cv.get("enum"):
+                    out += [f"**Captured enum name** `{cell(cv['enum'])}`. Valid members need separate evidence.", ""]
                 if path.count("/") == 1:
                     outside = sorted({r["value"] for v in CONFIGS for r in maps[v][path]
                                       if not convars.in_range(r["value"], gi.ConVar(name=cv_name, **cv))})
@@ -354,8 +420,7 @@ def outputs(manifest, snapshot):
         for r in rows:
             inventory_rows.append({"variant": variant, **r,
                                    "assessment": ratings[variant][r["path"]] if r["active"] else "disabled"})
-        direct = [p for p in paths if p.startswith("ConVars/") and p.count("/") == 1
-                  and any(r["active"] for r in maps[variant][p])]
+        direct = {r["path"] for r in rows if r["active"] and direct_scalar(r)}
         counts[variant] = {"active_direct_names": len(direct),
                            "active_direct_assessments": Counter(ratings[variant][p] for p in direct),
                            "active_path_assessments": Counter(ratings[variant][p] for p in paths
@@ -363,34 +428,78 @@ def outputs(manifest, snapshot):
                            "active_occurrences": sum(r["active"] for r in rows),
                            "active_scalar_occurrences": sum(r["active"] and r["kind"] == "scalar" for r in rows),
                            "empty_sections": sum(r["kind"] == "empty section" for r in rows),
-                           "active_direct_convars": sum(r["active"] and r["path"].startswith("ConVars/") and r["path"].count("/") == 1 for r in rows),
-                           "disabled_direct_convars": sum(not r["active"] and r["path"].startswith("ConVars/") and r["path"].count("/") == 1 for r in rows),
+                           "active_direct_convars": sum(r["active"] and direct_scalar(r) for r in rows),
+                           "disabled_direct_convars": sum(not r["active"] and direct_scalar(r) for r in rows),
                            "disabled_occurrences": sum(not r["active"] for r in rows),
                            "unique_paths": len({r["path"] for r in rows}), "sections": len(sections)}
     coverage = {"unique_paths": len(paths), "explained_paths": len(metadata), "counts": counts,
                 "configs_sha256": {k: digest(p.read_bytes()) for k, p in CONFIGS.items()}, "inventory": inventory_rows,
                 "sections": {k: sections for k, (_, sections) in current.items()}}
     pages[DATA / "coverage.json"] = dumps(coverage)
+    pages[nondefaults.OUT] = nondefaults.report(manifest, snapshot)
     return pages, coverage
+
+
+def validate_snapshot(manifest, snapshot):
+    validate_manifest(manifest)
+    if snapshot["manifest_sha256"] != digest(MANIFEST.read_bytes()):
+        raise ValueError("Source manifest changed: refresh and review the snapshot")
+    check_build(manifest, snapshot["steam_inf"])
+    names = {p.split("/")[1] for p in snapshot["covered_paths"] if p.startswith("ConVars/")}
+    registered = snapshot["convars"].keys() | snapshot["commands"].keys()
+    if names - registered != set(snapshot["unregistered"]) or registered - names:
+        raise ValueError("Incomplete or inconsistent snapshot registration inventory")
+    if (snapshot["blocked_total"] != len(snapshot["blocked"])
+            or snapshot["dump_total"] != manifest["registration_counts"]["convars.txt"]
+            or snapshot["command_total"] != manifest["registration_counts"]["commands.txt"]):
+        raise ValueError("Inconsistent snapshot record counts")
+    for name, cv in snapshot["convars"].items():
+        restricted = "gameinfo_cannot_override" in cv["flags"]
+        if restricted != (name in snapshot["blocked"]) or (restricted and snapshot["blocked"][name] != cv["default"]):
+            raise ValueError(f"Inconsistent blocked registration for {name}")
+    for key in ("stock", "upstream"):
+        rows = snapshot[key]
+        if not any(r["active"] and direct_scalar(r) for r in rows):
+            raise ValueError(f"Missing {key} ConVars")
+
+
+def lookup(query, manifest, coverage, pages):
+    """Read only the matching entries to stdout. Never serve stale generated text."""
+    paths = sorted({r["path"] for r in coverage["inventory"]})
+    matches = [p for p in paths if p == query or p.rsplit("/", 1)[-1] == query]
+    if not matches:
+        matches = [p for p in paths if p.startswith(f"ConVars/{query}/")]
+    if not matches:
+        raise ValueError(f"{query!r} not in the project inventory. Check the full pinned dumps separately.")
+    print(f"Build {manifest['build']} · GameTracking {manifest['valve_commit']} · "
+          f"OptimizationLock comparison {manifest['upstream_commit']}")
+    for path in matches:
+        file = DATA / "generated" / (group(path) + ".md")
+        mark = f'## `{path}`'
+        entry = pages[file].split(mark + "\n", 1)[1].split('\n<a id="', 1)[0]
+        print(f"\n{file.relative_to(ROOT)}#{anchor(path)}\n{mark}\n{entry.strip()}")
+    return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true")
-    parser.add_argument("--source-dir", help="hash-checked local source files instead of downloading (with --refresh)")
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--refresh", action="store_true", help="verify all sources and regenerate")
+    mode.add_argument("--check", action="store_true", help="check generated files without writing")
+    mode.add_argument("--lookup", metavar="NAME", help="show a setting by exact name or path, offline")
+    parser.add_argument("--source-dir", type=gi.nonempty, help="verify local manifest inputs with --refresh or --check")
     args = parser.parse_args()
-    if args.check and args.refresh:
-        parser.error("--check cannot write a refreshed snapshot")
-    if args.source_dir and not args.refresh:
-        parser.error("--source-dir requires --refresh")
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if args.refresh:
-        SNAPSHOT.write_text(dumps(make_snapshot(manifest, args.source_dir)), encoding="utf-8")
-    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-    if snapshot["manifest_sha256"] != digest(MANIFEST.read_bytes()):
-        raise ValueError("Source manifest changed: refresh and review the snapshot")
+    if args.source_dir and not (args.refresh or args.check):
+        parser.error("--source-dir requires --refresh or --check")
+    manifest = load_json(MANIFEST)
+    rebuild = args.refresh or args.source_dir is not None
+    snapshot = make_snapshot(manifest, args.source_dir) if rebuild else load_json(SNAPSHOT)
+    validate_snapshot(manifest, snapshot)
     pages, coverage = outputs(manifest, snapshot)
+    if args.lookup is not None:
+        return lookup(args.lookup, manifest, coverage, pages)
+    if rebuild:
+        pages[SNAPSHOT] = dumps(snapshot)
     stale = []
     for path, content in pages.items():
         if args.check:
@@ -411,5 +520,5 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, KeyError, TypeError, expat.ExpatError) as error:
         sys.exit(f"error: {error}")

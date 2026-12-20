@@ -7,9 +7,9 @@
 
 Errors (exit 1):
   - gameinfo.gi does not parse as KeyValues (unbalanced braces, unterminated quote, key without value)
-  - a line has an odd number of double quotes (Deadlock Mod Manager's parser breaks on these)
-  - a guarded engine section key appears in the ConVars tweak block (sanity: tuning belongs in ConVars only)
-  - a `line N  <name>` entry in docs/CHANGES.txt does not point at a line of gameinfo.gi that mentions <name>
+  - a line has an odd number of double quotes (historical Deadlock Mod Manager compatibility check)
+  - a guarded engine section key appears in ConVars or a key is both metadata and a scalar
+  - a `line N  <name>` entry in docs/CHANGES.txt does not point at a declaration of <name>
 Warnings:
   - duplicate direct ConVars assignments (runtime precedence unverified; --strict-duplicates makes these errors)
   - a double quote inside comment text in ConVars (other than a commented-out setting's own value)
@@ -28,8 +28,8 @@ from collections import defaultdict
 
 import gi
 
-# Valve's stock tail sets this twice itself; not ours to fix.
-VALVE_DUPLICATES = {"snd_steamaudio_enable_pathing"}
+# Only the specific repeated values in the pinned stock tail are exempt.
+VALVE_DUPLICATES = {"snd_steamaudio_enable_pathing": ["0", "0"]}
 
 CHANGES_REF_RE = re.compile(r"^(?P<pre>\s*line )(?P<num>\d+)(?P<gap>\s+)(?P<name>[A-Za-z_][\w.]*)")
 
@@ -47,21 +47,16 @@ def comment_part(line: str) -> str | None:
 
 def check_structure(text: str, lines: list[str], errors: list[str], warnings: list[str]) -> None:
     try:
-        gi.gameinfo_root(text)
+        block = gi.gameinfo_root(text).section("ConVars")
     except ValueError as e:
         errors.append(f"gameinfo.gi: KeyValues parse error: {e}")
-
-    try:
-        cv_start, cv_end = gi.convars_bounds(lines)
-    except (StopIteration, ValueError):
-        errors.append("gameinfo.gi: ConVars block not found or not closed")
         return
 
     for i, line in enumerate(lines, 1):
         if line.count('"') % 2:
             errors.append(f"gameinfo.gi:{i}: odd number of double quotes: {line.strip()}")
             continue
-        if not (cv_start < i - 1 < cv_end):
+        if not (block.open_line < i < block.end_line):
             continue
         c = comment_part(line)
         if c and '"' in c:
@@ -74,17 +69,22 @@ def check_settings(lines: list[str], errors: list[str], warnings: list[str], str
     try:
         all_settings = gi.settings(lines)
         root = gi.gameinfo_root("\n".join(lines))
-    except (StopIteration, ValueError):
+    except ValueError:
         return  # already reported by check_structure
 
     # Duplicates among direct ConVars children (nested blocks like `rate { min ... }` are not convars).
     convars = root.section("ConVars")
-    seen: dict[str, list[int]] = defaultdict(list)
-    for c in convars.children if convars else []:
-        if c.value is not None:
-            seen[c.key].append(c.line)
-    for name, where in seen.items():
-        if len(where) > 1 and name not in VALVE_DUPLICATES:
+    seen: dict[str, list[gi.Setting]] = defaultdict(list)
+    for setting in all_settings:
+        if setting.active:
+            seen[setting.name].append(setting)
+    if not seen:
+        errors.append("gameinfo.gi: no active direct ConVars assignments")
+    for name, entries in seen.items():
+        if [s.value for s in entries] == VALVE_DUPLICATES.get(name) and all(s.region == "tail" for s in entries):
+            continue
+        if len(entries) > 1:
+            where = [s.line for s in entries]
             (errors if strict_duplicates else warnings).append(
                 f"gameinfo.gi: {name} is set {len(where)} times (lines {', '.join(map(str, where))}); runtime precedence unverified")
 
@@ -92,25 +92,11 @@ def check_settings(lines: list[str], errors: list[str], warnings: list[str], str
         if s.region == "tweak" and s.active and s.def_tag is None:
             warnings.append(f"gameinfo.gi:{s.line}: {s.name} has no [def: X] tag")
 
-    # Guarded engine-section keys smuggled into ConVars would not be guarded, but they would also do nothing;
-    # flag them so a copy-paste from an old upstream does not go unnoticed.
-    for s in all_settings:
-        if s.region == "tweak" and s.active and s.name in gi.GUARDED:
-            errors.append(f"gameinfo.gi:{s.line}: section name {s.name} used as a convar")
-
-
-def locate(name: str, lines: list[str], all_settings: list[gi.Setting]) -> list[int]:
-    """Candidate 1-based lines for <name>: active tweak line, any tweak line, any setting, then any whole-word mention."""
-    for keep in (
-        lambda s: s.region == "tweak" and s.active,
-        lambda s: s.region == "tweak",
-        lambda s: True,
-    ):
-        found = [s.line for s in all_settings if s.name == name and keep(s)]
-        if found:
-            return found
-    word = re.compile(rf"(?<![\w.]){re.escape(name)}(?![\w.])")
-    return [i for i, l in enumerate(lines, 1) if word.search(l)]
+    for child in convars.children:
+        if child.key in gi.GUARDED:
+            errors.append(f"gameinfo.gi:{child.line}: engine section name {child.key} inside ConVars")
+        if child.value is None and child.key in seen:
+            errors.append(f"gameinfo.gi:{child.line}: ConVars/{child.key} used as both section and scalar")
 
 
 def head_line_map(lines: list[str]) -> dict[int, int]:
@@ -132,11 +118,13 @@ def head_line_map(lines: list[str]) -> dict[int, int]:
 def check_changes(lines: list[str], errors: list[str], fix: bool) -> int:
     """Validate `line N  name` references in docs/CHANGES.txt. Returns the number of references rewritten."""
     try:
-        all_settings = gi.settings(lines)
-    except (StopIteration, ValueError):
-        all_settings = []
+        root = gi.gameinfo_root("\n".join(lines))
+    except ValueError:
+        return 0  # Structural errors are reported separately. Never repair against an invalid tree.
+    declarations = defaultdict(list)
+    for path, _, line in gi.flatten(root) + list(gi.disabled_entries(root, lines)):
+        declarations[path[-1]].append(line)
     changes = gi.CHANGES.read_text(encoding="utf-8").splitlines(keepends=True)
-    word_cache: dict[str, re.Pattern] = {}
     moved = head_line_map(lines) if fix else {}
     rewritten = 0
     for idx, raw in enumerate(changes):
@@ -144,14 +132,12 @@ def check_changes(lines: list[str], errors: list[str], fix: bool) -> int:
         if not m:
             continue
         name, num = m.group("name"), int(m.group("num"))
-        pat = word_cache.setdefault(name, re.compile(rf"(?<![\w.]){re.escape(name)}(?![\w.])"))
-        if 1 <= num <= len(lines) and pat.search(lines[num - 1]):
+        cands = declarations[name]
+        if num in cands:
             continue
-        # Prefer following the edit since HEAD (keeps the right line when a name appears twice), else search by name.
-        if num in moved and pat.search(lines[moved[num] - 1]):
+        # Follow an unchanged declaration from HEAD. Otherwise require an unambiguous match.
+        if moved.get(num) in cands:
             cands = [moved[num]]
-        else:
-            cands = locate(name, lines, all_settings)
         where = f"docs/CHANGES.txt:{idx + 1}"
         if len(cands) == 1 and fix:
             new = str(cands[0])
@@ -160,11 +146,11 @@ def check_changes(lines: list[str], errors: list[str], fix: bool) -> int:
             changes[idx] = m.group("pre") + new + gap + raw[m.end("gap"):]
             rewritten += 1
         elif len(cands) == 1:
-            errors.append(f"{where}: line {num} does not mention {name}; it is on line {cands[0]} (run --fix)")
+            errors.append(f"{where}: line {num} does not declare {name}; it is on line {cands[0]} (run --fix)")
         elif not cands:
             errors.append(f"{where}: {name} not found in gameinfo.gi; if the line was removed, use `line --`")
         else:
-            errors.append(f"{where}: line {num} does not mention {name}; ambiguous, candidates {cands}")
+            errors.append(f"{where}: line {num} does not declare {name}; ambiguous, candidates {cands}")
     if rewritten:
         gi.CHANGES.write_text("".join(changes), encoding="utf-8")
     return rewritten
@@ -178,7 +164,7 @@ def run(fix: bool, include_changes: bool = True, include_warnings: bool = True,
     warnings: list[str] = []
     check_structure(text, lines, errors, warnings)
     check_settings(lines, errors, warnings, strict_duplicates)
-    rewritten = check_changes(lines, errors, fix) if include_changes and path == gi.GI else 0
+    rewritten = check_changes(lines, errors, fix and not errors) if include_changes and path == gi.GI else 0
     label = str(path.relative_to(gi.REPO))
     errors = [e.replace("gameinfo.gi", label) for e in errors]
     warnings = [w.replace("gameinfo.gi", label) for w in warnings]
@@ -248,4 +234,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    gi.run_cli(main)

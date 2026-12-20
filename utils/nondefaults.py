@@ -1,26 +1,16 @@
 #!/usr/bin/env python3
-"""Write docs/STABLE-NONDEFAULT-CONVARS.md: every active convar in the stable config whose value differs from Valve's
-default in the convar dump.
-
-    python3 utils/nondefaults.py                       regenerate against GameTracking-Deadlock master
-    python3 utils/nondefaults.py --ref SHA             against a pinned GameTracking-Deadlock commit
-    python3 utils/nondefaults.py --stdout              print instead of writing the doc
-
-Commented-out lines are ignored. Values are compared after gi.normalize (true/1, false/0, number formats). A line
-whose name and value both match Valve's stock gameinfo.gi ConVars is Valve's own and is listed in its own section.
-"""
-
+"""Generate or check the stable nondefault report from the reviewed offline snapshot."""
 from __future__ import annotations
 
 import argparse
-import datetime
+import hashlib
 import re
-import subprocess
+from pathlib import Path
 import sys
 from dataclasses import dataclass
 
 import gi
-from upstream_diff import last_synced
+
 
 STABLE = gi.REPO / "stable-config" / "gameinfo.gi"
 OUT = gi.REPO / "docs" / "STABLE-NONDEFAULT-CONVARS.md"
@@ -36,31 +26,12 @@ class Setting:
     value: str
 
 
-def resolve(ref: str) -> str:
-    """Full SHA for a GameTracking-Deadlock ref, or the ref itself if git can't reach the remote."""
-    if re.fullmatch(r"[0-9a-f]{40}", ref):
-        return ref
-    try:
-        out = subprocess.run(["git", "ls-remote", f"{VALVE_REPO}.git", ref], capture_output=True, text=True,
-                             timeout=60, check=True).stdout.split()
-        return out[0] if out else ref
-    except (OSError, subprocess.SubprocessError):
-        return ref
-
-
-def build_number(ref: str) -> str:
-    url = gi.VALVE_RAW.format(ref=ref, path="game/citadel/steam.inf")
-    text = gi.fetch(url, f"steam-inf-{ref}.txt", ref == "master")
-    m = re.search(r"ClientVersion=(\d+)", text)
-    return m.group(1) if m else "?"
-
-
-def stock_convars(text: str) -> dict[str, list[str]]:
-    cv = gi.gameinfo_root(text).section("ConVars")
+def stock_values(rows):
     result = {}
-    for child in cv.children if cv else []:
-        if child.value is not None:
-            result.setdefault(child.key, []).append(child.value)
+    for row in rows:
+        path = row["path"]
+        if row["active"] and path.startswith("ConVars/") and path.count("/") == 1 and row["kind"] == "scalar":
+            result.setdefault(path.split("/")[1], []).append(row["value"])
     return result
 
 
@@ -94,6 +65,8 @@ def flags_of(name: str, value: str, cv: gi.ConVar | None, stock: dict[str, list[
         f = [x for x in FLAGS if x in cv.flags]
         if "gamedll" in cv.flags and "clientdll" not in cv.flags and "replicated" not in cv.flags:
             f.append("gamedll-only registration")
+    if cv is None and any(gi.normalize(x) == gi.normalize(value) for x in stock.get(name, ())):
+        f.append("also matches stock")
     if name in stock and any(gi.normalize(x) != gi.normalize(value) for x in stock[name]):
         f.append("stock assignments: " + "; ".join(stock[name]))
     if name in dups:
@@ -105,28 +78,35 @@ def cell(s: str) -> str:
     return f"`{s}`" if s != "" else "`\"\"`"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ref", default="master", help="GameTracking-Deadlock ref for the dump and stock gameinfo.gi")
-    ap.add_argument("--dump", help="local captured convars.txt")
-    ap.add_argument("--stock", help="local captured stock gameinfo.gi")
-    ap.add_argument("--build", help="build number for local/offline input")
-    ap.add_argument("--date", default=datetime.date.today().isoformat(), help="research date YYYY-MM-DD")
-    ap.add_argument("--upstream-ref", help="upstream comparison commit (not a claim of exact adoption)")
-    ap.add_argument("--stdout", action="store_true", help="print the doc instead of writing it")
-    args = ap.parse_args()
+def captured(name, record):
+    return gi.ConVar(name=name, **{**record, "flags": set(record["flags"])})
 
-    ref = resolve(args.ref)
-    if not re.fullmatch(r"[0-9a-f]{40}", ref):
-        ap.error("could not resolve --ref to a full commit; provide the exact snapshot SHA")
-    dump = gi.valve_convars(ref, path=args.dump)
-    stock = stock_convars(gi.valve_gameinfo(ref, path=args.stock))
-    build = args.build or build_number(ref)
 
+def partition(active, dump, stock):
+    """Split occurrences by evidence first. Matching stock alone says nothing about defaults."""
+    custom, matching, unknown, equal = [], [], [], []
+    for s in active:
+        cv = dump.get(s.name)
+        value = gi.normalize(s.value)
+        if cv is None:
+            unknown.append(s)
+        elif gi.normalize(cv.default) == value:
+            equal.append(s)
+        elif any(gi.normalize(v) == value for v in stock.get(s.name, ())):
+            matching.append(s)
+        else:
+            custom.append(s)
+    return custom, matching, unknown, equal
+
+
+def report(manifest, snapshot):
+    ref, build = manifest["valve_commit"], manifest["build"]
+    dump = {name: captured(name, cv) for name, cv in snapshot["convars"].items()}
+    stock = stock_values(snapshot["stock"])
     lines = gi.read_lines(STABLE)
     convars = gi.gameinfo_root("\n".join(lines)).section("ConVars")
     if convars is None:
-        ap.error("stable config has no ConVars section")
+        raise ValueError("stable config has no ConVars section")
     active = [Setting(c.line, c.key, c.value) for c in convars.children if c.value is not None]
     tail_start = gi.stock_tail_line(convars, len(lines) + 1)
     grp = groups(lines, tail_start)
@@ -135,33 +115,30 @@ def main() -> int:
         counts[setting.name] = counts.get(setting.name, 0) + 1
     dups = {name for name, count in counts.items() if count > 1}
 
-    ours, valves = [], []
-    for s in active:
-        cv = dump.get(s.name)
-        if cv is not None and gi.normalize(cv.default) == gi.normalize(s.value):
-            continue
-        if s.name in stock and any(gi.normalize(x) == gi.normalize(s.value) for x in stock[s.name]):
-            valves.append(s)
-        else:
-            ours.append(s)
+    if any("ConVars/" + item.name not in snapshot["covered_paths"] for item in active):
+        raise ValueError("Refresh reference coverage before generating the stable report")
+    ours, valves, unknown, equal = partition(active, dump, stock)
 
     def row(s: Setting) -> str:
         cv = dump.get(s.name)
-        dflt = cell(cv.default.strip('"')) if cv else "(not in dump)"
+        dflt = cell(cv.default.strip('"')) if cv else "Unknown"
         return (f"| {s.line} | `{s.name}` | {cell(s.value)} | {dflt} | {grp.get(s.line, '')} "
                 f"| {flags_of(s.name, s.value, cv, stock, dups)} |")
 
     head = "| Line | Convar | Stable | Valve default | Group | Flags |\n| ---: | --- | --- | --- | --- | --- |"
-    today = args.date
-    short = ref[:7] if re.fullmatch(r"[0-9a-f]{40}", ref) else ref
-    doc = f"""# Stable config: convars changed from Valve's defaults
+    today = manifest["research_date"]
+    short = ref[:7]
+    doc = f"""# Stable assignments compared with registered defaults
 
-Generated {today} by `python3 utils/nondefaults.py` from [`stable-config/gameinfo.gi`](../stable-config/gameinfo.gi)
-(upstream comparison: OptimizationLock `{args.upstream_ref or last_synced()}`; adoption history and owner edits are in [CONFIGS.md](CONFIGS.md)).
+Evidence reviewed {today}. Generated by `python3 utils/nondefaults.py` from [`stable-config/gameinfo.gi`](../stable-config/gameinfo.gi)
+(upstream comparison: OptimizationLock `{manifest['upstream_commit']}`; adoption history and owner edits are in [CONFIGS.md](CONFIGS.md)).
 Valve data: [GameTracking-Deadlock `{short}`]({VALVE_REPO}/tree/{ref}), build {build} (`DumpSource2/convars.txt` and
 `game/citadel/gameinfo.gi`). Regenerate after every upstream sync or game patch; don't edit by hand.
 
-- Only active lines count; commented-out lines are ignored. Values are compared after normalising booleans
+Of **{len(active)} active direct assignments**, **{len(ours) + len(valves)} differ** from registered defaults,
+**{len(equal)} match** (omitted below) and **{len(unknown)} have unknown defaults**. Counts include repeats.
+
+- Disabled examples and nested metadata are excluded. Values are compared after normalising booleans
   (`true`/`1`, `false`/`0`) and number formats, so `"1.0"` equals a default of `1`.
 - **Flags** are captured registration metadata, not a runtime test. `replicated` marks server synchronization;
   `gamedll-only registration` is not evidence of an online client performance benefit; `gameinfo_cannot_override`
@@ -173,27 +150,76 @@ Valve data: [GameTracking-Deadlock `{short}`]({VALVE_REPO}/tree/{ref}), build {b
   This generated report is an assignment inventory, not a list of effective changes.
 - **Line** is the line in `stable-config/gameinfo.gi`; **Group** is the nearest section header above it.
 
-## Nondefault custom assignments ({len(ours)})
+## Different from default without a stock match ({len(ours)})
 
 {head}
 """ + "\n".join(map(row, ours)) + f"""
 
-## Assignments matching Valve stock ({len(valves)})
+## Different from default and matching stock ({len(valves)})
 
-Set to the same value in Valve's stock `gameinfo.gi`, so these declarations are inherited from stock. They differ from the dump default; their runtime value still
-depends on startup processing and other authorities.
+A matching declaration does not establish which layer supplies the live value.
 
 {head}
-""" + "\n".join(map(row, valves)) + "\n"
+""" + "\n".join(map(row, valves)) + f"""
 
+## Unknown registered defaults ({len(unknown)})
+
+These assignments have no matching ConVar record in this capture. A stock match cannot supply a missing
+registered default. These rows are excluded from both nondefault counts.
+
+{head}
+""" + "\n".join(map(row, unknown)) + "\n"
+    return doc
+
+
+def main() -> int:
+    import reference
+
+    ap = argparse.ArgumentParser(description=__doc__)
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--stdout", action="store_true")
+    mode.add_argument("--check", action="store_true")
+    # Existing pinned invocations can also verify the raw inputs independently.
+    for option in ("ref", "build", "date", "upstream-ref", "dump", "stock"):
+        ap.add_argument("--" + option, type=gi.nonempty, help="optional cross-check against the reviewed manifest")
+    args = ap.parse_args()
+    manifest = reference.load_json(reference.MANIFEST)
+    snapshot = reference.load_json(reference.SNAPSHOT)
+    reference.validate_snapshot(manifest, snapshot)
+    for arg, key in (("ref", "valve_commit"), ("build", "build"), ("date", "research_date"),
+                     ("upstream_ref", "upstream_commit")):
+        value = getattr(args, arg)
+        if value is not None and value != str(manifest[key]):
+            ap.error(f"{arg} differs from {key}. Refresh the pinned reference before generating.")
+    if bool(args.dump) != bool(args.stock):
+        ap.error("provide both --dump and --stock")
+    if args.dump:
+        for path, name in ((args.dump, "convars.txt"), (args.stock, "stock-gameinfo.gi")):
+            if hashlib.sha256(Path(path).read_bytes()).hexdigest() != manifest["files"][name]["sha256"]:
+                ap.error(f"{name}: SHA-256 mismatch")
+        raw = gi.valve_convars(path=args.dump)
+        for name, entry in snapshot["convars"].items():
+            if raw.get(name) != captured(name, entry):
+                ap.error(f"{name}: snapshot and dump disagree")
+        if any(name in raw for name in snapshot["unregistered"]):
+            ap.error("snapshot misses a registration")
+        if reference.inventory(Path(args.stock).read_text(encoding="utf-8"))[0] != snapshot["stock"]:
+            ap.error("snapshot and stock disagree")
+
+    doc = report(manifest, snapshot)
     if args.stdout:
         sys.stdout.write(doc)
+    elif args.check:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != doc:
+            sys.exit("Stale stable report. Run python3 utils/reference.py")
     else:
         OUT.write_text(doc, encoding="utf-8")
-        print(f"wrote {OUT.relative_to(gi.REPO)}: {len(ours)} custom nondefault assignments, {len(valves)} Valve stock "
-              f"(dump {short}, build {build}, {len(active)} active lines)")
+        print(f"wrote {OUT.relative_to(gi.REPO)}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        sys.exit(f"error: {error}")

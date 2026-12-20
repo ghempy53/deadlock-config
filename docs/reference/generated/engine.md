@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-19; Valve-data mirror build 6913. 327 unique setting paths.
+Research date 2026-12-20; Valve-data mirror build 6913. 327 unique setting paths.
 
 ## Contents
 
@@ -506,15 +506,15 @@ Engine initialization metadata. The name indicates a defensive console-command p
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Valve stock sets 1. OptimizationLock 3.8 changed it to 0 without a comment or stated rationale; both configs take 0 with the 3.8 sync at the owner's request. Many active ConVars in both files already carry the dump's defensive flag while this was 1, so this audit does not assume the key gates those assignments.
+**Why retained / provenance:** OptimizationLock 3.8 changed the request from the stock 1 to 0 without giving a reason. The owner adopted the change in PR #99. No connection to the defensive flag on individual ConVars is established.
 
-**Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Engine2 is one of the historically guarded sections, so both configs now differ from stock there as well; the owner's 2026-11-03 Street Brawl connected with it, but regular 6v6 acceptance is untested. If a config fails to connect or behaves oddly at startup, restoring 1 is the first revert to try.
+**Benefits and trade-offs:** The request differs from stock in a historically guarded section. If investigating a failure, compare with a clean stock baseline before attributing it to this key.
 
 **Applicability and effectiveness:** Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Owner-reported 2026-11-03 (build 6842): with this value the game ran in the hideout and Sandbox and through one full matchmade Street Brawl, so matchmaking accepted it for that mode; a regular 6v6 match is untested and no individual effect was measured. Otherwise static file, dump and upstream review only.
+**Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. The owner reported one matchmade Street Brawl with this request in the 3.8 file on build 6842. Its individual effect, present-day compatibility and regular 6v6 matchmaking remain unverified.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L158); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/engine2_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L158); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/engine2_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/b5d6835ce955a80ddc987b0f912949be98c6598f/docs/research/OWNER-TEST-2026-11-03.md); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/99).
 
 <a id="setting-engine2-disableloadingplaque"></a>
 ## `Engine2/DisableLoadingPlaque`
@@ -844,7 +844,7 @@ Mounts localized UI content when a UI language is selected. The stock comments s
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.
+**Why retained / provenance:** Both files inherit two identical entries from upstream. Stock lists one. No separate effect of repeating the entry is established.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
@@ -857,7 +857,7 @@ Mounts localized UI content when a UI language is selected. The stock comments s
 <a id="setting-filesystem-searchpaths-mod"></a>
 ## `FileSystem/SearchPaths/Mod`
 
-Sets the MOD search-path namespace to citadel.
+Explicitly requests citadel for MOD. Stock comments describe a fallback to the first Game path when Mod is absent.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -870,20 +870,20 @@ Sets the MOD search-path namespace to citadel.
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Retained as inherited game metadata. Original repository-specific rationale is not documented; the source row distinguishes current stock from upstream.
+**Why retained / provenance:** Stock starts the Game list with citadel. Both custom files start with citadel/custom. The explicit entry may preserve the stock destination. Verify actual resolution in the installed game.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
 **Applicability and effectiveness:** Filesystem mounts/settings lookup during initialization. DX11 versus Vulkan does not change the written search paths; actual mod load order and settings location must be checked in the installed game. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
+**Evidence / test status:** The explicit path and stock fallback comment are documented. Actual mount order and destination are untested. Static source comparison only; no in-game or tool-build test performed in this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L230).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L230); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/gameinfo.gi#L55).
 
 <a id="setting-filesystem-searchpaths-write"></a>
 ## `FileSystem/SearchPaths/Write`
 
-Sets the write-path namespace to citadel.
+Explicitly requests citadel for DEFAULT_WRITE_PATH. Stock comments describe a fallback to the first Game path when Write is absent.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -896,20 +896,20 @@ Sets the write-path namespace to citadel.
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Retained as inherited game metadata. Original repository-specific rationale is not documented; the source row distinguishes current stock from upstream.
+**Why retained / provenance:** Stock starts the Game list with citadel. Both custom files start with citadel/custom. The explicit entry may preserve the stock destination. Verify actual resolution in the installed game.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
 **Applicability and effectiveness:** Filesystem mounts/settings lookup during initialization. DX11 versus Vulkan does not change the written search paths; actual mod load order and settings location must be checked in the installed game. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
+**Evidence / test status:** The explicit path and stock fallback comment are documented. Actual mount order and destination are untested. Static source comparison only; no in-game or tool-build test performed in this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L231).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L231); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/gameinfo.gi#L56).
 
 <a id="setting-filesystem-usersettingspathid"></a>
 ## `FileSystem/UserSettingsPathID`
 
-Selects USRLOCAL as the user-settings path namespace. Stock and both configs retain it; changing it to MOD is not an approved video-settings workaround.
+Selects USRLOCAL for user settings. Both files match stock. Stable’s warning about low-violence mode after removing the key is unverified.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 
@@ -2644,9 +2644,9 @@ Disabled particle option. The key name occurs in the particle DLL strings; absen
 
 **Applicability and effectiveness:** Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** Medium for exact captured key-path presence; low for semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
+**Evidence / test status:** The captured bare name does not establish a gameinfo path or prove that the loader reads it. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/particles_strings.txt); [evidence 5](https://github.com/Sqooky/OptimizationLock/commit/aa2844d4a93fe11688785ede0794cde55f8b6322).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/particles_strings.txt); [evidence 5](https://github.com/Sqooky/OptimizationLock/commit/aa2844d4a93fe11688785ede0794cde55f8b6322); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/particles_strings.txt#L1506).
 
 <a id="setting-particles-mpropertyflattenintoparentrow"></a>
 ## `Particles/MPropertyFlattenIntoParentRow`
@@ -2677,7 +2677,7 @@ Bare MPropertyFlattenIntoParentRow appears in the particle strings among propert
 <a id="setting-particles-mixedresolution-slices"></a>
 ## `Particles/MixedResolution/Slices`
 
-Nested mixed-resolution particle slice count requested 16; absent from stock. The particle DLL string is Particles/MixedResoluion/Slices (Valve spelling, no t after the u), so the path this file writes does not match the captured reader string.
+Nested mixed-resolution slice request absent from stock. The captured particle string spells the path Particles/MixedResoluion/Slices, missing the t in Resolution. The spelling mismatch alone cannot establish what the loader accepts.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -2698,7 +2698,7 @@ Nested mixed-resolution particle slice count requested 16; absent from stock. Th
 
 **Evidence / test status:** Medium for the string mismatch; low for runtime effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/particles_strings.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/particles_strings.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/particles_strings.txt#L1804).
 
 <a id="setting-particles-pet_supportfadingopaquemodels"></a>
 ## `Particles/PET_SupportFadingOpaqueModels`
@@ -2911,7 +2911,7 @@ Appears to allow immediate texture loads with a partial mip chain; its exact pat
 <a id="setting-rendersystem-executequeuedcommandbuffers"></a>
 ## `RenderSystem/ExecuteQueuedCommandBuffers`
 
-Render-system key requested 0 and absent from stock. The name occurs only in the Vulkan render DLL strings.
+Possible control for queued command buffer execution. The Vulkan renderer capture contains the bare key. Neither inspected renderer supplies a matching full path.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -2926,13 +2926,13 @@ Render-system key requested 0 and absent from stock. The name occurs only in the
 
 **Why retained / provenance:** Added by OptimizationLock 3.7; stable takes it with the 3.7.1 sync at the owner's request. Original individual rationale is not documented.
 
-**Benefits and trade-offs:** By the string evidence it affects Vulkan only; under Vulkan, disabling queued command-buffer execution could change submission behavior or stability.
+**Benefits and trade-offs:** If this option affects submission, changing it could alter performance or stability. No isolated test is available.
 
-**Applicability and effectiveness:** Vulkan only by captured strings; the DX11 render DLL has no matching string. Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No matching DX11 string was found. Renderer scope and runtime acceptance remain open. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** Medium for exact captured key-path presence; low for semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
+**Evidence / test status:** The bare name is present. A gameinfo reader has not been identified. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemvulkan_strings.txt#L1068).
 
 <a id="setting-rendersystem-graphicspipelinelibrary"></a>
 ## `RenderSystem/GraphicsPipelineLibrary`
@@ -2984,7 +2984,7 @@ By the key name, sizes the rendering index-buffer pool in MB. Current stock spec
 
 **Evidence / test status:** High for stock presence; low for undocumented semantics and effect. Owner DX11 log from build 6842 on 2026-11-03 reported 134.22 MB at startup, consistent with 128 MiB, then 268.44 MB in the Hideout. No paired stock control or measured benefit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/b5d6835ce955a80ddc987b0f912949be98c6598f/docs/research/OWNER-TEST-2026-11-03.md).
 
 <a id="setting-rendersystem-lowlatency"></a>
 ## `RenderSystem/LowLatency`
@@ -3056,13 +3056,13 @@ Render-system initialization key whose name suggests a minimum DirectX feature l
 
 **Why retained / provenance:** Added by OptimizationLock 3.8 with an empty comment and no stated rationale; both configs take it with the 3.8 sync at the owner's request. Valve stock does not set it.
 
-**Benefits and trade-offs:** 80 is below the supported DXLevel floor named in the string tables, so if the key is read it plausibly has no effect on a DX11-class GPU; that is inference. It adds a RenderSystem difference from stock, a historically guarded section; the owner's 2026-11-03 Street Brawl connected with it, but regular 6v6 acceptance is untested. No performance benefit is established.
+**Benefits and trade-offs:** The requested 80 falls below 110 in the captured diagnostics. A connection between this gameinfo key and those checks is unverified. Changing a historically guarded section can affect compatibility.
 
 **Applicability and effectiveness:** Engine initialization; renderer-specific consumers are unresolved. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for the written assignment and absence from stock; low for consumer and runtime effect. Owner-reported 2026-11-03 (build 6842): with this value the game ran in the hideout and Sandbox and through one full matchmade Street Brawl, so matchmaking accepted it for that mode; a regular 6v6 match is untested and no individual effect was measured. Otherwise static file, dump and upstream review only.
+**Evidence / test status:** High for the written assignment and absence from stock; low for consumer and runtime effect. The owner reported one matchmade Street Brawl with this request in the 3.8 file on build 6842. Its individual effect, present-day compatibility and regular 6v6 matchmaking remain unverified.
 
-**Sources:** [evidence 1](https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md).
+**Sources:** [evidence 1](https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/ghempy53/deadlock-config/blob/b5d6835ce955a80ddc987b0f912949be98c6598f/docs/research/OWNER-TEST-2026-11-03.md); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/99); [evidence 7](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemdx11_strings.txt#L780); [evidence 8](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemdx11_strings.txt#L2137).
 
 <a id="setting-rendersystem-minstreamingpoolsizemb"></a>
 ## `RenderSystem/MinStreamingPoolSizeMB`
@@ -3394,13 +3394,13 @@ Vulkan device requirement requested false and absent from stock. A Vulkan DLL er
 
 **Why retained / provenance:** Added by OptimizationLock 3.7; stable takes it with the 3.7.1 sync at the owner's request. Original individual rationale is not documented.
 
-**Benefits and trade-offs:** false relaxes a Vulkan device requirement, which may let GPUs without those features create a device. The stock behavior when the key is absent is not established.
+**Benefits and trade-offs:** If false relaxes the requirement, some devices might proceed further in initialization. The effect of omitting this key and actual compatibility are unknown.
 
-**Applicability and effectiveness:** Vulkan only; no DX11 effect is expected. Runtime acceptance is not documented in these captures. Do not infer online compatibility from parsing successfully. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** A diagnostic explicitly mentions Vulkan device creation. Its activation conditions and any DX11 effects were not tested. This is an engine/configuration key, not a console variable; dump flags and defaults do not apply. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** Medium for exact captured key-path presence; low for semantics and effect. Static comparison and captured-string review only. No current-build engine acceptance, gameplay, matchmaking, or performance test was run.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/9a44475aad3cd32e51938341253bd1375dfe29c6); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemvulkan_strings.txt#L1532).
 
 <a id="setting-rendersystem-vulkanrequiresubgroupwaveopsupport"></a>
 ## `RenderSystem/VulkanRequireSubgroupWaveOpSupport`
@@ -6096,7 +6096,7 @@ Default precomputed fog-shadow tile resolution for map building; stock says it s
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** PR80 explicitly adopted the upstream zero value while integrating the build-6810 fog-shadow build keys. This preserves the upstream-derived configuration; it is not measured evidence of a runtime rendering benefit.
+**Why retained / provenance:** PR #79 took the upstream zero in stable. PR #80 carried it into experimental during the build 6810 update. No runtime rendering benefit was measured.
 
 **Benefits and trade-offs:** No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested.
 
@@ -6104,7 +6104,7 @@ Default precomputed fog-shadow tile resolution for map building; stock says it s
 
 **Evidence / test status:** Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled. Static source comparison only; no in-game or tool-build test performed in this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L297); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L476); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/80).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L297); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L476); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/80); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/79).
 
 <a id="setting-resourcecompiler-worldrendererbuilder-useaggregateinstances"></a>
 ## `ResourceCompiler/WorldRendererBuilder/UseAggregateInstances`
@@ -6356,7 +6356,7 @@ Names tools-mode cached-fog-shadow atlas height; stock 2048 becomes 0. This is a
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Introduced with the build-6810 engine update. PR80 explicitly retained OptimizationLock's zero values rather than stock 2048/2048/128; this was a preservation decision, not a test of match-rendering savings.
+**Why retained / provenance:** Build 6810 introduced these tool settings. PRs #79 and #80 retained upstream’s zero requests in stable and experimental. No match rendering savings were tested.
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
@@ -6382,7 +6382,7 @@ Names tools-mode cached-fog-shadow atlas width; stock 2048 becomes 0. This is a 
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Introduced with the build-6810 engine update. PR80 explicitly retained OptimizationLock's zero values rather than stock 2048/2048/128; this was a preservation decision, not a test of match-rendering savings.
+**Why retained / provenance:** Build 6810 introduced these tool settings. PRs #79 and #80 retained upstream’s zero requests in stable and experimental. No match rendering savings were tested.
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 
@@ -6460,7 +6460,7 @@ Names tools-mode cached-fog-shadow tile size; current stock is 128, unlike the s
 
 **Valve registration:** Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them.
 
-**Why retained / provenance:** Introduced with the build-6810 engine update. PR80 explicitly retained OptimizationLock's zero values rather than stock 2048/2048/128; this was a preservation decision, not a test of match-rendering savings.
+**Why retained / provenance:** Build 6810 introduced these tool settings. PRs #79 and #80 retained upstream’s zero requests in stable and experimental. No match rendering savings were tested.
 
 **Benefits and trade-offs:** No current measured benefit. Changing render resources or feature paths can alter visuals, resource usage, or stability; undocumented zero values are not guaranteed safe disable switches.
 

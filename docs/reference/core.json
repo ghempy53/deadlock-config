@@ -80,7 +80,7 @@
       "https://github.com/Sqooky/OptimizationLock/commit/b29993a80c01c4bea79273f0a035e93bad4607d1",
       "https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi"
     ],
-    "purpose": "Structured gameinfo min metadata for rate; this is not a separate ConVar named min. Declares a lower bound override for rate (registered archive userinfo, default 80000).",
+    "purpose": "Lower bound metadata for rate, whose help specifies bytes per second. The registered default and the stock file’s default and limits are separate declarations.",
     "rationale": "Retains the pinned stock gameinfo assignment. Valve raised it from 98304 to 133120 in build 6863 (stock sv_minrate moved with it); both configs took 133120 on 2026-11-20 with the build 6864 repin. OptimizationLock's clean stock copy took 133120 in b29993a and its main config followed in 4.1 (ff494a9). No repository-specific optimization rationale is documented or needed for retaining stock.",
     "test_status": "Static source comparison only. Whether a saved rate below 133120 is raised at startup is untested.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
@@ -128,7 +128,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L598",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L1442"
     ],
-    "purpose": "Structured gameinfo default metadata for voice_always_sample_mic; this is not a separate ConVar named default. Declares a game-specific default override, distinct from the console registration default.",
+    "purpose": "Gameinfo default metadata for voice_always_sample_mic. The written 0 matches the registration default false under boolean normalization. The version field and saved profile may also matter.",
     "rationale": "Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
@@ -177,12 +177,13 @@
       "https://github.com/Sqooky/OptimizationLock/blob/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi",
       "https://github.com/Sqooky/OptimizationLock/commit/01992b4ddd1b0dd2ff493770da2246f1e46dac05",
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/engine2_strings.txt",
-      "https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md"
+      "https://github.com/ghempy53/deadlock-config/blob/b5d6835ce955a80ddc987b0f912949be98c6598f/docs/research/OWNER-TEST-2026-11-03.md",
+      "https://github.com/ghempy53/deadlock-config/pull/99"
     ],
     "purpose": "Engine initialization metadata. The name indicates a defensive console-command policy, but its exact current-build consumer and performance effect are undocumented; the exact key string is absent from the inspected engine2, materialsystem2 and rendersystem string tables, so the consumer is unresolved rather than proven absent.",
-    "rationale": "Valve stock sets 1. OptimizationLock 3.8 changed it to 0 without a comment or stated rationale; both configs take 0 with the 3.8 sync at the owner's request. Many active ConVars in both files already carry the dump's defensive flag while this was 1, so this audit does not assume the key gates those assignments.",
-    "test_status": "Owner-reported 2026-11-03 (build 6842): with this value the game ran in the hideout and Sandbox and through one full matchmade Street Brawl, so matchmaking accepted it for that mode; a regular 6v6 match is untested and no individual effect was measured. Otherwise static file, dump and upstream review only.",
-    "tradeoffs": "No measured FPS, memory or latency benefit is established. Engine2 is one of the historically guarded sections, so both configs now differ from stock there as well; the owner's 2026-11-03 Street Brawl connected with it, but regular 6v6 acceptance is untested. If a config fails to connect or behaves oddly at startup, restoring 1 is the first revert to try."
+    "rationale": "OptimizationLock 3.8 changed the request from the stock 1 to 0 without giving a reason. The owner adopted the change in PR #99. No connection to the defensive flag on individual ConVars is established.",
+    "test_status": "The owner reported one matchmade Street Brawl with this request in the 3.8 file on build 6842. Its individual effect, present-day compatibility and regular 6v6 matchmaking remain unverified.",
+    "tradeoffs": "The request differs from stock in a historically guarded section. If investigating a failure, compare with a clean stock baseline before attributing it to this key."
   },
   "Engine2/DisableLoadingPlaque": {
     "applicability": "Engine initialization; client/server or renderer-specific applicability remains undocumented unless explicitly stated above.",
@@ -336,31 +337,33 @@
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L227"
     ],
     "purpose": "Mounts localized UI content when a UI language is selected. The stock comments specify that localized images use the UI language rather than audio language. Both active files repeat this entry.",
-    "rationale": "Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.",
+    "rationale": "Both files inherit two identical entries from upstream. Stock lists one. No separate effect of repeating the entry is established.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
   },
   "FileSystem/SearchPaths/Mod": {
     "applicability": "Filesystem mounts/settings lookup during initialization. DX11 versus Vulkan does not change the written search paths; actual mod load order and settings location must be checked in the installed game.",
-    "confidence": "Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled",
+    "confidence": "The explicit path and stock fallback comment are documented. Actual mount order and destination are untested.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L230"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L230",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/gameinfo.gi#L55"
     ],
-    "purpose": "Sets the MOD search-path namespace to citadel.",
-    "rationale": "Retained as inherited game metadata. Original repository-specific rationale is not documented; the source row distinguishes current stock from upstream.",
+    "purpose": "Explicitly requests citadel for MOD. Stock comments describe a fallback to the first Game path when Mod is absent.",
+    "rationale": "Stock starts the Game list with citadel. Both custom files start with citadel/custom. The explicit entry may preserve the stock destination. Verify actual resolution in the installed game.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
   },
   "FileSystem/SearchPaths/Write": {
     "applicability": "Filesystem mounts/settings lookup during initialization. DX11 versus Vulkan does not change the written search paths; actual mod load order and settings location must be checked in the installed game.",
-    "confidence": "Stock/upstream assignment observed in pinned files; inferred or unknown semantics are explicitly labelled",
+    "confidence": "The explicit path and stock fallback comment are documented. Actual mount order and destination are untested.",
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi",
-      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L231"
+      "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L231",
+      "https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/gameinfo.gi#L56"
     ],
-    "purpose": "Sets the write-path namespace to citadel.",
-    "rationale": "Retained as inherited game metadata. Original repository-specific rationale is not documented; the source row distinguishes current stock from upstream.",
+    "purpose": "Explicitly requests citadel for DEFAULT_WRITE_PATH. Stock comments describe a fallback to the first Game path when Write is absent.",
+    "rationale": "Stock starts the Game list with citadel. Both custom files start with citadel/custom. The explicit entry may preserve the stock destination. Verify actual resolution in the installed game.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
   },
@@ -371,7 +374,7 @@
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L77",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L239"
     ],
-    "purpose": "Selects USRLOCAL as the user-settings path namespace. Stock and both configs retain it; changing it to MOD is not an approved video-settings workaround.",
+    "purpose": "Selects USRLOCAL for user settings. Both files match stock. Stable’s warning about low-violence mode after removing the key is unverified.",
     "rationale": "Retains the pinned stock gameinfo assignment. No repository-specific optimization rationale is documented or needed for retaining it.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
@@ -2207,10 +2210,11 @@
     "evidence": [
       "https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi#L297",
       "https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi#L476",
-      "https://github.com/ghempy53/deadlock-config/pull/80"
+      "https://github.com/ghempy53/deadlock-config/pull/80",
+      "https://github.com/ghempy53/deadlock-config/pull/79"
     ],
     "purpose": "Default precomputed fog-shadow tile resolution for map building; stock says it should match SceneSystem/FogCachedShadowTileSizeTools. Both configs inherit upstream 0 rather than stock 128; meaning/support of 0 is unverified.",
-    "rationale": "PR80 explicitly adopted the upstream zero value while integrating the build-6810 fog-shadow build keys. This preserves the upstream-derived configuration; it is not measured evidence of a runtime rendering benefit.",
+    "rationale": "PR #79 took the upstream zero in stable. PR #80 carried it into experimental during the build 6810 update. No runtime rendering benefit was measured.",
     "test_status": "Static source comparison only; no in-game or tool-build test performed in this audit.",
     "tradeoffs": "No measured FPS, memory or latency benefit is established. Tool settings can alter compiled assets when used in a build; metadata changes can affect initialization and compatibility. Preserve the owner-approved file until individually tested."
   },

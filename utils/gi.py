@@ -9,13 +9,13 @@ import re
 import sys
 import urllib.request
 from dataclasses import dataclass, field
+from decimal import Decimal, DecimalException, localcontext
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 GI = REPO / "experimental-config" / "gameinfo.gi"
 ACTIVE_CONFIGS = {"stable": REPO / "stable-config" / "gameinfo.gi", "experimental": GI}
 CHANGES = REPO / "docs" / "CHANGES.txt"
-CONFIGS_DOC = REPO / "docs" / "CONFIGS.md"
 CACHE = Path(__file__).resolve().parent / ".cache"
 
 # Sections named by the historical matchmaking warning; drift is diagnostic, not a current runtime test.
@@ -23,7 +23,6 @@ GUARDED = ("Engine2", "MaterialSystem2", "NetworkSystem", "Particles", "RenderSy
 
 # An upstream banner can precede more custom assignments. Find the actual stock tail structurally.
 END_OF_CONFIG = "END OF CONFIG"
-SV_DOC_MARKER = "SV commands we cannot change"
 
 VALVE_RAW = "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/{ref}/{path}"
 VALVE_CONVARS = "DumpSource2/convars.txt"
@@ -41,6 +40,8 @@ class KV:
     value: str | None  # None for a section
     line: int  # 1-based line of the key
     children: list["KV"] = field(default_factory=list)
+    open_line: int = 0
+    end_line: int = 0
 
     def section(self, name: str) -> "KV | None":
         for c in self.children:
@@ -51,6 +52,9 @@ class KV:
 
 def tokenize(text: str):
     """Yield (token, line, quoted). Comments are dropped."""
+    text = text.removeprefix("\ufeff")
+    if "\0" in text:
+        raise ValueError("NUL character in KeyValues input")
     i, n, line = 0, len(text), 1
     while i < n:
         ch = text[i]
@@ -67,17 +71,21 @@ def tokenize(text: str):
             i += 1
         elif ch == '"':
             j = text.find('"', i + 1)
-            if j < 0:
+            if j < 0 or "\n" in text[i + 1:j]:
                 raise ValueError(f"line {line}: unterminated quote")
+            if j > i + 1 and text[j - 1] == "\\":
+                raise ValueError(f"line {line}: escaped quotes are unsupported")
             tok = text[i + 1:j]
             yield tok, line, True
-            line += tok.count("\n")
             i = j + 1
         else:
             j = i
             while j < n and not text[j].isspace() and text[j] not in '{}"' and not text.startswith("//", j):
                 j += 1
-            yield text[i:j], line, False
+            tok = text[i:j]
+            if tok.startswith(("#", "[")):
+                raise ValueError(f"line {line}: unsupported directive or conditional {tok!r}")
+            yield tok, line, False
             i = j
 
 
@@ -90,7 +98,7 @@ def parse_kv(text: str) -> KV:
         if tok == "{" and not quoted:
             if pending is None:
                 raise ValueError(f"line {line}: '{{' without a key")
-            node = KV(pending[0], None, pending[1])
+            node = KV(pending[0], None, pending[1], open_line=line)
             stack[-1].children.append(node)
             stack.append(node)
             pending = None
@@ -99,8 +107,10 @@ def parse_kv(text: str) -> KV:
                 raise ValueError(f"line {pending[1]}: key {pending[0]!r} has no value")
             if len(stack) == 1:
                 raise ValueError(f"line {line}: unmatched '}}'")
-            stack.pop()
+            stack.pop().end_line = line
         elif pending is None:
+            if not tok:
+                raise ValueError(f"line {line}: empty key")
             pending = (tok, line)
         else:
             stack[-1].children.append(KV(pending[0], tok, pending[1]))
@@ -115,8 +125,10 @@ def parse_kv(text: str) -> KV:
 def gameinfo_root(text: str) -> KV:
     root = parse_kv(text)
     gi = root.section("GameInfo")
-    if gi is None:
-        raise ValueError("no GameInfo section")
+    if gi is None or len(root.children) != 1:
+        raise ValueError("expected a single GameInfo section and no other root entries")
+    if gi.section("ConVars") is None or sum(c.key.casefold() == "convars" for c in gi.children) != 1:
+        raise ValueError("expected a single GameInfo/ConVars section")
     return gi
 
 
@@ -135,7 +147,11 @@ def flatten(node: KV, prefix: tuple[str, ...] = ()) -> list[tuple[tuple[str, ...
 # Line-level view of the ConVars block (sees commented-out settings too)
 # --------------------------------------------------------------------------------------------------------------------
 
-SETTING_RE = re.compile(r'^(?P<indent>\s*)(?P<off>//\s*)?(?P<name>[A-Za-z_][\w.]*)\s+(?:"(?P<value>[^"]*)"|(?P<bare>[-+]?\d+(?:\.\d+)?|true|false)(?=\s|$))(?P<rest>.*)$')
+_KEY = r'(?:"[A-Za-z_][\w.]*"|[A-Za-z_][\w.]*)'
+_NUMBER = r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?'
+_BARE = rf'(?:{_NUMBER}|(?i:true|false))'
+SETTING_RE = re.compile(rf'^\s*(?://\s*)?{_KEY}\s+(?:"[^"]*"|{_BARE})\s*(?://(?P<note>.*))?$')
+DISABLED = re.compile(rf'^\s*//\s*({_KEY})\s+(?:"([^"]*)"|({_BARE}))\s*(?://.*)?$')
 # Default tags: the bracketed `[def: X]` (also `[default: X]`) and OptimizationLock 4.0's leading `default: X |` column.
 DEF_RE = re.compile(r'\[def(?:ault)?:\s*(?P<def>[^\]]*)\]|^\s*default:\s*(?P<col>"[^"]*"|[^\s|]+)')
 
@@ -159,28 +175,60 @@ def convars_bounds(lines: list[str]) -> tuple[int, int]:
     """0-based key and closing-brace lines of GameInfo/ConVars (quoted keys accepted)."""
     text = "\n".join(lines)
     section = gameinfo_root(text).section("ConVars")
-    if section is None:
-        raise ValueError("no ConVars section")
-    tokens = iter(tokenize(text))
-    for token, line, quoted in tokens:
-        if line == section.line and token == "ConVars":
-            break
-    for token, line, quoted in tokens:
-        if token == "{" and not quoted:
-            break
-    depth = 1
-    for token, line, quoted in tokens:
-        if not quoted:
-            depth += (token == "{") - (token == "}")
-        if depth == 0:
-            return section.line - 1, line - 1
-    raise ValueError("ConVars block is not closed")
+    return section.line - 1, section.end_line - 1
+
+
+def disabled_entries(root: KV, lines: list[str]):
+    """Yield (path, value, line) for whole-line disabled candidates, in their actual enclosing section."""
+    for n in range(root.open_line + 1, root.end_line):
+        match = DISABLED.match(lines[n - 1])
+        if not match:
+            continue
+        name, quoted, bare = match.groups()
+        node, path = root, ()
+        while True:
+            child = next((c for c in node.children if c.open_line < n < c.end_line), None)
+            if child is None:
+                break
+            node = child
+            path += (node.key,)
+        yield path + (name.strip('"'),), quoted if quoted is not None else bare, n
+
+
+def ordered_entries(nodes: list[KV], disabled=()) -> list[str]:
+    """Comparable declarations including section boundaries, repeated keys and optional disabled entries."""
+    rows = []
+
+    def visit(children, prefix):
+        for node in children:
+            path = prefix + node.key
+            if node.value is None:
+                rows.append((node.line, path + " {"))
+                visit(node.children, path + "/")
+                rows.append((node.end_line, "} " + path))
+            else:
+                rows.append((node.line, f"{path} = {node.value!r}"))
+
+    visit(nodes, "")
+    rows.extend((n, f"// {'/'.join(p)} = {v!r}") for p, v, n in disabled)
+    # Stable sort preserves parse order within inline blocks.
+    return [entry for _, entry in sorted(rows, key=lambda row: row[0])]
+
+
+def declarations(text: str) -> list[str]:
+    root = gameinfo_root(text)
+    return ordered_entries(root.children, disabled_entries(root, text.splitlines()))
+
+
+def stock_tail_index(section: KV) -> int:
+    """Position of the inherited rate metadata, or the end when the marker is absent."""
+    return next((i for i, c in enumerate(section.children) if c.key == "rate" and c.value is None
+                 and {x.key for x in c.children} >= {"min", "default", "max"}), len(section.children))
 
 
 def stock_tail_line(section: KV, fallback: int) -> int:
-    """Inherited stock-tail marker used by this repository, including its nested rate metadata."""
-    return next((c.line for c in section.children if c.key == "rate" and c.value is None
-                 and {x.key for x in c.children} >= {"min", "default", "max"}), fallback)
+    index = stock_tail_index(section)
+    return section.children[index].line if index < len(section.children) else fallback
 
 
 def settings(lines: list[str]) -> list[Setting]:
@@ -193,49 +241,30 @@ def settings(lines: list[str]) -> list[Setting]:
     """
     text = "\n".join(lines)
     section = gameinfo_root(text).section("ConVars")
-    if section is None:
-        raise ValueError("no ConVars section")
-    start, end = convars_bounds(lines)
-    direct: dict[int, list[KV]] = {}
-    for child in section.children:
+    direct: dict[int, list[tuple[KV, bool]]] = {}
+    tail = stock_tail_index(section)
+    for index, child in enumerate(section.children):
         if child.value is not None:
-            direct.setdefault(child.line, []).append(child)
-    tail = stock_tail_line(section, len(lines) + 1)
-    # Depth at the start of each line; quoted braces and comments never change it.
-    changes: dict[int, int] = {}
-    token_depth, parent_depth = 0, 0
-    for token, line, quoted in tokenize(text):
-        if line == section.line and token == "ConVars":
-            parent_depth = token_depth
-        if not quoted and token in ("{", "}"):
-            token_depth += 1 if token == "{" else -1
-            changes[line] = changes.get(line, 0) + (1 if token == "{" else -1)
-    depths, depth = {}, 0
-    for line in range(1, len(lines) + 1):
-        depths[line] = depth
-        depth += changes.get(line, 0)
+            direct.setdefault(child.line, []).append((child, index >= tail))
+    tail_line = section.children[tail].line if tail < len(section.children) else len(lines) + 1
+    disabled = {n: (p[0], v) for p, v, n in disabled_entries(section, lines) if len(p) == 1}
     region, out = "tweak", []
-    for i in range(start, end + 1):
-        raw, line = lines[i], i + 1
+    for line in range(section.open_line, section.end_line + 1):
+        raw = lines[line - 1]
         if END_OF_CONFIG in raw:
             region = "svdoc"
-        if line >= tail:
+        if line > tail_line:
             region = "tail"
         elif line in direct and region == "svdoc":
             region = "tweak"
         m = SETTING_RE.match(raw)
         nodes = direct.get(line, [])
-        disabled = (m is not None and m.group("off") is not None and depths[line] == parent_depth + 1
-                    and (not m.group("rest").strip() or m.group("rest").lstrip().startswith("//")))
-        if not nodes and not disabled:
-            continue
-        rest = m.group("rest").strip() if m else ""
-        note = rest[2:].strip() if rest.startswith("//") else ""
-        for node in nodes:
-            out.append(Setting(line, node.key, node.value, True, note, region))
-        if disabled:
-            out.append(Setting(line, m.group("name"), m.group("value") if m.group("value") is not None else m.group("bare"),
-                               False, note, region))
+        note = m.group("note").strip() if m and m.group("note") else ""
+        for node, inherited in nodes:
+            out.append(Setting(line, node.key, node.value, True, note, "tail" if inherited else region))
+        if line in disabled:
+            name, value = disabled[line]
+            out.append(Setting(line, name, value, False, note, region))
     return out
 
 
@@ -249,11 +278,27 @@ def add_config_argument(parser, default: str = "both") -> None:
                         help=f"active config(s) to inspect (default {default})")
 
 
+def nonempty(value: str) -> str:
+    """An empty shell variable must never turn local evidence into a remote fetch."""
+    if not value.strip():
+        raise ValueError("expected a nonempty argument")
+    return value
+
+
+def run_cli(main) -> None:
+    """Reserve exit status 2 for invalid inputs, distinct from audit findings."""
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # Valve's convar dump (DumpSource2/convars.txt)
 # --------------------------------------------------------------------------------------------------------------------
 
-HEADER_RE = re.compile(r"^(?P<name>\S+) ?(?P<default>.*?) \((?P<meta>[^()]*)\)$")
+HEADER_RE = re.compile(r'^(?P<name>[\w.+-]+)(?: (?P<default>"[^"]*"|\[[^\]]+\]|[^\s"\[\]]+))? \((?P<meta>[^()]*)\)$')
 
 
 @dataclass
@@ -264,54 +309,93 @@ class ConVar:
     min: str | None
     max: str | None
     description: str
+    enum: str | None = None
 
 
-def parse_dump(text: str) -> dict[str, ConVar]:
+def parse_dump(text: str, *, commands: bool = False, require_help: bool = False) -> dict[str, ConVar]:
+    """Reject malformed records instead of silently dropping them. Real captures have a help line per header."""
     out: dict[str, ConVar] = {}
     cur: ConVar | None = None
-    for raw in text.splitlines():
+    lines = text.removeprefix("\ufeff").splitlines()
+    for n, raw in enumerate(lines, 1):
         if raw.startswith("\t"):
-            if cur is not None and raw.strip() != "<no description>":
+            if cur is None:
+                raise ValueError(f"dump line {n}: help without a header")
+            if raw.strip() != "<no description>":
                 cur.description = (cur.description + " " + raw.strip()).strip()
             continue
         if not raw.strip():
-            continue
-        m = HEADER_RE.match(raw)
-        if not m:
             cur = None
             continue
-        lo = hi = None
+        m = HEADER_RE.match(raw)
+        if not m or (m.group("default") is None) != commands:
+            kind = "command" if commands else "ConVar"
+            raise ValueError(f"dump line {n}: invalid {kind} header {raw!r}")
+        name = m.group("name")
+        if name in out:
+            raise ValueError(f"dump line {n}: duplicate registration for {name}")
+        if require_help and (n == len(lines) or not lines[n].startswith("\t") or not lines[n].strip()):
+            raise ValueError(f"dump line {n}: missing help for {name}, possibly truncated")
+        bounds = {}
+        enum = None
         flags: set[str] = set()
         for part in m.group("meta").split(","):
             part = part.strip()
-            if part.startswith("min:"):
-                lo = part[4:].strip()
-            elif part.startswith("max:"):
-                hi = part[4:].strip()
+            if part.startswith(("min:", "max:")):
+                key, value = part[:3], part[4:].strip()
+                if key in bounds or not re.fullmatch(_NUMBER, value) or scalar_number(value) is None:
+                    raise ValueError(f"dump line {n}: invalid or duplicate {key} bound")
+                bounds[key] = value
+            elif part.startswith("enum:"):
+                if enum or not re.fullmatch(r"[A-Za-z_]\w*", part[5:].strip()):
+                    raise ValueError(f"dump line {n}: invalid or duplicate enum for {name}")
+                enum = part[5:].strip()
             else:
-                flags.update(part.split())
-        cur = ConVar(m.group("name"), m.group("default"), flags, lo, hi, "")
-        out[cur.name] = cur
+                for flag in part.split():
+                    if not re.fullmatch(r"[A-Za-z_]\w*", flag) or flag in {"min", "max", "enum"}:
+                        raise ValueError(f"dump line {n}: invalid flag or malformed metadata {flag!r}")
+                    flags.add(flag)
+        lo, hi = bounds.get("min"), bounds.get("max")
+        if lo is not None and hi is not None and Decimal(lo) > Decimal(hi):
+            raise ValueError(f"dump line {n}: reversed bounds for {name}")
+        cur = ConVar(name, m.group("default") or "", flags, lo, hi, "", enum)
+        out[name] = cur
+    if not out:
+        raise ValueError("empty registration dump")
     return out
 
 
 def normalize(value: str) -> str:
     """Compare-friendly form: true/false/1/0 unified, numbers canonical, vectors as space-separated."""
-    v = value.strip().strip("'\"")
-    parts = v.replace("[", "").replace("]", "").replace(",", " ").split()
-    if not parts:
-        return ""
-    canon = []
-    for p in parts:
-        if p.lower() in ("true", "false"):
-            canon.append("1" if p.lower() == "true" else "0")
-            continue
-        try:
-            f = float(p)
-            canon.append(repr(int(f)) if f.is_integer() else repr(f))
-        except ValueError:
-            return v  # Unknown strings keep case, punctuation and internal whitespace.
-    return " ".join(canon)
+    v = value.strip()
+    if len(v) >= 2 and v[0] in "'\"" and v[-1] == v[0]:
+        v = v[1:-1]
+    if v.lower() in ("true", "false"):
+        return "1" if v.lower() == "true" else "0"
+    vector = v[1:-1].strip() if v.startswith("[") and v.endswith("]") else v
+    parts = re.split(r"\s*,\s*|\s+", vector)
+    if vector != v and len(parts) == 1:
+        return v  # A bracketed value isn't a scalar, even with one component.
+    if not all(re.fullmatch(_NUMBER, part) for part in parts):
+        return v  # Never strip arbitrary punctuation or reinterpret free text.
+    try:
+        # Preserve significant digits even beyond binary floating point precision.
+        with localcontext() as context:
+            context.prec = max(map(len, parts))
+            return " ".join(str(Decimal(part).normalize() or 0) for part in parts)
+    except DecimalException:
+        return v
+
+
+def scalar_number(value: str) -> Decimal | None:
+    """A bounded scalar request must represent one finite number or a boolean."""
+    value = normalize(value)
+    if not re.fullmatch(_NUMBER, value):
+        return None
+    try:
+        return Decimal(value)
+    except DecimalException:
+        return None
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -332,21 +416,21 @@ def fetch(url: str, cache_name: str, refresh: bool = False) -> str:
     try:
         with urllib.request.urlopen(url, timeout=60) as r:
             text = r.read().decode("utf-8")
-    except Exception as e:  # noqa: BLE001 - surface any network error plainly
-        sys.exit(f"error: could not fetch {url}: {e}")
+    except OSError as e:
+        raise OSError(f"could not fetch {url}: {e}") from e
     path.write_text(text, encoding="utf-8")
     return text
 
 
 def valve_convars(ref: str = "master", refresh: bool = False, path: str | None = None) -> dict[str, ConVar]:
-    if path:
-        return parse_dump(Path(path).read_text(encoding="utf-8"))
+    if path is not None:
+        return parse_dump(Path(path).read_text(encoding="utf-8"), require_help=True)
     url = VALVE_RAW.format(ref=ref, path=VALVE_CONVARS)
-    return parse_dump(fetch(url, f"convars-{cache_ref(ref)}.txt", refresh or ref == "master"))
+    return parse_dump(fetch(url, f"convars-{cache_ref(ref)}.txt", refresh or ref == "master"), require_help=True)
 
 
 def valve_gameinfo(ref: str = "master", refresh: bool = False, path: str | None = None) -> str:
-    if path:
+    if path is not None:
         return Path(path).read_text(encoding="utf-8")
     url = VALVE_RAW.format(ref=ref, path=VALVE_GI)
     return fetch(url, f"stock-gameinfo-{cache_ref(ref)}.gi", refresh or ref == "master")

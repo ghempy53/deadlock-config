@@ -1,31 +1,26 @@
 DEADLOCK gameinfo.gi - changes to the current configs
-Base: OptimizationLock 3.7.1 hotfix (main @ cbb7041) plus the owner settings in docs/CONFIGS.md. Experimental was
+Historical starting point: OptimizationLock 3.7.1 hotfix (main @ cbb7041) plus the owner settings in docs/CONFIGS.md. Experimental was
 reset to a byte-identical copy of stable on 2026-10-27 and stable took experimental's HUD block the same day; the
-settings still match. Experimental carries corrected comments. Line numbers refer to experimental-config/gameinfo.gi.
+settings still match. Experimental carries corrected comments. Numbered rows track experimental-config/gameinfo.gi.
+Prose, test plans and stable line numbers describe their dates. Current evidence and decisions are in docs/CONFIGS.md.
 Earlier history (October 3 to 27: the 3.5.2 fork, the restarts, frozen v1.0 to v1.4, the fire-particle bisect and
 the doc-only and no-change upstream checks) was removed on 2026-12-07; it remains in git history and merged PRs.
 
-R_ASPECTRATIO 2.54, THE 110 FOV EQUIVALENT, IN BOTH CONFIGS (2026-10-27)
+R_ASPECTRATIO 2.54, TARGETING 110 FOV UNDER A 16:9 ASSUMPTION, IN BOTH CONFIGS (2026-10-27)
   line 638   r_aspectratio                              (commented "2.11")  ->  "2.54"
   Why: the owner deleted the FOV slider mod and asked for the aspect override at the equivalent of 110 FOV. This
   supersedes the PR #77/#84 FOV-mod preference. 2.54 = 16/9 x tan(110/2) / tan(90/2) = 2.539 with the in-game FOV
   slider at its maximum of 90, assuming the projection keeps vertical FOV and widens horizontal coverage with the
-  aspect value. The same model reproduces the deadlockgame.wiki table (2.0 = 96.7, 2.4 = 106.9, 3.0 = 118.7); neither
-  is an engine measurement. The inherited comment table (2.15 = 90fov, 2.49 = 100fov) does not fit it and was
-  replaced with the formula: by it the earlier 2.11 was about 100 FOV and upstream's 2.5 is about 109. Stable gets
-  the same line (stable-config/gameinfo.gi line 639), and both header comments now say r_aspectratio 2.54.
-  Untested in game: with the slider at 90 the view should match the mod at 110, squeezed horizontally. With the
-  slider below 90, use 1.778 x tan(55) / tan(slider/2). To undo, put // back in front of the line in either file.
+  aspect value. This is a model, not an engine measurement. It supersedes the inherited table as the owner's
+  rationale. Both files received the same setting. Verify horizontal coverage and image shape at slider 90.
   Line numbers unchanged.
 
 TEXTURE MIP BIAS 2 -> 1 IN BOTH CONFIGS (2026-10-27)
   line 706   r_texture_stream_mip_bias                  "2"  ->  "1"
-  Why: the owner reports excellent performance and asked for slightly better textures. Each mip step halves width and
-  height, so 1 streams textures at half resolution per axis instead of a quarter: one step, the smallest the integer
-  setting allows. The pinned Valve presets request 2, 1, 0, 0 for presets 0-3, so this matches preset 1 (Medium); the
-  registered default is 0 (the inline [def: 1] comment is upstream's and wrong). Top mips need about 4 times the
-  texture memory of bias 2, inside the 6400 MB pool on a 12 GB card; no FPS or VRAM measurement exists. Stable gets
-  the same edit (stable-config/gameinfo.gi line 697). Pool, bilinear filtering and the disabled resolution cap stay.
+  Why: the owner reports excellent performance and asked for slightly better textures. Bias 1 requests one
+  step toward finer mips. The pinned Valve presets request 2, 1, 0, 0 for indices 0-3. Registered default 0.
+  Actual residency depends on the streaming system. No frame-time or VRAM measurement. Both files keep the
+  6400 MB pool, bilinear filtering and disabled resolution cap.
   Untested in game: set the menu Texture Quality to Medium too (load order between the menu and this file is
   unverified), then check texture sharpness, VRAM use and fight frame times. To undo, set the value back to 2.
   Line numbers unchanged.
@@ -40,21 +35,15 @@ ENEMY HEALTH NUMBERS AND DAMAGE NUMBERS: BIGGER, HIGHER, FURTHER RIGHT (2026-10-
   line 668   citadel_damage_text_new_melee_offset_x                 (default 20)   ->  "35"
   line 669   citadel_damage_text_new_pure_offset_x                  (default 25)   ->  "40"
   Why: the owner finds enemy health numbers hard to read at 110 FOV and in long-range fights (menu: health numbers
-  on, ally health numbers off, critical health effects on, names none, cumulative damage off). The health number is
-  the UnitHealthbarValue label, an 18px font in Valve's unit_status_v2.css, which gameinfo cannot change, so it is
-  enlarged by scaling the whole overlay: by its name max_distance_scale is the overlay scale at and beyond
-  citadel_unit_status_max_distance_distance (800), so near bars should be unaffected. The z offset adjustment (help:
-  Z offset for all characters) raises the bar and its number. Damage numbers follow the bar's position and scale by
-  default (citadel_damage_text_follow_healthbar_pos/_scale true), so they inherit both. On top of that the height
-  offsets (help: offset damage numbers above) lift them further, and the per-type x offsets, all positive by default,
-  push them further right; citadel_damage_text_x_offset_near/far was not used because a neighbouring ConVar says the
-  left offset is ignored on heroes. All eight are clientdll developmentonly with no declared range; acceptance from
-  gameinfo and the exact directions are inferred from names and help text (pinned dump e95b323, build 6814).
+  on, ally health numbers off, critical health effects on, names none, cumulative damage off). The CSS contains
+  an 18px UnitHealthbarValue label. The test used distance scaling and a Z offset to try to enlarge and raise
+  the overlay, then adjusted damage offsets. Directions and scale interactions were inferred. All eight
+  are clientdll developmentonly with no declared range in the 6814 dump (e95b323).
   Untested in game: in Sandbox, compare an enemy bot near and at long range. If the bars do not grow at range, the
   scale guess is wrong; if numbers move the wrong way, flip the sign of that change. Not applied to stable.
   Lines after 659 moved down by 10.
 
-HEALTH NUMBERS A TAD BIGGER AND HIGHER; DAMAGE NUMBERS AS SMALL AS THE CONVARS ALLOW (2026-10-27)
+HEALTH NUMBERS A TAD BIGGER AND HIGHER; SMALLER DAMAGE NUMBERS REQUESTED (2026-10-27)
   line 662   citadel_unit_status_max_distance_scale                 "1.2"  ->  "1.3"
   line 663   citadel_unit_status_offset_player_z_offset_adjustment  "32"   ->  "48"
   line 664   citadel_damage_text_height_offset_near                 "150"  ->  "134"
@@ -65,10 +54,9 @@ HEALTH NUMBERS A TAD BIGGER AND HIGHER; DAMAGE NUMBERS AS SMALL AS THE CONVARS A
   a tad too small and should sit higher; damage numbers should be as small as possible. Scale +0.1 and the bar
   another 16 up. The height offsets drop 16 to hold the damage numbers where the owner liked them, assuming they add
   to the bar-following position in the same units; if they are ignored while following, the numbers rise 16 with
-  the bar. No damage-number size ConVar exists: the fonts are fixed in Valve's hud_event_indicator.css (14 px
-  per hit, melee larger). The two remaining levers: dynamic emphasis off stops big hits popping to 150 percent (the
-  owner ran this October 6-17, then returned to defaults by request), and follow_healthbar_scale off stops them
-  growing with the enlarged bar. Their size without following is undocumented and could be larger up close.
+  the bar. The CSS has several font rules. No general size control was identified. The owner wanted
+  dynamic emphasis off again (as on October 6-17) and damage numbers independent of health-bar scaling.
+  Resulting size, including on large hits and at close range, is unverified.
   Untested in game: health numbers at range, damage-number size near and far, and position. If close damage
   numbers got bigger, set follow_healthbar_scale back to true.
   Lines after 669 moved down by 2.
@@ -84,9 +72,9 @@ STABLE: OPTIMIZATIONLOCK 3.8 SYNC (2026-11-02, OptimizationLock main @ 69a665c)
     r_farz, r_mapextents                   7000 -> 6800   nearer far clip; distant pop-in possible sooner
     thread_pool_option                     2 -> 4         upstream comment: GlobalThreadPoolMode auto_threads
     debug_draw_enable                      false -> true  the registered default
-    panorama_min_comp_layer_cache_cost     new 0          cache every HUD layer; upstream reports about +300 MB VRAM
+    panorama_min_comp_layer_cache_cost     new 0          threshold request; upstream reports about +300 MB VRAM
     cl_generate_postdataupdatepreserved    new false      skip callbacks for unchanged entities in the PVS
-    r_light_sensitivity_mode               true removed   archived per-user ConVar; the saved or menu value applies
+    r_light_sensitivity_mode               true removed   archived per-user ConVar; check the saved and menu values
     r_muzzleflashbrightness                0.01 removed   registered 0.4, so muzzle flashes may be brighter
     r_smooth_morph_normals, r_ssao_blur    0 -> false     same boolean, respelled
     Engine2/DefensiveConCommands           1 -> 0        stock is 1; no upstream rationale; consumer unresolved
@@ -131,12 +119,12 @@ SOUL-ORB DEBUG DRAWING OFF (2026-11-03)
   line 946   citadel_orb_debug_draw_state           "1"  ->  commented out (Valve default -1)
   Why: the owner saw red and green debug circles tracking soul orbs in the hideout soul-confirm practice and only
   there, not in the Street Brawl match. Valve's help for this ConVar: set to non-zero to draw state of orb; the
-  value is how long the state lingers after the orb expires. It is registered gamedll developmentonly, so it acts
-  only on servers the owner's PC runs (hideout, Sandbox, bot games), not on Valve's match servers. The line came from
+  value is how long the state lingers after the orb expires. The gamedll developmentonly registration does not
+  establish remote behavior. The line came from
   OptimizationLock (present since at least October 17); it most likely became visible when the 3.8 sync set
   debug_draw_enable back to true, Valve's default (3.7.1 had false). That link is inference. debug_draw_enable stays
   true as upstream has it. Applied to both configs at the owner's request; they remain byte-identical. Upstream
-  pulls keep the line disabled. Untested in game: the soul-confirm practice should show no circles.
+  pulls keep the line disabled. The owner subsequently reported the circles gone in practice.
   Line numbers unchanged.
 
 OPTIMIZATIONLOCK 3.9 SYNC, BOTH CONFIGS (2026-11-04, OptimizationLock main @ 1dbf679)
@@ -150,10 +138,10 @@ OPTIMIZATIONLOCK 3.9 SYNC, BOTH CONFIGS (2026-11-04, OptimizationLock main @ 1db
   delta. compare.py against upstream 3.9 shows only the owner settings in docs/CONFIGS.md; engine sections equal
   upstream. Upstream 3.9 now disables citadel_orb_debug_draw_state itself (commented, -1; its comment says it gives a
   debug sphere to the soul orb in the player hideout), which matches the 2026-11-03 diagnosis; upstream's disabled
-  line replaces the owner's, so it stays off. snd_boxverb_simd true is Valve's default. snd_diffusor_simd true turns
-  on Valve's SIMD diffusor path (help text), off by default; no measurement. snd_mixahead is archived, so on the
-  owner's profile the saved 0.001 overrides this file (2026-11-03 probe) and 0.01 likely has no effect there.
-  citadel_hud_objective_health_idle_timeout returns to Valve's 7 (help: seconds after damage before an objective's
+  line replaces the owner's. snd_boxverb_simd true matches registration. snd_diffusor_simd true requests
+  the SIMD diffusor path. No measurement. The saved 0.001 matched the November 3 snd_mixahead readback with
+  a 0.05 request. The new 0.01 was not tested.
+  citadel_hud_objective_health_idle_timeout has a declared default of 7 (help: seconds after damage before an objective's
   health hides on the HUD); upstream notes 0 caused issues with patron health bars and keeps a commented line.
   fog_enableskybox is absent from the dump. Also from upstream: the END OF CONFIG banner now sits just before the
   stock tail, one README comment removed, whitespace realigned. As in every stable sync, the header credits and
@@ -173,8 +161,8 @@ OPTIMIZATIONLOCK 4.0 SYNC, BOTH CONFIGS (2026-11-19, OptimizationLock main @ 48f
   owner settings in docs/CONFIGS.md; engine sections equal upstream and are unchanged. The one behavior change:
   upstream moved citadel_use_pvs_for_players into its preferences block and set it to false, Valve's registered
   default, with a comment that true culls players at certain distances and gets in the way of very long-range shots.
-  It is registered gamedll developmentonly, so it can act only on servers the owner's PC runs (hideout, Sandbox, bot
-  games), not on Valve's match servers. Upstream's formatter rewrote nearly every comment: the [def: X] tags became
+  Its gamedll developmentonly registration does not establish local or remote acceptance.
+  Upstream's formatter rewrote nearly every comment. The [def: X] tags became
   a leading default: X | column, and upstream itself fixed the stray quote in the citadel_always_show_active_hud_stats
   comment. As in every sync, the credits header, link comments, thank-you phrases in three setting comments and the
   joke lines after the closing brace are omitted, and the max_threads comment keeps this repository's quote-parity
@@ -196,15 +184,15 @@ VALVE REPIN TO BUILD 6864, STOCK-TAIL RATE MINIMUM, BOTH CONFIGS (2026-11-20)
   e95b323). Valve build 6863 changed exactly these two stock-tail values; no other stock line changed since the old
   pin, PGIVersion is unchanged, and OptimizationLock b29993a updated its clean stock copy the same way (its main
   config still has 98304). Both lines are Valve stock, not tuning: the configs now match stock there again.
-  sv_minrate is replicated (help: min bandwidth rate allowed on server), so a local file sets it only for servers
-  the owner's PC runs; rate is archive userinfo (registered 80000), and the rate block's min is its lower bound in
+  sv_minrate is replicated (help: min bandwidth rate allowed on server). A local file does not establish the
+  remote server's limit. rate is archive userinfo (registered 80000), and the rate block declares its lower bound in
   this file; whether a saved rate below 133120 is raised at startup is untested. The dump changed at builds 6826,
   6849 and 6857 (16 added, 9 changed since the old pin), touching no name either config sets; convars.py audit is
   unchanged at 19 errors and 137 warnings per config and stock_diff is back to 5 errors and 4 warnings per config.
   Of the eleven pinned supplementary string and preset files only engine2_strings.txt changed (build-date stamps and
   int8 parser symbols); DefensiveConCommands is still absent from it. Both configs stay byte-identical (SHA-256
   59240e7bfd7493c35bc80254b5e518cb83fe84c2c146d3528efbd1d31a7d6d10).
-  Untested in game: connect to a match as usual; querying rate in the console should not show a value below 133120.
+  Untested in game: connect to a match as usual; compare any rate readback with 133120.
   Line numbers unchanged.
 
 OPTIMIZATIONLOCK 4.1 SYNC, BOTH CONFIGS (2026-11-30, OptimizationLock main @ 895b7d4)
@@ -243,14 +231,12 @@ OPTIMIZATIONLOCK 4.1 SYNC, BOTH CONFIGS (2026-11-30, OptimizationLock main @ 895
   delta. compare.py against upstream 4.1 shows only the owner settings in docs/CONFIGS.md; engine sections equal
   upstream. Upstream gives no reason for the removals. Every removed ConVar except steam_inputhandler_enabled is
   registered replicated (ik_enable, animgraph_footlock_ik_enable, rpg_camera_yaw and the three occlusion lines also
-  cheat), so on Valve's match servers the server's values most likely applied already (unverified); the removals
-  return Valve's defaults chiefly on servers the owner's PC runs (hideout, Sandbox, bot games). Notable there: IK and
-  foot-lock run again (the October 7 test that reverted IK off as a camera-feel suspect was later retired);
-  citadel_shoot_forward_offset is back to 35 (help: how far forward of the hero and camera plane the shoot position
-  moves); citadel_camera_see_distance_max is back to 20000 (help: max distance the camera can see an entity); sound
-  occlusion runs again. steam_inputhandler_enabled: upstream dropped its second line (false) and keeps the first at
+  cheat). Check IK, foot-lock, sound occlusion, firing position and visibility locally and online. Recorded
+  defaults include citadel_shoot_forward_offset 35 and citadel_camera_see_distance_max 20000. Neither removal
+  nor registration identifies the effective value. Upstream dropped a second steam_inputhandler_enabled line
+  (false) and kept the first at
   true; the owner's false stays on the remaining line, now the only one. ShadowmapMaxFilterRadius was written 0 then
-  8 in SceneSystem since 3.7; which one the engine read is unverified, so dropping the 8 is either no change or 8 to 0.
+  8 in SceneSystem since 3.7; how the engine processed the pair is unverified.
   Upstream now also has the stock-tail rate/min and sv_minrate 133120 that both configs took on 2026-11-20. Comment
   changes: version text 4.1, upstream's reworded citadel_use_pvs_for_players comment, and the IK and animgraph block
   headers gone; credits, links and thank-you phrases omitted as in every sync. Valve data: the build 6864 pin stands.
@@ -280,7 +266,7 @@ STATUS CHECK, VALVE REPIN TO BUILD 6899, EXPIRED MATERIAL REMOVED (2026-12-07)
   cover the Thanksgiving event, Sandbox bot drills, economy and balance, nothing on rendering, performance, networking,
   anti-cheat or gameinfo; no new enforcement or ban reports found; no OptimizationLock 4.2 announced; Deadlock Mod
   Manager's latest stable release is still v2.3.0, with its search-path fix only in nightlies. The 110 versus 125
-  degree FOV question for r_aspectratio 2.54 has no published measurement; the in-game setang test still decides it.
+  degree FOV question for r_aspectratio 2.54 remains open. A controlled local yaw test could distinguish the models.
   Removed at the owner's request as expired or invalid: frozen stable v1.0 to v1.4 (all carry the pre-build-6810
   PGIVersion 39A735A4..., which no longer matches Valve's stock file), docs/archive, the four 2026-10-22 audit reports,
   the October 6 and 10 research notes, the public config comparison and its CSV, the link-check data,
@@ -323,7 +309,7 @@ OPTIMIZATIONLOCK 4.2 SYNC, VALVE REPIN TO BUILD 6913, BOTH CONFIGS (2026-12-12, 
   the request, and minion glow still off.
   Old lines 1142 to 1312 moved down by 1; old lines from 1313 on moved down by 2.
 
-OPTIMIZATIONLOCK MAIN 2358252 SYNC, NO CONFIG CHANGE (2026-12-16, OptimizationLock main @ 2358252)
+OPTIMIZATIONLOCK MAIN 2358252 COMPARISON, NO CONFIG CHANGE (2026-12-16, OptimizationLock main @ 2358252)
   Neither config changed (both still SHA-256 280706bc146fa2397ae2e7624b12c2e0d2008b4e1361c10c67a68843fc69cb23).
   Why: the owner asked to sync both configs with upstream. Upstream main 235825230e0d1a2402fc4ce26ca2de7af5a38c0e
   (December 14, message: upped the base FOV) changes only its r_aspectratio, 2.15 -> 2.30 (about 104.6 degrees with
@@ -335,15 +321,17 @@ OPTIMIZATIONLOCK MAIN 2358252 SYNC, NO CONFIG CHANGE (2026-12-16, OptimizationLo
   Untested in game: nothing new.
   Line numbers unchanged.
 
-NOTES
-  - Changes go in dated sections above NOTES, one line N row per convar.
-
 EXPERIMENTAL COMMENT AUDIT AND REFERENCE REFRESH (2026-12-19)
   Build 6913, source 11337474, GameTracking f01138fa6ce761352d3e3cc76661d6b9731602ad.
   No new capture since the previous verification. OptimizationLock main @ 2358252 unchanged.
-  Corrected 49 mismatched default tags including disabled examples, removed unsupported default
-  claims for missing names, and distinguished stock values, command examples, menu controls and
+  Corrected 49 mismatched default tags including blank placeholders and disabled examples, removed
+  tags for missing names, and distinguished stock values, command examples, menu controls and
   runtime limits. Rechecked the full tail. See docs/AUDIT.md for evidence and remaining tests.
   No command, active or disabled value, duplicate, section, or order changed. Line numbers unchanged.
   Stable retained byte for byte. Experimental SHA-256 a60117ec0de5f7cd04af8e6e58d44f82dadc964682034f3b2c0204bfed81c467.
   Static checks only. No current game session, Windows install test or benchmark.
+
+INDEPENDENT AUDIT AND MAINTENANCE WORKFLOW (2026-12-20 UTC)
+  Rechecked build 6913 and OptimizationLock 2358252. Both configs unchanged, shared adoption baseline 3829767.
+  Corrected unknown-default accounting and historical evidence. See docs/AUDIT.md for findings and open tests.
+  Added repository skills, offline checks and installer download verification. No in-game test.

@@ -1,6 +1,6 @@
 # ConVars flagged gameinfo_cannot_override
 
-Checked 2026-12-19 against build **6913**. [Captured dump](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt) · [Audit and tests](AUDIT.md) · [Evidence rules](SETTING-REFERENCE.md).
+Checked 2026-12-20 against build **6913**. [Captured dump](https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt) · [Audit and tests](AUDIT.md) · [Evidence rules](SETTING-REFERENCE.md).
 
 The flag prohibits a gameinfo override. It says nothing about availability through other routes. Enforcement was not tested on this build. In the [6842 Hideout probe](research/OWNER-PROBE-2026-11-03.md), r_texture_lod_scale and sc_disable_spotlight_shadows read their registered defaults. That observation alone cannot establish the cause or justify deletion.
 

@@ -1,0 +1,136 @@
+"""Regression cases for the evidence boundary and offline maintenance commands."""
+import contextlib
+import copy
+import io
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import check
+import compare
+import convars
+import stock_diff
+import gi
+import nondefaults
+import reference
+import validate
+
+
+class OfflineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = reference.load_json(reference.MANIFEST)
+        cls.snapshot = reference.load_json(reference.SNAPSHOT)
+
+    def test_unregistered_stock_matches_are_still_unknown(self):
+        active = [nondefaults.Setting(n, k, v) for n, (k, v) in enumerate(
+            [("custom", "1"), ("missing", "true"), ("extra", "10"), ("custom", "false"),
+             ("custom", "2"), ("custom", "2.0")], 1)]
+        dump = gi.parse_dump("custom 0 (archive)")
+        parts = nondefaults.partition(active, dump, {"missing": ["1"], "custom": ["2"]})
+        self.assertEqual([[s.line for s in group] for group in parts], [[1], [5, 6], [2, 3], [4]])
+
+    def test_whole_stable_report_matches_the_assignment_inventory(self):
+        from collections import Counter
+        import re
+        seen = Counter()
+        for line, name in re.findall(r"^\| (\d+) \| `([^`]+)`", nondefaults.report(
+                self.manifest, self.snapshot), re.M):
+            seen[int(line), name] += 1
+        expected = Counter()
+        for item in gi.settings(gi.read_lines(nondefaults.STABLE)):
+            if not item.active:
+                continue
+            record = self.snapshot["convars"].get(item.name)
+            if not record or gi.normalize(record["default"]) != gi.normalize(item.value):
+                expected[item.line, item.name] += 1
+        self.assertEqual(expected, seen)
+
+    def test_manifest_rejects_missing_files_mixed_pins_and_bad_build(self):
+        for mutate in ("missing", "mixed", "short", "swapped"):
+            data = copy.deepcopy(self.manifest)
+            if mutate == "missing":
+                del data["supplementary_evidence"]["video_defaults_0.txt"]
+            elif mutate == "swapped":
+                extras = data["supplementary_evidence"]
+                extras["video_defaults_1.txt"] = extras["video_defaults_0.txt"]
+            elif mutate == "mixed":
+                data["files"]["convars.txt"]["url"] = data["files"]["convars.txt"]["url"].replace(
+                    data["valve_commit"], "main")
+            else:
+                data["upstream_adopted_commit"] = "2358252"
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                reference.validate_manifest(data)
+        with self.assertRaisesRegex(ValueError, "ServerVersion"):
+            reference.check_build(self.manifest, self.snapshot["steam_inf"].replace("ServerVersion=", "Missing="))
+
+    def test_snapshot_cannot_lose_registration_or_source(self):
+        for key in ("stock", "upstream", "convars", "commands", "blocked", "unregistered"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                reference.validate_snapshot(self.manifest, {**self.snapshot, key: {}})
+
+    def test_stock_metadata_alone_cannot_pass_as_direct_assignments(self):
+        rows = reference.inventory('GameInfo { ConVars { rate { min 20 } Empty {} } }')[0]
+        self.assertFalse(any(map(reference.direct_scalar, rows)))
+        with self.assertRaisesRegex(ValueError, "Missing stock"):
+            reference.validate_snapshot(self.manifest, {**self.snapshot, "stock": rows})
+
+    def test_duplicate_json_keys_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "duplicate.json"
+            path.write_text('{"setting": {"default": 1, "default": 0}}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+                reference.load_json(path)
+
+    def test_lookup_selects_exact_paths_and_never_guesses_a_missing_name(self):
+        pages, coverage = reference.outputs(self.manifest, self.snapshot)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            reference.lookup("fps_max", self.manifest, coverage, pages)
+        self.assertIn("## `ConVars/fps_max`", out.getvalue())
+        self.assertNotIn("## `ConVars/fps_max_ui`", out.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            reference.lookup("rate", self.manifest, coverage, pages)
+        self.assertIn("## `ConVars/rate/min`", out.getvalue())
+        with self.assertRaisesRegex(ValueError, "project inventory"):
+            reference.lookup("made_up_missing_example", self.manifest, coverage, pages)
+
+    def test_empty_section_order_within_one_line(self):
+        rows, _ = reference.inventory('GameInfo { ConVars { a 1 } Empty {} tail 3 }')
+        self.assertEqual([r["path"] for r in rows], ["ConVars/a", "Empty", "tail"])
+
+    def test_empty_paths_never_select_network_or_skip_verification(self):
+        cases = [(convars, "--dump", "", "audit"), (stock_diff, "--stock", ""),
+                 (compare, "--defaults", "--dump", ""), (reference, "--refresh", "--source-dir", ""),
+                 (reference, "--check", "--source-dir", ""), (validate, "--source-dir", ""),
+                 (nondefaults, "--check", "--stock", "", "--dump", "")]
+        for module, *args in cases:
+            with self.subTest(module=module, args=args), patch.object(sys, "argv", ["test", *args]), \
+                    patch("urllib.request.urlopen", side_effect=AssertionError("unexpected fetch")), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as failure:
+                module.main()
+            self.assertEqual(failure.exception.code, 2)
+
+    def test_changelog_rejects_prose_and_does_not_guess_among_duplicates(self):
+        lines = ['GameInfo {', 'ConVars {', 'other 1 // target', 'target 1', '// target 2', '}', '}']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "changes.txt"
+            path.write_text("  line 3   target   1 -> 2\n", encoding="utf-8")
+            errors = []
+            with patch.object(gi, "CHANGES", path), patch.object(check, "head_line_map", return_value={}):
+                self.assertEqual(check.check_changes(lines, errors, True), 0)
+                self.assertIn("ambiguous", errors[0])
+                del lines[4]
+                self.assertEqual(check.check_changes(lines, [], True), 1)
+            self.assertIn("line 4   target", path.read_text(encoding="utf-8"))
+
+    def test_local_link_targets_fragments_and_line_numbers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "README.md").write_text("# Start here\n[x](#start-here) [y](AGENTS.md#missing) "
+                                            "[z](missing.md) [l](file.gi#L2)", encoding="utf-8")
+            (root / "AGENTS.md").write_text("[l](file.gi#L1)", encoding="utf-8")
+            (root / "file.gi").write_text("one line", encoding="utf-8")
+            self.assertEqual(len(list(validate.broken_links(root))), 3)

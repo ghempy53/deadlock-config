@@ -1,13 +1,22 @@
 # Complete setting reference
 
-Checked **2026-12-19** against captured Valve build **6913**, source revision **11337474** (GameTracking
-`f01138f`), and OptimizationLock **4.2** (`2358252`). The pin is unchanged since the last check. Since build 6899 the stock file gained
-`phys_cull_internal_mesh_contacts` (build 6905), which both configs now carry; `r_citadel_shader_quality` is new;
-and four names both configs set are absent from the dump (`r_arealights`, the two hideout-ball juggle lines and
-`citadel_show_minimap_reveal_indicators`), so their status is unresolved.
-This covers both current configs: every scalar assignment, disabled tweak, repeated assignment, disabled command example, nested ConVar
-metadata field and the empty render-pipeline alias section. Parent sections and locations are inventoried in
-[coverage.json](reference/coverage.json).
+Checked **2026-12-20 UTC** against GameTracking’s public capture of build **6913**, source revision
+**11337474** (`f01138f`). The OptimizationLock **4.2** comparison uses `2358252`. See the
+[audit](AUDIT.md) for the update history and [owner decisions](CONFIGS.md) for what was adopted.
+The capture cannot identify the version installed on a particular PC.
+
+For one setting, run `python3 utils/reference.py --lookup NAME` from the repository root. This reads
+the pinned evidence and working files offline. Use an exact name or full path.
+
+```sh
+python3 utils/reference.py --lookup r_texture_stream_mip_bias
+python3 utils/reference.py --lookup ConVars/rate/min
+python3 utils/reference.py --lookup FileSystem/SearchPaths/Game
+```
+
+The lookup covers the two files, including repeated keys, disabled examples, nested metadata and empty
+sections. A miss means the name is outside that inventory. Check the [full pinned dumps](../utils/README.md)
+separately. [Coverage](reference/coverage.json) lists parent sections and source locations.
 
 ## Browse by subsystem
 
@@ -20,8 +29,8 @@ metadata field and the empty render-pipeline alias section. Parent sections and 
 | [Simulation, particles and networking](reference/generated/simulation.md) | Animation, physics, particle jobs, AI, network and remaining ConVars |
 
 Each page has a contents list and one entry per **full setting path**. Use browser find for the exact name.
-Some prefixes span subsystems; each path still has one canonical entry. The
-[stable non-default subset](STABLE-NONDEFAULT-CONVARS.md) is a quick diff, not the complete reference.
+The [stable report](STABLE-NONDEFAULT-CONVARS.md) separates known differences from requests without
+a matching registration. Use the full reference for disabled examples and default-valued assignments.
 
 ## Classification
 
@@ -51,9 +60,10 @@ The generator never promotes a setting to confirmed from a static comparison.
   saved values, mods, server state or another active occurrence.
 - **Valve registration default:** captured console default. A **stock gameinfo override** is a separate assignment
   in the shipped project file. Neither proves the live value.
-- **Upstream:** OptimizationLock at the pinned commit. It establishes provenance and intended rationale, not
-  effectiveness or a measured benefit.
-- **Type / units / ranges:** the dump supplies flags and some bounds but no formal type field. Do not infer a
+- **Upstream** shows what OptimizationLock wrote at the comparison pin. Follow Git history to establish
+  adoption. Upstream comments may explain intent, but cannot establish a benefit here.
+- **Type / units / ranges:** the dump supplies flags, some bounds and occasional enum names.
+  None of the configured records has an enum name. Do not infer a
   boolean, clamp, units or sentinel from numeric spelling alone. Help and annotations state supported meanings;
   otherwise these are unknown. `rate/min`, `speaker_config/default` and similar paths describe a parent ConVar.
 - **Flags:** client/server registration does not prove online execution. `replicated` makes server authority
@@ -65,8 +75,8 @@ The generator never promotes a setting to confirmed from a static comparison.
 - **Repeated values:** no engine winner is assumed. SearchPaths and RenderModes are repeated-key lists. A Python
   dictionary's last value is not evidence of Source 2 precedence.
 - **Effectiveness:** matching stock/default may be a deliberate pin, not necessarily redundant when another
-  layer exists. Absence from one dump does not prove removal. A binary string supports name recognition but
-  does not establish its loader, valid values or performance effect.
+  layer exists. Absence from one dump does not prove removal. A binary string establishes a text match.
+  A bare key, full path and diagnostic support different claims. None alone proves that the loader accepted the request.
 - **Restart:** restart Deadlock for controlled gameinfo comparisons. Per-key hot-reload and restart requirements
   were not tested.
 
@@ -82,12 +92,12 @@ unknowns without importing another game's flag semantics.
    SteamTracking snapshot. SteamTracking is a **third-party mirror**, not Valve's publishing channel.
 2. **Directly observed here:** parsed files, diffs, hashes, Git/merged-PR records and tooling results. No local
    Deadlock installation or live console was inspected.
-3. **Owner-reported:** preferences, the October 17 particle bisect and the November 3 test and runtime probe,
-   recorded in merged PRs and dated reports. They were not reproduced or measured here.
+3. **Owner-reported** evidence includes the October 17 particle bisect, October 27 HUD feedback, November 3
+   test and runtime probe, and December 12 Shader detail observation. These were not reproduced here.
 4. **Inference:** labelled interpretations of names/help, potential trade-offs and scope.
 5. **Unknown:** unsupported keys, original rationale not documented, unresolved behavior or cost.
 
-Stable preserves inherited comments, including stale claims. Experimental corrects comments only. This reference and
+Stable preserves inherited comments, including stale claims. Experimental has revised comments. This reference and
 [current owner decisions](CONFIGS.md) supersede those claims as documentation.
 CS2, Dota 2 and Source 1 behavior is not accepted as proof of Deadlock behavior.
 
@@ -97,8 +107,10 @@ CS2, Dota 2 and Source 1 behavior is not accepted as proof of Deadlock behavior.
 - [Pinned snapshot](reference/snapshot.json): relevant console metadata plus stock/upstream occurrences for offline regeneration.
 - Durable annotations: [core](reference/core.json), [rendering](reference/rendering.json), [runtime](reference/runtime.json).
   They hold setting-specific explanations and the four matching nondefault `local_readback_6842` values.
-  Earlier evidence links document original research. The registration, menu, stock and upstream rows use current pins. Flag, registration-scope, duplicate, disabled-state and restart caveats
-  are generated from the snapshot, so they follow a refreshed dump; do not restate them in an annotation.
+  Earlier evidence links, including build 6814 (`e95b323`) and upstream `347a669`, document original research.
+  The generated registration, menu, stock and upstream rows use the current pins. After a refresh, review
+  prose against those rows and retain useful historical citations. Keep routine flag and duplicate caveats
+  in the generator.
 - [Coverage inventory](reference/coverage.json): every occurrence/section, exact config hashes and counts.
 
 ```sh

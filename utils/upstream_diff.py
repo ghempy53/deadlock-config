@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""What changed upstream (Sqooky/OptimizationLock, "Sqooky's .gi/gameinfo.gi") since the commit this config last synced to.
+"""What changed upstream (Sqooky/OptimizationLock, "Sqooky's .gi/gameinfo.gi") since the last adopted baseline.
 
-    python utils/upstream_diff.py                       from the last synced commit (docs/CHANGES.txt) to main
+    python utils/upstream_diff.py                       from the adopted commit (sources.json) to main
     python utils/upstream_diff.py --from 2b994f6 --to main
 
 For every convar whose upstream state changed (added, removed, value changed, commented or uncommented) it prints
@@ -12,24 +12,22 @@ Engine-section changes are listed too. A comparison is not authorization to chan
 from __future__ import annotations
 
 import argparse
+import json
 import re
-import sys
 from pathlib import Path
 
+import compare
 import gi
 
-SYNC_RE = re.compile(r"OptimizationLock main @ ([0-9a-f]{7,40})")
-PIN_RE = re.compile(r"`main @ ([0-9a-f]{7,40})`")
+MANIFEST = gi.REPO / "docs/reference/sources.json"
 
 
 def last_synced() -> str:
-    found = SYNC_RE.findall(gi.CHANGES.read_text(encoding="utf-8"))
-    if found:
-        return found[-1]
-    m = PIN_RE.search(gi.CONFIGS_DOC.read_text(encoding="utf-8"))
-    if m:
-        return m.group(1)
-    sys.exit("error: no synced upstream commit found in docs/CHANGES.txt or docs/CONFIGS.md; pass --from")
+    """Check-only entries and comparison pins are independent of the base used for adoption."""
+    ref = json.loads(MANIFEST.read_text(encoding="utf-8")).get("upstream_adopted_commit")
+    if not isinstance(ref, str) or not re.fullmatch("[0-9a-f]{40}", ref):
+        raise ValueError("missing or invalid upstream_adopted_commit in sources.json, pass --from")
+    return ref
 
 
 def convar_state(text: str) -> dict[str, list[tuple[bool, str]]]:
@@ -49,24 +47,27 @@ def show(values) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     gi.add_config_argument(ap)
-    ap.add_argument("--from", dest="old", help="upstream commit to diff from (default: last sync in docs/CHANGES.txt)")
-    ap.add_argument("--to", dest="new", default="main", help="upstream ref to diff to (default main)")
+    ap.add_argument("--from", type=gi.nonempty, dest="old", help="upstream commit to diff from (default: adopted baseline in sources.json)")
+    ap.add_argument("--to", type=gi.nonempty, dest="new", help="upstream ref to diff to (default main)")
     ap.add_argument("--old-file", type=Path, help="local old upstream gameinfo.gi")
     ap.add_argument("--new-file", type=Path, help="local new upstream gameinfo.gi")
     ap.add_argument("--refresh", action="store_true", help="re-download even if cached")
     args = ap.parse_args()
-    old_ref = args.old or last_synced()
-
     if bool(args.old_file) != bool(args.new_file):
         ap.error("--old-file and --new-file must be supplied together")
-    old_text = args.old_file.read_text(encoding="utf-8") if args.old_file else gi.upstream_gameinfo(old_ref, args.refresh)
-    new_text = args.new_file.read_text(encoding="utf-8") if args.new_file else gi.upstream_gameinfo(args.new, args.refresh)
-    print(f"Upstream OptimizationLock {old_ref} -> {args.new}")
-    if old_text == new_text:
-        print("gameinfo.gi is byte-identical. Nothing to sync.")
-        return 0
-
+    if args.old_file:
+        if args.old or args.new or args.refresh:
+            ap.error("use local files or upstream refs, not both")
+        old_ref, new_ref = args.old_file, args.new_file
+        old_text, new_text = (path.read_bytes().decode("utf-8") for path in (old_ref, new_ref))
+    else:
+        old_ref, new_ref = args.old or last_synced(), args.new or "main"
+        old_text, new_text = (gi.upstream_gameinfo(ref, args.refresh) for ref in (old_ref, new_ref))
+    print(f"Upstream OptimizationLock A: {old_ref} -> B: {new_ref}")
     old_cv, new_cv = convar_state(old_text), convar_state(new_text)
+    if old_text == new_text:
+        print("Identical gameinfo.gi text.")
+        return 0
     ours = {path.parent.name: convar_state(path.read_text(encoding="utf-8"))
             for path in gi.config_paths(args.config)}
     changed = sorted(n for n in set(old_cv) | set(new_cv) if old_cv.get(n) != new_cv.get(n))
@@ -75,24 +76,12 @@ def main() -> int:
         local = " | ".join(f"{label}: {show(state.get(n))}" for label, state in ours.items())
         print(f"  {n}: {show(old_cv.get(n))} -> {show(new_cv.get(n))}   {local}")
 
-    def sections(text: str) -> list[str]:
-        root = gi.gameinfo_root(text)
-        return [f"{'/'.join(p)} = {v}" for p, v, _ in gi.flatten(root) if p[0] != "ConVars" or len(p) > 2]
-
-    a, b = sections(old_text), sections(new_text)
-    import difflib
-    changes = list(difflib.ndiff(a, b))
-    only_old = [x[2:] for x in changes if x.startswith("- ")]
-    only_new = [x[2:] for x in changes if x.startswith("+ ")]
-    print(f"\nEngine/other sections changed upstream ({len(only_old) + len(only_new)} entries; includes nested ConVars constraints):")
-    for x in only_old:
-        print(f"  - {x}")
-    for x in only_new:
-        print(f"  + {x}")
-    if not changed and not (only_old or only_new):
-        print("\nOnly comments or formatting changed.")
+    a, b = gi.declarations(old_text), gi.declarations(new_text)
+    compare.show_ordered(a, b)
+    if a == b:
+        print("Only comments or formatting changed within the supported syntax.")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    gi.run_cli(main)
