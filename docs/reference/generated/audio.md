@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-19; Valve-data mirror build 6913. 58 unique setting paths.
+Research date 2026-12-20; Valve-data mirror build 6913. 58 unique setting paths.
 
 ## Contents
 
@@ -119,7 +119,7 @@ Enables vmix mastering digital signal processing.
 
 **Benefits and trade-offs:** Requested false can change output processing if honored. A CPU saving, unchanged loudness, and preserved directional cues are unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -158,7 +158,7 @@ Enables calculations classifying entities as indoors or outdoors.
 <a id="setting-convars-audio_viewing_damage_decay_time"></a>
 ## `ConVars/audio_viewing_damage_decay_time`
 
-Valve help: duration for viewing damage to decay to 0.0. Default 3, requested 0.
+Duration for viewing damage to decay to zero, according to the dump. The help gives no unit.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -177,7 +177,7 @@ Valve help: duration for viewing damage to decay to 0.0. Default 3, requested 0.
 
 **Why retained / provenance:** Added by OptimizationLock 3.7; stable takes it with the 3.7.1 sync at the owner's request. Original individual rationale is not documented.
 
-**Benefits and trade-offs:** By the help text, 0 removes the decay of an audio state tied to viewing damage, which may shorten or remove a damage-feedback audio effect. The exact cue and any CPU saving are unverified.
+**Benefits and trade-offs:** The request of 0 might shorten decay. Special handling of zero, the exact cue and any CPU saving remain unverified.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -355,15 +355,15 @@ Selects the SIMD implementation of shoebox reverb processing.
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** OptimizationLock 3.9 set true, Valve's default, with an upstream comment that the SIMD path should cut audio CPU cost; neither claim is measured here.
+**Why retained / provenance:** OptimizationLock 3.9 requested true and suggested lower audio CPU cost.
 
-**Benefits and trade-offs:** Requesting the default makes this line effectively a no-op.
+**Benefits and trade-offs:** The request matches the registered default. Other layers and actual processor use are unknown. No audio CPU saving was measured.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump and upstream review only (2026-11-04 sync). No in-game test or measured FPS/latency result.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/105).
 
 <a id="setting-convars-snd_diffusor_simd"></a>
 ## `ConVars/snd_diffusor_simd`
@@ -387,7 +387,7 @@ Valve help: enables the SIMD code path for the diffusor processor. Default false
 
 **Why retained / provenance:** Added by OptimizationLock 3.9 next to snd_boxverb_simd, with an upstream comment assuming the same CPU benefit; both configs take it with the 3.9 sync at the owner's request.
 
-**Benefits and trade-offs:** A SIMD path could lower audio CPU cost, but Valve ships it off, so maturity is unknown; listen for crackle, dropouts or changed reverb. No measurement.
+**Benefits and trade-offs:** The requested SIMD path differs from the registered default. Compare audio CPU cost, crackle and dropouts under identical loads. No measurement is available.
 
 **Applicability and effectiveness:** No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -449,7 +449,7 @@ Stock comment identifies a sound-volume rate-change limiter; exact units and sca
 
 **Benefits and trade-offs:** Retains stock 100.0 versus declared 0.9. It is not evidence of faster audio or lower latency.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -527,15 +527,15 @@ Registered without explanatory help. Upstream treats it as an audio mixing lead-
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Inherited from OptimizationLock (0.05 through 3.8); 3.9 lowered it to 0.01 without a stated reason and both configs take 0.01. On the owner's profile the archived saved value 0.001 overrode this file in the 2026-11-03 probe, so the line likely has no effect there.
+**Why retained / provenance:** OptimizationLock’s 0.05 request through 3.8 changed to 0.01 in 3.9. The older owner readback cannot establish the current value.
 
 **Benefits and trade-offs:** Requested 0.01 versus 0.001 must not be stated as a measured latency change or as imperceptible. Measure end-to-end audio timing and dropouts before drawing that conclusion.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 0.001 over the file request. The file requested 0.05 then and requests 0.01 now. Current precedence untested.
+**Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 0.001, different from the file request. The file requested 0.05 then and requests 0.01 now. Current precedence untested.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-PROBE-2026-11-03.md).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/ghempy53/deadlock-config/blob/aa3f4610b1dd6c04bc5c1c81859fc36ff0350cac/docs/research/OWNER-PROBE-2026-11-03.md); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/105).
 
 <a id="setting-convars-snd_report_audio_nan"></a>
 ## `ConVars/snd_report_audio_nan`
@@ -651,7 +651,7 @@ Name/stock placement suggest a maximum update rate for the sound mixer; no detai
 
 **Benefits and trade-offs:** Retains stock 0. Do not infer zero disables mixing or guarantees unrestricted updates without runtime evidence.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -919,7 +919,7 @@ Allows loading custom head-related transfer functions.
 
 **Why retained / provenance:** Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.
 
-**Benefits and trade-offs:** Retains stock 0; this disables custom loading, not necessarily all HRTF spatial audio.
+**Benefits and trade-offs:** Stock requests custom HRTF loading off. Other HRTF spatial audio paths may remain available.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -951,7 +951,7 @@ Global sound-stack gate for Steam Audio pathing.
 
 **Benefits and trade-offs:** Identical repeated values are not separate reductions. No inference that all positional audio is disabled is justified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Multiple active occurrences are preserved; no engine winner is assumed. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Multiple active occurrences are preserved; no engine winner is assumed. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1041,7 +1041,7 @@ Time between sound emission and the final audible Steam Audio reflection.
 
 **Benefits and trade-offs:** Requested 1.0 versus 2 may shorten the reflection impulse response if used. The dump does not explicitly label the time unit; actual acoustic and CPU effects are unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1221,7 +1221,7 @@ Maximum rays for Steam Audio volumetric occlusion, not a reverb sample count.
 
 **Benefits and trade-offs:** Requested 32 halves the declared ray ceiling of 64 if that processor runs. Potential occlusion detail/cost changes need listening and profiling; there is no measured benefit.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1279,9 +1279,9 @@ Number of directions considered for Steam Audio ray bounces.
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Requested 512 versus 2048 aims to reduce directional simulation work if used. Stock disables some Steam Audio paths; audibility and CPU impact are unverified.
+**Benefits and trade-offs:** The request of 512 versus 2048 may reduce directional simulation work if used. Stock requests some Steam Audio paths off. Audibility and CPU impact are unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1311,7 +1311,7 @@ Number of threads used for real-time Steam Audio reflection processing.
 
 **Benefits and trade-offs:** Requested 4 differs from declared 2; the stable inline default 4 is stale. More audio threads do not guarantee better frame times, especially if the reflection path is inactive.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1339,9 +1339,9 @@ Directional detail order for simulated Steam Audio pathing.
 
 **Why retained / provenance:** Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.
 
-**Benefits and trade-offs:** Retains stock 3 while stock globally disables Steam Audio pathing. Actual work and spatial quality depend on the active sound path.
+**Benefits and trade-offs:** Stock requests 3 and sets snd_steamaudio_enable_pathing to 0 twice. The active sound path, spatial quality and CPU cost require observation.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1369,9 +1369,9 @@ Directional detail order for rendered Steam Audio pathing.
 
 **Why retained / provenance:** Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.
 
-**Benefits and trade-offs:** Retains stock 3 while stock globally disables Steam Audio pathing. This is not proof of runtime pathing quality or cost.
+**Benefits and trade-offs:** Stock requests 3 and sets snd_steamaudio_enable_pathing to 0 twice. The active sound path, spatial quality and CPU cost require observation.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1459,7 +1459,7 @@ Maximum reverb update rate in Hz.
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Requested 10 versus 30 may update active reverb less often, but stock disables the Steam Audio reverb processor. Do not claim an unconditional audio CPU saving.
+**Benefits and trade-offs:** The requested 10 may update active reverb less often than 30. Stock requests the Steam Audio reverb processor off. Processor use and CPU cost are unknown.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1491,7 +1491,7 @@ Name and Valve stock comments identify spatial positioning of UI audio; exact im
 
 **Benefits and trade-offs:** Do not claim UI spatialization is currently disabled or that this line saves CPU. Query runtime state before and after menus and a full restart.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Multiple active occurrences are preserved; no engine winner is assumed. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Multiple active occurrences are preserved; no engine winner is assumed. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1521,7 +1521,7 @@ Controls UI-audio spatialization spread, according to the stock section comment;
 
 **Benefits and trade-offs:** Retains stock 2.4; perceived spread and interaction with snd_ui_positional require a listening test, not an assumed optimization.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1686,7 +1686,7 @@ Name suggests lower-priority updates for audio voices; the dump does not define 
 <a id="setting-convars-voice_always_sample_mic-default"></a>
 ## `ConVars/voice_always_sample_mic/default`
 
-Structured gameinfo default metadata for voice_always_sample_mic; this is not a separate ConVar named default. Declares a game-specific default override, distinct from the console registration default.
+Gameinfo default metadata for voice_always_sample_mic. The written 0 matches the registration default false under boolean normalization. The version field and saved profile may also matter.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** conditionally effective.
 

@@ -21,6 +21,9 @@ Messages from [`DeadlockConfig-Update`](../README.md):
 | Message | Cause |
 | --- | --- |
 | `Deadlock (game\citadel folder) not found in any Steam library.` | The script did not find the expected folder in the Steam library paths it could read. |
+| `Multiple Deadlock folders found` | Use Steam’s Browse button to identify the active folder and [install manually](INSTALL.md). |
+| Missing, invalid or mismatched SHA-256 | The config download and coverage inventory must agree before copying. Retry at a resolved revision. Maintainers should regenerate coverage and check the raw bytes. |
+| `Self-update requires the standalone` | Use the README setup. Self-update is for the standalone helper file. |
 | A 404 error | Check the requested repository, revision and path. |
 | `Could not resolve main to a commit` (warning) | The API was unreachable, rate limited, or returned an invalid SHA. The install uses the branch URL with unknown cache age. |
 | `A parameter cannot be found that matches parameter name ...` | The option is unavailable in this copy, or was removed. The command accepts only `-Ex` and `-SelfUpdate`. To refresh the command, run `DeadlockConfig-Update -SelfUpdate` (or repeat step 1 of the README) and open a new terminal. |
@@ -34,9 +37,11 @@ Both configs inherit differences from stock engine sections, and neither is a st
 current stock via Steam file verification, restart, and reproduce with mods isolated. A stock comparison can identify drift but does
 not establish which differences a particular client currently rejects; the repository's tools run no matchmaking test.
 
-Since the 3.8 sync both configs set `Engine2/DefensiveConCommands 0` (stock 1) and add `RenderSystem/MinDXLevel 80`.
-To isolate the config, revert those first in a copy: `DefensiveConCommands` back to 1, then remove `MinDXLevel`. One
-matchmade Street Brawl on build 6842 accepted both (owner-reported 2026-11-03); a regular 6v6 match is untested.
+The [6913 warning text](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt#L1689)
+also covers Tools mode and **any party member**. Check those first. If current stock works, record the exact
+differences. The 3.8 changes to `Engine2/DefensiveConCommands` and `RenderSystem/MinDXLevel` are two possible
+variables for a separately authorized diagnostic copy. The 6842 Street Brawl succeeded with both present.
+That result does not predict a current 6v6 connection.
 
 ## Deadlock Mod Manager fails to read the file
 
@@ -45,9 +50,10 @@ files pass the repository's parity check; this is not a test of every manager ve
 
 Deadlock Mod Manager merged a fix titled *preserve custom gameinfo search paths*
 ([PR #1271](https://github.com/deadlock-mod-manager/deadlock-mod-manager/pull/1271), November 7) after [v2.3.0](https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/tag/v2.3.0)
-(November 1), still the latest stable release checked December 19. These configs add `citadel/custom` and `citadel/addons` mounts, so
-with v2.3.0 check the installed file after a modded launch: run `DeadlockConfig-Update` again and look for
-*(unchanged)* in its green line.
+(November 1), still the latest stable release checked December 20 UTC. These configs add `citadel/custom` and `citadel/addons` mounts, so
+compare `Get-FileHash -LiteralPath .\gameinfo.gi -Algorithm SHA256` in the game's `game\citadel` folder before
+and after a modded launch. If it changed, preserve both copies and inspect SearchPaths. Rerunning the installer
+would overwrite the evidence.
 
 ## Grey or incorrectly colored HUD, missing indicators, or broken mods
 

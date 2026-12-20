@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
-import sys
+from collections import defaultdict
 
 import gi
 
@@ -25,15 +25,70 @@ DELIBERATE_CONVARS = {"fps_max", "fps_max_ui"}
 EXPECTED_DIFF_SECTIONS = {"FileSystem"}
 
 
-def fmt(entries: list[tuple[tuple[str, ...], str, int]]) -> list[str]:
-    return [f"{'/'.join(p)} = {v}" for p, v, _ in entries]
+def show_diff(a: list[str], b: list[str]) -> None:
+    for line in difflib.unified_diff(a, b, "stock", "ours", n=1, lineterm=""):
+        if not line.startswith(("---", "+++", "@@")):
+            print(f"         {line}")
+
+
+def sections(root: gi.KV):
+    result = defaultdict(list)
+    for c in root.children:
+        if c.value is None and c.key != "ConVars":
+            result[c.key].append(c)
+    return result
+
+
+def compare_convars(ours: gi.KV, stock: gi.KV) -> int:
+    """Compare the complete inherited tail separately from earlier custom assignments."""
+    if not any(c.value is not None for c in stock.children):
+        raise ValueError("stock file contains no direct ConVars assignments")
+    warns = 0
+    # Only split off custom lines when stock actually starts with the range block.
+    tail = gi.stock_tail_index(ours) if gi.stock_tail_index(stock) == 0 else 0
+
+    expected, actual = defaultdict(list), defaultdict(list)
+    stock_scalars, ours_scalars = gi.flatten(stock), gi.flatten(ours)
+    for p, value, _ in stock_scalars:
+        expected[p].append(value)
+    for p, value, line in ours_scalars:
+        actual[p].append((value, line))
+    for p, values in expected.items():
+        hits = actual[p]
+        normalized = {gi.normalize(v) for v in values}
+        different = any(gi.normalize(value) not in normalized for value, _ in hits)
+        if not different and len(hits) == len(values):
+            continue
+        got = ", ".join(f"{value!r} (line {line})" for value, line in hits) or "(missing)"
+        intentional = len(p) == 1 and p[0] in DELIBERATE_CONVARS and [v for v, _ in hits] == ["0"]
+        conflict = (different and not intentional) or len(hits) < len(values)
+        print(f"{'warn' if conflict else 'info'}   ConVars {'/'.join(p)}: stock {values!r}, ours {got}")
+        warns += conflict
+
+    # Check exact order and multiplicity, including repeated keys, boundaries and empty sections.
+    # A tweak at the top must not hide the removal or relocation of an identical inherited line.
+    def shape(nodes):
+        return [(c.key, shape(c.children) if c.value is None else None) for c in nodes]
+
+    inherited = [c for c in ours.children[:tail] if c.value is None] + ours.children[tail:]
+    if shape(stock.children) != shape(inherited):
+        print("warn   ConVars stock declarations differ in structure, order or multiplicity:")
+        show_diff(gi.ordered_entries(stock.children), gi.ordered_entries(inherited))
+        warns += 1
+    else:
+        # Even when the same set of duplicate values is present, their sequence can differ.
+        for (p, value, _), (_, got, line) in zip(stock_scalars, ours_scalars[-len(stock_scalars):]):
+            if len(expected[p]) > 1 and gi.normalize(value) != gi.normalize(got):
+                print(f"warn   ConVars {'/'.join(p)}: expected {value!r} at this occurrence, ours {got!r} (line {line})")
+                warns += 1
+    return warns
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     gi.add_config_argument(ap)
-    ap.add_argument("--ref", default="master", help="GameTracking-Deadlock commit or branch (default master)")
-    ap.add_argument("--stock", help="local stock gameinfo.gi instead of downloading")
+    ap.add_argument("--ref", type=gi.nonempty, default="master", help="GameTracking-Deadlock commit or branch (default master)")
+    ap.add_argument("--stock", type=gi.nonempty, help="local stock gameinfo.gi instead of downloading")
     ap.add_argument("--refresh", action="store_true", help="re-download even if cached")
     args = ap.parse_args()
 
@@ -51,69 +106,30 @@ def compare(path, stock_text: str) -> int:
     stock = gi.gameinfo_root(stock_text)
     errors = warns = 0
 
-    # Top-level scalars (game, title, PGIVersion, ...)
-    o_sc = {c.key: c.value for c in ours.children if c.value is not None}
-    s_sc = {c.key: c.value for c in stock.children if c.value is not None}
-    for k in sorted(set(o_sc) | set(s_sc)):
-        if o_sc.get(k) != s_sc.get(k):
-            print(f"error  top-level {k}: ours {o_sc.get(k)!r}, stock {s_sc.get(k)!r}")
-            errors += 1
+    # Keep repeated scalars and their positions relative to sections.
+    a = [(c.key, c.value) for c in stock.children]
+    b = [(c.key, c.value) for c in ours.children]
+    if a != b:
+        print("error  top-level declarations differ from stock:")
+        show_diff([repr(entry) for entry in a], [repr(entry) for entry in b])
+        errors += 1
 
-    # Sections other than ConVars
-    o_sec = {c.key: c for c in ours.children if c.value is None}
-    s_sec = {c.key: c for c in stock.children if c.value is None}
-    for name in list(s_sec) + [n for n in o_sec if n not in s_sec]:
-        if name == "ConVars":
+    s_sec, o_sec = sections(stock), sections(ours)
+    for name in dict.fromkeys([*s_sec, *o_sec]):
+        before, after = gi.ordered_entries(s_sec[name]), gi.ordered_entries(o_sec[name])
+        if before == after:
             continue
-        if name not in o_sec or name not in s_sec:
-            level = "error" if name in gi.GUARDED else "warn "
-            print(f"{level}  section {name}: {'missing here' if name not in o_sec else 'not in stock'}")
-            errors += name in gi.GUARDED
-            warns += name not in gi.GUARDED
-            continue
-        a, b = fmt(gi.flatten(s_sec[name])), fmt(gi.flatten(o_sec[name]))
-        if a == b:
-            continue
-        if name in gi.GUARDED:
-            level = "error"
-            errors += 1
-        else:
-            level = "warn "
-            warns += 1
-        note = " (expected: mod SearchPaths)" if name in EXPECTED_DIFF_SECTIONS else ""
-        print(f"{level}  section {name} differs from stock{note}:")
-        for d in difflib.unified_diff(a, b, "stock", "ours", n=0, lineterm=""):
-            if not d.startswith(("---", "+++", "@@")):
-                print(f"         {d}")
+        guarded = name in gi.GUARDED
+        errors += guarded
+        warns += not guarded
+        note = " (mod SearchPaths expected, review all differences)" if name in EXPECTED_DIFF_SECTIONS else ""
+        print(f"{'error' if guarded else 'warn '}  section {name} differs from stock{note}:")
+        show_diff(before, after)
 
-    # Compare declared assignments, including nested constraints; no runtime precedence is inferred.
-    lines = ours_text.splitlines()
-    tail_start = gi.stock_tail_line(o_sec["ConVars"], len(lines) + 1) if "ConVars" in o_sec else len(lines) + 1
-    o_cv = gi.flatten(o_sec["ConVars"]) if "ConVars" in o_sec else []
-    s_cv = gi.flatten(s_sec["ConVars"]) if "ConVars" in s_sec else []
-    have: dict[tuple[str, ...], list[tuple[str, int]]] = {}
-    for p, v, ln in o_cv:
-        have.setdefault(p, []).append((v, ln))
-    stock_paths = {p for p, _, _ in s_cv}
-    for p, v, _ in s_cv:
-        key = "/".join(p)
-        if p[0] in DELIBERATE_CONVARS:
-            continue
-        if p not in have:
-            print(f"warn   ConVars {key}: stock sets {v!r}, missing here")
-            warns += 1
-        elif any(gi.normalize(x) != gi.normalize(v) for x, _ in have[p]):
-            got = ", ".join(f"{x!r} (line {ln})" for x, ln in have[p])
-            print(f"warn   ConVars {key}: stock {v!r}, ours {got}")
-            warns += 1
-    for p, v, ln in o_cv:
-        if ln >= tail_start and p not in stock_paths:
-            print(f"warn   gameinfo.gi:{ln} ConVars {'/'.join(p)} = {v!r}: in our stock tail but not in Valve's stock")
-            warns += 1
-
+    warns += compare_convars(ours.section("ConVars"), stock.section("ConVars"))
     print(f"{errors} error(s), {warns} warning(s)")
     return 1 if errors else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    gi.run_cli(main)

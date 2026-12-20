@@ -257,6 +257,165 @@
       }
     ],
     "game_history": "https://api.github.com/repos/SteamTracking/GameTracking-Deadlock/commits?since=2026-11-18T00:00:00Z&until=2026-12-19T23:34:00Z&per_page=100",
+    "historical_sources": {
+      "1dbf67941fff4c92881119f92b548f13c5175225": {
+        "files": [
+          {
+            "sha256": "d5e4e6678eabfc61280f518367428fed555720d3924f5c24c623595be8df4619",
+            "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi"
+          }
+        ],
+        "utc": "2026-11-04T21:04:11Z"
+      },
+      "347a6694bd7779bafa66b339cd13435c90f1c2f3": {
+        "files": [
+          {
+            "sha256": "77e97389e6b31488e04e8e16a4f66984dbbfff5f780eaf2b27c684d86fc0fa86",
+            "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi"
+          },
+          {
+            "sha256": "7a5118c5bc2b3d5da8d982b71477ba661aa48ed9dd45ec79abf80aaaf05bff52",
+            "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/347a6694bd7779bafa66b339cd13435c90f1c2f3/kaizuchanerus%20minimum%20spec/gameinfo.gi"
+          }
+        ],
+        "utc": "2026-10-21T18:15:40Z"
+      },
+      "69a665c27524040072e66f7b7b4afdc57c6b320e": {
+        "files": [
+          {
+            "sha256": "635b2c8caca2cee617ca85ab4764168c868d7be92f6cd5220c4e75be88229dab",
+            "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/69a665c27524040072e66f7b7b4afdc57c6b320e/Sqooky%27s%20.gi/gameinfo.gi"
+          }
+        ],
+        "utc": "2026-11-02T05:53:13Z"
+      },
+      "cbb70417d7585d65097e96984e05bac52e2fae06": {
+        "files": [
+          {
+            "sha256": "c14c40e08ce60c9b73cfe18b15cc632edbe68f8512ceaefd4bcd7ede61e52a0f",
+            "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/cbb70417d7585d65097e96984e05bac52e2fae06/Sqooky%27s%20.gi/gameinfo.gi"
+          }
+        ],
+        "utc": "2026-10-27T03:51:33Z"
+      },
+      "e7cb6805c7925c119bd4781789528543f59b28bd": {
+        "build": 6841,
+        "files": [
+          {
+            "sha256": "023cffe351f1e16ac50f374a328a31b886567dbcfd30b8310f80bb24ef6cb4b2",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e7cb6805c7925c119bd4781789528543f59b28bd/game/citadel/steam.inf"
+          },
+          {
+            "sha256": "7607b81b99cce9e22c62e94d7c3ecead1c8ad0fa678f8dd4c247ff2372ab5bc0",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e7cb6805c7925c119bd4781789528543f59b28bd/DumpSource2/convars.txt"
+          }
+        ],
+        "source": "11195544",
+        "utc": "2026-11-02T18:39:50Z"
+      },
+      "e95b323b88d48c3fc4d80066ee603fb75060b248": {
+        "build": 6814,
+        "files": [
+          {
+            "sha256": "36c08748d781bcf00a3a58f0c6ca6cf7fd37450d0ab235c72e4d2382506fdc2c",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/resource/localization/citadel_main/citadel_main_english.txt"
+          },
+          {
+            "sha256": "d0cccd7a34f882cf346e8a6b151315d28c6704fa681a19e91164a851dbac5094",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt"
+          },
+          {
+            "sha256": "c18dd96f03829dbedf28b35234174195fab896cc894c4055cc3da266ef2945fa",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/engine2_strings.txt"
+          },
+          {
+            "sha256": "a79f1382c1b7f290f556e5f43e22c9ac54f27cdba55c3e6d688f8f23b0da7476",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi"
+          },
+          {
+            "sha256": "6392385752becb608d6137da413df9a3614a3afb37b88075fee945175e8d13cf",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css"
+          },
+          {
+            "sha256": "30b132aac81662e1d4afbff4cee080b0883115f3b1fb0854c537dcce98c9fa81",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/cfg/machine_convars_default.vcfg"
+          },
+          {
+            "sha256": "3fd8d8d9fa18b81f8510a16f9a62c2c938ae2c59c825e496c558c69a3ad0f33c",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/materialsystem2_strings.txt"
+          },
+          {
+            "sha256": "2c1d37ab9385f55cf727193d1b43560d73d594cf7f87dc292771afc36bd23a46",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/particles_strings.txt"
+          },
+          {
+            "sha256": "adf260ac9e5d1cb91652aff1cde8b3bfc40253149be356365abb32ccdd7462fb",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml"
+          },
+          {
+            "sha256": "1515cd397bad8ee1ebf55b95a228e6aaae314d96e357c9335fd3242d58fe99e8",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemdx11_strings.txt"
+          },
+          {
+            "sha256": "36d579ad6888ff827af5621b951360691d50a39bb7ceacb219c0dc59670729cd",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/rendersystemvulkan_strings.txt"
+          },
+          {
+            "sha256": "afe80b25857711657425140f05503dc834caf1aaaede6247a98a4ef72721e01a",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/scenesystem_strings.txt"
+          },
+          {
+            "sha256": "e8b05d309d247a37d15b5ca63cc57cd7eb47f5f1cfb64a8d05c412d231b300e3",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/steam.inf"
+          },
+          {
+            "sha256": "6834337faa78af451da697709916cb82d49681bfc68db24e6e71e0f47799ddd7",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css"
+          },
+          {
+            "sha256": "94db7235757e9223e846908095bfe379ab883d51a98584c04e00bf6e639954c1",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_0.txt"
+          },
+          {
+            "sha256": "c47aab6a3bc4dad82c9b735f4f9873889a056ae22657eafc4a6460afa5a1bd84",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_1.txt"
+          },
+          {
+            "sha256": "68b1ca93023f3def74a03f9466c6a5ea26eb73614c9851cd7e534df43ff8d6a8",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_2.txt"
+          },
+          {
+            "sha256": "4858e218e9529e81d591de9a28204e0f0fb74e5346f8b4382935ec890f53a9ba",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/cfg/video_defaults_3.txt"
+          },
+          {
+            "sha256": "ddd73bd48c118bfaf5b857bbe328b5bbd0fc0a4a58168f8b6e46d7b2c9182fbe",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/e95b323b88d48c3fc4d80066ee603fb75060b248/game/bin/win64/worldrenderer_strings.txt"
+          }
+        ],
+        "source": "11160503",
+        "utc": "2026-10-22T18:54:38Z"
+      },
+      "fc53d8b267db6949b03d3fdb975dff4c9028f77b": {
+        "build": 6842,
+        "files": [
+          {
+            "sha256": "2d31c400f292c8ad1708655636b18e2462d3821ec73e30534e68602c984202bb",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/fc53d8b267db6949b03d3fdb975dff4c9028f77b/game/citadel/steam.inf"
+          },
+          {
+            "sha256": "7607b81b99cce9e22c62e94d7c3ecead1c8ad0fa678f8dd4c247ff2372ab5bc0",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/fc53d8b267db6949b03d3fdb975dff4c9028f77b/DumpSource2/convars.txt"
+          },
+          {
+            "sha256": "a79f1382c1b7f290f556e5f43e22c9ac54f27cdba55c3e6d688f8f23b0da7476",
+            "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/fc53d8b267db6949b03d3fdb975dff4c9028f77b/game/citadel/gameinfo.gi"
+          }
+        ],
+        "source": "11196939",
+        "utc": "2026-11-02T21:40:46Z"
+      }
+    },
     "start_utc": "2026-11-19T00:00:00Z",
     "through_utc": "2026-12-19T23:34:00Z",
     "upstream": [
@@ -354,9 +513,13 @@
     }
   },
   "previous_valve_commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
-  "refresh_note": "Both remote heads rechecked. Same 6913 capture as the last verification. Previous distinct game pin was 6899. See docs/AUDIT.md for the Nov 19–Dec 19 comparison, provenance and limitations.",
-  "repository_commit": "64b28e5f4344ae63323f3cecb5669b4eda91f036",
-  "research_date": "2026-12-19",
+  "refresh_note": "Public heads and all current hashes verified again on December 20 UTC. The comparison window below is PR 118’s historical sample. Adoption refers to the shared 4.2 baseline in PR 115, before the skipped aspect edit.",
+  "registration_counts": {
+    "commands.txt": 1437,
+    "convars.txt": 4919
+  },
+  "repository_commit": "01ff9ba280e76b810c5edf0c4350983efeb68bd0",
+  "research_date": "2026-12-20",
   "source_revision": "11337474",
   "supplementary_evidence": {
     "citadel_main_english.txt": {
@@ -436,6 +599,7 @@
       "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/worldrenderer_strings.txt"
     }
   },
+  "upstream_adopted_commit": "3829767a256503c70fdf41994157fa328d31fd8f",
   "upstream_commit": "235825230e0d1a2402fc4ce26ca2de7af5a38c0e",
   "upstream_commit_utc": "2026-12-14T21:00:04Z",
   "valve_capture_utc": "2026-12-12T04:30:53Z",

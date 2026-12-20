@@ -8,31 +8,28 @@ The [complete setting reference](SETTING-REFERENCE.md) covers every active assig
 section and mod path. It keeps console registration defaults, stock file assignments and upstream values apart and
 records uncertainty rather than treating an inherited comment as proof.
 
-## Current status (checked 2026-12-19)
+## Current status (checked 2026-12-20 UTC)
 
-- **Both configs:** OptimizationLock **4.2**, pinned to `main` @
-  [`235825230e0d1a2402fc4ce26ca2de7af5a38c0e`](https://github.com/Sqooky/OptimizationLock/tree/235825230e0d1a2402fc4ce26ca2de7af5a38c0e)
-  (4.2 landed in [`5b2cb63`](https://github.com/Sqooky/OptimizationLock/commit/5b2cb63cd13b9ecc04298912ac7dca83b17314ef); later commits respell the
-  trooper-glow value, edit the README and change upstream's `r_aspectratio`), synced December 12 and re-checked
-  December 19 with every owner setting below kept. [Only comments differ](#variant-differences). The 4.2 sync took
-  `r_citadel_shader_quality 0` and Valve's new stock-tail `phys_cull_internal_mesh_contacts 1`. Upstream's base-FOV
-  changes (`r_aspectratio` 2.15 in 4.2, 2.30 since `2358252` on December 14) are skipped; the owner keeps 2.54.
-  Earlier syncs (3.8 to 4.1) and the owner changes since October 27 are in the [changelog](CHANGES.txt).
-- **Upstream:** `compare.py` against upstream `2358252` shows only the owner settings below; engine sections are equal.
-  GitHub redirects the repository to `Sqooky/Sqooky-configs-or-Optimizationlock`; both names resolve and the tools work.
-- **Latest captured build 6913** (source revision 11337474) still matches the December 12 pin.
-  See the [December 19 audit](AUDIT.md) for the comparison with 6899, 30-day history, Steam notes,
-  source hashes, findings and small tests for unresolved settings. No assignments were removed.
-- The [blocked inventory](BLOCKED-CONVARS.md) includes 16 active names in each file. Four other requests
-  are out of bounds. Another 38 active names lack a matching ConVar record, including four in stock.
-  These findings also apply to stable. No new live checks were made.
+- Both files use the **4.2 baseline adopted December 12** from
+  [`3829767`](https://github.com/Sqooky/OptimizationLock/tree/3829767a256503c70fdf41994157fa328d31fd8f)
+  in [PR #115](https://github.com/ghempy53/deadlock-config/pull/115). This added
+  `r_citadel_shader_quality 0` and stock `phys_cull_internal_mesh_contacts 1`.
+  [Only comments differ](#variant-differences). See [change history](CHANGES.txt).
+- The **comparison pin** is [`2358252`](https://github.com/Sqooky/OptimizationLock/tree/235825230e0d1a2402fc4ce26ca2de7af5a38c0e).
+  [PR #117](https://github.com/ghempy53/deadlock-config/pull/117) checked its sole value change
+  (`r_aspectratio` 2.15 → 2.30) and kept 2.54. The engine sections match upstream.
+  Alongside the owner differences below, upstream has a disabled `this_is_an_example_comment` placeholder.
+- The latest public [capture](reference/sources.json) reports **6913**, source revision 11337474.
+  [Audit and proposed comment corrections](AUDIT.md) cover 16 active names flagged against gameinfo,
+  four other out-of-range requests and 38 active names absent from the ConVar dump, four also in stock.
+  Installed version and current in-game behavior remain unverified.
 - **Owner test (2026-12-12, build 6913):** with the 4.2 file and menu Shader detail at Low, lighting looks fine;
   changing Shader detail changed the rendered result. The layout binds `r_citadel_shader_quality`.
   The owner did not report a console readback or isolate startup precedence. Menu kept at Low, matching the file ([IN-GAME-SETTINGS](IN-GAME-SETTINGS.md#video-and-textures)).
   Owner-reported, no frame-time capture.
 - **Owner test (2026-11-03, build 6842):** the 3.8 file ran in the hideout and Sandbox and through one full
   matchmade Street Brawl, with the engine edits present in that file. Owner-reported,
-  one session ([details](research/OWNER-TEST-2026-11-03.md)); the session was capped at 1000 FPS by the saved value.
+  one session ([details](research/OWNER-TEST-2026-11-03.md)); a later Hideout probe read 1000 for both frame limits.
 - In the [owner’s November 3 Hideout probe](research/OWNER-PROBE-2026-11-03.md) on 6842, five archived
   names matched saved values, two flagged ones matched registered defaults and four others matched the file.
   Both FPS limits read 0 after adding the launch options. Online values remain open.
@@ -43,20 +40,21 @@ Upstream pulls keep every row below whatever upstream sets.
 
 | Setting | Written intent | Evidence / limit |
 | --- | --- | --- |
-| `fps_max`, `fps_max_ui` | 0 / 0, uncapped | [PR #73](https://github.com/ghempy53/deadlock-config/pull/73). On the tested profile both read the saved 1000. Neither slider offers zero. The owner's profile needs Steam launch options `+fps_max 0 +fps_max_ui 0` (owner-tested 2026-11-03; the game then saves 0) |
+| `fps_max`, `fps_max_ui` | 0 / 0, uncapped | [PR #73](https://github.com/ghempy53/deadlock-config/pull/73). On the tested profile both read the saved 1000. Neither slider offers zero. Keep `+fps_max 0 +fps_max_ui 0`. The owner read and saved 0 after adding them on 2026-11-03 |
 | `steam_inputhandler_enabled` | false | Same PR. Upstream writes true |
-| `r_texture_stream_mip_bias` | 1 | Owner request October 27 for slightly better textures, one step up from 2 ([PR #72](https://github.com/ghempy53/deadlock-config/pull/72)); Valve's preset 1 (Medium) also requests 1. Untested in game |
+| `r_texture_stream_mip_bias` | 1 | Owner request October 27 for slightly better textures, one step up from 2 ([PR #91](https://github.com/ghempy53/deadlock-config/pull/91)); preset index 1 and the separate Medium texture control also request 1. Appearance unverified |
 | `r_texture_pool_size` | 6400 MB | [PR #73](https://github.com/ghempy53/deadlock-config/pull/73); not a guarantee of physical VRAM residency or a measured gain |
 | `r_texturefilteringquality` | 0, bilinear per console help | Upstream filtering kept |
 | `r_texture_stream_max_resolution` | disabled | No cap requested by this line; not proof another layer cannot impose one |
-| `r_particle_min_timestep` | disabled, declared default 0 | Owner bisect October 17 ([PR #70](https://github.com/ghempy53/deadlock-config/pull/70), [PR #71](https://github.com/ghempy53/deadlock-config/pull/71)): upstream's 0.00241 made fire and heal particles jagged at uncapped FPS; HDR, particle texture layers, the extra Particles keys and the other simulation and timing lines were ruled out. No measured cost recorded |
-| `r_aspectratio` | 2.54 | Owner request October 27 after deleting the FOV mod: targeting 110 FOV at slider 90 under a 16:9 model (value = 1.778 x tan(FOV/2)). Upstream writes 2.30 since `2358252` (2.15 at the 4.2 release, 2.5 before). The 16:9 model behind 2.54 is an open question ([test](IN-GAME-SETTINGS.md#camera-hud-and-input)); untested in game |
+| `r_particle_min_timestep` | disabled, declared default 0 | Owner bisect October 17 ([PR #70](https://github.com/ghempy53/deadlock-config/pull/70), [PR #71](https://github.com/ghempy53/deadlock-config/pull/71)): upstream's 0.00241 made fire and heal particles jagged at uncapped FPS; the owner ruled out HDR, particle texture layers, the extra Particles keys and the other simulation and timing lines in that bisect. No measured cost recorded |
+| `r_aspectratio` | 2.54 | [PR #90](https://github.com/ghempy53/deadlock-config/pull/90) after deleting the FOV mod on October 27, targeting 110 FOV at slider 90 under a 16:9 model (value = 1.778 x tan(FOV/2)). Upstream writes 2.30 since `2358252` (2.15 at the 4.2 release, 2.5 before). The 16:9 model behind 2.54 is an open question ([test](IN-GAME-SETTINGS.md#camera-hud-and-input)); unmeasured in game |
 | `citadel_orb_debug_draw_state` | disabled, Valve default -1 | Owner report 2026-11-03: red and green debug circles on soul orbs in Hideout practice (game module registration, online untested). Upstream 3.9 disabled it too. Owner-confirmed gone the same day |
-| HUD readability block (section 3.1, 10 lines) | listed below | Owner request October 27: bigger, higher enemy health numbers and small damage numbers ([PR #95](https://github.com/ghempy53/deadlock-config/pull/95), [PR #96](https://github.com/ghempy53/deadlock-config/pull/96)). First values owner-tested; current values untested in game |
+| HUD readability block (section 3.1, 10 lines) | listed below | Owner request October 27: bigger, higher enemy health numbers and small damage numbers ([PR #95](https://github.com/ghempy53/deadlock-config/pull/95), [PR #96](https://github.com/ghempy53/deadlock-config/pull/96)). First values owner-tested. [PR #97](https://github.com/ghempy53/deadlock-config/pull/97) copied the final block to stable. Appearance pending |
 
 The damage-number lifetime override is absent since [PR #74](https://github.com/ghempy53/deadlock-config/pull/74);
 saved values and menus may still matter. The owner restored dynamic emphasis **off** in PR #96.
 
+The owner accepts the inherited visibility and camera trade-offs (October 15).
 The owner's renderer is **DX11**, selected by a Steam launch option. Vulkan keys remain inherited; no Vulkan
 validation is claimed. `ForceVulkanForMapBuild` is a map-compiler key, not the game renderer selection.
 The owner's launch options (2026-11-03): `-dx11 -condebug -high -fullscreen -threads 16 +fps_max 0 +fps_max_ui 0`.
@@ -102,14 +100,14 @@ Nothing below is a requested change; each is something static review cannot sett
 | Mip bias 1 with menu Texture Quality Medium: sharpness and VRAM | Untested |
 | 3.8 and 3.9 items: distant pop-in at `r_farz 6800`, muzzle-flash brightness, HUD layer-cache VRAM, audio crackle (`snd_diffusor_simd`), patron and walker health bars | No feedback recorded |
 | Runtime probe after a patch | [AFTER-GAME-UPDATE](AFTER-GAME-UPDATE.md#runtime-checks); control for saved values, launch options and session type before attributing a change |
-| Installer on Windows PowerShell 5.1 and 7 | Reviewed statically only |
+| Installer on Windows PowerShell 5.1 and 7 | Mock tests passed on macOS with PowerShell 7.7.1. Windows and real Steam discovery remain untested |
 
 ## Structural caveats
 
 Both configs differ from stock in **five of seven** historically guarded engine sections: RenderSystem,
 WorldRenderer, SceneSystem, Particles and, since the 3.8 sync, Engine2. This is a compatibility signal, not a
-current enforcement test. `Engine2/DefensiveConCommands 0` (stock 1; no upstream rationale; consumer unresolved) and
-`RenderSystem/MinDXLevel 80` (consumer unresolved) are the first lines to revert if a config fails to connect.
+current enforcement test. The [6913 warning](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt#L1689)
+also names Tools mode and party members. No single key is established as the cause of a refusal.
 Switching between the two files does not restore stock engine sections; use Steam verification to restore stock and
 follow [troubleshooting](TROUBLESHOOTING.md).
 
@@ -126,8 +124,7 @@ acceptance or dump absence proving removal.
 
 ```sh
 python3 utils/compare.py                 # stable versus experimental
-python3 utils/check.py --config both
-python3 utils/reference.py --check
+python3 utils/validate.py                # offline, includes inherited strict findings
 ```
 
 Static comparisons show written assignments, not values after startup, menu changes or server replication.

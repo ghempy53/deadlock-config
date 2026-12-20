@@ -2,7 +2,7 @@
 
 [Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.
 
-Research date 2026-12-19; Valve-data mirror build 6913. 109 unique setting paths.
+Research date 2026-12-20; Valve-data mirror build 6913. 109 unique setting paths.
 
 ## Contents
 
@@ -168,7 +168,7 @@ Undocumented AI pathing time per tick, by name in milliseconds, registered in th
 
 **Why retained / provenance:** Added by OptimizationLock 3.7; stable takes it with the 3.7.1 sync at the owner's request. Original individual rationale is not documented.
 
-**Benefits and trade-offs:** A 40 times larger per-tick pathing allowance may let NPC pathing use more frame time on a local server. It is not a client setting in online matches.
+**Benefits and trade-offs:** The request is 40 times the registered default. If used as a budget, it may allow more pathing work on a local server. No online client effect is established.
 
 **Applicability and effectiveness:** Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -196,7 +196,7 @@ Archived client option, default false, disabled upstream. By upstream's comment,
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Added as a disabled example by OptimizationLock 3.7. Stable removes a stray quote from upstream's comment so the line keeps an even quote count for the Mod Manager check.
+**Why retained / provenance:** OptimizationLock 3.7 introduced this disabled example. The 3.7.1 source had a stray comment quote that the repository omitted. The current upstream example also has balanced quotes.
 
 **Benefits and trade-offs:** None while disabled. If enabled it is a HUD readability preference, not a performance setting.
 
@@ -320,7 +320,7 @@ Vertical distance between the camera’s look-at point and its base target; engi
 
 **Benefits and trade-offs:** Requested 0 changes camera composition if honored; it does not directly measure input responsiveness.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -350,7 +350,7 @@ Name suggests the speed with which camera height approaches its target; exact un
 
 **Benefits and trade-offs:** Commented 0 example only. Upstream reports a black camera at zero, but that observation is not verified here; no responsiveness improvement is established.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -385,7 +385,7 @@ Absent from the pinned dump; the name suggests a ceiling-related camera distance
 <a id="setting-convars-citadel_camera_hero_fov"></a>
 ## `ConVars/citadel_camera_hero_fov`
 
-Field-of-view angle when following a hero; currently only a commented example.
+Hero camera field of view, labelled in degrees in the settings layout. The separate custom spectator camera override has its own field of view.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
@@ -414,7 +414,7 @@ Field-of-view angle when following a hero; currently only a commented example.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/77); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/83); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/84).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/77); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/83); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/84); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/90); [evidence 7](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt#L3395).
 
 <a id="setting-convars-citadel_camera_listening_offset"></a>
 ## `ConVars/citadel_camera_listening_offset`
@@ -805,7 +805,7 @@ Absent from the pinned dump. Upstream identifies it as an ability-damage batchin
 <a id="setting-convars-citadel_damage_text_dynamic_emphasis"></a>
 ## `ConVars/citadel_damage_text_dynamic_emphasis`
 
-Requests no dynamic emphasis for damage above a fraction of target max health. The associated threshold defaults to 0.25. Some fountain emphasis styles specify 150% scaling. Their selection by this ConVar is unverified.
+Requests no dynamic emphasis on large hits. The linked threshold has default 0.25. Some CSS rules for fountain emphasis specify 150% scaling. Their selection by this ConVar is unverified.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -822,7 +822,7 @@ Requests no dynamic emphasis for damage above a fraction of target max health. T
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Large hits may be less conspicuous. Check the same single hit above and below the threshold in Sandbox.
 
@@ -830,7 +830,7 @@ Requests no dynamic emphasis for damage above a fraction of target max health. T
 
 **Evidence / test status:** High for captured registration/default/flags and declared purpose; low for applied runtime effect. Static review; the current value is untested in game in this combination.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css#L1459); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L2221).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css#L1459); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L2221); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 7](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_follow_healthbar_scale"></a>
 ## `ConVars/citadel_damage_text_follow_healthbar_scale`
@@ -852,20 +852,20 @@ Controls whether damage text follows the victim’s health bar scale. False requ
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: individual damage numbers as small as possible while the enemy health numbers grow.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** If honored, damage text may stay smaller at distance or grow larger close up. Compare near and far at fixed HUD scale.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags and declared purpose; low for the resulting size. Static review only. Untested in game: compare damage-number size near and far; if close numbers grew, set it back to true.
+**Evidence / test status:** High for captured registration/default/flags and declared purpose; low for the resulting size. Current combination untested. Compare near and far targets at the same HUD scale.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_height_offset_far"></a>
 ## `ConVars/citadel_damage_text_height_offset_far`
 
-Valve help: how much to offset damage numbers above when far from the camera; default 200, requested 214: first 230, then 16 lower to offset the bar rising another 16.
+Offset above the target when far from the camera. The owner reduced the first request from 230 to 214 when increasing the health bar Z adjustment by 16.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -882,20 +882,20 @@ Valve help: how much to offset damage numbers above when far from the camera; de
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Intended to compensate for the higher bar. How this combines with health bar following remains unverified.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; first values owner-tested in game, current values untested: check health numbers at range and damage-number size near and far.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner reported better but still small health numbers and satisfactory damage number placement after PR #95. The PR #96 combination remains unverified.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_height_offset_near"></a>
 ## `ConVars/citadel_damage_text_height_offset_near`
 
-Valve help: how much to offset damage numbers above when near the camera; default 130, requested 134: first 150, then 16 lower to offset the bar rising another 16.
+Offset above the target when near the camera. The owner reduced the first request from 150 to 134 when increasing the health bar Z adjustment by 16.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -912,20 +912,20 @@ Valve help: how much to offset damage numbers above when near the camera; defaul
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Intended to compensate for the higher bar. How this combines with health bar following remains unverified.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; first values owner-tested in game, current values untested: check health numbers at range and damage-number size near and far.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner reported better but still small health numbers and satisfactory damage number placement after PR #95. The PR #96 combination remains unverified.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_new_ability_offset_x"></a>
 ## `ConVars/citadel_damage_text_new_ability_offset_x`
 
-Undocumented horizontal offset for ability damage numbers; default 20, requested 35. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+Likely horizontal offset for ability damage numbers. The owner requested a shift to the right, implemented by adding 15 to the registered default. Direction and units are undocumented.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -942,20 +942,20 @@ Undocumented horizontal offset for ability damage numbers; default 20, requested
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; owner-reported in game on 2026-10-27 that the resulting damage-number position is right.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner liked the overall damage number position after PR #95. Individual offsets and the later combination were not tested separately.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_new_bullet_offset_x"></a>
 ## `ConVars/citadel_damage_text_new_bullet_offset_x`
 
-Undocumented horizontal offset for bullet damage numbers; default 30, requested 45. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+Likely horizontal offset for bullet damage numbers. The owner requested a shift to the right, implemented by adding 15 to the registered default. Direction and units are undocumented.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -972,20 +972,20 @@ Undocumented horizontal offset for bullet damage numbers; default 30, requested 
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; owner-reported in game on 2026-10-27 that the resulting damage-number position is right.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner liked the overall damage number position after PR #95. Individual offsets and the later combination were not tested separately.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_new_melee_offset_x"></a>
 ## `ConVars/citadel_damage_text_new_melee_offset_x`
 
-Undocumented horizontal offset for melee damage numbers; default 20, requested 35. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+Likely horizontal offset for melee damage numbers. The owner requested a shift to the right, implemented by adding 15 to the registered default. Direction and units are undocumented.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -1002,20 +1002,20 @@ Undocumented horizontal offset for melee damage numbers; default 20, requested 3
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; owner-reported in game on 2026-10-27 that the resulting damage-number position is right.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner liked the overall damage number position after PR #95. Individual offsets and the later combination were not tested separately.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_new_pure_offset_x"></a>
 ## `ConVars/citadel_damage_text_new_pure_offset_x`
 
-Undocumented horizontal offset for pure damage numbers; default 25, requested 40. All four per-type x defaults are positive, consistent with numbers drawn to the right of the anchor, so +15 should move them right.
+Likely horizontal offset for pure damage numbers. The owner requested a shift to the right, implemented by adding 15 to the registered default. Direction and units are undocumented.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -1032,15 +1032,15 @@ Undocumented horizontal offset for pure damage numbers; default 25, requested 40
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** Intended to move these numbers right. Direction, units and final position need a visual check.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; owner-reported in game on 2026-10-27 that the resulting damage-number position is right.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner liked the overall damage number position after PR #95. Individual offsets and the later combination were not tested separately.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_damage_text_show_effectiveness"></a>
 ## `ConVars/citadel_damage_text_show_effectiveness`
@@ -1068,7 +1068,7 @@ Hero Testing binds this name to Falloff Display. The tooltip describes showing f
 
 **Benefits and trade-offs:** The disabled example leaves that control alone. Scope outside testing is unknown.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -1189,7 +1189,7 @@ Enables a first-person viewpoint.
 <a id="setting-convars-citadel_hideout_ball_show_juggle_count"></a>
 ## `ConVars/citadel_hideout_ball_show_juggle_count`
 
-Showed a work-in-progress juggle count on the Hideout ball (help through build 6899: WIP Show juggle count on ball). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.
+Build 6899 help describes showing the juggle count on the Hideout ball. The old name is absent from the 6905 and 6913 dumps. The new citadel_hideout_ball_juggle_minigame registration covers several related features. Replacement or aliasing remains unverified.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -1210,12 +1210,12 @@ Showed a work-in-progress juggle count on the Hideout ball (help through build 6
 
 **Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt#L2983); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L2968).
 
 <a id="setting-convars-citadel_hideout_ball_show_juggle_fx"></a>
 ## `ConVars/citadel_hideout_ball_show_juggle_fx`
 
-Showed work-in-progress ball effects at the apex and on landing (help through build 6899). Absent from the dump since build 6905, which registers citadel_hideout_ball_juggle_minigame (default 1, gamedll developmentonly; help: counts, popups, telegraph spin, shatter and VO); that name probably supersedes this one (inference), so the line's status is unresolved. OptimizationLock 4.2 still writes it.
+Build 6899 help describes effects at the apex and on landing on the Hideout ball. The old name is absent from the 6905 and 6913 dumps. The new citadel_hideout_ball_juggle_minigame registration covers several related features. Replacement or aliasing remains unverified.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -1236,7 +1236,7 @@ Showed work-in-progress ball effects at the apex and on landing (help through bu
 
 **Evidence / test status:** High for absence from the current ConVar dump. Recognition and runtime behavior remain unresolved. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt#L651); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt#L2986); [evidence 6](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L2968).
 
 <a id="setting-convars-citadel_hideout_enable_testing_tools"></a>
 ## `ConVars/citadel_hideout_enable_testing_tools`
@@ -1288,7 +1288,7 @@ Name suggests a debug override for Midboss health visibility; the dump provides 
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
+**Why retained / provenance:** Inherited from OptimizationLock. The build 6882 dump added the override restriction after the original 6814 review.
 
 **Benefits and trade-offs:** Requested false equals the declared default; it does not establish an always-visible Midboss bar.
 
@@ -1296,7 +1296,7 @@ Name suggests a debug override for Midboss health visibility; the dump provides 
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/09f9017193cc65084ef86aff45b7b3458fb2db0c/DumpSource2/convars.txt#L3115).
 
 <a id="setting-convars-citadel_hud_objective_health_enabled"></a>
 ## `ConVars/citadel_hud_objective_health_enabled`
@@ -1331,7 +1331,7 @@ Controls HUD objective health bars: 0 off; 1 shrines, Patron and Midboss; 2 T1/T
 <a id="setting-convars-citadel_hud_objective_health_idle_timeout"></a>
 ## `ConVars/citadel_hud_objective_health_idle_timeout`
 
-Timeout for hiding objective health after damage. The captured help does not specify units.
+Delay in seconds before the HUD hides objective health after damage.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** disabled.
 
@@ -1356,7 +1356,7 @@ Timeout for hiding objective health after damage. The captured help does not spe
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump and upstream review only (2026-11-04 sync). No in-game test or measured FPS/latency result.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt#L3106).
 
 <a id="setting-convars-citadel_hud_unit_indicators_v2_show_distance"></a>
 ## `ConVars/citadel_hud_unit_indicators_v2_show_distance`
@@ -1586,13 +1586,13 @@ Draws orb state; Valve describes the nonzero value as how long the state lingers
 
 **Why retained / provenance:** Inherited 1 from OptimizationLock through 3.8. The owner had it disabled on 2026-11-03 after it drew red and green debug circles on soul orbs in the hideout soul-confirm practice; OptimizationLock 3.9 then disabled it too, keeping a commented -1 line whose comment says it gives a debug sphere to the soul orb in the player hideout. Both configs carry that upstream line. Upstream pulls keep it disabled.
 
-**Benefits and trade-offs:** 1 requests server-side debug drawing, not removal of work, so it adds visual clutter where it acts. It most likely became visible once the 3.8 sync set debug_draw_enable back to true; that link is inference.
+**Benefits and trade-offs:** The former active value of 1 coincided with local debug circles. The role of debug_draw_enable and the behavior of a negative duration are unknown. The disabled example supplies no value.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Registered in the game/server module; a client file is not evidence of changing an online server. Local/listen-server behavior needs checking. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Disabled in both current files: the written example makes no assignment. Other configuration layers may supply a value. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner-reported 2026-11-03 (build 6842): with 1 active, debug circles followed soul orbs in the hideout soul-confirm practice and did not appear in a Street Brawl on Valve's server. With the line disabled (stable installed the same day), the owner confirmed the circles are gone.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/ghempy53/deadlock-config/blob/main/docs/research/OWNER-TEST-2026-11-03.md).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/1dbf67941fff4c92881119f92b548f13c5175225/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/Sqooky/OptimizationLock/commit/7d2cb2b171c77637e4b4c7d276efc6ff9c036d4e); [evidence 4](https://github.com/ghempy53/deadlock-config/blob/b5d6835ce955a80ddc987b0f912949be98c6598f/docs/research/OWNER-TEST-2026-11-03.md); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/103); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/104).
 
 <a id="setting-convars-citadel_per_weapon_per_surface_impact_effects"></a>
 ## `ConVars/citadel_per_weapon_per_surface_impact_effects`
@@ -1657,7 +1657,7 @@ Interval in seconds for writing performance statistics to the log.
 <a id="setting-convars-citadel_player_outline_enemies"></a>
 ## `ConVars/citadel_player_outline_enemies`
 
-Name suggests enemy outlines. The pinned dump explicitly marks the setting gameinfo_cannot_override and provides no further help.
+Name suggests enemy outlines. No help text is supplied.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** blocked through gameinfo.
 
@@ -1676,7 +1676,7 @@ Name suggests enemy outlines. The pinned dump explicitly marks the setting gamei
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Preserve the inherited line for this documentation-only project, but do not claim its false value removes enemy outlines.
+**Benefits and trade-offs:** The false request alone cannot establish that enemy outlines are removed.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Flagged gameinfo_cannot_override: this file is not an authorized override for this ConVar. Two such lines read Valve's defaults at runtime (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -1803,7 +1803,7 @@ Name/upstream comments identify rich-presence development messages; the dump con
 <a id="setting-convars-citadel_show_minimap_reveal_indicators"></a>
 ## `ConVars/citadel_show_minimap_reveal_indicators`
 
-Name suggests showing minimap reveal indicators; Valve gave no help text. Registered clientdll developmentonly with default false through build 6899 and absent from the dump since build 6905 with no similarly named replacement; status unresolved. OptimizationLock 4.2 still writes it.
+Possible control for minimap reveal indicators. Build 6899 lists a default of false without help. The name is absent from the 6905 and 6913 dumps, with no confirmed replacement.
 
 **[Gameinfo assessment](../../SETTING-REFERENCE.md#classification)** unresolved.
 
@@ -1824,7 +1824,7 @@ Name suggests showing minimap reveal indicators; Valve gave no help text. Regist
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/75); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/75); [evidence 4](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt); [evidence 5](https://github.com/SteamTracking/GameTracking-Deadlock/blob/741383d8ab9953c63d42ebff59b51ea180805e1f/DumpSource2/convars.txt#L4816).
 
 <a id="setting-convars-citadel_show_old_neutral_camp_icons"></a>
 ## `ConVars/citadel_show_old_neutral_camp_icons`
@@ -1910,7 +1910,7 @@ Name suggests extra trace length for camera-stuck handling; Valve supplies no de
 
 **Benefits and trade-offs:** Requested 0 could affect collision recovery if honored. It is replicated and cheat flagged; no responsiveness benefit is established.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2000,7 +2000,7 @@ Name and upstream comments identify disabling trooper glow; Valve supplies no de
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Owner probe on 2026-11-03, build 6842. Local Hideout read true, matching the request after normalization. No current or online readback.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/60).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 4](https://github.com/ghempy53/deadlock-config/blob/aa3f4610b1dd6c04bc5c1c81859fc36ff0350cac/docs/research/OWNER-PROBE-2026-11-03.md).
 
 <a id="setting-convars-citadel_unit_status_allies_see_thru_walls"></a>
 ## `ConVars/citadel_unit_status_allies_see_thru_walls`
@@ -2146,7 +2146,7 @@ Upstream comment: hides player names from health bars. Registered default false;
 
 **Benefits and trade-offs:** If honored, hero names no longer appear over health bars, reducing at-a-glance target identification. No performance gain is measured.
 
-**Applicability and effectiveness:** The menu binds the separate citadel_unit_status_hero_name_mode (2 for None). Interaction with this request is unverified. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** The menu binds the separate citadel_unit_status_hero_name_mode (2 for None). Interaction with this request is unverified. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for captured registration/default/flags; low for semantics and applied runtime effect. Static file, dump and upstream review only (2026-10-27 sync). No in-game test or measured FPS/latency result.
 
@@ -2172,15 +2172,15 @@ Likely a distance scale for the health overlay. The base health value label uses
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** The intended larger overlay may cover more of the target. Check close and distant bots with the same HUD settings.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; first values owner-tested in game, current values untested: check health numbers at range and damage-number size near and far.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner reported better but still small health numbers and satisfactory damage number placement after PR #95. The PR #96 combination remains unverified.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css#L1340).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css#L1340); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_unit_status_offset_player_z_offset_adjustment"></a>
 ## `ConVars/citadel_unit_status_offset_player_z_offset_adjustment`
@@ -2202,15 +2202,15 @@ Character Z adjustment independent of model offset. The owner raised the request
 
 **Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.
 
-**Why retained / provenance:** Owner request on 2026-10-27, tuned in experimental and copied to stable the same day: enemy health numbers and damage numbers are hard to read at 110 FOV and in long-range fights. Owner-reported in game after the first values: damage-number position right, health numbers better but a tad small.
+**Why retained / provenance:** On October 27 the owner requested more legible enemy health numbers and smaller damage numbers at range. PRs #95 and #96 adjusted the experimental HUD. PR #97 copied it to stable.
 
 **Benefits and trade-offs:** If honored, more separation can improve readability or obscure a different target. Damage number interaction remains untested.
 
 **Applicability and effectiveness:** Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. Static review; first values owner-tested in game, current values untested: check health numbers at range and damage-number size near and far.
+**Evidence / test status:** High for captured registration/default/flags; low for the inferred direction and applied runtime effect. The owner reported better but still small health numbers and satisfactory damage number placement after PR #95. The PR #96 combination remains unverified.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/ghempy53/deadlock-config/pull/95); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/96); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/97).
 
 <a id="setting-convars-citadel_unit_status_old_update_rate"></a>
 ## `ConVars/citadel_unit_status_old_update_rate`
@@ -2374,7 +2374,7 @@ Selects the rendering performance level; the dump declares a range of 0–3.
 
 **UI binding** [popup_settings.xml L906](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L906). Check saved and live values after changing this control.
 
-**Why retained / provenance:** Preserved inherited upstream request for this documentation-only audit. No original rationale or owner test validating preset 9 is recorded.
+**Why retained / provenance:** Inherited from OptimizationLock. The reason for requesting 9 is undocumented and no owner test establishes acceptance.
 
 **Benefits and trade-offs:** The inherited request 9 lies outside the declared range and is not a documented preset. The snapshot does not establish whether startup rejects, clamps or otherwise transforms it; saved/menu settings can also participate. Do not describe 9 as an effective special performance mode.
 
@@ -2498,7 +2498,7 @@ Camera/viewmodel angle control suggested by the name, with no explanatory help i
 
 **Benefits and trade-offs:** The requested value should not be interpreted as disabling the camera, enabling automatic FOV, or improving latency. Relevance to Deadlock’s hero camera is unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
@@ -2532,9 +2532,9 @@ Frame-rate limit; Valve explicitly documents 0 as unlimited and says it does not
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000 over the file request. The launch option then produced and saved 0. Current precedence untested.
+**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000, different from the file request. With the launch options added, the live value and subsequent save were both 0. Current precedence untested.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/79).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/79); [evidence 7](https://github.com/ghempy53/deadlock-config/blob/aa3f4610b1dd6c04bc5c1c81859fc36ff0350cac/docs/research/OWNER-PROBE-2026-11-03.md).
 
 <a id="setting-convars-fps_max_ui"></a>
 ## `ConVars/fps_max_ui`
@@ -2564,9 +2564,9 @@ Frame-rate limit while game UI is displayed; 0 means unlimited and does not appl
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. A saved value may supersede the file. Five archive names matched saved values on one profile (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Check launch options and persistence separately. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
-**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000 over the file request. The launch option then produced and saved 0. Current precedence untested.
+**Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Owner Hideout probe on 2026-11-03, build 6842. Live value matched saved 1000, different from the file request. With the launch options added, the live value and subsequent save were both 0. Current precedence untested.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/79).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/game/citadel/gameinfo.gi); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 6](https://github.com/ghempy53/deadlock-config/pull/79); [evidence 7](https://github.com/ghempy53/deadlock-config/blob/aa3f4610b1dd6c04bc5c1c81859fc36ff0350cac/docs/research/OWNER-PROBE-2026-11-03.md).
 
 <a id="setting-convars-in_button_double_press_window"></a>
 ## `ConVars/in_button_double_press_window`
@@ -2590,7 +2590,7 @@ Sets the maximum interval between presses treated as a double press; seconds are
 
 **Why retained / provenance:** Retains a setting present in Valve’s pinned stock gameinfo. A difference from the declared dump default is not by itself a repository optimization. Check all listed occurrences for earlier conflicting values.
 
-**Benefits and trade-offs:** Retains Valve stock 0.3. It changes input classification, not input transport latency.
+**Benefits and trade-offs:** Stock requests 0.3. A wider double-press window could change which presses count as a pair. No change in input latency was measured.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. Replicated: server authority may replace a local request online; startup assignment does not prove online value. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -3274,7 +3274,7 @@ Enables Steam Input integration, according to Valve help.
 
 **Evidence / test status:** High for captured registration/default/flags; medium for declared purpose; low for applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 
-**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/79); [evidence 6](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi).
+**Sources:** [evidence 1](https://github.com/SteamTracking/GameTracking-Deadlock/blob/e95b323b88d48c3fc4d80066ee603fb75060b248/DumpSource2/convars.txt); [evidence 2](https://github.com/Sqooky/OptimizationLock/blob/347a6694bd7779bafa66b339cd13435c90f1c2f3/Sqooky%27s%20.gi/gameinfo.gi); [evidence 3](https://github.com/ghempy53/deadlock-config/pull/60); [evidence 4](https://github.com/ghempy53/deadlock-config/pull/73); [evidence 5](https://github.com/ghempy53/deadlock-config/pull/79); [evidence 6](https://github.com/Sqooky/OptimizationLock/blob/895b7d43ff35ce7dd7f1eeb900fd0fb20988a755/Sqooky%27s%20.gi/gameinfo.gi); [evidence 7](https://github.com/ghempy53/deadlock-config/pull/112); [evidence 8](https://github.com/Sqooky/OptimizationLock/commit/ff494a9732b94ec84a1228ddfe1f475d93cb9aaf).
 
 <a id="setting-convars-v8_maximum_heap_size_mb"></a>
 ## `ConVars/v8_maximum_heap_size_mb`
@@ -3298,7 +3298,7 @@ Hard maximum for the V8 JavaScript heap, in MB, according to Valve.
 
 **Why retained / provenance:** Inherited from OptimizationLock through the adopted stable baseline and subsequent syncs. Upstream inclusion documents provenance, not measured efficacy; an individual owner benchmark or original rationale is not recorded.
 
-**Benefits and trade-offs:** Requested 1024 raises the limit from 512; it does not preallocate a cache or guarantee fewer collections/stutters. Peak memory and UI frame-time effects require measurement.
+**Benefits and trade-offs:** The requested heap limit is twice the registered 512. This does not establish preallocation, less frequent collection or fewer stutters. Measure peak memory and UI frame times.
 
 **Applicability and effectiveness:** No renderer-specific applicability found. No client/server module scope is established by these flags alone. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
@@ -3330,7 +3330,7 @@ Camera/viewmodel angle control suggested by the name, with no explanatory help i
 
 **Benefits and trade-offs:** The requested value should not be interpreted as disabling the camera, enabling automatic FOV, or improving latency. Relevance to Deadlock’s hero camera is unverified.
 
-**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two cheat-flagged lines read this file's values in a local session (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)); online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
+**Applicability and effectiveness:** No renderer-specific applicability found. Client registration is captured; it does not establish startup load order or effectiveness. Restricted cheat/development registration; the dump does not establish acceptance from gameinfo or a bypass of runtime restrictions. Two local readbacks matched cheat-flagged requests in the tested 3.8 file (owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)). Online values are untested. Restart Deadlock for a controlled gameinfo comparison; per-key hot-reload behavior was not tested.
 
 **Evidence / test status:** High for snapshot comparison; low for functional meaning and applied runtime effect. Static file, dump, upstream and repository-history review only. No in-game test or measured FPS/latency result from this audit.
 

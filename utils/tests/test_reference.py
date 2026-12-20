@@ -85,7 +85,8 @@ class ReferenceTests(unittest.TestCase):
             return reference.classify("ConVars/x", rows, snapshot, stock, observed)
 
         self.assertEqual(assess("1"), "unresolved")
-        self.assertEqual(assess("1", observed="true"), "conditionally effective")
+        self.assertEqual(assess("1", observed="true"), "unresolved")  # also the default
+        self.assertEqual(assess("0", observed="false"), "conditionally effective")
         self.assertEqual(assess("0", observed="true"), "unresolved")
         self.assertEqual(assess("1", "true", stock=True), "conditionally effective")
         self.assertEqual(assess("0", "1", stock=True), "unresolved")

@@ -1,59 +1,55 @@
 # After a Deadlock update
 
-Close Deadlock, preserve the new stock `gameinfo.gi` if available, and check the repository's build notes before
-reinstalling with `DeadlockConfig-Update` (stable) or `-Ex` (experimental). Reinstallation does not validate the
-new game's compatibility. The installer makes no backup. Steam verification restores stock; an old custom file
-can contain an obsolete `PGIVersion`.
+For players, close Deadlock, preserve the new stock file, check the installed build and
+[review status](CONFIGS.md) before reinstalling. The [installer](../README.md) makes no backup.
+An old custom file can have a stale `PGIVersion`. Steam verification can restore managed files.
 
 ## Maintainer refresh
 
-1. Record installed `steam.inf`, client/server build, renderer and stock-file hash. Resolve one full 40-character
-   GameTracking commit and one OptimizationLock commit before researching. Do not mix a moving dump with an older
-   stock file. GameTracking is a third-party capture and can lag the installed game.
-2. Save all checks below for **both** configs before editing. Distinguish existing findings from discoveries due
-   to broader parser coverage. Preserve active settings unless the owner explicitly authorizes a behavior change.
-3. Download `DumpSource2/convars.txt`, `game/citadel/gameinfo.gi`, `game/citadel/steam.inf` at that Valve-mirror
-   commit; download `Sqooky's .gi/gameinfo.gi` and README at that upstream commit. Record URLs, commits, build/date
-   and SHA-256 values in `docs/reference/sources.json`. Also pin `commands.txt`, the settings and Hero Testing layouts, and all
-   supplementary sources (presets, strings, CSS, default configuration and upstream license). Preserve the prior comparison
-   pins for the period under review. Refresh checks each current input against its manifest hash.
-4. Run `python3 utils/convars.py --config both diff OLD_SHA NEW_SHA`. Review defaults, bounds, flags, help and added/missing names.
-   A missing name is a research question, not authority to delete it. Investigate console help/other modules.
-5. Run `python3 utils/reference.py --refresh`. It fetches only manifest URLs, verifies hashes and extracts the
-   snapshot. Review `snapshot.json`, update durable `docs/reference/*.json` annotations and regenerate with
-   `python3 utils/reference.py`. Missing/stale metadata fails. Offline source files can be supplied with
-   `--refresh --source-dir DIR` and undergo the same hash verification.
-6. Compare stock engine sections, nested metadata, stock tail and `PGIVersion` for both variants. Both retain five
-   edited guarded sections (Engine2 since 3.8). Do not silently restore stock or copy upstream to satisfy archived
-   rules. Matching the PGI token alone does not prove matchmaking compatibility. Review mod mounts too.
-7. Use upstream for provenance. Consult [owner decisions](CONFIGS.md) and merged PRs. Preserve uncapped FPS, Steam Input
-   off, aspect ratio 2.54 in both configs (target 110 under a projection assumption), the section 3.1 HUD block, disabled
-   particle-minimum-timestep overrides, the disabled soul-orb debug drawing (`citadel_orb_debug_draw_state`), and
-   current texture choices until the owner changes them.
-8. Regenerate the reference and blocked list together. Update the audit, current docs and any changed classification evidence. Append a
-   dated `CHANGES.txt` entry; do not turn inherited claims into purported measurements. Keep proposed behavior
-   changes separate and give each a test plan.
+Check for live Valve updates only on explicit request. Never schedule checks. For a hypothetical
+patch or a comparison, work with supplied files and report gaps. Leave repository pins and configs alone.
 
-## Checks and limits
-
-Replace `VALVE_SHA` and `UPSTREAM_SHA` with the full `valve_commit` and `upstream_commit` hashes in
-`docs/reference/sources.json`. `nondefaults.py` rewrites its report; pass `--stdout` to only inspect it.
+1. Run `python3 utils/validate.py` before editing. Record both SHA-256 hashes and the named findings.
+   With all current inputs add `--source-dir OLD_DIR --verbose`. See [individual checks](../utils/README.md).
+2. For a requested live audit, resolve one full GameTracking commit and one OptimizationLock commit.
+   Record UTC dates, client/server versions, source revision and URLs. Check [Steam announcements](https://store.steampowered.com/feeds/news/app/1422450/?l=english)
+   and [Valve changelogs](https://forums.playdeadlock.com/forums/changelog.10/) separately. The mirror may lag.
+   Keep installed `steam.inf`, stock hash and renderer separate, or mark them unknown.
+3. Use the [manifest](reference/sources.json) as the checklist for raw inputs. Keep a directory per pin.
+   Compare both console dumps, stock file, settings and Hero Testing layouts, localization, CSS,
+   presets, machine defaults and relevant module strings. Check upstream file, README, license and history.
+   Verify SHA-256 on raw bytes. Check registration counts independently, including that final records have help.
+4. Compare both configs against the old and candidate inputs. Replace the path placeholders below.
 
 ```sh
-python3 utils/check.py --config both
-python3 utils/check.py --config both --strict-duplicates
-python3 utils/convars.py --ref VALVE_SHA --config both audit
-python3 utils/stock_diff.py --ref VALVE_SHA --config both
-python3 utils/compare.py stable-config/gameinfo.gi experimental-config/gameinfo.gi
-python3 utils/nondefaults.py --ref VALVE_SHA --upstream-ref UPSTREAM_SHA
-python3 utils/reference.py --check
-python3 -m unittest discover -s utils/tests
+python3 utils/convars.py --config both diff --old-file OLD_DIR/convars.txt --new-file NEW_DIR/convars.txt
+python3 utils/convars.py --config both --dump NEW_DIR/convars.txt audit --pins
+python3 utils/stock_diff.py --config both --stock NEW_DIR/stock-gameinfo.gi
+python3 utils/compare.py OLD_DIR/stock-gameinfo.gi NEW_DIR/stock-gameinfo.gi
+python3 utils/upstream_diff.py --config both --old-file OLD_DIR/upstream-gameinfo.gi --new-file NEW_DIR/upstream-gameinfo.gi
 ```
 
-Use `--dump FILE` and `--stock FILE` for local evidence, recording its build/hash. Strict duplicate/audit/stock
-checks may fail on intentionally preserved entries. A clean syntax check does not prove runtime acceptance.
-Verify Markdown links, generated output, config hashes and installer examples. Without PowerShell, record that
-installer review is static and that Windows PowerShell 5.1 execution remains pending.
+Review changes in help, defaults, ranges, flags and missing names. Look for command registrations and
+alternative evidence before drawing conclusions. Inspect ordered mounts, duplicate sequences, empty
+sections, nested constraints, the complete stock tail, guarded sections and PGI token. Compare with
+[owner decisions](CONFIGS.md). Matching PGI alone cannot establish compatibility. A discrepancy is no
+reason to overwrite a setting.
+
+## Updating the record
+
+For an authorized refresh, revise manifest pins, counts, build, dates and hashes together. Keep historical
+comparisons tied to their original windows. `upstream_commit` tracks evidence. Only advance
+`upstream_adopted_commit` for a requested common adoption. Preserve rejected deltas and owner choices.
+
+1. Update durable annotations for changed paths. Run `python3 utils/reference.py --refresh --source-dir NEW_DIR`
+   or omit the directory for a requested download at the manifest pins. This regenerates all reports.
+   Review the snapshot, counts, links, annotations and changed classifications. Regenerate offline with
+   `python3 utils/reference.py` after further annotation edits.
+2. Update the audit and current guidance. Record actual changes in [CHANGES.txt](CHANGES.txt).
+   Keep proposed behavior changes separate, with a test plan.
+3. Run `python3 utils/validate.py --source-dir NEW_DIR --verbose` and `git diff --check`.
+   Compare findings by path and name. Verify both config hashes and document skips. Exercise installer
+   mocks for installer changes. Record Windows and game testing separately.
 
 ## Runtime checks
 

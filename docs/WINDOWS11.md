@@ -1,6 +1,6 @@
 # Windows 11, driver and BIOS guidance
 
-Reviewed **2026-12-19**. The owner's recorded setup is a Ryzen 7 9800X3D with SMT on
+Reviewed **2026-12-20 UTC**. The owner's recorded setup is a Ryzen 7 9800X3D with SMT on
 (Task Manager: 8 cores, 16 logical processors), RTX 5070 12 GB,
 32 GB DDR5-6000 EXPO, 2560×1440 at 270 Hz, **DX11, Reflex On and uncapped FPS**. These are owner preferences and
 reported configuration, not measurements collected here. Keep them fixed when testing the game files.
@@ -13,7 +13,8 @@ reported configuration, not measurements collected here. Keep them fixed when te
 - Preserve the owner's SMT (on) and EXPO choices. Neither SMT-off nor a motherboard's bundled *Turbo Game Mode* is a
   demonstrated Deadlock optimization in this repository. Do not add affinity/core-parking tweaks without a
   reproducible problem and measurements.
-- An access violation (`0xc0000005`) does not identify a memory fault on its own. If stability is in question, record
+- An [access violation](https://learn.microsoft.com/en-us/shows/inside/c0000005)
+  (`0xc0000005`) alone cannot diagnose faulty RAM. If stability is in question, record
   crash details, reproduce without mods, and test documented BIOS defaults before drawing conclusions about RAM.
   AMD lists DDR5-5600 for the 9800X3D's supported two-DIMM configurations; DDR5-6000 EXPO is not proof of stability
   on every system. [AMD processor specifications](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html)

@@ -27,7 +27,7 @@ filtering **0**, and leave the maximum texture-resolution override disabled. The
 preset indices **0–3**. The separate texture control binds Low, Med and High to **2, 1, 0**.
 Med matches the owner’s bias 1 request. The saved menu value was not inspected. Startup precedence is untested.
 
-Build 6905 replaced the Area Lights toggle with Shader detail. Both configs request
+The captured layout changed in build 6905. It replaced the Area Lights toggle with Shader detail. Both configs request
 `r_citadel_shader_quality 0` (Low). The menu binds Low, Med and High to 0, 1 and 2. Presets request
 0, 1, 2 and 2. On December 12 the owner found Low looked fine and saw the rendered result change
 with the menu on build 6913. Keep Low to match the file. The observation establishes a visual response.
@@ -48,11 +48,11 @@ appear correct. Record the actual build and menu labels when verifying a menu-to
 ## Camera, HUD and input
 
 - The owner removed the FOV mod on October 27 and chose **`r_aspectratio 2.54`** for a target of 110°.
-  The captured hero slider spans 75–90°, consistent with the owner’s Sandbox cap report. At 90°, assuming
+  The [hero slider](https://github.com/SteamTracking/GameTracking-Deadlock/blob/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml#L1296) spans 75–90°, consistent with the owner’s Sandbox cap report. At 90°, assuming
   fixed vertical coverage and a 16:9 horizontal reference, `2 × atan(2.54 / (16/9))` gives about 110°.
-  A 4:3 base would give about 125°. Neither projection convention is established by help or the menu.
+  A 4:3 base would give about 125°. Spectator controls are separate. Neither projection convention is established by help or the menu.
   To distinguish them locally, use a distant centered landmark with a level camera, note yaw with `getpos`,
-  then use `setang` to turn 55° without moving. Expect the landmark near the edge for 110° or about 7°
+  then use `setang` to turn 55° without moving. If the camera shifts or the commands are restricted, stop. Expect the landmark near the edge for 110° or about 7°
   inside for 125°. These commands carry cheat flags. Use only in an appropriate local test session.
 - Both configs request vertical model-camera flattening **true** and horizontal flattening **false**. Valve's help
   describes motion-sickness/camera-axis handling, not lower input latency.

@@ -1,0 +1,4 @@
+# Keep config bytes identical to coverage.json and the raw GitHub downloads on Windows.
+*-config/gameinfo.gi -text
+# The evidence snapshot records a digest of this file.
+docs/reference/sources.json text eol=lf

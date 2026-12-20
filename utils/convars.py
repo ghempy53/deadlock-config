@@ -3,7 +3,8 @@
 
     python utils/convars.py lookup NAME [NAME ...]   default, range, flags and description; prefix* globs work
     python utils/convars.py audit                    check every ConVars setting in gameinfo.gi against the dump
-    python utils/convars.py diff OLDREF [NEWREF]     convars added/removed/changed between two GameTracking commits
+    python utils/convars.py diff OLDREF [NEWREF]     compare registrations between GameTracking captures
+    python utils/convars.py diff --old-file OLD --new-file NEW    same comparison offline
 
 Common options: --ref REF (GameTracking commit or branch, default master), --dump FILE (use a local convars.txt),
 --refresh (ignore the cache in utils/.cache).
@@ -20,7 +21,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
-import sys
+from decimal import Decimal
 
 import gi
 
@@ -29,6 +30,8 @@ def describe(cv: gi.ConVar) -> str:
     rng = ""
     if cv.min is not None or cv.max is not None:
         rng = f"  range [{cv.min if cv.min is not None else '-inf'}, {cv.max if cv.max is not None else 'inf'}]"
+    if cv.enum:
+        rng += f"  enum {cv.enum}"
     return f"{cv.name} = {cv.default!r}{rng}\n    flags: {' '.join(sorted(cv.flags)) or '-'}\n    {cv.description or '<no description>'}"
 
 
@@ -41,13 +44,14 @@ def scope(cv: gi.ConVar) -> str:
 
 
 def in_range(value: str, cv: gi.ConVar) -> bool:
-    try:
-        v = float(gi.normalize(value))
-    except ValueError:
-        return True  # strings, vectors, true/false handled as 1/0 above; anything else is not range-checked
-    if cv.min is not None and v < float(cv.min):
+    if cv.min is None and cv.max is None:
+        return True
+    v = gi.scalar_number(value)
+    if v is None:
         return False
-    if cv.max is not None and v > float(cv.max):
+    if cv.min is not None and v < Decimal(cv.min):
+        return False
+    if cv.max is not None and v > Decimal(cv.max):
         return False
     return True
 
@@ -59,14 +63,17 @@ def cmd_lookup(dump: dict[str, gi.ConVar], names: list[str], path=gi.GI) -> int:
         ours.setdefault(s.name, []).append(s)
     rc = 0
     for pat in names:
-        hits = sorted(n for n in dump if fnmatch.fnmatchcase(n, pat)) if any(c in pat for c in "*?[") else (
-            [pat] if pat in dump else [])
+        hits = sorted(n for n in dump.keys() | ours.keys() if fnmatch.fnmatchcase(n, pat))
         if not hits:
             print(f"{pat}: absent from this captured dump; removal, rename, build/platform availability or typo not resolved")
             rc = 1
         for n in hits:
-            print(describe(dump[n]))
-            print(f"    registration scope: {scope(dump[n])}")
+            if n in dump:
+                print(describe(dump[n]))
+                print(f"    registration scope: {scope(dump[n])}")
+            else:
+                print(f"{n}: absent from this captured dump, status unknown")
+                rc = 1
             for s in ours.get(n, []):
                 state = "active" if s.active else "commented"
                 print(f"    gameinfo.gi:{s.line} ({s.region}, {state}) = {s.value!r}")
@@ -77,7 +84,10 @@ def cmd_lookup(dump: dict[str, gi.ConVar], names: list[str], path=gi.GI) -> int:
 def cmd_audit(dump: dict[str, gi.ConVar], show_pins: bool, path=gi.GI) -> int:
     lines = gi.read_lines(path)
     errors = warns = 0
-    for s in gi.settings(lines):
+    settings = gi.settings(lines)
+    if not any(s.active and s.name in dump for s in settings):
+        raise ValueError("no active ConVars matched the supplied registrations, check both inputs")
+    for s in settings:
         cv = dump.get(s.name)
         tag = s.def_tag
         where = f"gameinfo.gi:{s.line} {s.name}"
@@ -102,11 +112,11 @@ def cmd_audit(dump: dict[str, gi.ConVar], show_pins: bool, path=gi.GI) -> int:
             print(f"warn   {where}: gamedll-only registration: do not infer a client performance benefit; online authority needs verification")
             warns += 1
         if "archive" in cv.flags and gi.normalize(s.value) != gi.normalize(cv.default):
-            print(f"warn   {where}: archive: check saved values and launch options. Saved values prevailed for "
+            print(f"warn   {where}: archive: check saved values and launch options. Saved values matched readbacks for "
                   "five names on one profile (owner probe 2026-11-03, build 6842)")
             warns += 1
         if not in_range(s.value, cv):
-            print(f"error  {where}: {s.value!r} outside [{cv.min}, {cv.max}] (runtime handling not tested)")
+            print(f"error  {where}: {s.value!r} invalid or outside [{cv.min}, {cv.max}] (runtime handling not tested)")
             errors += 1
         if show_pins and gi.normalize(s.value) == gi.normalize(cv.default):
             print(f"info   {where}: equals Valve's default {cv.default!r} (pin)")
@@ -130,10 +140,12 @@ def cmd_diff(old: dict[str, gi.ConVar], new: dict[str, gi.ConVar], path=gi.GI) -
     for n in sorted(set(old) & set(new)):
         a, b = old[n], new[n]
         diffs = []
-        if gi.normalize(a.default) != gi.normalize(b.default):
+        if a.default != b.default:
             diffs.append(f"default {a.default!r} -> {b.default!r}")
         if (a.min, a.max) != (b.min, b.max):
             diffs.append(f"range [{a.min}, {a.max}] -> [{b.min}, {b.max}]")
+        if a.enum != b.enum:
+            diffs.append(f"enum {a.enum!r} -> {b.enum!r}")
         if a.flags != b.flags:
             plus, minus = sorted(b.flags - a.flags), sorted(a.flags - b.flags)
             diffs.append("flags " + " ".join([f"+{f}" for f in plus] + [f"-{f}" for f in minus]))
@@ -146,7 +158,8 @@ def cmd_diff(old: dict[str, gi.ConVar], new: dict[str, gi.ConVar], path=gi.GI) -
         print(f"  {n}{mark(n)}")
     print(f"Added ({len(added)}):")
     for n in added:
-        print(f"  {n} = {new[n].default!r}  [{' '.join(sorted(new[n].flags))}]")
+        enum = f"  enum {new[n].enum}" if new[n].enum else ""
+        print(f"  {n} = {new[n].default!r}{enum}  [{' '.join(sorted(new[n].flags))}]{mark(n)}")
     print(f"Changed ({len(changed)}):")
     for n, d in changed:
         print(f"  {n}: {'; '.join(d)}{mark(n)}")
@@ -156,8 +169,8 @@ def cmd_diff(old: dict[str, gi.ConVar], new: dict[str, gi.ConVar], path=gi.GI) -
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     gi.add_config_argument(ap)
-    ap.add_argument("--ref", default="master", help="GameTracking-Deadlock commit or branch (default master)")
-    ap.add_argument("--dump", help="local convars.txt instead of downloading")
+    ap.add_argument("--ref", type=gi.nonempty, help="GameTracking-Deadlock commit or branch (default master)")
+    ap.add_argument("--dump", type=gi.nonempty, help="local convars.txt instead of downloading")
     ap.add_argument("--refresh", action="store_true", help="re-download even if cached")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("lookup")
@@ -165,19 +178,30 @@ def main() -> int:
     p = sub.add_parser("audit")
     p.add_argument("--pins", action="store_true", help="also list active lines equal to Valve's default")
     p = sub.add_parser("diff")
-    p.add_argument("old")
-    p.add_argument("new", nargs="?", default="master")
+    p.add_argument("old", type=gi.nonempty, nargs="?")
+    p.add_argument("new", type=gi.nonempty, nargs="?")
+    p.add_argument("--old-file", type=gi.nonempty, help="local old convars.txt")
+    p.add_argument("--new-file", type=gi.nonempty, help="local new convars.txt")
     args = ap.parse_args()
 
     paths = gi.config_paths(args.config)
     results = []
     if args.cmd == "diff":
-        old, new = gi.valve_convars(args.old, args.refresh), gi.valve_convars(args.new, args.refresh)
+        if args.ref or args.dump:
+            ap.error("diff expects positional refs or --old-file and --new-file")
+        if args.old_file or args.new_file:
+            if not (args.old_file and args.new_file) or args.old or args.refresh:
+                ap.error("offline diff requires both local files and no refs or --refresh")
+            old, new = (gi.valve_convars(path=file) for file in (args.old_file, args.new_file))
+        else:
+            if not args.old:
+                ap.error("diff requires OLDREF or paired local files")
+            old, new = (gi.valve_convars(ref, args.refresh) for ref in (args.old, args.new or "master"))
         for path in paths:
             print(f"Config: {path.relative_to(gi.REPO)}")
             results.append(cmd_diff(old, new, path))
     else:
-        dump = gi.valve_convars(args.ref, args.refresh, args.dump)
+        dump = gi.valve_convars(args.ref or "master", args.refresh, args.dump)
         for path in paths:
             print(f"Config: {path.relative_to(gi.REPO)}")
             results.append(cmd_lookup(dump, args.names, path) if args.cmd == "lookup"
@@ -185,6 +209,5 @@ def main() -> int:
     return max(results, default=0)
 
 
-
 if __name__ == "__main__":
-    sys.exit(main())
+    gi.run_cli(main)

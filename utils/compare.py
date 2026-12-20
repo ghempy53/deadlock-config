@@ -5,14 +5,14 @@
     python3 utils/compare.py A.gi B.gi                         any two files
     python3 utils/compare.py --defaults                        also show Valve's default for each convar (downloads the dump)
 
-Compares active ConVars assignment sequences and every scalar in the other sections. Duplicate values remain in
-file order; effective runtime precedence is not inferred. Nested ConVars constraints are listed with other scalars.
+Groups normalized active ConVar differences by name, then shows an ordered diff of all declarations including
+raw values, disabled examples and empty sections. No runtime precedence is inferred.
 """
 
 from __future__ import annotations
 
 import argparse
-import sys
+import difflib
 from pathlib import Path
 
 import gi
@@ -21,37 +21,25 @@ DEFAULT_A = gi.REPO / "stable-config" / "gameinfo.gi"
 DEFAULT_B = gi.GI
 
 
-def load(path: Path) -> tuple[dict[str, list[str]], dict[str, str], list[str]]:
-    """(convars, other section scalars by path, duplicate convar names)."""
-    root = gi.gameinfo_root(path.read_text(encoding="utf-8"))
+def load(path: Path) -> tuple[dict[str, list[str]], list[str], list[str]]:
+    """Active ConVars by name, all ordered declarations, and duplicate names."""
+    text = path.read_text(encoding="utf-8")
+    root = gi.gameinfo_root(text)
     convars: dict[str, list[str]] = {}
-    dups: list[str] = []
-    other: dict[str, str] = {}
-    for c in root.children:
-        if c.value is not None:
-            other[c.key] = c.value
-        elif c.key == "ConVars":
-            for entry in c.children:
-                if entry.value is not None:
-                    if entry.key in convars:
-                        dups.append(entry.key)
-                    convars.setdefault(entry.key, []).append(entry.value)
-                else:
-                    for p, v, _ in gi.flatten(entry, ("ConVars", entry.key)):
-                        key = "/".join(p)
-                        suffix = 2
-                        while key in other:
-                            key = "/".join(p) + f"#{suffix}"
-                            suffix += 1
-                        other[key] = v
-        else:
-            seen: dict[str, int] = {}
-            for p, v, _ in gi.flatten(c, (c.key,)):
-                key = "/".join(p)
-                seen[key] = seen.get(key, 0) + 1
-                # Repeated keys (SearchPaths/Game) are kept apart by occurrence number.
-                other[key if seen[key] == 1 else f"{key}#{seen[key]}"] = v
-    return convars, other, dups
+    for entry in root.section("ConVars").children:
+        if entry.value is not None:
+            convars.setdefault(entry.key, []).append(entry.value)
+    ordered = gi.ordered_entries(root.children, gi.disabled_entries(root, text.splitlines()))
+    return convars, ordered, [name for name, values in convars.items() if len(values) > 1]
+
+
+def show_ordered(a: list[str], b: list[str]) -> None:
+    print("\nOrdered declarations (including disabled examples, empty sections and raw values):")
+    if a == b:
+        print("  No differences.")
+    else:
+        for line in difflib.unified_diff(a, b, "A", "B", n=1, lineterm=""):
+            print(line)
 
 
 def main() -> int:
@@ -59,24 +47,26 @@ def main() -> int:
     ap.add_argument("a", nargs="?", type=Path, default=DEFAULT_A)
     ap.add_argument("b", nargs="?", type=Path, default=DEFAULT_B)
     ap.add_argument("--defaults", action="store_true", help="annotate convars with Valve's default (network)")
-    ap.add_argument("--ref", default="master", help="GameTracking ref for --defaults")
-    ap.add_argument("--dump", help="local dump for --defaults")
+    ap.add_argument("--ref", type=gi.nonempty, default="master", help="GameTracking ref for --defaults")
+    ap.add_argument("--dump", type=gi.nonempty, help="local dump for --defaults")
     args = ap.parse_args()
 
-    dump = gi.valve_convars(args.ref, path=args.dump) if args.defaults else {}
+    dump = gi.valve_convars(args.ref, path=args.dump) if args.defaults or args.dump else {}
 
     def dflt(name: str) -> str:
         cv = dump.get(name)
         return f"  [def: {cv.default}]" if cv else ("  [not in dump]" if dump else "")
 
     rel = lambda p: p.resolve().relative_to(gi.REPO) if p.resolve().is_relative_to(gi.REPO) else p
-    a_cv, a_other, a_dups = load(args.a)
-    b_cv, b_other, b_dups = load(args.b)
-    print(f"A: {rel(args.a)}  ({len(a_cv)} active convars)")
-    print(f"B: {rel(args.b)}  ({len(b_cv)} active convars)")
-    for label, dups in (("A", a_dups), ("B", b_dups)):
+    a_cv, a_order, a_dups = load(args.a)
+    b_cv, b_order, b_dups = load(args.b)
+    print(f"A: {rel(args.a)}  ({len(a_cv)} active ConVar names)")
+    print(f"B: {rel(args.b)}  ({len(b_cv)} active ConVar names)")
+    for label, values, dups in (("A", a_cv, a_dups), ("B", b_cv, b_dups)):
         if dups:
-            print(f"{label} sets these more than once (all values shown in file order; runtime precedence unverified): {', '.join(sorted(set(dups)))}")
+            print(f"{label} duplicates (file order, runtime precedence unverified):")
+            for name in sorted(dups):
+                print(f"  {name}: {values[name]!r}")
 
     only_a = sorted(set(a_cv) - set(b_cv))
     only_b = sorted(set(b_cv) - set(a_cv))
@@ -93,12 +83,9 @@ def main() -> int:
     for n in diff:
         print(f"  {n:<{w}}A {a_cv[n]!r:<12} B {b_cv[n]!r}{dflt(n)}")
 
-    sec = [k for k in dict.fromkeys([*a_other, *b_other]) if a_other.get(k) != b_other.get(k)]
-    print(f"\nOther sections, different ({len(sec)}):")
-    for k in sec:
-        print(f"  {k}: A {a_other.get(k, '(none)')!r}  B {b_other.get(k, '(none)')!r}")
+    show_ordered(a_order, b_order)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    gi.run_cli(main)

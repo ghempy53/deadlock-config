@@ -237,6 +237,7 @@
     "sv_cheats": "false"
   },
   "blocked_total": 127,
+  "command_total": 1437,
   "commands": {
     "ai_disable": {
       "description": "Bi-passes all AI logic routines and puts all NPCs into their idle animations.  Can be used to get NPCs out of your way and to test effect of AI logic routines on frame rate",
@@ -5980,7 +5981,7 @@
     "type"
   ],
   "dump_total": 4919,
-  "manifest_sha256": "63058c3aa0dd72507958050f8acc1e2d5fad0dfd7e670fc2f8406ebf36413557",
+  "manifest_sha256": "ccc147fcbb2a88a3791fdbacf4f5316c5e6322f68637d1730d6380d397547a1e",
   "presets": {
     "r_citadel_fog_quality": {
       "0": "0",
@@ -8685,6 +8686,53 @@
       "path": "Memory/ShowLowAvailableVirtualMemoryMessageBox",
       "value": "1"
     }
+  ],
+  "unregistered": [
+    "animgraph_enable_parallel_op_evaluation",
+    "animgraph_enable_parallel_preupdate",
+    "battery_saver",
+    "citadel_camera_height_ceiling_distance",
+    "citadel_damage_text_batching_window_ability",
+    "citadel_distance_mouse_move_for_minimap_drawing",
+    "citadel_enable_new_ping_particle",
+    "citadel_hideout_ball_show_juggle_count",
+    "citadel_hideout_ball_show_juggle_fx",
+    "citadel_npc_force_animate_every_tick",
+    "citadel_portrait_unit_ag2_enable",
+    "citadel_show_minimap_reveal_indicators",
+    "citadel_test_ranked_summary",
+    "citadel_unit_status_old_update_rate",
+    "citadel_unit_status_single_bar_mode",
+    "citadel_unit_status_stamina_low_pips",
+    "cl_async_usercmd_send_disabled_recvmargin_min",
+    "cl_enable_eye_occlusion",
+    "csm_viewmodel_farz",
+    "dsd_slow_cpu",
+    "lb_allow_time_sliced_shadow_map_rendering",
+    "lb_enable_newsum",
+    "mat_async_shader_load",
+    "panorama_classes_perf_warning_threshold_ms",
+    "panorama_max_fps",
+    "panorama_max_overlay_fps",
+    "r_arealights",
+    "r_async_compute_fog",
+    "r_citadel_depth_prepass_dynamic_objects",
+    "r_citadel_enable_pano_world_blur",
+    "r_citadel_npr_force_solid_outline",
+    "r_citadel_screenspace_particles_full_res",
+    "r_citadel_ssao_denoise_passes",
+    "r_citadel_ssao_radius",
+    "r_citadel_ssao_thin_occluder_compensation",
+    "r_draw_overlays",
+    "r_force_zprepass",
+    "r_lightmap_bicubic_filtering",
+    "r_multiscattering",
+    "r_opaque",
+    "r_particle_explicit_fetch",
+    "r_texture_stream_resolution_bias",
+    "sc_aggregate_gpu_vis_culling",
+    "snd_event_browser_default_stack",
+    "snd_event_browser_focus_events"
   ],
   "upstream": [
     {
