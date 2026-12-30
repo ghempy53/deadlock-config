@@ -10,7 +10,7 @@ Check for live Valve updates only on explicit request. Never schedule checks. Fo
 patch or a comparison, work with supplied files and report gaps. Leave repository pins and configs alone.
 
 1. Run `python3 utils/validate.py` before editing. It must pass. Record both SHA-256 hashes.
-   Run `python3 utils/reference.py --download OLD_DIR` and repeat with `--source-dir OLD_DIR`.
+   Before the pins move, run `python3 utils/reference.py --download OLD_DIR` and repeat with `--source-dir OLD_DIR`.
    See [individual checks](../utils/README.md).
 2. For a requested live audit run `python3 utils/sync.py --valve`. It resolves both heads, names the changed files
    and saves the Valve candidate, `NEW_DIR` below.

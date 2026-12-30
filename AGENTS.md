@@ -7,15 +7,16 @@ Keep work local unless asked to publish. Check Valve updates only on explicit re
 
 ## Select the task
 
-Use the relevant local workflow. Run commands from the Git root.
+Each recipe lists its input, exact commands, files touched, done criteria and PR body. Run commands from the Git root.
 Compare stable and experimental offline with `python3 utils/compare.py`.
 
-- [gameinfo-setting](.agents/skills/gameinfo-setting/SKILL.md) for a ConVar or engine key, a claim,
-  an owner observation or a targeted tweak. Start offline with `python3 utils/reference.py --lookup NAME`.
-- [gameinfo-update-audit](.agents/skills/gameinfo-update-audit/SKILL.md) for game updates, stock
-  comparisons, source pins and reference refreshes.
-- [optimizationlock-diff](.agents/skills/optimizationlock-diff/SKILL.md) for comparing upstream
-  revisions or selectively adopting changes.
+| Request | Recipe |
+| --- | --- |
+| Sync or compare OptimizationLock | [upstream-sync](.agents/skills/upstream-sync/SKILL.md) |
+| Record an in-game result | [game-result](.agents/skills/game-result/SKILL.md) |
+| Research or change a setting, assess a claim | [convar-change](.agents/skills/convar-change/SKILL.md) |
+| Game update, Valve status check or repin | [patch-verify](.agents/skills/patch-verify/SKILL.md) |
+| A PR was merged | Fast-forward the working branch as under [Publish](#publish), nothing else |
 
 Research, comparison and review alone leave files unchanged. For a requested config edit default to
 `experimental-config/gameinfo.gi`. Change stable only on explicit request. Preserve a supplied tested file
@@ -36,3 +37,16 @@ findings. Fix a new finding, or accept one the requested change causes with `--u
 Use [utils/README.md](utils/README.md) for individual checks and source inputs. Codex must run checks
 itself. The owner is an engineer. Skip basics, give a recommendation and report the actual diff,
 tests, skips and remaining uncertainty. Never claim Windows or game tests from static results.
+
+## Publish
+
+Only when asked, on a branch that starts from current main. Leave merging to the owner.
+
+```sh
+git fetch origin main
+git merge --ff-only origin/main   # or start a branch: git switch -c claude/TOPIC origin/main (codex/ for Codex)
+git push -u origin HEAD
+gh api repos/ghempy53/deadlock-config/pulls -f base=main -f head=BRANCH -f title='TITLE' -F body=@FILE --jq .html_url
+```
+
+After a merge the first three commands bring the working branch up to date.

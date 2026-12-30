@@ -1,7 +1,7 @@
 # Editing and validation
 
-[AGENTS.md](../AGENTS.md) holds the shared repository rules and workflow links. Claude imports it via
-`.claude/CLAUDE.md`. The existing Claude skills route to the same procedures as Codex. Claude's
+[AGENTS.md](../AGENTS.md) holds the shared repository rules and links the recipes in `.agents/skills`. Claude imports it
+via `.claude/CLAUDE.md` and reaches the same recipes through links in `.claude/skills`. Claude's
 [hooks](../.claude/settings.json) cover selected structural checks only. Run the checks below yourself.
 
 ## Before editing
@@ -31,12 +31,13 @@
    Describe shifted lines when applicable. Use `line --` for removals. Repair stale experimental references
    with `python3 utils/check.py --config experimental --fix` and review each repair. Stable-only edits get a
    `STABLE:` entry without numbered rows. Update CONFIGS.md for changed decisions, status, hashes or divergence.
-   When variants diverge, search for claims that they match in the edited header, install guide, index,
-   audit and annotations. Preserve the untouched variant and dated history.
+   When the settings of the variants diverge, correct each claim that they match. Find them with
+   `grep -nEi 'identical|same settings|only comments|match stable' docs/*.md *-config/gameinfo.gi`.
+   Preserve the untouched variant and dated history.
 3. Maintain durable annotations in `docs/reference/{core,rendering,runtime}.json`. Keep dated evidence tied
-   to its tested build. For changed inventory or evidence pins follow [source refresh](AFTER-GAME-UPDATE.md)
-   so the snapshot covers the right names. Otherwise regenerate all reports offline with
-   `python3 utils/reference.py`. Fix source data or generators instead of hand-editing outputs.
+   to its tested build. After adding or removing a setting run `python3 utils/reference.py --refresh`, which fetches
+   the pinned files. Otherwise regenerate all reports offline with `python3 utils/reference.py`. For new evidence pins
+   follow [source refresh](AFTER-GAME-UPDATE.md). Fix source data or generators instead of hand-editing outputs.
 4. Replace superseded current guidance. Use Git and merged PRs for old versions. Keep the root README short.
    State pins, builds and check dates only in `sources.json` and current status only in CONFIGS.md. Link to them
    elsewhere. Keep dates out of headings, since they become link anchors.
@@ -47,6 +48,5 @@
 Run `python3 utils/validate.py` again, inspect the diff and run `git diff --check`. Fix each `NEW` finding. If the
 requested change causes it, accept it with `--update-baseline`, review the `known-findings.txt` diff and report it by
 name. Never accept an unexplained finding to get a pass. Disclose missing inputs and skipped checks. Verify hashes
-for untouched variants. Separate static findings from observed behavior.
-If a PR is requested, start from freshly verified main on a new focused branch (`codex/` or `claude/`).
-Leave merging to the owner.
+for untouched variants. Separate static findings from observed behavior. For a requested PR see
+[Publish](../AGENTS.md#publish).
