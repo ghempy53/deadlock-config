@@ -1,5 +1,6 @@
-# Deadlock config audit · December 20, 2026 UTC
+# Deadlock config audit
 
+Audited December 20, 2026 UTC.
 **Both files are byte-identical to their respective versions at [PR #118](https://github.com/ghempy53/deadlock-config/pull/118).**
 Their comments differ. Active and disabled settings, order and line numbers match. See
 [hashes and owner decisions](CONFIGS.md#variant-differences). No tuning, deletion or upstream adoption.
@@ -135,7 +136,7 @@ for these tags. Use the pinned audit to list every mismatch. Further examples fo
   matching stock + 62 equal + 38 unknown = 419**. All three visible groups in the regenerated
   [report](STABLE-NONDEFAULT-CONVARS.md) agree in order and value.
 - A changelog mention made the upstream tool start at the comparison head rather than the
-  [adopted baseline](CONFIGS.md#current-status-checked-2026-12-30-utc). The old grouped comparison
+  [adopted baseline](CONFIGS.md#current-status). The old grouped comparison
   could hide reordered keys, disabled examples and empty sections. Its upstream summary omitted a
   commented placeholder. The only upstream value change since adoption was the declined aspect edit.
 - Six full-dump records include named enums. The parser counted their type names as flags.

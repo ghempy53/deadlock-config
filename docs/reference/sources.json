@@ -513,12 +513,10 @@
     }
   },
   "previous_valve_commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
-  "refresh_note": "Upstream head 9e77744 verified December 30 UTC: its two commits since 2358252 change only launch_options.txt and convars.txt, so the upstream gameinfo.gi, README and LICENSE hashes are unchanged. Valve capture not rechecked (not requested). The comparison window below is PR 118’s historical sample. Adoption refers to the shared 4.2 baseline in PR 115, before the skipped aspect edit.",
   "registration_counts": {
     "commands.txt": 1437,
     "convars.txt": 4919
   },
-  "repository_commit": "e5796f37330c72db96a8a46159a21a376333fe5f",
   "source_revision": "11337474",
   "supplementary_evidence": {
     "citadel_main_english.txt": {
