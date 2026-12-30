@@ -8,7 +8,14 @@
       "Bash(python3 utils/stock_diff.py)",
       "Bash(python3 utils/stock_diff.py:*)",
       "Bash(python3 utils/upstream_diff.py)",
-      "Bash(python3 utils/upstream_diff.py:*)"
+      "Bash(python3 utils/upstream_diff.py:*)",
+      "Bash(python3 utils/validate.py:*)",
+      "Bash(python3 utils/compare.py:*)",
+      "Bash(python3 utils/reference.py --check:*)",
+      "Bash(python3 utils/reference.py --lookup:*)",
+      "Bash(python3 utils/sync.py)",
+      "Bash(git fetch origin main)",
+      "Bash(git ls-remote https://github.com/Sqooky/OptimizationLock HEAD)"
     ]
   },
   "hooks": {
