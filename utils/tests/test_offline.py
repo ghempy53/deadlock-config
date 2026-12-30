@@ -113,6 +113,24 @@ class OfflineTests(unittest.TestCase):
                 module.main()
             self.assertEqual(failure.exception.code, 2)
 
+    def test_quotes_are_prose_unless_they_hold_a_disabled_value_or_default(self):
+        for line in ('a "1" // default: "0" | plain text', 'a "1" // plain text [def: "0"]', 'a "1"',
+                     '// a "1" // default: "0" | plain text', '// a "1"', "a 1 // it's fine"):
+            self.assertIsNone(check.quoted_prose(line), line)
+        for line in ('a "1" // default: "0" | says "x"', '// a "1" // default: "0" | says "x"',
+                     '// see "x" for details', '// 1 gives "x" "y"'):
+            self.assertIn('"x"', check.quoted_prose(line) or "", line)
+
+    def test_warnings_are_counted_by_default_and_listed_on_request(self):
+        for args, expected in (([], ["error: broken", "1 error(s), 2 warning(s) (--verbose lists them)"]),
+                               (["--verbose"], ["warning: one", "warning: two", "error: broken",
+                                                "1 error(s), 2 warning(s)"])):
+            with patch.object(sys, "argv", ["check.py", "--config", "stable", *args]), \
+                    patch.object(check, "run", return_value=(["broken"], ["one", "two"], 0)), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(check.main(), 1)
+            self.assertEqual(out.getvalue().splitlines(), expected)
+
     def test_changelog_rejects_prose_and_does_not_guess_among_duplicates(self):
         lines = ['GameInfo {', 'ConVars {', 'other 1 // target', 'target 1', '// target 2', '}', '}']
         with tempfile.TemporaryDirectory() as tmp:

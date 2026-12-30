@@ -151,8 +151,8 @@ and after this pass.
 
 | Check | Result |
 | --- | --- |
-| Syntax, combined | 0 errors, 800 warnings |
-| Strict duplicates, combined | 10 errors, 790 warnings. Both files repeat `cl_aggregate_particles`, `r_particle_batch_collections`, `sc_layer_batch_threshold_fullsort`, `cl_interp_parallel` and `snd_ui_positional`. The exact stock audio pathing pair is exempt. |
+| Syntax, combined | 0 errors, 282 warnings |
+| Strict duplicates, combined | 10 errors, 272 warnings. Both files repeat `cl_aggregate_particles`, `r_particle_batch_collections`, `sc_layer_batch_threshold_fullsort`, `cl_interp_parallel` and `snd_ui_positional`. The exact stock audio pathing pair is exempt. |
 | Pinned ConVars | 20 errors per file, the [16 restricted names](BLOCKED-CONVARS.md#config-occurrences) and `lb_dynamic_shadow_resolution_base`, `lb_ssss_samples`, `r_character_decal_resolution`, `citadel_video_preset`. Stable 139 warnings, experimental 83. |
 | Stock, per file | 5 errors in `RenderSystem`, `Engine2`, `WorldRenderer`, `SceneSystem`, `Particles`. Four warnings for `FileSystem`, `ResourceCompiler` and the two conflicting ConVars above. |
 | Ordered comparison and offline generation | No variant differences in declarations. Verified outputs against the pinned raw inputs. |

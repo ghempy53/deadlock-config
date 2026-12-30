@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Offline validator for gameinfo.gi and docs/CHANGES.txt.
 
-    python utils/check.py          run every check, exit 1 on any error
-    python utils/check.py --fix    also rewrite stale `line N` references in docs/CHANGES.txt
+    python utils/check.py              run every check, print errors and a warning count, exit 1 on any error
+    python utils/check.py --verbose    also list the warnings
+    python utils/check.py --fix        also rewrite stale `line N` references in docs/CHANGES.txt
     python utils/check.py --hook post|stop   Claude Code hook mode (reads the hook JSON on stdin)
 
 Errors (exit 1):
@@ -12,7 +13,7 @@ Errors (exit 1):
   - a `line N  <name>` entry in docs/CHANGES.txt does not point at a declaration of <name>
 Warnings:
   - duplicate direct ConVars assignments (runtime precedence unverified; --strict-duplicates makes these errors)
-  - a double quote inside comment text in ConVars (other than a commented-out setting's own value)
+  - a double quote in comment prose in ConVars (a disabled setting's own value and quoted default tags are data)
   - an active tweak line has no [def: X] tag (OptimizationLock 4.0's leading `default: X |` comment column counts)
 """
 
@@ -45,6 +46,15 @@ def comment_part(line: str) -> str | None:
     return None
 
 
+def quoted_prose(line: str) -> str | None:
+    """Comment prose containing a double quote. A disabled setting's own value and the default tags are data."""
+    text = comment_part(line)
+    if text and gi.DISABLED.match(line):
+        text = comment_part(text)
+    text = gi.DEF_RE.sub("", text or "").strip()
+    return text if '"' in text else None
+
+
 def check_structure(text: str, lines: list[str], errors: list[str], warnings: list[str]) -> None:
     try:
         block = gi.gameinfo_root(text).section("ConVars")
@@ -58,11 +68,8 @@ def check_structure(text: str, lines: list[str], errors: list[str], warnings: li
             continue
         if not (block.open_line < i < block.end_line):
             continue
-        c = comment_part(line)
-        if c and '"' in c:
-            m = re.match(r'\s*[A-Za-z_][\w.]*\s+"[^"]*"(.*)', c)
-            if not m or '"' in m.group(1):
-                warnings.append(f"gameinfo.gi:{i}: double quote inside a comment: {line.strip()}")
+        if prose := quoted_prose(line):
+            warnings.append(f"gameinfo.gi:{i}: double quote in comment prose: {prose}")
 
 
 def check_settings(lines: list[str], errors: list[str], warnings: list[str], strict_duplicates: bool = False) -> None:
@@ -209,7 +216,7 @@ def main() -> int:
     ap.add_argument("--strict-duplicates", action="store_true", help="treat duplicate ConVar assignments as errors")
     ap.add_argument("--fix", action="store_true", help="rewrite stale line numbers in docs/CHANGES.txt")
     ap.add_argument("--hook", choices=("post", "stop"), help="Claude Code hook mode")
-    ap.add_argument("-q", "--quiet", action="store_true", help="hide warnings")
+    ap.add_argument("-v", "--verbose", action="store_true", help="list warnings instead of only counting them")
     args = ap.parse_args()
     if args.hook:
         return hook(args.hook)
@@ -224,12 +231,13 @@ def main() -> int:
         rewritten += count
     if rewritten:
         print(f"fixed {rewritten} line reference(s) in docs/CHANGES.txt")
-    if not args.quiet:
+    if args.verbose:
         for w in warnings:
             print(f"warning: {w}")
     for e in errors:
         print(f"error: {e}")
-    print(f"{len(errors)} error(s), {len(warnings)} warning(s)")
+    hint = " (--verbose lists them)" if warnings and not args.verbose else ""
+    print(f"{len(errors)} error(s), {len(warnings)} warning(s){hint}")
     return 1 if errors else 0
 
 
