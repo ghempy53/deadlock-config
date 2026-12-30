@@ -189,7 +189,8 @@ def main():
         diagnose("convars", "utils/convars.py", "--config", "both", "--dump", src / "convars.txt", "audit", "--pins")
         diagnose("stock", "utils/stock_diff.py", "--config", "both", "--stock", src / "stock-gameinfo.gi")
     else:
-        print("skip  ConVar and stock audits: " + ("source verification failed" if src else "pass --source-dir DIR"))
+        print("skip  ConVar and stock audits: " + ("source verification failed" if src else
+              "need --source-dir DIR, filled by python3 utils/reference.py --download DIR"))
     status, output = tool("-m", "unittest", "discover", "-s", "utils/tests")
     count = re.search(r"^Ran \d+ tests?", output, re.MULTILINE)
     report("unit tests", bool(count) and not status, count[0] if count else "did not run",

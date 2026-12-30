@@ -131,7 +131,8 @@ class OfflineTests(unittest.TestCase):
     def test_empty_paths_never_select_network_or_skip_verification(self):
         cases = [(convars, "--dump", "", "audit"), (stock_diff, "--stock", ""),
                  (compare, "--defaults", "--dump", ""), (reference, "--refresh", "--source-dir", ""),
-                 (reference, "--check", "--source-dir", ""), (validate, "--source-dir", ""),
+                 (reference, "--check", "--source-dir", ""), (reference, "--download", ""),
+                 (validate, "--source-dir", ""),
                  (nondefaults, "--check", "--stock", "", "--dump", "")]
         for module, *args in cases:
             with self.subTest(module=module, args=args), patch.object(sys, "argv", ["test", *args]), \
