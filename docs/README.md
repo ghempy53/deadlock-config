@@ -1,7 +1,8 @@
 # Documentation
 
 Start with [CONFIGS.md](CONFIGS.md) for what the files are and what is still untested, or the
-[complete setting reference](SETTING-REFERENCE.md) for every setting. Last checked **2026-12-20 UTC** against build **6913**.
+[complete setting reference](SETTING-REFERENCE.md) for every setting.
+[Pinned sources](reference/generated/sources.md) names the build and when it was last checked.
 Both configs use OptimizationLock **4.2** with the same settings. Experimental corrects comments.
 
 ## Using the configs

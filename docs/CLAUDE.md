@@ -38,6 +38,8 @@
    so the snapshot covers the right names. Otherwise regenerate all reports offline with
    `python3 utils/reference.py`. Fix source data or generators instead of hand-editing outputs.
 4. Replace superseded current guidance. Use Git and merged PRs for old versions. Keep the root README short.
+   State pins, builds and check dates only in `sources.json` and current status only in CONFIGS.md. Link to them
+   elsewhere. Keep dates out of headings, since they become link anchors.
    Preserve Windows PowerShell 5.1 compatibility and ASCII when editing the installer.
 
 ## Verify and report

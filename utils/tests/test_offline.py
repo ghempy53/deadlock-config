@@ -3,6 +3,7 @@ import contextlib
 import copy
 import io
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -35,7 +36,6 @@ class OfflineTests(unittest.TestCase):
 
     def test_whole_stable_report_matches_the_assignment_inventory(self):
         from collections import Counter
-        import re
         seen = Counter()
         for line, name in re.findall(r"^\| (\d+) \| `([^`]+)`", nondefaults.report(self.snapshot), re.M):
             seen[int(line), name] += 1
@@ -87,6 +87,13 @@ class OfflineTests(unittest.TestCase):
             reference.validate_snapshot(moved, self.snapshot)
         text = "GameInfo {\nConVars {\na 1\n// b 2\n}\n}"
         self.assertEqual(reference.pinned_rows(text), reference.pinned_rows("// new banner\n" + text))
+
+    def test_guides_keep_dates_out_of_headings(self):
+        """A dated heading changes its anchor at the next check and breaks every link to it."""
+        date = re.compile(r"20\d\d|\b(January|February|March|April|June|July|August|September|October|November|December)\b")
+        for path in (gi.REPO / "docs").glob("*.md"):
+            dated = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("#") and date.search(line)]
+            self.assertEqual(dated, [], path.name)
 
     def test_urls_derive_from_the_pin_and_quote_the_path(self):
         self.assertEqual(reference.pinned_url(self.manifest, "upstream-gameinfo.gi", "raw"),

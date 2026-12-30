@@ -1,8 +1,8 @@
 # Complete setting reference
 
-Checked **2026-12-20 UTC** against GameTracking’s public capture of build **6913**, source revision
-**11337474** (`f01138f`). The OptimizationLock **4.2** comparison uses `9e77744`. See the
-[audit](AUDIT.md) for the update history and [owner decisions](CONFIGS.md) for what was adopted.
+Values come from the [pinned sources](reference/generated/sources.md), GameTracking’s public capture of Valve’s
+files and one OptimizationLock commit. See the [audit](AUDIT.md) for the update history and
+[owner decisions](CONFIGS.md) for what was adopted.
 The capture cannot identify the version installed on a particular PC.
 
 For one setting, run `python3 utils/reference.py --lookup NAME` from the repository root. This reads
@@ -41,7 +41,7 @@ metadata, engine keys and disabled examples. [Coverage](reference/coverage.json)
 | --- | --- |
 | Confirmed effective | Current controlled observation isolating this file as the cause. None available. |
 | Conditionally effective | The same active path occurs in stock, or a matching nondefault local value was reported in the 6842 probe. For ConVars this also requires current registration, no explicit block, no conflicting requests and no detected numeric range violation. |
-| Blocked through gameinfo | The current registration explicitly carries `gameinfo_cannot_override`. This states a restriction. Enforcement on 6913 is untested. |
+| Blocked through gameinfo | The current registration explicitly carries `gameinfo_cannot_override`. This states a restriction. Enforcement on the pinned build is untested. |
 | Confirmed obsolete | Direct current evidence that a setting has been retired. None found. |
 | Unresolved | The file route lacks the evidence above, a name is missing, a numeric request falls outside bounds, or requests conflict. |
 
