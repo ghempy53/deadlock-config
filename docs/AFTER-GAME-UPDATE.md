@@ -37,17 +37,16 @@ reason to overwrite a setting.
 
 ## Updating the record
 
-For an authorized refresh, revise manifest pins, counts, build, dates and hashes together. Keep historical
-comparisons tied to their original windows. `upstream_commit` tracks evidence. Only advance
-`upstream_adopted_commit` for a requested common adoption. Preserve rejected deltas and owner choices.
+For an authorized refresh run `python3 utils/sync.py --valve --record`. It moves the Valve pin, build, dates, counts and
+hashes together, regenerates all reports, appends a CHANGES entry and validates against the complete set of pinned
+files. It prints that directory, `PINS_DIR` below. Both configs and the upstream pins stay as they are, and so do the
+historical comparisons in the manifest.
 
-1. Update durable annotations for changed paths. Complete the directory with `python3 utils/reference.py --download NEW_DIR`,
-   then run `python3 utils/reference.py --refresh --source-dir NEW_DIR`. This regenerates all reports.
-   Review the snapshot, counts, links, annotations and changed classifications. Regenerate offline with
-   `python3 utils/reference.py` after further annotation edits.
-2. Update the audit and current guidance. Record actual changes in [CHANGES.txt](CHANGES.txt).
+1. Review the snapshot, counts and changed classifications. Update durable annotations for changed paths, then
+   regenerate offline with `python3 utils/reference.py`.
+2. Update the audit and current guidance. Add what matters for our settings to the [CHANGES.txt](CHANGES.txt) entry.
    Keep proposed behavior changes separate, with a test plan.
-3. Run `python3 utils/validate.py --source-dir NEW_DIR` and `git diff --check`. Explain each new or resolved
+3. Run `python3 utils/validate.py --source-dir PINS_DIR` and `git diff --check`. Explain each new or resolved
    finding by name, then record them with `--update-baseline`. Verify both config hashes and document skips. Exercise installer
    mocks for installer changes. Record Windows and game testing separately.
 

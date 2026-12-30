@@ -4,6 +4,7 @@
     python3 utils/sync.py            check the live upstream head
     python3 utils/sync.py --record   also move the pins, regenerate, append the CHANGES entry and validate
     python3 utils/sync.py --valve    first compare the pinned Valve files with the mirror head, only on request
+    python3 utils/sync.py --valve --record   repin a changed Valve capture and validate, leaving upstream alone
 
 It never edits a config. While a change needs a decision it prints the merge commands instead and --record stops.
 The adopted baseline moves only once the configs took every change that the owner decisions don't keep out.
@@ -46,6 +47,13 @@ class Upstream:
 
 
 @dataclass
+class Capture:
+    head: str
+    files: dict[str, bytes | None]  # every pinned Valve file, None when the mirror no longer has it
+    changed: list[str]
+
+
+@dataclass
 class Change:
     """A setting upstream changed. A state lists (active, value) per declaration and is None when absent."""
     path: str
@@ -72,12 +80,12 @@ class Draft:
                              subsequent_indent="  ", break_on_hyphens=False, break_long_words=False)
         return "\n".join([f"{self.heading} ({today()} UTC)", *self.rows, text])
 
-    def body(self, result):
+    def body(self, result, command="utils/validate.py"):
         hashes = ", ".join(f"{name} `{reference.digest(path.read_bytes())[:8]}…`" for name, path in gi.ACTIVE_CONFIGS.items())
         return "\n".join([
             f"**{self.outcome}** {self.facts[0]} {self.link}", "",
             *(["```text", *self.rows, "```", ""] if self.rows else []), *(f"- {fact}" for fact in self.facts[1:]), "",
-            "| Check | Result |", "| --- | --- |", f"| `python3 utils/validate.py` | {result} |",
+            "| Check | Result |", "| --- | --- |", f"| `python3 {command}` | {result} |",
             f"| Config SHA-256 | {hashes} |", "", "No Windows or in-game test."])
 
 
@@ -99,12 +107,21 @@ def live_head(url):
     return git("ls-remote", "--exit-code", url, "HEAD").split()[0].decode()
 
 
+def fetch_commits(repo, url, *args):
+    """Fetch into an empty repository. A filter leaves out content, which Git then reads on demand."""
+    git("init", "-q", "--bare", repo)
+    git("remote", "add", "origin", url, cwd=repo)
+    git("fetch", "-q", "origin", *args, cwd=repo)
+
+
+def committed(repo, commit):
+    return datetime.fromtimestamp(int(git("log", "-1", "--format=%ct", commit, cwd=repo)), timezone.utc)
+
+
 def read_upstream(manifest, head, repo):
     """Fetch the history without file contents, then read only the pinned files."""
     adopted, seen = manifest["upstream_adopted_commit"], manifest["upstream_commit"]
-    git("init", "-q", "--bare", repo)
-    git("remote", "add", "origin", UPSTREAM, cwd=repo)
-    git("fetch", "-q", "--filter=blob:none", "origin", adopted, seen, head, cwd=repo)
+    fetch_commits(repo, UPSTREAM, "--filter=blob:none", adopted, seen, head)
 
     def text(*args):
         return git(*args, cwd=repo).decode("utf-8", "replace").strip()
@@ -119,7 +136,7 @@ def read_upstream(manifest, head, repo):
     changed = [name for name in reference.entries(manifest)
                if name.startswith("upstream-") and blob(name, seen) != blob(name, head)]
     return Upstream(
-        head=head, committed=datetime.fromtimestamp(int(text("log", "-1", "--format=%ct", head)), timezone.utc),
+        head=head, committed=committed(repo, head),
         commits=[tuple(line.split("\t", 1)) for line in
                  text("log", "--reverse", "--format=%H%x09%s", f"{seen}..{head}").splitlines()],
         files=[name for name in text("diff", "--name-only", "--no-renames", "-z", seen, head).split("\0") if name],
@@ -274,18 +291,18 @@ def record(manifest, moved, draft):
             raise ValueError(f"nothing recorded, {' '.join(step)} failed: {output}")
     history = gi.CHANGES.read_text(encoding="utf-8").rstrip("\n")
     gi.CHANGES.write_bytes(f"{history}\n\n{draft.entry()}\n".encode("utf-8"))
-    command = ["utils/validate.py", *sources]
-    status, output = validate.tool(*command)
+    status, output = validate.tool("utils/validate.py", *sources)
+    command = " ".join(["utils/validate.py", *sources])
     gi.CACHE.mkdir(exist_ok=True)
-    (gi.CACHE / "sync-pr.md").write_bytes(f"{draft.body(output.splitlines()[-1])}\n".encode("utf-8"))
-    print(f"\nRecorded in sources.json and CHANGES.txt. Ran python3 {' '.join(command)}\n\n{output}\n\n"
+    (gi.CACHE / "sync-pr.md").write_bytes(f"{draft.body(output.splitlines()[-1], command)}\n".encode("utf-8"))
+    print(f"\nRecorded in sources.json and CHANGES.txt. Ran python3 {command}\n\n{output}\n\n"
           f"PR title: {draft.title}\nPR body:  utils/.cache/sync-pr.md"
           + ". Rerun that command after the fixes and update the result in it." * bool(status))
     return status
 
 
 def check_valve(manifest):
-    """Compare every pinned Valve file with the mirror head. Save a changed capture and return its commit."""
+    """Compare every pinned Valve file with the mirror head. Save and return a changed capture."""
     head, entries = live_head(VALVE), reference.entries(manifest)
     pin = f"{manifest['valve_commit'][:7]} (build {manifest['build']})"
     if head == manifest["valve_commit"]:
@@ -309,16 +326,55 @@ def check_valve(manifest):
     if not changed:
         print(f"VALVE UNCHANGED: mirror head {head[:7]} changes no pinned file since {pin}.")
         return None
-    target = gi.CACHE / f"valve-{head[:7]}"
-    target.mkdir(parents=True, exist_ok=True)
+    folder = gi.CACHE / f"valve-{head[:7]}"
+    folder.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         if data is not None:
-            (target / name).write_bytes(data)
+            (folder / name).write_bytes(data)
     build = re.search(rb"^ClientVersion=(\d+)", files["steam.inf"] or b"", re.M)
     print(f"VALVE CHANGED: mirror head {head[:7]} is build {build[1].decode() if build else 'unknown'}, the pin is {pin}.")
-    print("  Changed: " + ", ".join(name + " (missing)" * (files[name] is None) for name in changed))
-    print(f"  Candidate files: {target}. Continue with the gameinfo-update-audit skill.")
-    return head
+    print(f"  Changed: {listed(changed)}")
+    if missing := [name for name, data in files.items() if data is None]:
+        print(f"  Missing from the mirror: {', '.join(missing)}")
+    print(f"  Candidate files: {folder.relative_to(gi.REPO).as_posix()}")
+    return Capture(head, files, changed)
+
+
+def repin(manifest, capture):
+    """Read everything a repin records from the capture. Judging what changed stays with the reviewer."""
+    if missing := [name for name, data in capture.files.items() if data is None]:
+        raise ValueError(f"nothing recorded, the mirror has no {', '.join(missing)}. Update the path in sources.json first")
+    text = {name: capture.files[name].decode("utf-8") for name in ("steam.inf", "convars.txt", "commands.txt")}
+    steam = reference.unique_keys(line.split("=", 1) for line in text["steam.inf"].splitlines() if "=" in line)
+    # Count the headers without the parser. The refresh compares both, so a skipped record can't go unnoticed.
+    counts = {name: sum(bool(line) and not line.startswith("\t") for line in text[name].splitlines())
+              for name in ("commands.txt", "convars.txt")}
+    with tempfile.TemporaryDirectory() as directory:
+        fetch_commits(Path(directory) / "valve.git", VALVE, "--depth=1", "--filter=tree:0", capture.head)
+        captured = f"{committed(Path(directory) / 'valve.git', capture.head):%Y-%m-%dT%H:%M:%SZ}"
+    moved = moved_pins(
+        manifest, {name: reference.digest(data) for name, data in capture.files.items()},
+        valve_commit=capture.head, previous_valve_commit=manifest["valve_commit"], build=int(steam["ClientVersion"]),
+        source_revision=steam["SourceRevision"], valve_capture_utc=captured, valve_checked=today(), registration_counts=counts)
+
+    old = gi.parse_dump(reference.fetch_pinned(manifest, ["convars.txt"])["convars.txt"].decode("utf-8"))
+    new = gi.parse_dump(text["convars.txt"])
+    ours = {setting.name for path in gi.ACTIVE_CONFIGS.values() for setting in gi.settings(gi.read_lines(path))}
+    affected = {"no longer registered": old.keys() - new.keys(), "newly registered": new.keys() - old.keys(),
+                "registered differently": {name for name in old.keys() & new.keys() if old[name] != new[name]}}
+    was = manifest["registration_counts"]
+    facts = [f"Valve data moved from build {manifest['build']} ({manifest['valve_commit'][:7]}) to build {moved['build']}, "
+             f"source revision {moved['source_revision']}, mirror commit {capture.head}, captured {captured}.",
+             f"Changed pinned files: {listed(capture.changed)}.",
+             f"ConVars {was['convars.txt']} -> {counts['convars.txt']}.",
+             f"Commands {was['commands.txt']} -> {counts['commands.txt']}.",
+             *(f"In our configs, {kind}: {', '.join(sorted(names & ours))}."
+               for kind, names in affected.items() if names & ours),
+             "Upstream not rechecked."]
+    return record(manifest, moved, Draft(
+        f"Repin Valve data to build {moved['build']}, no config change",
+        f"VALVE DATA REPINNED TO BUILD {moved['build']}, NO CONFIG CHANGE", "No config change.", [], facts,
+        f"[Mirror diff]({VALVE}/compare/{manifest['valve_commit']}...{capture.head})"))
 
 
 def main():
@@ -326,12 +382,12 @@ def main():
     parser.add_argument("--record", action="store_true", help="write the result and run validate.py")
     parser.add_argument("--valve", action="store_true", help="first check the Valve mirror head")
     args = parser.parse_args()
-    if args.valve and args.record:
-        parser.error("--record covers upstream only")
     manifest = reference.load_json(reference.MANIFEST)
     reference.validate_manifest(manifest)
     if args.valve:
-        check_valve(manifest)
+        capture = check_valve(manifest)
+        if args.record:
+            return repin(manifest, capture) if capture else 0
     adopted, seen, head = manifest["upstream_adopted_commit"], manifest["upstream_commit"], live_head(UPSTREAM)
     if head == seen:
         print(f"UP TO DATE: OptimizationLock main is still {seen[:7]}, the comparison pin. Nothing to record.")
@@ -358,9 +414,9 @@ def main():
         files = [gi.CACHE / f"upstream-{commit[:7]}.gi" for commit in (adopted, head)]
         for file, commit in zip(files, (adopted, head)):  # CRLF would make every line conflict, so nothing would merge.
             file.write_bytes(upstream.texts[commit].replace(b"\r\n", b"\n"))
-        print("\n" + "Nothing recorded. " * args.record + "To adopt, run both merges and check again. Then edit what is left by hand:\n"
-              "put our value back for restore, take the upstream value for decide, which a conflict on a nearby line skips.\n"
-              "To decline a setting, add it to the owner decisions in docs/CONFIGS.md.")
+        print("\n" + "Nothing recorded. " * args.record + "To adopt, run both merges and check again. Then edit what is left "
+              "by hand:\nput our value back for restore, take the upstream value for decide, which a conflict on a nearby line "
+              "skips.\nTo decline a setting, add it to the owner decisions in docs/CONFIGS.md.")
         for path in gi.ACTIVE_CONFIGS.values():
             print("git merge-file --ours " + " ".join(file.relative_to(gi.REPO).as_posix() for file in (path, *files)))
         return int(args.record)

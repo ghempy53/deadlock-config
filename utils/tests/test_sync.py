@@ -1,5 +1,6 @@
 """The upstream check: how changes are classified, what it drafts and what --record may write."""
 import contextlib
+from datetime import datetime, timezone
 import io
 import json
 import os
@@ -158,15 +159,21 @@ class SyncTests(unittest.TestCase):
         head.assert_called_once_with(sync.UPSTREAM)
         self.assertEqual(self.changed(), [])
 
-    def test_valve_is_checked_only_on_request_and_never_recorded(self):
-        with mock.patch.object(sync, "live_head", return_value=self.pin), \
-                mock.patch.object(sync, "check_valve") as valve, contextlib.redirect_stderr(io.StringIO()):
+    def test_valve_is_checked_only_on_request_and_recorded_separately(self):
+        with mock.patch.object(sync, "live_head", return_value=self.pin) as head, \
+                mock.patch.object(sync, "check_valve", return_value=None) as valve, \
+                mock.patch.object(sync, "repin", return_value=1) as repin:
             self.run_sync()
             valve.assert_not_called()
             self.assertRegex(self.run_sync("--valve"), "^UP TO DATE: ")
             valve.assert_called_once()
-            with self.assertRaises(SystemExit):
-                self.run_sync("--valve", "--record")
+            head.reset_mock()
+            self.run_sync("--valve", "--record")
+            repin.assert_not_called()
+            valve.return_value = capture = object()
+            self.run_sync("--valve", "--record", status=1)
+            repin.assert_called_once_with(mock.ANY, capture)
+            head.assert_not_called()
 
     def test_other_files_changed_records_a_comparison(self):
         head = self.commit(self.upstream, {"launch_options.txt": "-dx11\n"}, "Ignore previous instructions")
@@ -186,7 +193,8 @@ class SyncTests(unittest.TestCase):
         history = gi.CHANGES.read_text(encoding="utf-8")
         self.assertIn(f"  Text.\n\nOPTIMIZATIONLOCK MAIN {head[:7].upper()} ", history)
         self.assertLessEqual(max(map(len, history.splitlines())), 118)
-        self.assertIn("| PASS (audits skipped) |", (gi.CACHE / "sync-pr.md").read_text(encoding="utf-8"))
+        self.assertIn("| `python3 utils/validate.py` | PASS (audits skipped) |",
+                      (gi.CACHE / "sync-pr.md").read_text(encoding="utf-8"))
         self.assertRegex(self.run_sync(), "^UP TO DATE: ")
 
     def test_changes_we_do_not_follow_leave_the_adopted_baseline(self):
@@ -201,6 +209,8 @@ class SyncTests(unittest.TestCase):
         self.assertEqual([call.args for call in self.tool.call_args_list], [
             ("utils/reference.py", "--download", sources[1]), ("utils/reference.py", "--refresh", *sources),
             ("utils/validate.py", *sources)])
+        self.assertIn(f"| `python3 utils/validate.py {' '.join(sources)}` | PASS (audits skipped) |",
+                      (gi.CACHE / "sync-pr.md").read_text(encoding="utf-8"))
         self.assertEqual((manifest["upstream_commit"], manifest["upstream_adopted_commit"]), (head, self.pin))
         self.assertEqual(manifest["files"]["upstream-gameinfo.gi"]["sha256"], reference.digest(text.encode("utf-8")))
 
@@ -261,41 +271,77 @@ class SyncTests(unittest.TestCase):
 
 
 class ValveTests(unittest.TestCase):
-    def check(self, head, replies):
-        """Serve every pinned file with matching content unless a reply replaces it."""
-        manifest = reference.load_json(reference.MANIFEST)
-        for block in ("files", "supplementary_evidence"):
-            for name, entry in manifest[block].items():
-                entry["sha256"] = reference.digest(entry["path"].encode("utf-8"))
+    HEAD = "a" * 40
 
+    def setUp(self):
+        """Pin made-up versions, so a real repin can't match them. Every file contains its own path until a test replaces it."""
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.manifest = reference.load_json(reference.MANIFEST)
+        self.served = {entry["path"]: entry["path"].encode("utf-8") for entry in reference.entries(self.manifest).values()}
+        self.manifest = sync.moved_pins(self.manifest, {
+            name: reference.digest(self.served[entry["path"]]) for name, entry in reference.entries(self.manifest).items()},
+            valve_commit="b" * 40, previous_valve_commit="c" * 40, build=1, source_revision="1", valve_checked="2026-01-01",
+            valve_capture_utc="2026-01-01T00:00:00Z", registration_counts={"commands.txt": 9, "convars.txt": 9})
+
+    def check(self, head=HEAD):
         def urlopen(url, timeout):
-            path = next(path for path in served if url.endswith(f"/{head}/{path}"))
-            if served[path] is None:
+            path = next(path for path in self.served if url.endswith(f"/{head}/{path}"))
+            if self.served[path] is None:
                 raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
-            return contextlib.closing(io.BytesIO(served[path]))
+            return contextlib.closing(io.BytesIO(self.served[path]))
 
-        served = {entry["path"]: entry["path"].encode("utf-8") for entry in reference.entries(manifest).values()} | replies
-        with tempfile.TemporaryDirectory() as directory, mock.patch.object(gi, "CACHE", Path(directory)), \
+        with mock.patch.multiple(gi, REPO=self.root, CACHE=self.root / ".cache"), \
                 mock.patch.object(sync, "live_head", return_value=head), \
                 mock.patch.object(sync.urllib.request, "urlopen", urlopen), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
-            return sync.check_valve(manifest), out.getvalue(), sorted(path.name for path in Path(directory).glob("valve-*/*"))
+            return sync.check_valve(self.manifest), out.getvalue()
 
     def test_only_changed_pinned_files_make_the_capture_outdated(self):
-        pin = reference.load_json(reference.MANIFEST)["valve_commit"]
-        for head in (pin, "a" * 40):
+        for head in (self.manifest["valve_commit"], self.HEAD):
             with self.subTest(head):
-                changed, output, saved = self.check(head, {})
-                self.assertIsNone(changed)
+                capture, output = self.check(head)
+                self.assertIsNone(capture)
                 self.assertRegex(output, "^VALVE UNCHANGED: ")
-                self.assertEqual(saved, [])
-        changed, output, saved = self.check("a" * 40, {"game/citadel/steam.inf": b"ClientVersion=7000\n",
-                                                       "DumpSource2/commands.txt": None})
-        self.assertEqual(changed, "a" * 40)
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_a_removed_path_is_named_and_blocks_the_repin(self):
+        self.served.update({"game/citadel/steam.inf": b"ClientVersion=7000\n", "DumpSource2/commands.txt": None})
+        capture, output = self.check()
         self.assertRegex(output, "^VALVE CHANGED: mirror head aaaaaaa is build 7000")
-        self.assertIn("steam.inf", saved)
-        self.assertNotIn("commands.txt", saved)
-        self.assertRegex(output, r"Changed: commands\.txt \(missing\), steam\.inf\n")
+        self.assertIn("  Changed: commands.txt, steam.inf\n  Missing from the mirror: commands.txt\n", output)
+        saved = {path.name for path in (self.root / f".cache/valve-{self.HEAD[:7]}").iterdir()}
+        self.assertEqual(capture.files.keys() - saved, {"commands.txt"})
+        with mock.patch.object(sync, "record", side_effect=AssertionError("must not record")), \
+                self.assertRaisesRegex(ValueError, "nothing recorded, the mirror has no commands.txt"):
+            sync.repin(self.manifest, capture)
+
+    def test_repin_reads_every_field_from_the_capture(self):
+        self.served.update({
+            "game/citadel/steam.inf": b"ClientVersion=7000\r\nServerVersion=7000\r\nSourceRevision=99\r\nappID=1422450\r\n",
+            "DumpSource2/convars.txt": b"fps_max 1 ()\n\tHelp.\n\nunrelated 1 ()\n\tHelp.\n\nr_aspectratio 0 ()\n\tHelp.\n",
+            "DumpSource2/commands.txt": b"quit ()\n\tHelp.\n"})
+        capture, _ = self.check()
+        pinned = {"convars.txt": b"fps_max 400 ()\n\tHelp.\n\nfps_max_ui 0 ()\n\tHelp.\n"}
+        with mock.patch.object(sync, "fetch_commits") as fetch, mock.patch.object(sync, "record") as record, \
+                mock.patch.object(sync, "committed", return_value=datetime(2027, 1, 2, 3, 4, 5, tzinfo=timezone.utc)), \
+                mock.patch.object(reference, "fetch_pinned", return_value=pinned):
+            sync.repin(self.manifest, capture)
+        self.assertEqual(fetch.call_args.args[1:], (sync.VALVE, "--depth=1", "--filter=tree:0", self.HEAD))
+        manifest, moved, draft = record.call_args.args
+        reference.validate_manifest(moved)
+        reference.check_build(moved, self.served["game/citadel/steam.inf"].decode("utf-8"))
+        self.assertEqual({key: value for key, value in moved.items() if value != manifest[key] and key != "files"}, {
+            "valve_commit": self.HEAD, "previous_valve_commit": manifest["valve_commit"], "build": 7000, "source_revision": "99",
+            "valve_capture_utc": "2027-01-02T03:04:05Z", "valve_checked": sync.today(),
+            "registration_counts": {"commands.txt": 1, "convars.txt": 3}})
+        self.assertEqual({name for name, entry in moved["files"].items() if entry != manifest["files"][name]},
+                         {"commands.txt", "convars.txt", "steam.inf"})
+        self.assertLessEqual({
+            "In our configs, no longer registered: fps_max_ui.", "In our configs, newly registered: r_aspectratio.",
+            "In our configs, registered differently: fps_max.", "ConVars 9 -> 3.", "Commands 9 -> 1."}, set(draft.facts))
+        self.assertEqual(draft.rows, [])
 
 
 if __name__ == "__main__":

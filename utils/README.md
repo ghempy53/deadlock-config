@@ -55,9 +55,10 @@ git diff --check
 ## Upstream check
 
 ```sh
-python3 utils/sync.py            # verdict, changed settings and drafts for the live OptimizationLock head
-python3 utils/sync.py --record   # also move the pins, regenerate, append the CHANGES entry and validate
-python3 utils/sync.py --valve    # first compare the pinned Valve files with the mirror head, only on request
+python3 utils/sync.py                    # verdict, changed settings and drafts for the live OptimizationLock head
+python3 utils/sync.py --record           # also move the pins, regenerate, append the CHANGES entry and validate
+python3 utils/sync.py --valve            # first compare the pinned Valve files with the mirror head, only on request
+python3 utils/sync.py --valve --record   # repin a changed Valve capture and validate, leaving upstream alone
 ```
 
 | Verdict | Meaning | Next step |
@@ -74,7 +75,8 @@ values adopted on this branch from values that were already there.
 `--record` writes `sources.json`, the generated reference and `CHANGES.txt`, never a config. Run it on a branch that
 starts from current `main`. When a pinned file changed, it also downloads the pins and runs the ConVar and stock audits.
 The PR body, those files and a changed Valve capture stay in the ignored `utils/.cache/`. Valve is contacted only with
-`--valve`, as input for the [refresh procedure](../docs/AFTER-GAME-UPDATE.md).
+`--valve`. Its verdict is `VALVE UNCHANGED` or `VALVE CHANGED`. A repin reads the build, revision, capture time, counts and
+hashes from the capture. Reviewing what changed is part of the [refresh procedure](../docs/AFTER-GAME-UPDATE.md).
 
 ## Evidence and regeneration
 
