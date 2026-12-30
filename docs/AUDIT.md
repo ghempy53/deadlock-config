@@ -146,8 +146,8 @@ for these tags. Use the pinned audit to list every mismatch. Further examples fo
 
 ## Validation
 
-[Run the checks](../utils/README.md) and compare by name. The same config findings were present before
-and after this pass.
+[Known findings](../utils/known-findings.txt) names every accepted diagnostic behind these counts.
+[Run the checks](../utils/README.md) to compare. The same config findings were present before and after this pass.
 
 | Check | Result |
 | --- | --- |
