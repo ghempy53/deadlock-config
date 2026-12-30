@@ -23,7 +23,8 @@ It accepts two file paths. Use Git diff for prose, formatting and byte changes.
 **`validate.py` exits 0 on clean main.** It runs the commands below, checks the config hashes in
 [CONFIGS.md](../docs/CONFIGS.md#variant-differences) and local Markdown links, then compares every diagnostic with
 [known-findings.txt](known-findings.txt). It prints only `NEW` and `resolved` ones. `--verbose` adds the full output.
-Without raw inputs it skips the ConVar and stock audits and says so. Run Git checks separately.
+Without raw inputs it skips the ConVar and stock audits and says so. Run Git checks separately. GitHub runs it with
+both audits on every pull request and on `main` ([workflow](../.github/workflows/validate.yml)).
 
 ```sh
 python3 utils/check.py --verbose
