@@ -9,8 +9,8 @@ An old custom file can have a stale `PGIVersion`. Steam verification can restore
 Check for live Valve updates only on explicit request. Never schedule checks. For a hypothetical
 patch or a comparison, work with supplied files and report gaps. Leave repository pins and configs alone.
 
-1. Run `python3 utils/validate.py` before editing. Record both SHA-256 hashes and the named findings.
-   With all current inputs add `--source-dir OLD_DIR --verbose`. See [individual checks](../utils/README.md).
+1. Run `python3 utils/validate.py` before editing. It must pass. Record both SHA-256 hashes.
+   With all current inputs add `--source-dir OLD_DIR`. See [individual checks](../utils/README.md).
 2. For a requested live audit, resolve one full GameTracking commit and one OptimizationLock commit.
    Record UTC dates, client/server versions, source revision and URLs. Check [Steam announcements](https://store.steampowered.com/feeds/news/app/1422450/?l=english)
    and [Valve changelogs](https://forums.playdeadlock.com/forums/changelog.10/) separately. The mirror may lag.
@@ -47,8 +47,8 @@ comparisons tied to their original windows. `upstream_commit` tracks evidence. O
    `python3 utils/reference.py` after further annotation edits.
 2. Update the audit and current guidance. Record actual changes in [CHANGES.txt](CHANGES.txt).
    Keep proposed behavior changes separate, with a test plan.
-3. Run `python3 utils/validate.py --source-dir NEW_DIR --verbose` and `git diff --check`.
-   Compare findings by path and name. Verify both config hashes and document skips. Exercise installer
+3. Run `python3 utils/validate.py --source-dir NEW_DIR` and `git diff --check`. Explain each new or resolved
+   finding by name, then record them with `--update-baseline`. Verify both config hashes and document skips. Exercise installer
    mocks for installer changes. Record Windows and game testing separately.
 
 ## Runtime checks

@@ -7,8 +7,8 @@
 ## Before editing
 
 - Read the relevant [owner decisions](CONFIGS.md) and Git history. Capture the current diff and both config
-  hashes (`shasum -a 256 *-config/gameinfo.gi`). Run `python3 utils/validate.py`. If the full pinned inputs
-  are available use `python3 utils/validate.py --source-dir DIR` for source checks too.
+  hashes (`shasum -a 256 *-config/gameinfo.gi`). Run `python3 utils/validate.py`. It must pass. If the full pinned
+  inputs are available use `python3 utils/validate.py --source-dir DIR` for the ConVar and stock audits too.
 - Compare the variants with `python3 utils/compare.py`. It reports differences, so inspect the output.
   A clean comparison doesn't establish byte identity. Compare against supplied stock or upstream files with
   the [utilities](../utils/README.md). Avoid commands that default to live branches for routine work.
@@ -42,8 +42,9 @@
 
 ## Verify and report
 
-Repeat baseline checks, inspect the diff and run `git diff --check`. Compare affected names, paths and
-severity, including strict duplicate and pinned ConVar and stock diagnostics. Disclose missing inputs and
-skipped checks. Verify hashes for untouched variants. Separate static findings from observed behavior.
+Run `python3 utils/validate.py` again, inspect the diff and run `git diff --check`. Fix each `NEW` finding. If the
+requested change causes it, accept it with `--update-baseline`, review the `known-findings.txt` diff and report it by
+name. Never accept an unexplained finding to get a pass. Disclose missing inputs and skipped checks. Verify hashes
+for untouched variants. Separate static findings from observed behavior.
 If a PR is requested, start from freshly verified main on a new focused branch (`codex/` or `claude/`).
 Leave merging to the owner.

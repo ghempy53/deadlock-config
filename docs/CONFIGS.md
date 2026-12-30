@@ -127,7 +127,7 @@ acceptance or dump absence proving removal.
 
 ```sh
 python3 utils/compare.py                 # stable versus experimental
-python3 utils/validate.py                # offline, includes inherited strict findings
+python3 utils/validate.py                # offline, fails only on new findings
 ```
 
 Static comparisons show written assignments, not values after startup, menu changes or server replication.

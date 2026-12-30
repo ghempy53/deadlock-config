@@ -31,7 +31,8 @@ Treat performance and precedence claims as unverified without supporting Deadloc
 ## Changes and handoff
 
 Follow [editing and validation](docs/CLAUDE.md) for changes. Run `python3 utils/validate.py` offline
-before and after config, tooling or reference edits. Compare named findings, including inherited failures.
+before and after config, tooling or reference edits. It exits 0 on clean main and names only new or resolved
+findings. Fix a new finding, or accept one the requested change causes with `--update-baseline` and name it.
 Use [utils/README.md](utils/README.md) for individual checks and source inputs. Codex must run checks
 itself. The owner is an engineer. Skip basics, give a recommendation and report the actual diff,
 tests, skips and remaining uncertainty. Never claim Windows or game tests from static results.

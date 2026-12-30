@@ -20,20 +20,24 @@ refresh the snapshot and annotations. `compare.py` groups normalized active ConV
 ordered changes including section boundaries, empty sections, disabled examples and raw value spelling.
 It accepts two file paths. Use Git diff for prose, formatting and byte changes.
 
-**Expect a nonzero validation result on the current files.** The runner keeps individual exit codes and
-continues through inherited errors. Use `--verbose` for full warnings and diff details. Compare affected
-names and paths before and after edits, even if counts match. See [current diagnostics](../docs/AUDIT.md#validation).
-With no raw inputs, validation skips the independent raw ConVar and stock checks. It runs the following
-commands plus local Markdown path, anchor and line checks. Run Git checks separately.
+**`validate.py` exits 0 on clean main.** It runs the commands below, checks the config hashes in
+[CONFIGS.md](../docs/CONFIGS.md#variant-differences) and local Markdown links, then compares every diagnostic with
+[known-findings.txt](known-findings.txt). It prints only `NEW` and `resolved` ones. `--verbose` adds the full output.
+Without raw inputs it skips the ConVar and stock audits and says so. Run Git checks separately.
 
 ```sh
-python3 utils/check.py --config both
-python3 utils/check.py --config both --strict-duplicates
+python3 utils/check.py --verbose
 python3 utils/compare.py
 python3 utils/reference.py --check
 python3 -m unittest discover -s utils/tests
 git diff --check
 ```
+
+- A finding is new when its setting, value, message or number of occurrences changes. Shifted line numbers and
+  reworded advice are not new. Each changed entry in a differing engine section counts separately.
+- `--update-baseline` records the findings of the checks that ran. Skipped audits keep their entries, so pass
+  `--source-dir DIR` after a config or evidence change. Review the diff. Every added line is a finding you accept.
+- `check.py` errors, wrong config hashes, stale output, failed tests and broken links always fail.
 
 - `check.py` checks KeyValues structure, line quote parity, duplicate assignments and experimental
   changelog references. It prints errors and a warning count. `--verbose` lists the warnings: duplicates,

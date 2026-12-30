@@ -1,0 +1,453 @@
+# Accepted findings on the current configs. Written by validate.py --update-baseline, don't edit by hand.
+# One line per occurrence: config, check, level, text. Search by setting name instead of reading it through.
+both         check   warn  ai_async_queue_max_jobs has no [def: X] tag
+both         check   warn  ai_foot_sweep_enable has no [def: X] tag
+both         check   warn  ai_gather_conditions_async has no [def: X] tag
+both         check   warn  ai_lod_auto_enabled has no [def: X] tag
+both         check   warn  ai_motor_max_state_time_active has no [def: X] tag
+both         check   warn  ai_strong_optimizations_no_checkstand has no [def: X] tag
+both         check   warn  ai_think_interval has no [def: X] tag
+both         check   warn  ai_think_interval_lod_low has no [def: X] tag
+both         check   warn  ai_think_interval_lod_med has no [def: X] tag
+both         check   warn  ai_think_interval_lod_very_low has no [def: X] tag
+both         check   warn  ai_use_async_ragdoll_fixup has no [def: X] tag
+both         check   warn  animgraph_enable_dirty_netvar_optimization has no [def: X] tag
+both         check   warn  cam_idealdelta has no [def: X] tag
+both         check   warn  cam_ideallag has no [def: X] tag
+both         check   warn  citadel_action_refresh_interval has no [def: X] tag
+both         check   warn  citadel_ai_path_pathing_time_ms_per_tick has no [def: X] tag
+both         check   warn  citadel_bullet_shot_offset_fade_time has no [def: X] tag
+both         check   warn  citadel_camera_height has no [def: X] tag
+both         check   warn  citadel_camera_height_ceiling_distance has no [def: X] tag
+both         check   warn  citadel_camera_listening_offset has no [def: X] tag
+both         check   warn  citadel_camera_pitch_default has no [def: X] tag
+both         check   warn  citadel_camera_wobble_disable has no [def: X] tag
+both         check   warn  citadel_damage_indicator_height has no [def: X] tag
+both         check   warn  citadel_damage_indicator_radius has no [def: X] tag
+both         check   warn  citadel_damage_indicator_width has no [def: X] tag
+both         check   warn  citadel_damage_text_batching_window_ability has no [def: X] tag
+experimental check   warn  citadel_distance_mouse_move_for_minimap_drawing has no [def: X] tag
+both         check   warn  citadel_enable_new_ping_particle has no [def: X] tag
+experimental check   warn  citadel_hideout_ball_show_juggle_count has no [def: X] tag
+experimental check   warn  citadel_hideout_ball_show_juggle_fx has no [def: X] tag
+both         check   warn  citadel_hud_unit_indicators_v2_show_distance has no [def: X] tag
+both         check   warn  citadel_minimap_overlap_scan_distance has no [def: X] tag
+experimental check   warn  citadel_npc_force_animate_every_tick has no [def: X] tag
+both         check   warn  citadel_player_outline_enemies has no [def: X] tag
+both         check   warn  citadel_portrait_unit_ag2_enable has no [def: X] tag
+both         check   warn  citadel_show_minimap_reveal_indicators has no [def: X] tag
+both         check   warn  citadel_show_old_neutral_camp_icons has no [def: X] tag
+both         check   warn  citadel_show_survey has no [def: X] tag
+both         check   warn  citadel_stuck_camera_trace_extra_length has no [def: X] tag
+both         check   warn  citadel_test_ranked_summary has no [def: X] tag
+both         check   warn  citadel_tightcamera_alternative has no [def: X] tag
+experimental check   warn  citadel_unit_status_old_update_rate has no [def: X] tag
+experimental check   warn  citadel_unit_status_single_bar_mode has no [def: X] tag
+experimental check   warn  citadel_unit_status_stamina_low_pips has no [def: X] tag
+both         check   warn  cl_aggregate_particles is set 2 times
+both         check   warn  cl_bone_cache_optimization has no [def: X] tag
+experimental check   warn  cl_enable_eye_occlusion has no [def: X] tag
+both         check   warn  cl_interp_parallel is set 2 times
+both         check   warn  cl_phys_animated_hierarchy has no [def: X] tag
+both         check   warn  cl_phys_networked_start_sleep has no [def: X] tag
+both         check   warn  cl_phys_sleep_enable has no [def: X] tag
+both         check   warn  cl_ragdoll_default_scale has no [def: X] tag
+both         check   warn  con_enable has no [def: X] tag
+both         check   warn  csm_cascade0_override_dist has no [def: X] tag
+both         check   warn  csm_cascade1_override_dist has no [def: X] tag
+both         check   warn  csm_cascade2_override_dist has no [def: X] tag
+both         check   warn  csm_cascade3_override_dist has no [def: X] tag
+both         check   warn  csm_max_dist_between_caster_and_receiver has no [def: X] tag
+both         check   warn  csm_max_num_cascades_override has no [def: X] tag
+both         check   warn  csm_max_visible_dist has no [def: X] tag
+both         check   warn  csm_res_override_0 has no [def: X] tag
+both         check   warn  csm_res_override_1 has no [def: X] tag
+both         check   warn  csm_res_override_2 has no [def: X] tag
+both         check   warn  csm_res_override_3 has no [def: X] tag
+both         check   warn  csm_viewmodel_farz has no [def: X] tag
+both         check   warn  csm_viewmodel_max_shadow_dist has no [def: X] tag
+both         check   warn  csm_viewmodel_max_visible_dist has no [def: X] tag
+both         check   warn  csm_viewmodel_nearz has no [def: X] tag
+both         check   warn  csm_viewmodel_shadows has no [def: X] tag
+both         check   warn  default_fov has no [def: X] tag
+stable       check   warn  double quote in comment prose: 1 gives "GlobalThreadPoolMode" "efficiency"
+stable       check   warn  double quote in comment prose: 3 gives "GlobalThreadPoolMode" "undifferentiated"
+stable       check   warn  double quote in comment prose: 4 gives "GlobalThreadPoolMode" "auto_threads"
+stable       check   warn  double quote in comment prose: 6 gives "GlobalThreadPoolMode" "max_threads"
+stable       check   warn  double quote in comment prose: | Controls LOD scale
+stable       check   warn  double quote in comment prose: | How quickly the yellow "you're dealing damage" indicator fades
+stable       check   warn  double quote in comment prose: | Makes lash's ground slam marker invisible
+stable       check   warn  double quote in comment prose: | Rich presence debug messages
+stable       check   warn  double quote in comment prose: | This disables controller support when set to false
+both         check   warn  dsd_slow_cpu has no [def: X] tag
+both         check   warn  dsp_volume has no [def: X] tag
+both         check   warn  fog_enable has no [def: X] tag
+both         check   warn  fx_drawmetalspark has no [def: X] tag
+both         check   warn  lb_allow_time_sliced_shadow_map_rendering has no [def: X] tag
+both         check   warn  lb_bin_slices has no [def: X] tag
+both         check   warn  lb_csm_cross_fade_override has no [def: X] tag
+both         check   warn  lb_csm_distance_fade_override has no [def: X] tag
+both         check   warn  lb_csm_receiver_plane_depth_bias has no [def: X] tag
+both         check   warn  lb_csm_receiver_plane_depth_bias_transmissive_backface has no [def: X] tag
+both         check   warn  lb_cubemap_normalization_roughness_begin has no [def: X] tag
+both         check   warn  lb_dynamic_shadow_penumbra has no [def: X] tag
+both         check   warn  lb_dynamic_shadow_resolution_quantization has no [def: X] tag
+both         check   warn  lb_enable_fog_mixed_shadows has no [def: X] tag
+both         check   warn  lb_enable_lights has no [def: X] tag
+both         check   warn  lb_enable_newsum has no [def: X] tag
+both         check   warn  lb_max_visible_barn_lights_override has no [def: X] tag
+both         check   warn  lb_mixed_shadows has no [def: X] tag
+both         check   warn  lb_precomputed_shadowmap_enable has no [def: X] tag
+both         check   warn  lb_shadow_map_cull_empty_mixed has no [def: X] tag
+both         check   warn  lb_shadow_texture_height_override has no [def: X] tag
+both         check   warn  lb_shadow_texture_width_override has no [def: X] tag
+experimental check   warn  mat_async_shader_load has no [def: X] tag
+both         check   warn  mat_tonemap_bloom_scale has no [def: X] tag
+both         check   warn  minimap_update_rate_hz has no [def: X] tag
+both         check   warn  nav_edit_use_camera has no [def: X] tag
+both         check   warn  nav_obstruction_async_update has no [def: X] tag
+experimental check   warn  panorama_max_fps has no [def: X] tag
+experimental check   warn  panorama_max_overlay_fps has no [def: X] tag
+both         check   warn  panorama_transition_time_factor has no [def: X] tag
+experimental check   warn  r_arealights has no [def: X] tag
+both         check   warn  r_aspectratio has no [def: X] tag
+experimental check   warn  r_async_compute_fog has no [def: X] tag
+experimental check   warn  r_citadel_depth_prepass_dynamic_objects has no [def: X] tag
+experimental check   warn  r_citadel_enable_pano_world_blur has no [def: X] tag
+experimental check   warn  r_citadel_screenspace_particles_full_res has no [def: X] tag
+experimental check   warn  r_citadel_ssao_denoise_passes has no [def: X] tag
+experimental check   warn  r_citadel_ssao_radius has no [def: X] tag
+experimental check   warn  r_citadel_ssao_thin_occluder_compensation has no [def: X] tag
+experimental check   warn  r_lightmap_bicubic_filtering has no [def: X] tag
+experimental check   warn  r_multiscattering has no [def: X] tag
+both         check   warn  r_particle_batch_collections is set 2 times
+experimental check   warn  r_particle_explicit_fetch has no [def: X] tag
+both         check   warn  r_particle_newinput has no [def: X] tag
+experimental check   warn  r_texture_stream_resolution_bias has no [def: X] tag
+both         check   warn  r_texturefilteringquality has no [def: X] tag
+both         check   warn  rope_collide has no [def: X] tag
+both         check   warn  rope_smooth_enlarge has no [def: X] tag
+both         check   warn  rope_smooth_maxalpha has no [def: X] tag
+both         check   warn  rope_smooth_maxalphawidth has no [def: X] tag
+both         check   warn  rope_smooth_minalpha has no [def: X] tag
+both         check   warn  rope_smooth_minwidth has no [def: X] tag
+both         check   warn  rope_subdiv has no [def: X] tag
+both         check   warn  rope_wind_dist has no [def: X] tag
+both         check   warn  sc_aggregate_gpu_vis_culling has no [def: X] tag
+both         check   warn  sc_cache_envmap_lpv_lookup has no [def: X] tag
+both         check   warn  sc_clutter_density_full_size has no [def: X] tag
+both         check   warn  sc_clutter_density_none_size has no [def: X] tag
+both         check   warn  sc_disable_spotlight_shadows has no [def: X] tag
+both         check   warn  sc_dithered_lod_transition_amt has no [def: X] tag
+both         check   warn  sc_hdr_enabled_override has no [def: X] tag
+both         check   warn  sc_instanced_mesh_enable has no [def: X] tag
+both         check   warn  sc_instanced_mesh_gpu_density_culling has no [def: X] tag
+both         check   warn  sc_layer_batch_threshold_fullsort is set 2 times
+both         check   warn  sc_max_framebuffer_copies_per_layer has no [def: X] tag
+both         check   warn  snd_steamaudio_ir_duration has no [def: X] tag
+both         check   warn  snd_steamaudio_reverb_update_rate has no [def: X] tag
+both         check   warn  snd_ui_positional is set 2 times
+both         check   warn  sparseshadowtree_disable_add_layers has no [def: X] tag
+both         check   warn  sv_hide_ent_in_pvs has no [def: X] tag
+both         check   warn  sv_remove_ent_from_pvs has no [def: X] tag
+both         check   warn  tv_enable_delta_frames has no [def: X] tag
+both         check   warn  update_voices_low_priority has no [def: X] tag
+both         check   warn  v8_maximum_heap_size_mb has no [def: X] tag
+both         check   warn  vis_sunlight_enable has no [def: X] tag
+both         check   warn  volume_fog_enable_jitter has no [def: X] tag
+both         check   warn  wind_system_default_resolution_xy has no [def: X] tag
+both         check   warn  wind_system_temporal_smoothing has no [def: X] tag
+both         convars error citadel_hud_objective_health_debug_show_midboss: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error citadel_player_outline_enemies: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error citadel_video_preset: '9' invalid or outside [0, 3] (runtime handling not tested)
+both         convars error lb_dynamic_shadow_resolution_base: '16' invalid or outside [128, 2048] (runtime handling not tested)
+both         convars error lb_enable_dynamic_lights: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_enable_fog_mixed_shadows: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_enable_lights: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_enable_stationary_lights: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_max_visible_barn_lights_override: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_mixed_shadows: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_shadow_map_cull_empty_mixed: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error lb_ssss_samples: '0' invalid or outside [3, 15] (runtime handling not tested)
+both         convars error r_character_decal_resolution: '4' invalid or outside [256, None] (runtime handling not tested)
+both         convars error r_citadel_depthoffield_enable: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error r_citadel_gpu_culling: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error r_enable_cubemap_fog: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error r_enable_gradient_fog: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error r_enable_volume_fog: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error r_texture_lod_scale: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars error sc_disable_spotlight_shadows: gameinfo_cannot_override: flagged as not overridable by gameinfo
+both         convars warn  ai_async_queue_max_jobs: gamedll-only registration: do not infer a client performance benefit
+stable       convars warn  ai_disable: absent from this dump
+both         convars warn  ai_foot_sweep_enable: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_gather_conditions_async: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_lod_auto_enabled: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_motor_max_state_time_active: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_strong_optimizations_no_checkstand: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_think_interval: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_think_interval_lod_low: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_think_interval_lod_med: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_think_interval_lod_very_low: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  ai_use_async_ragdoll_fixup: gamedll-only registration: do not infer a client performance benefit
+stable       convars warn  animgraph_enable_parallel_op_evaluation: absent from this dump
+stable       convars warn  animgraph_enable_parallel_preupdate: absent from this dump
+stable       convars warn  audio_viewing_damage_decay_time: tag [def: "-1"] but Valve's default is '3'
+stable       convars warn  battery_saver: absent from this dump
+both         convars warn  cam_idealdelta: archive: check saved values and launch options
+both         convars warn  cam_ideallag: archive: check saved values and launch options
+both         convars warn  citadel_ai_path_pathing_time_ms_per_tick: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  citadel_camera_height_ceiling_distance: absent from this dump
+both         convars warn  citadel_damage_text_batching_window_ability: absent from this dump
+both         convars warn  citadel_distance_mouse_move_for_minimap_drawing: absent from this dump
+both         convars warn  citadel_enable_new_ping_particle: absent from this dump
+both         convars warn  citadel_hideout_ball_show_juggle_count: absent from this dump
+both         convars warn  citadel_hideout_ball_show_juggle_fx: absent from this dump
+both         convars warn  citadel_melee_shake_amplitude: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  citadel_melee_shake_duration: gamedll-only registration: do not infer a client performance benefit
+stable       convars warn  citadel_melee_shake_duration: tag [def: 0.55] but Valve's default is '0.1'
+both         convars warn  citadel_npc_force_animate_every_tick: absent from this dump
+both         convars warn  citadel_portrait_unit_ag2_enable: absent from this dump
+both         convars warn  citadel_show_minimap_reveal_indicators: absent from this dump
+both         convars warn  citadel_test_ranked_summary: absent from this dump
+both         convars warn  citadel_tightcamera_alternative: archive: check saved values and launch options
+stable       convars warn  citadel_unit_status_delta_decay_delay: tag [def: "0.5"] but Valve's default is '0.3'
+stable       convars warn  citadel_unit_status_delta_decay_rate: tag [def: "0.5"] but Valve's default is '3'
+both         convars warn  citadel_unit_status_old_update_rate: absent from this dump
+both         convars warn  citadel_unit_status_single_bar_mode: absent from this dump
+both         convars warn  citadel_unit_status_stamina_low_pips: absent from this dump
+both         convars warn  citadel_use_pvs_for_players: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  citadel_video_preset: archive: check saved values and launch options
+stable       convars warn  cl_async_usercmd_send: tag [def: "false"] but Valve's default is 'true'
+both         convars warn  cl_async_usercmd_send_disabled_recvmargin_min: absent from this dump
+both         convars warn  cl_enable_eye_occlusion: absent from this dump
+stable       convars warn  cl_interp: absent from this dump
+stable       convars warn  cl_interp_ratio: tag [def: "0"] but Valve's default is '2'
+both         convars warn  cl_joystick_enabled: archive: check saved values and launch options
+both         convars warn  cl_ragdoll_limit: archive: check saved values and launch options
+stable       convars warn  cl_ragdoll_limit: tag [def: "-1"] but Valve's default is '20'
+both         convars warn  cl_updaterate: archive: check saved values and launch options
+stable       convars warn  cl_updaterate: tag [def: "128"] but Valve's default is '20'
+both         convars warn  con_enable: archive: check saved values and launch options
+both         convars warn  csm_viewmodel_farz: absent from this dump
+both         convars warn  disable_source_soundscape_trace: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  dsd_slow_cpu: absent from this dump
+both         convars warn  dsp_volume: archive: check saved values and launch options
+both         convars warn  enable_boneflex: archive: check saved values and launch options
+both         convars warn  fps_max: archive: check saved values and launch options
+both         convars warn  lb_allow_time_sliced_shadow_map_rendering: absent from this dump
+stable       convars warn  lb_csm_override_staticgeo_cascades_value: tag [def: "false"] but Valve's default is '-1'
+both         convars warn  lb_enable_newsum: absent from this dump
+both         convars warn  mat_async_shader_load: absent from this dump
+both         convars warn  minimap_trooper_update_rate_hz: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  minimap_update_rate_hz: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  nav_edit_use_camera: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  nav_gen_connect_dist_a: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  nav_obstruction_async_update: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  panorama_classes_perf_warning_threshold_ms: absent from this dump
+both         convars warn  panorama_joystick_enabled: archive: check saved values and launch options
+both         convars warn  panorama_max_fps: absent from this dump
+both         convars warn  panorama_max_overlay_fps: absent from this dump
+stable       convars warn  r_aoproxy_cull_dist: tag [def: ""] but Valve's default is '12'
+both         convars warn  r_arealights: absent from this dump
+both         convars warn  r_async_compute_fog: absent from this dump
+stable       convars warn  r_character_decal_monitor_render_res: tag [def: ""] but Valve's default is '512'
+stable       convars warn  r_citadel_clip_sphere_min_opacity: tag [def: "40"] but Valve's default is '0.4'
+both         convars warn  r_citadel_depth_prepass_dynamic_objects: absent from this dump
+stable       convars warn  r_citadel_depthoffield_enable: tag [def: ""] but Valve's default is 'false'
+both         convars warn  r_citadel_enable_pano_world_blur: absent from this dump
+stable       convars warn  r_citadel_fog_quality: tag [def: ""] but Valve's default is '1'
+stable       convars warn  r_citadel_fsr_enable_mip_bias: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_citadel_glow_health_bar_debug: tag [def: "true"] but Valve's default is 'false'
+stable       convars warn  r_citadel_npr_force_solid_outline: absent from this dump
+both         convars warn  r_citadel_screenspace_particles_full_res: absent from this dump
+stable       convars warn  r_citadel_shader_quality: tag [def: "0"] but Valve's default is '2'
+stable       convars warn  r_citadel_shadow_quality: tag [def: "2"] but Valve's default is '1'
+stable       convars warn  r_citadel_shadowdb: tag [def: ""] but Valve's default is '2048'
+both         convars warn  r_citadel_ssao_denoise_passes: absent from this dump
+both         convars warn  r_citadel_ssao_radius: absent from this dump
+both         convars warn  r_citadel_ssao_thin_occluder_compensation: absent from this dump
+both         convars warn  r_drawtracers_firstperson: archive: check saved values and launch options
+stable       convars warn  r_enable_cubemap_fog: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_enable_gradient_fog: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_enable_rigid_animation: tag [def: "true"] but Valve's default is 'false'
+stable       convars warn  r_enable_volume_fog: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_force_zprepass: absent from this dump
+stable       convars warn  r_grass_end_fade: tag [def: "300"] but Valve's default is '3000'
+stable       convars warn  r_grass_start_fade: tag [def: "0"] but Valve's default is '2000'
+stable       convars warn  r_hair_indirect_transmittance: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_hair_shadowtile: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_haircull_percent: tag [def: ""] but Valve's default is '-1'
+stable       convars warn  r_impacts_alt_orientation: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_late_particle_job_sync: tag [def: ""] but Valve's default is 'false'
+both         convars warn  r_lightmap_bicubic_filtering: absent from this dump
+stable       convars warn  r_max_portal_render_targets: tag [def: "0"] but Valve's default is '2'
+stable       convars warn  r_monitor_3dskybox: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_morphing_enabled: tag [def: ""] but Valve's default is 'true'
+both         convars warn  r_multiscattering: absent from this dump
+both         convars warn  r_particle_explicit_fetch: absent from this dump
+stable       convars warn  r_post_bloom: tag [def: "1"] but Valve's default is 'false'
+stable       convars warn  r_ropetranslucent: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_texture_budget_dynamic: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_texture_budget_threshold: tag [def: "0.8"] but Valve's default is '0.9'
+stable       convars warn  r_texture_nonstreaming_load: tag [def: ""] but Valve's default is 'true'
+stable       convars warn  r_texture_pool_reduce_rate: tag [def: ""] but Valve's default is '256'
+stable       convars warn  r_texture_pool_size: tag [def: ""] but Valve's default is '1600'
+stable       convars warn  r_texture_stream_max_resolution: tag [def: ""] but Valve's default is '2147483647'
+stable       convars warn  r_texture_stream_mip_bias: tag [def: "1"] but Valve's default is '0'
+both         convars warn  r_texture_stream_resolution_bias: absent from this dump
+stable       convars warn  r_world_wind_frequency_grass: tag [def: ""] but Valve's default is '0.03'
+stable       convars warn  r_world_wind_frequency_trees: tag [def: ""] but Valve's default is '0.003'
+stable       convars warn  rtx_texture_resolution: tag [def: "true"] but Valve's default is '512'
+both         convars warn  sc_aggregate_gpu_vis_culling: absent from this dump
+both         convars warn  snd_event_browser_default_stack: absent from this dump
+both         convars warn  snd_event_browser_focus_events: absent from this dump
+both         convars warn  snd_mixahead: archive: check saved values and launch options
+stable       convars warn  snd_steamaudio_num_threads: tag [def: "4"] but Valve's default is '2'
+stable       convars warn  snd_steamaudio_reverb_order_rendering: tag [def: "0"] but Valve's default is '1'
+stable       convars warn  snd_ui_positional: tag [def: "true"] but Valve's default is 'false'
+stable       convars warn  sparseshadowtree_enable_rendering: tag [def: "0"] but Valve's default is 'true'
+both         convars warn  sv_hide_ent_in_pvs: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  sv_lagcomp_filterbyviewangle: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  sv_maxunlag: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  sv_maxunlag_player: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  sv_parallel_checktransmit: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  sv_remove_ent_from_pvs: gamedll-only registration: do not infer a client performance benefit
+both         convars warn  violence_ablood: archive: check saved values and launch options
+both         convars warn  violence_agibs: archive: check saved values and launch options
+both         convars warn  violence_hblood: archive: check saved values and launch options
+both         convars warn  violence_hgibs: archive: check saved values and launch options
+both         stock   error section Engine2 differs from stock:
+both         stock   error section Engine2 differs from stock: +Engine2/DefensiveConCommands = '0'
+both         stock   error section Engine2 differs from stock: -Engine2/DefensiveConCommands = '1'
+both         stock   error section Particles differs from stock:
+both         stock   error section Particles differs from stock: +Particles/BindlessParticleShader = '1'
+both         stock   error section Particles differs from stock: +Particles/Budget_ActualTraces = '1'
+both         stock   error section Particles differs from stock: +Particles/Budget_InterectionTests = '1'
+both         stock   error section Particles differs from stock: +Particles/Budget_RenderUS = '1'
+both         stock   error section Particles differs from stock: +Particles/Budget_SimulationUS = '1'
+both         stock   error section Particles differs from stock: +Particles/EnableMixedResolution = '1'
+both         stock   error section Particles differs from stock: +Particles/Features = 'non_homogenous_forward_layer_only'
+both         stock   error section Particles differs from stock: +Particles/GPUParticles = '1'
+both         stock   error section Particles differs from stock: +Particles/MPropertyFlattenIntoParentRow = '1'
+both         stock   error section Particles differs from stock: +Particles/MixedResolution {
+both         stock   error section Particles differs from stock: +Particles/MixedResolution/Slices = '16'
+both         stock   error section Particles differs from stock: +Particles/ParticleTraceOffsetOnlyHit = '1'
+both         stock   error section Particles differs from stock: +Particles/ParticlesFoggedByDefault = '0'
+both         stock   error section Particles differs from stock: +Particles/PerVertexLighting = '0'
+both         stock   error section Particles differs from stock: +Particles/PostSimulate = '0'
+both         stock   error section Particles differs from stock: +} Particles/MixedResolution
+both         stock   error section Particles differs from stock: -Particles/Features = 'non_homogenous_forward_layer_only'
+both         stock   error section RenderSystem differs from stock:
+both         stock   error section RenderSystem differs from stock: +RenderSystem/AllowPartialMipChainImmediateTexLoads = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/ExecuteQueuedCommandBuffers = '0'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/GraphicsPipelineLibrary = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/IndexBufferPoolSizeMB = '128'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/LowLatency = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/MaxPreloadTextureResolution = '0'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/MinDXLevel = '80'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/MinStreamingPoolSizeMB = '500'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/MinStreamingPoolSizeMBTools = '2048'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/SwapChainSampleableDepth = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/UseReverseDepth = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanAdditionalShaderCache = 'vulkan_shader_cache.foz'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanDefrag = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanOnlyTestProbability = '0'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanOnly_Linux = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanRequireDescriptorIndexing = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanRequireSM6 = 'false'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanStagingPMBSizeLimitMB = '768'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanSteamAppShaderCache = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanSteamDownloadedShaderCache = '1'
+both         stock   error section RenderSystem differs from stock: +RenderSystem/VulkanSteamShaderCache = '1'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/IndexBufferPoolSizeMB = '32'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/LowLatency = '1'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/MinStreamingPoolSizeMB = '1024'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/MinStreamingPoolSizeMBTools = '2048'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/UseReverseDepth = '1'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/VulkanDefrag = '1'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/VulkanOnlyTestProbability = '0'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/VulkanRequireDescriptorIndexing = '1'
+both         stock   error section RenderSystem differs from stock: -RenderSystem/VulkanStagingPMBSizeLimitMB = '384'
+both         stock   error section SceneSystem differs from stock:
+both         stock   error section SceneSystem differs from stock: +SceneSystem/CSMCascadeResolution = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/CubemapFog = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/DefaultShadowTextureHeight = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/DefaultShadowTextureWidth = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/DisableLateAllocatedTransformBuffer = '1'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/DynamicShadowResolution = '1'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/FogCachedShadowAtlasHeightTools = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/FogCachedShadowAtlasWidthTools = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/FogCachedShadowTileMaxFilterRadius = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/FogCachedShadowTileSize = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/FogCachedShadowTileSizeTools = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/FrameBufferCopyFormat = 'R11G11B10F'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/GpuLightBinnerBinLPVs = 'false'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/HDRFrameBuffer = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/HairShading = 'false'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/LayerBatchThresholdFullsort = '200'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/LightCookieAllocGranularity = '1'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/LightCookieMinAllocSize = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/MinimumLateAllocatedVertexCacheBufferSizeMB = '64'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/NonTexturedGradientFog = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/ParticleBufferSize = '2048'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/PunctualContactShadows = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/ShadowmapMaxFilterRadius = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/SparseShadowTrees = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/SunLightMaxCascadeSize = '2'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/SunLightShadowRenderMode = 'Depth'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/Tonemapping = '0'
+both         stock   error section SceneSystem differs from stock: +SceneSystem/VolumetricFog = '0'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/CSMCascadeResolution = '2048'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/CubemapFog = '1'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/DefaultShadowTextureHeight = '6144'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/DefaultShadowTextureWidth = '6144'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/DynamicShadowResolution = '1'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/FogCachedShadowAtlasHeightTools = '2048'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/FogCachedShadowAtlasWidthTools = '2048'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/FogCachedShadowTileSizeTools = '128'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/FrameBufferCopyFormat = 'R11G11B10F'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/NonTexturedGradientFog = '1'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/SunLightMaxCascadeSize = '4'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/SunLightShadowRenderMode = 'Depth'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/Tonemapping = '0'
+both         stock   error section SceneSystem differs from stock: -SceneSystem/VolumetricFog = '1'
+both         stock   error section WorldRenderer differs from stock:
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/AggregateInstanceStream = '1'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/AggregateRTProxyDesc = '1'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/AggregateSceneObjectDesc = '1'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/AggregateVertexColorStream = '1'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/BindlessSceneObjectDesc = 'CitadelBindlessDesc'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapCacheSize = '1024'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapCacheSizeTools = '2'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapColorSpace = 'linear'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapFaceSize = '256'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapFormat = 'BC6H'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapMipProcessor = 'GGXCubeMapBlur'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapPreviewFormat = 'BC6H'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapRenderSize = '1024'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/EnvironmentMapUseCubeArray = '1'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/GrassCastsShadows = '0'
+both         stock   error section WorldRenderer differs from stock: +WorldRenderer/LPVEdgeBlending = '0'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/BindlessSceneObjectDesc = 'CitadelBindlessDesc'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapCacheSizeTools = '300'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapColorSpace = 'linear'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapFaceSize = '256'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapFormat = 'BC6H'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapMipProcessor = 'GGXCubeMapBlur'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapPreviewFormat = 'BC6H'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapRenderSize = '1024'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/EnvironmentMapUseCubeArray = '1'
+both         stock   error section WorldRenderer differs from stock: -WorldRenderer/GrassCastsShadows = '1'
+both         stock   warn  ConVars sc_layer_batch_threshold_fullsort: stock ['20'], ours '120', '20'
+both         stock   warn  ConVars snd_ui_positional: stock ['1'], ours 'false', '1'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences):
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): +FileSystem/LegacyUserSettingsPathID = 'MOD'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): +FileSystem/SearchPaths/Game = 'citadel/addons'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): +FileSystem/SearchPaths/Game = 'citadel/custom'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): +FileSystem/SearchPaths/Game_UILanguage = 'citadel_*LANGUAGE*'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): +FileSystem/SearchPaths/Mod = 'citadel'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): +FileSystem/SearchPaths/Write = 'citadel'
+both         stock   warn  section FileSystem differs from stock (mod SearchPaths expected, review all differences): -FileSystem/LegacyUserSettingsPathID = 'MOD'
+both         stock   warn  section ResourceCompiler differs from stock:
+both         stock   warn  section ResourceCompiler differs from stock: +ResourceCompiler/WorldRendererBuilder/PrecomputedShadowmapResolutionDefault = '0'
+both         stock   warn  section ResourceCompiler differs from stock: -ResourceCompiler/WorldRendererBuilder/PrecomputedShadowmapResolutionDefault = '128'
