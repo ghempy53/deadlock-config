@@ -41,7 +41,7 @@ def convar_state(text: str) -> dict[str, list[tuple[bool, str]]]:
 def show(values) -> str:
     if values is None:
         return "(absent)"
-    return "; ".join(repr(value) if active else f"(commented {value!r})" for active, value in values)
+    return "; ".join(f'"{value}"' if active else f'(commented "{value}")' for active, value in values)
 
 
 def main() -> int:

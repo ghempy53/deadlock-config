@@ -30,6 +30,7 @@ DATA = ROOT / "docs/reference"
 MANIFEST = DATA / "sources.json"
 SNAPSHOT = DATA / "snapshot.json"
 CONFIGS = {k: ROOT / f"{k}-config/gameinfo.gi" for k in ("stable", "experimental")}
+VALVE_REPO, UPSTREAM_REPO = "SteamTracking/GameTracking-Deadlock", "Sqooky/OptimizationLock"
 # Owner runtime evidence cited by generated flag caveats; the link is relative to docs/reference/generated/.
 PROBE = "owner-tested 2026-11-03 on build 6842, [runtime probe](../../research/OWNER-PROBE-2026-11-03.md)"
 REQUIRED = {
@@ -91,7 +92,7 @@ def entries(manifest):
 def pinned_url(manifest, name, view="blob"):
     """Derive the link from the pin, so a repin edits one commit and no paths."""
     upstream = name.startswith("upstream-")
-    repo = "Sqooky/OptimizationLock" if upstream else "SteamTracking/GameTracking-Deadlock"
+    repo = UPSTREAM_REPO if upstream else VALVE_REPO
     commit, path = manifest["upstream_commit" if upstream else "valve_commit"], quote(entries(manifest)[name]["path"])
     return (f"https://raw.githubusercontent.com/{repo}/{commit}/{path}" if view == "raw"
             else f"https://github.com/{repo}/blob/{commit}/{path}")
@@ -347,18 +348,17 @@ def sources_page(manifest):
     def files(*names):
         return ", ".join(f"[{name.removeprefix('upstream-')}]({pinned_url(manifest, name)})" for name in names)
 
-    valve, upstream = "SteamTracking/GameTracking-Deadlock", "Sqooky/OptimizationLock"
     return "\n".join([
         "# Pinned sources", "",
         "[Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated from [sources.json](../sources.json), "
         "which lists every file with its SHA-256.", "",
         "| Source | Pin | Latest when checked | Files |", "| --- | --- | --- | --- |",
-        f"| Valve data | {pin('valve_commit', valve)}, build {manifest['build']}, source revision "
+        f"| Valve data | {pin('valve_commit', VALVE_REPO)}, build {manifest['build']}, source revision "
         f"{manifest['source_revision']}, captured {manifest['valve_capture_utc']} | {manifest['valve_checked']} | "
         f"{files('stock-gameinfo.gi', 'convars.txt', 'commands.txt', 'popup_settings.xml')} |",
-        f"| OptimizationLock comparison | {pin('upstream_commit', upstream)}, committed {manifest['upstream_commit_utc']} "
+        f"| OptimizationLock comparison | {pin('upstream_commit', UPSTREAM_REPO)}, committed {manifest['upstream_commit_utc']} "
         f"| {manifest['upstream_checked']} | {files('upstream-gameinfo.gi')} |",
-        f"| OptimizationLock adopted | {pin('upstream_adopted_commit', upstream)} | | |", "",
+        f"| OptimizationLock adopted | {pin('upstream_adopted_commit', UPSTREAM_REPO)} | | |", "",
         manifest["valve_provenance"]]) + "\n"
 
 

@@ -52,6 +52,30 @@ git diff --check
   or `powershell.exe` on Windows. They use temporary files and mock downloads, Steam and process discovery.
   They cannot validate a real Windows installation.
 
+## Upstream check
+
+```sh
+python3 utils/sync.py            # verdict, changed settings and drafts for the live OptimizationLock head
+python3 utils/sync.py --record   # also move the pins, regenerate, append the CHANGES entry and validate
+python3 utils/sync.py --valve    # first compare the pinned Valve files with the mirror head, only on request
+```
+
+| Verdict | Meaning | Next step |
+| --- | --- | --- |
+| `UP TO DATE` | The head is still the comparison pin | None |
+| `NO GAMEINFO CHANGE`, `COMMENTS ONLY`, `KEEP OURS` | Nothing to adopt | `--record` |
+| `DECIDE` | A config still has a value that upstream changed, or a merge replaced an owner decision | Run the printed merges or decline, then check again |
+| `ADOPTED` | Both configs took what they should | `--record`, then update CONFIGS.md and annotations |
+
+A value counts as ours when it differs from upstream at both pins, or when the setting is in the
+[owner decisions](../docs/CONFIGS.md#owner-decisions-retained-in-both-files). Comparing with `origin/main` separates
+values adopted on this branch from values that were already there.
+
+`--record` writes `sources.json`, the generated reference and `CHANGES.txt`, never a config. Run it on a branch that
+starts from current `main`. When a pinned file changed, it also downloads the pins and runs the ConVar and stock audits.
+The PR body, those files and a changed Valve capture stay in the ignored `utils/.cache/`. Valve is contacted only with
+`--valve`, as input for the [refresh procedure](../docs/AFTER-GAME-UPDATE.md).
+
 ## Evidence and regeneration
 
 ```sh
