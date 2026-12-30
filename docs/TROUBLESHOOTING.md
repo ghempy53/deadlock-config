@@ -11,8 +11,8 @@ clips, Panorama CSS warnings and localization messages can come from Valve conte
 neither implicates nor clears the config. Compare the same launch with current stock and without mods.
 
 Run `python3 utils/check.py --config both` on the repository copy. This checks syntax and comment compatibility,
-not whether the installed game accepts a value. Duplicate warnings describe existing assignments; do not remove them
-just to silence the validator. Preserve the original file for diagnosis.
+not whether the installed game accepts a value. `--verbose` lists the warnings. Duplicate warnings describe existing
+assignments; do not remove them just to silence the validator. Preserve the original file for diagnosis.
 
 ## Update command errors
 

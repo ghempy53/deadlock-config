@@ -36,9 +36,11 @@ git diff --check
 ```
 
 - `check.py` checks KeyValues structure, line quote parity, duplicate assignments and experimental
-  changelog references. Odd quotes have caused historical Mod Manager trouble. This is a conservative check.
-  Quote and missing-default warnings reflect inherited comments. Strict mode promotes duplicate diagnostics
-  to errors. The exact stock pair of `snd_steamaudio_enable_pathing` zeros in the tail stays inventoried.
+  changelog references. It prints errors and a warning count. `--verbose` lists the warnings: duplicates,
+  double quotes in comment prose and tweaks without a default tag. Odd quotes have caused historical
+  Mod Manager trouble. A disabled setting's value and quoted default tags count as data, not prose. Strict
+  mode promotes duplicate diagnostics to errors. The exact stock pair of `snd_steamaudio_enable_pathing`
+  zeros in the tail stays inventoried.
 - `python3 utils/check.py --config experimental --fix` repairs only stale `line N` references in
   [CHANGES.txt](../docs/CHANGES.txt). Review the changes. Ambiguous repairs remain errors.
   Claude hooks run selected checks. Codex must run validation directly.

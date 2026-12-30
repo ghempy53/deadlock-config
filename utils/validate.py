@@ -73,8 +73,9 @@ def main():
                     print(line)
         return result.returncode
 
-    run("utils/check.py", "--config", "both", diagnostics=True)
-    run("utils/check.py", "--config", "both", "--strict-duplicates", diagnostics=True)
+    detail = ("--verbose",) if args.verbose else ()
+    run("utils/check.py", "--config", "both", *detail, diagnostics=True)
+    run("utils/check.py", "--config", "both", "--strict-duplicates", *detail, diagnostics=True)
     run("utils/compare.py")
     status = run("utils/reference.py", "--check", *(("--source-dir", src) if src else ()))
     if src and not status:
