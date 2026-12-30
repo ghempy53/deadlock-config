@@ -37,8 +37,7 @@ class OfflineTests(unittest.TestCase):
         from collections import Counter
         import re
         seen = Counter()
-        for line, name in re.findall(r"^\| (\d+) \| `([^`]+)`", nondefaults.report(
-                self.manifest, self.snapshot), re.M):
+        for line, name in re.findall(r"^\| (\d+) \| `([^`]+)`", nondefaults.report(self.snapshot), re.M):
             seen[int(line), name] += 1
         expected = Counter()
         for item in gi.settings(gi.read_lines(nondefaults.STABLE)):
@@ -49,23 +48,51 @@ class OfflineTests(unittest.TestCase):
                 expected[item.line, item.name] += 1
         self.assertEqual(expected, seen)
 
-    def test_manifest_rejects_missing_files_mixed_pins_and_bad_build(self):
-        for mutate in ("missing", "mixed", "short", "swapped"):
+    def test_manifest_rejects_missing_files_outside_paths_and_bad_build(self):
+        for mutate in ("missing", "../main/DumpSource2/convars.txt", "/convars.txt", "https://host/convars.txt",
+                       "short", "swapped"):
             data = copy.deepcopy(self.manifest)
             if mutate == "missing":
                 del data["supplementary_evidence"]["video_defaults_0.txt"]
             elif mutate == "swapped":
                 extras = data["supplementary_evidence"]
                 extras["video_defaults_1.txt"] = extras["video_defaults_0.txt"]
-            elif mutate == "mixed":
-                data["files"]["convars.txt"]["url"] = data["files"]["convars.txt"]["url"].replace(
-                    data["valve_commit"], "main")
-            else:
+            elif mutate == "short":
                 data["upstream_adopted_commit"] = "2358252"
+            else:
+                data["files"]["convars.txt"]["path"] = mutate
             with self.subTest(mutate=mutate), self.assertRaises(ValueError):
                 reference.validate_manifest(data)
         with self.assertRaisesRegex(ValueError, "ServerVersion"):
             reference.check_build(self.manifest, self.snapshot["steam_inf"].replace("ServerVersion=", "Missing="))
+
+    def test_moving_a_pin_rewrites_one_short_page(self):
+        old, _ = reference.outputs(self.manifest, self.snapshot)
+        for fields in (("upstream_commit", "upstream_commit_utc", "upstream_checked"),
+                       ("valve_commit", "valve_capture_utc", "valve_checked", "build", "source_revision")):
+            moved = {**self.manifest, **{field: "0" * 40 for field in fields}}
+            new, _ = reference.outputs(moved, self.snapshot)
+            changed = [path.name for path in old if old[path] != new[path]]
+            with self.subTest(fields=fields):
+                self.assertEqual(changed, ["sources.md"])
+                page = reference.DATA / "generated/sources.md"
+                lines = zip(old[page].splitlines(), new[page].splitlines())
+                self.assertEqual(sum(a != b for a, b in lines), 1)
+                self.assertEqual(reference.evidence_digest(moved), self.snapshot["sources_sha256"])
+
+    def test_changed_source_bytes_require_a_refresh_but_shifted_lines_change_no_row(self):
+        moved = copy.deepcopy(self.manifest)
+        moved["files"]["upstream-gameinfo.gi"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Pinned files changed"):
+            reference.validate_snapshot(moved, self.snapshot)
+        text = "GameInfo {\nConVars {\na 1\n// b 2\n}\n}"
+        self.assertEqual(reference.pinned_rows(text), reference.pinned_rows("// new banner\n" + text))
+
+    def test_urls_derive_from_the_pin_and_quote_the_path(self):
+        self.assertEqual(reference.pinned_url(self.manifest, "upstream-gameinfo.gi", "raw"),
+                         gi.UPSTREAM_RAW.format(ref=self.manifest["upstream_commit"]))
+        self.assertEqual(reference.pinned_url(self.manifest, "convars.txt", "raw"),
+                         gi.VALVE_RAW.format(ref=self.manifest["valve_commit"], path=gi.VALVE_CONVARS))
 
     def test_snapshot_cannot_lose_registration_or_source(self):
         for key in ("stock", "upstream", "convars", "commands", "blocked", "unregistered"):

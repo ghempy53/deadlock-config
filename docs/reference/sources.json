@@ -484,32 +484,32 @@
   },
   "files": {
     "commands.txt": {
-      "sha256": "c2cd2f39c0ecbd343523009d03a7a0512b4f262e78182db790cd9d0f32f16df6",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/commands.txt"
+      "path": "DumpSource2/commands.txt",
+      "sha256": "c2cd2f39c0ecbd343523009d03a7a0512b4f262e78182db790cd9d0f32f16df6"
     },
     "convars.txt": {
-      "sha256": "36830f459b1896b8cddf700f41e2060f544659499a2734d1f1b4876eaebc64f9",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/DumpSource2/convars.txt"
+      "path": "DumpSource2/convars.txt",
+      "sha256": "36830f459b1896b8cddf700f41e2060f544659499a2734d1f1b4876eaebc64f9"
     },
     "popup_settings.xml": {
-      "sha256": "d5cbaa1120a7dd5e7f58849c4521b185a772835f4f55e81329c47a9a8078b4ee",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml"
+      "path": "game/citadel/pak01_dir/panorama/layout/popups/popup_settings.xml",
+      "sha256": "d5cbaa1120a7dd5e7f58849c4521b185a772835f4f55e81329c47a9a8078b4ee"
     },
     "steam.inf": {
-      "sha256": "1273ea8cc4eb41bd337fe66f5e5c42fa6aa7478012e0ca8c49e42f7fe80593a8",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/steam.inf"
+      "path": "game/citadel/steam.inf",
+      "sha256": "1273ea8cc4eb41bd337fe66f5e5c42fa6aa7478012e0ca8c49e42f7fe80593a8"
     },
     "stock-gameinfo.gi": {
-      "sha256": "3ee477b7ecb7a9f86c7822168fef1cc794a5bdfd54738b61d5ec910ac8a25a1c",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/gameinfo.gi"
+      "path": "game/citadel/gameinfo.gi",
+      "sha256": "3ee477b7ecb7a9f86c7822168fef1cc794a5bdfd54738b61d5ec910ac8a25a1c"
     },
     "upstream-README.md": {
-      "sha256": "bc6b945c92ae450d1453d64d4d5c8359d7fb1b81bcfa2b2a8cc78caf054a39ba",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/9e777449a61c23ce09e971f3833b78af54421e7d/README.md"
+      "path": "README.md",
+      "sha256": "bc6b945c92ae450d1453d64d4d5c8359d7fb1b81bcfa2b2a8cc78caf054a39ba"
     },
     "upstream-gameinfo.gi": {
-      "sha256": "bf784fa056475fe4e12b2a8460f9cefc8bc48ae0033f21a570ab998de49c186b",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/9e777449a61c23ce09e971f3833b78af54421e7d/Sqooky%27s%20.gi/gameinfo.gi"
+      "path": "Sqooky's .gi/gameinfo.gi",
+      "sha256": "bf784fa056475fe4e12b2a8460f9cefc8bc48ae0033f21a570ab998de49c186b"
     }
   },
   "previous_valve_commit": "741383d8ab9953c63d42ebff59b51ea180805e1f",
@@ -519,90 +519,91 @@
     "convars.txt": 4919
   },
   "repository_commit": "e5796f37330c72db96a8a46159a21a376333fe5f",
-  "research_date": "2026-12-30",
   "source_revision": "11337474",
   "supplementary_evidence": {
     "citadel_main_english.txt": {
-      "sha256": "f8c6dfe5aaae00e9f9f02ff0f8f45dd67442c59b61781460f0f8521ad55b6138",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/resource/localization/citadel_main/citadel_main_english.txt"
+      "path": "game/citadel/resource/localization/citadel_main/citadel_main_english.txt",
+      "sha256": "f8c6dfe5aaae00e9f9f02ff0f8f45dd67442c59b61781460f0f8521ad55b6138"
     },
     "client_strings.txt": {
-      "sha256": "42652629e9829804da64a03180c3b6a50145bdd478bba38ce4d2578734c0648c",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/client_strings.txt"
+      "path": "game/citadel/bin/win64/client_strings.txt",
+      "sha256": "42652629e9829804da64a03180c3b6a50145bdd478bba38ce4d2578734c0648c"
     },
     "engine2_strings.txt": {
-      "sha256": "ce576fb379809b5fcaca6fabd34d36db30fbe09a027b61c1c0c45bd61f55b0e6",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/engine2_strings.txt"
+      "path": "game/bin/win64/engine2_strings.txt",
+      "sha256": "ce576fb379809b5fcaca6fabd34d36db30fbe09a027b61c1c0c45bd61f55b0e6"
     },
     "hud_event_indicator.css": {
-      "sha256": "3fc1a4ab6df12be6890ff60cad592659efe61b256efda636b41d472a709e4c36",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css"
+      "path": "game/citadel/pak01_dir/panorama/styles/hud_event_indicator.css",
+      "sha256": "3fc1a4ab6df12be6890ff60cad592659efe61b256efda636b41d472a709e4c36"
     },
     "hud_hero_testing.xml": {
-      "sha256": "61588a0ae40d64592cff5584b52e82299d34e3d1f6bda56776b63c9bb81ba107",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/layout/hud_hero_testing.xml"
+      "path": "game/citadel/pak01_dir/panorama/layout/hud_hero_testing.xml",
+      "sha256": "61588a0ae40d64592cff5584b52e82299d34e3d1f6bda56776b63c9bb81ba107"
     },
     "machine_convars_default.vcfg": {
-      "sha256": "30b132aac81662e1d4afbff4cee080b0883115f3b1fb0854c537dcce98c9fa81",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/cfg/machine_convars_default.vcfg"
+      "path": "game/citadel/cfg/machine_convars_default.vcfg",
+      "sha256": "30b132aac81662e1d4afbff4cee080b0883115f3b1fb0854c537dcce98c9fa81"
     },
     "materialsystem2_strings.txt": {
-      "sha256": "53e0af358f1eb06d7f052deafab52cde3608a1e7ba9f8e38e9e78043e3d4362c",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/materialsystem2_strings.txt"
+      "path": "game/bin/win64/materialsystem2_strings.txt",
+      "sha256": "53e0af358f1eb06d7f052deafab52cde3608a1e7ba9f8e38e9e78043e3d4362c"
     },
     "particles_strings.txt": {
-      "sha256": "ce56c2d6ace6efe17c7c9570de8e4919ea6c557f7f063761e3f93474e9d24296",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/particles_strings.txt"
+      "path": "game/bin/win64/particles_strings.txt",
+      "sha256": "ce56c2d6ace6efe17c7c9570de8e4919ea6c557f7f063761e3f93474e9d24296"
     },
     "rendersystemdx11_strings.txt": {
-      "sha256": "c3a9278faf7a982405a416f9dd307a342db7f3cf3233bdbdd80251c0f82b92da",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemdx11_strings.txt"
+      "path": "game/bin/win64/rendersystemdx11_strings.txt",
+      "sha256": "c3a9278faf7a982405a416f9dd307a342db7f3cf3233bdbdd80251c0f82b92da"
     },
     "rendersystemvulkan_strings.txt": {
-      "sha256": "98848edd17d65309783880b7b23ec4e0ae8e78a1553396e1935eabf594feec97",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/rendersystemvulkan_strings.txt"
+      "path": "game/bin/win64/rendersystemvulkan_strings.txt",
+      "sha256": "98848edd17d65309783880b7b23ec4e0ae8e78a1553396e1935eabf594feec97"
     },
     "scenesystem_strings.txt": {
-      "sha256": "18d3176ba1f777a0a0586a36c54105ad68408c698205cf2161f2bb0d8082c5b7",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/scenesystem_strings.txt"
+      "path": "game/bin/win64/scenesystem_strings.txt",
+      "sha256": "18d3176ba1f777a0a0586a36c54105ad68408c698205cf2161f2bb0d8082c5b7"
     },
     "server_strings.txt": {
-      "sha256": "607714edac83402e91f5d8cf2470fa0cd68469e82ebaa479dc662a7cdd15a849",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/bin/win64/server_strings.txt"
+      "path": "game/citadel/bin/win64/server_strings.txt",
+      "sha256": "607714edac83402e91f5d8cf2470fa0cd68469e82ebaa479dc662a7cdd15a849"
     },
     "unit_status_v2.css": {
-      "sha256": "e2340184718203521ae8cbc5b4b7f9745ff2be64e5133b8388013d855fc74152",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/panorama/styles/unit_status_v2.css"
+      "path": "game/citadel/pak01_dir/panorama/styles/unit_status_v2.css",
+      "sha256": "e2340184718203521ae8cbc5b4b7f9745ff2be64e5133b8388013d855fc74152"
     },
     "upstream-LICENSE": {
-      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-      "url": "https://raw.githubusercontent.com/Sqooky/OptimizationLock/9e777449a61c23ce09e971f3833b78af54421e7d/LICENSE"
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
     "video_defaults_0.txt": {
-      "sha256": "70a3015f5b561e7a101ee7209b66b06ba4f1eed607c5071121fa136b2f13c7f5",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_0.txt"
+      "path": "game/citadel/pak01_dir/cfg/video_defaults_0.txt",
+      "sha256": "70a3015f5b561e7a101ee7209b66b06ba4f1eed607c5071121fa136b2f13c7f5"
     },
     "video_defaults_1.txt": {
-      "sha256": "4cc9dbbd656fea4f90bcb8f8cab8a5bfa8564543fd9eb63beaca1d2ade61d649",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_1.txt"
+      "path": "game/citadel/pak01_dir/cfg/video_defaults_1.txt",
+      "sha256": "4cc9dbbd656fea4f90bcb8f8cab8a5bfa8564543fd9eb63beaca1d2ade61d649"
     },
     "video_defaults_2.txt": {
-      "sha256": "a2e0f50683fa1cd1f9d0d400caf1d0e934dae931680fe4882161360ae00e1e09",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_2.txt"
+      "path": "game/citadel/pak01_dir/cfg/video_defaults_2.txt",
+      "sha256": "a2e0f50683fa1cd1f9d0d400caf1d0e934dae931680fe4882161360ae00e1e09"
     },
     "video_defaults_3.txt": {
-      "sha256": "0075b7ee4b48b14b95598960101a545c701e13a29d02f5c7e35ce2bfc6e87599",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/citadel/pak01_dir/cfg/video_defaults_3.txt"
+      "path": "game/citadel/pak01_dir/cfg/video_defaults_3.txt",
+      "sha256": "0075b7ee4b48b14b95598960101a545c701e13a29d02f5c7e35ce2bfc6e87599"
     },
     "worldrenderer_strings.txt": {
-      "sha256": "ddd73bd48c118bfaf5b857bbe328b5bbd0fc0a4a58168f8b6e46d7b2c9182fbe",
-      "url": "https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/f01138fa6ce761352d3e3cc76661d6b9731602ad/game/bin/win64/worldrenderer_strings.txt"
+      "path": "game/bin/win64/worldrenderer_strings.txt",
+      "sha256": "ddd73bd48c118bfaf5b857bbe328b5bbd0fc0a4a58168f8b6e46d7b2c9182fbe"
     }
   },
   "upstream_adopted_commit": "3829767a256503c70fdf41994157fa328d31fd8f",
+  "upstream_checked": "2026-12-30",
   "upstream_commit": "9e777449a61c23ce09e971f3833b78af54421e7d",
   "upstream_commit_utc": "2026-12-30T11:56:41Z",
   "valve_capture_utc": "2026-12-12T04:30:53Z",
+  "valve_checked": "2026-12-20",
   "valve_commit": "f01138fa6ce761352d3e3cc76661d6b9731602ad",
   "valve_provenance": "SteamTracking is a third-party mirror of captured Valve files and console help, not Valve publication or source code."
 }

@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import quote
 import urllib.request
 from xml.parsers import expat
 
@@ -81,25 +82,37 @@ def load_json(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
 
 
+def entries(manifest):
+    return {**manifest["files"], **manifest.get("supplementary_evidence", {})}
+
+
+def pinned_url(manifest, name, view="blob"):
+    """Derive the link from the pin, so a repin edits one commit and no paths."""
+    upstream = name.startswith("upstream-")
+    repo = "Sqooky/OptimizationLock" if upstream else "SteamTracking/GameTracking-Deadlock"
+    commit, path = manifest["upstream_commit" if upstream else "valve_commit"], quote(entries(manifest)[name]["path"])
+    return (f"https://raw.githubusercontent.com/{repo}/{commit}/{path}" if view == "raw"
+            else f"https://github.com/{repo}/blob/{commit}/{path}")
+
+
+def evidence_digest(manifest):
+    """Identify the pinned bytes, not the commits. A pin moved to identical files keeps its snapshot."""
+    return digest(dumps({name: entry["sha256"] for name, entry in entries(manifest).items()}).encode("utf-8"))
+
+
 def validate_manifest(manifest):
     for key in ("valve_commit", "upstream_commit", "upstream_adopted_commit"):
         if not re.fullmatch("[0-9a-f]{40}", manifest[key]):
             raise ValueError(f"Expected a full commit for {key}")
-    files, extras = manifest["files"], manifest["supplementary_evidence"]
-    if files.keys() & extras.keys():
+    if manifest["files"].keys() & manifest["supplementary_evidence"].keys():
         raise ValueError("Duplicate filename in source manifest")
-    entries = {**files, **extras}
-    if missing := REQUIRED - entries.keys():
+    if missing := REQUIRED - entries(manifest).keys():
         raise ValueError(f"Missing source files: {sorted(missing)}")
-    for name, entry in entries.items():
-        upstream = name.startswith("upstream-")
-        repo = "Sqooky/OptimizationLock" if upstream else "SteamTracking/GameTracking-Deadlock"
-        ref = manifest["upstream_commit" if upstream else "valve_commit"]
-        source_name = name.removeprefix("stock-").removeprefix("upstream-")
-        if (Path(name).name != name or not entry["url"].endswith("/" + source_name)
-                or not entry["url"].startswith(f"https://raw.githubusercontent.com/{repo}/{ref}/")
-                or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])):
-            raise ValueError(f"{name}: invalid hash or URL outside the declared source pin")
+    for name, entry in entries(manifest).items():
+        *folders, source_name = entry["path"].split("/")
+        if (Path(name).name != name or source_name != name.removeprefix("stock-").removeprefix("upstream-")
+                or {"", ".", ".."} & set(folders) or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])):
+            raise ValueError(f"{name}: invalid hash or path outside the declared source pin")
 
 
 def check_build(manifest, steam):
@@ -113,11 +126,11 @@ def check_build(manifest, steam):
 
 def read_sources(manifest, local_dir=None):
     sources = {}
-    for name, entry in {**manifest["files"], **manifest.get("supplementary_evidence", {})}.items():
+    for name, entry in entries(manifest).items():
         if local_dir is not None:
             data = (Path(local_dir) / name).read_bytes()
         else:
-            with urllib.request.urlopen(entry["url"], timeout=45) as response:
+            with urllib.request.urlopen(pinned_url(manifest, name, "raw"), timeout=45) as response:
                 data = response.read()
         if not data.strip():
             raise ValueError(f"{name}: empty source")
@@ -125,6 +138,11 @@ def read_sources(manifest, local_dir=None):
             raise ValueError(f"{name}: SHA-256 mismatch; do not mix snapshots")
         sources[name] = data.decode("utf-8")
     return sources
+
+
+def pinned_rows(text):
+    """Leave out line numbers. One line added upstream would otherwise rewrite every later row."""
+    return [{key: value for key, value in row.items() if key != "line"} for row in inventory(text)[0]]
 
 
 def make_snapshot(manifest, local_dir):
@@ -144,8 +162,8 @@ def make_snapshot(manifest, local_dir):
 
         def start_tag(tag, attrs):
             name = attrs.get("convar")
-            if name in names:
-                bindings[name].append([file, parser.CurrentLineNumber])
+            if name in names and file not in bindings[name]:
+                bindings[name].append(file)
 
         parser.StartElementHandler = start_tag
         parser.Parse(raw[file], True)
@@ -167,14 +185,14 @@ def make_snapshot(manifest, local_dir):
     cvs = {name: {"default": cv.default, "flags": sorted(cv.flags), "min": cv.min, "max": cv.max,
                   "description": cv.description, **({"enum": cv.enum} if cv.enum else {})}
            for name, cv in dump.items() if name in names}
-    return {"manifest_sha256": digest(MANIFEST.read_bytes()), "convars": cvs,
+    return {"sources_sha256": evidence_digest(manifest), "convars": cvs,
             "unregistered": sorted(names - dump.keys() - commands.keys()), "command_total": len(commands),
             "commands": {name: {"flags": sorted(cmd.flags), "description": cmd.description}
                          for name, cmd in commands.items() if name in names},
             "bindings": bindings, "presets": presets,
             "blocked": {n: c.default for n, c in dump.items() if "gameinfo_cannot_override" in c.flags},
-            "stock": inventory(raw["stock-gameinfo.gi"])[0],
-            "upstream": inventory(raw["upstream-gameinfo.gi"])[0],
+            "stock": pinned_rows(raw["stock-gameinfo.gi"]),
+            "upstream": pinned_rows(raw["upstream-gameinfo.gi"]),
             "blocked_total": sum("gameinfo_cannot_override" in c.flags for c in dump.values()),
             "dump_total": len(dump), "covered_paths": sorted(paths), "steam_inf": raw["steam.inf"]}
 
@@ -205,16 +223,11 @@ def cell(value):
 
 
 def occurrences(rows, relative=None):
+    """Link the line in this repository's files. Pinned files have no stable line numbers to show."""
     if not rows:
         return "Not assigned"
-    result = []
-    for r in rows:
-        state = "active" if r["active"] else "disabled"
-        loc = f"L{r['line']}"
-        if relative:
-            loc = f"[{loc}]({relative}#L{r['line']})"
-        result.append(f"`{cell(r['value'])}` ({state}, {loc})")
-    return "; ".join(result)
+    return "; ".join(f"`{cell(r['value'])}` ({'active' if r['active'] else 'disabled'}"
+                     + (f", [L{r['line']}]({relative}#L{r['line']})" if relative else "") + ")" for r in rows)
 
 
 def applicability(cv, path, entries, command=None):
@@ -290,14 +303,36 @@ def classify(path, rows, snapshot, has_stock, local_readback=None):
     return "conditionally effective" if has_stock else "unresolved"
 
 
-def blocked_report(manifest, snapshot, maps):
+def sources_page(manifest):
+    """The only generated page that names a pin, build or check date."""
+    def pin(key, repo):
+        return f"[`{manifest[key][:7]}`](https://github.com/{repo}/tree/{manifest[key]})"
+
+    def files(*names):
+        return ", ".join(f"[{name.removeprefix('upstream-')}]({pinned_url(manifest, name)})" for name in names)
+
+    valve, upstream = "SteamTracking/GameTracking-Deadlock", "Sqooky/OptimizationLock"
+    return "\n".join([
+        "# Pinned sources", "",
+        "[Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated from [sources.json](../sources.json), "
+        "which lists every file with its SHA-256.", "",
+        "| Source | Pin | Latest when checked | Files |", "| --- | --- | --- | --- |",
+        f"| Valve data | {pin('valve_commit', valve)}, build {manifest['build']}, source revision "
+        f"{manifest['source_revision']}, captured {manifest['valve_capture_utc']} | {manifest['valve_checked']} | "
+        f"{files('stock-gameinfo.gi', 'convars.txt', 'commands.txt', 'popup_settings.xml')} |",
+        f"| OptimizationLock comparison | {pin('upstream_commit', upstream)}, committed {manifest['upstream_commit_utc']} "
+        f"| {manifest['upstream_checked']} | {files('upstream-gameinfo.gi')} |",
+        f"| OptimizationLock adopted | {pin('upstream_adopted_commit', upstream)} | | |", "",
+        manifest["valve_provenance"]]) + "\n"
+
+
+def blocked_report(snapshot, maps):
     blocked = snapshot["blocked"]
-    url = manifest["files"]["convars.txt"]["url"]
     lines = ["# ConVars flagged gameinfo_cannot_override", "",
-             f"Checked {manifest['research_date']} against build **{manifest['build']}**. "
-             f"[Captured dump]({url}) · [Audit and tests](AUDIT.md) · [Evidence rules](SETTING-REFERENCE.md).", "",
+             "Flags and defaults come from the [pinned console dump](reference/generated/sources.md). "
+             "[Audit and tests](AUDIT.md) · [Evidence rules](SETTING-REFERENCE.md).", "",
              "The flag prohibits a gameinfo override. It says nothing about availability through other routes. "
-             "Enforcement was not tested on this build. In the [6842 Hideout probe](research/OWNER-PROBE-2026-11-03.md), "
+             "Enforcement was not tested on the pinned build. In the [6842 Hideout probe](research/OWNER-PROBE-2026-11-03.md), "
              "r_texture_lod_scale and sc_disable_spotlight_shadows read their registered defaults. "
              "That observation alone cannot establish the cause or justify deletion.", "",
              "## Config occurrences", "",
@@ -351,20 +386,18 @@ def outputs(manifest, snapshot):
         maps[kind] = defaultdict(list)
         for r in rows:
             maps[kind][r["path"]].append(r)
-    pages = {ROOT / "docs/BLOCKED-CONVARS.md": blocked_report(manifest, snapshot, maps)}
+    pages = {ROOT / "docs/BLOCKED-CONVARS.md": blocked_report(snapshot, maps),
+             DATA / "generated/sources.md": sources_page(manifest)}
     ratings = {variant: {p: classify(p, maps[variant][p], snapshot,
                                      any(r["active"] for r in maps["stock"][p]),
                                      metadata[p].get("local_readback_6842"))
                          for p in paths} for variant in CONFIGS}
     counts = {}
     links = {k: f"../../../{k}-config/gameinfo.gi" for k in CONFIGS}
-    stock_url = manifest["files"]["stock-gameinfo.gi"]["url"].replace("raw.githubusercontent.com", "github.com").replace("/" + manifest["valve_commit"] + "/", "/blob/" + manifest["valve_commit"] + "/")
-    upstream_url = manifest["files"]["upstream-gameinfo.gi"]["url"].replace("raw.githubusercontent.com", "github.com").replace("/" + manifest["upstream_commit"] + "/", "/blob/" + manifest["upstream_commit"] + "/")
-    dump_url = manifest["files"]["convars.txt"]["url"]
     for category, title in TITLES.items():
         subset = [p for p in paths if group(p) == category]
         out = [f"# {title}", "", "[Reference index and evidence rules](../../SETTING-REFERENCE.md). Generated; edit the JSON annotations, not this file.", "",
-               f"Research date {manifest['research_date']}; Valve-data mirror build {manifest['build']}. {len(subset)} unique setting paths.", "",
+               f"{len(subset)} unique setting paths. Valve and OptimizationLock data come from the [pinned sources](sources.md).", "",
                "## Contents", ""]
         out += [f"- [`{p}`](#{anchor(p)})" for p in subset]
         for path in subset:
@@ -380,12 +413,12 @@ def outputs(manifest, snapshot):
                     "| Source | Assignments in source order |", "| --- | --- |",
                     f"| Stable | {occurrences(maps['stable'][path], links['stable'])} |",
                     f"| Experimental | {occurrences(maps['experimental'][path], links['experimental'])} |",
-                    f"| Stock gameinfo override | {occurrences(maps['stock'][path], stock_url)} |",
-                    f"| OptimizationLock pinned upstream | {occurrences(maps['upstream'][path], upstream_url)} |", ""]
+                    f"| Stock gameinfo override | {occurrences(maps['stock'][path])} |",
+                    f"| OptimizationLock pinned upstream | {occurrences(maps['upstream'][path])} |", ""]
             if cv:
                 bounds = f"{cv['min'] if cv['min'] is not None else 'not declared'} … {cv['max'] if cv['max'] is not None else 'not declared'}"
                 registration = f"Parent ConVar `{cv_name}` registration" if len(path.split("/")) > 2 else "Valve registration"
-                out += [f"**{registration}:** default `{cell(cv['default'])}`; bounds `{bounds}`; flags `{cell(' '.join(cv['flags']) or '(none listed)')}`. [Captured console metadata]({dump_url}).",
+                out += [f"**{registration}:** default `{cell(cv['default'])}`; bounds `{bounds}`; flags `{cell(' '.join(cv['flags']) or '(none listed)')}`.",
                         "", "**Console help:** " + (cv["description"] or "No help description is supplied in the pinned dump; semantics beyond the annotation remain unknown."), "",
                         "**Type, units, special values:** this dump does not declare a formal type. Numeric/boolean spelling is not a type guarantee. Use only units/sentinel meanings explicitly stated in the help or annotation; other meanings and out-of-range behavior remain unverified.", ""]
                 if cv.get("enum"):
@@ -396,15 +429,11 @@ def outputs(manifest, snapshot):
                     if outside:
                         out += [f"**Outside declared bounds** {', '.join(outside)}. Rejection or clamping unverified.", ""]
             elif command:
-                url = manifest["files"]["commands.txt"]["url"]
-                out += [f"**[Console command]({url})** `{' '.join(command['flags'])}`. {command['description']}", ""]
+                out += [f"**Console command** `{' '.join(command['flags'])}`. {command['description']}", ""]
             else:
                 out += ["**Valve registration:** " + ("No matching record in the pinned dump; absence does not prove removal." if cv_name else "Not a ConVar. Stock values above are file assignments, not declared engine defaults; type/range/flags and undocumented sentinel values are unknown unless the annotation cites them."), ""]
-            for filename, line in snapshot["bindings"].get(cv_name, []):
-                file = (manifest["files"].get(filename) or manifest["supplementary_evidence"][filename])
-                url = file["url"].replace("raw.githubusercontent.com", "github.com").replace(
-                    "/" + manifest["valve_commit"] + "/", "/blob/" + manifest["valve_commit"] + "/")
-                out += [f"**UI binding** [{filename} L{line}]({url}#L{line}). Check saved and live values after changing this control.", ""]
+            for filename in snapshot["bindings"].get(cv_name, []):
+                out += [f"**UI binding** in `{filename}`. Check saved and live values after changing this control.", ""]
             if cv_name in snapshot["presets"]:
                 values = " · ".join(f"{level} → `{value}`" for level, value in snapshot["presets"][cv_name].items())
                 out += [f"**[Video preset requests](../sources.json)** {values}. Startup precedence unverified.", ""]
@@ -436,14 +465,14 @@ def outputs(manifest, snapshot):
                 "configs_sha256": {k: digest(p.read_bytes()) for k, p in CONFIGS.items()}, "inventory": inventory_rows,
                 "sections": {k: sections for k, (_, sections) in current.items()}}
     pages[DATA / "coverage.json"] = dumps(coverage)
-    pages[nondefaults.OUT] = nondefaults.report(manifest, snapshot)
+    pages[nondefaults.OUT] = nondefaults.report(snapshot)
     return pages, coverage
 
 
 def validate_snapshot(manifest, snapshot):
     validate_manifest(manifest)
-    if snapshot["manifest_sha256"] != digest(MANIFEST.read_bytes()):
-        raise ValueError("Source manifest changed: refresh and review the snapshot")
+    if snapshot.get("sources_sha256") != evidence_digest(manifest):
+        raise ValueError("Pinned files changed: refresh and review the snapshot")
     check_build(manifest, snapshot["steam_inf"])
     names = {p.split("/")[1] for p in snapshot["covered_paths"] if p.startswith("ConVars/")}
     registered = snapshot["convars"].keys() | snapshot["commands"].keys()
@@ -471,8 +500,8 @@ def lookup(query, manifest, coverage, pages):
         matches = [p for p in paths if p.startswith(f"ConVars/{query}/")]
     if not matches:
         raise ValueError(f"{query!r} not in the project inventory. Check the full pinned dumps separately.")
-    print(f"Build {manifest['build']} · GameTracking {manifest['valve_commit']} · "
-          f"OptimizationLock comparison {manifest['upstream_commit']}")
+    print(f"Build {manifest['build']} · GameTracking {manifest['valve_commit'][:7]} · OptimizationLock comparison "
+          f"{manifest['upstream_commit'][:7]} · links in docs/reference/generated/sources.md")
     for path in matches:
         file = DATA / "generated" / (group(path) + ".md")
         mark = f'## `{path}`'
