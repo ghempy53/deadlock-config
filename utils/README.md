@@ -62,19 +62,22 @@ python3 utils/nondefaults.py --check
 python3 utils/validate.py --source-dir DIR     # complete offline checks with all pinned files
 ```
 
-[Sources](../docs/reference/sources.json) records current filenames, URLs, full commits, build, source
-revision, registration counts and SHA-256 values. Supply all `files` and `supplementary_evidence` under
-their manifest names in one directory. `reference.py --check --source-dir DIR` verifies their bytes and
+[Sources](../docs/reference/sources.json) records current filenames, repository paths, full commits, build,
+source revision, registration counts and SHA-256 values. URLs derive from the commits and paths. The generated
+[pinned sources](../docs/reference/generated/sources.md) page is the only one that repeats a pin, build or date.
+Supply all `files` and `supplementary_evidence` under their manifest names in one directory. `reference.py --check --source-dir DIR` verifies their bytes and
 rebuilds the snapshot in memory for comparison. Historical `comparison` hashes are separate. Without
 raw files, checks establish internal consistency only. The installer uses the exact config hashes in
 `coverage.json`. Regenerate it after **any** config edit, including comments.
 
 The generator updates the [subsystem pages](../docs/SETTING-REFERENCE.md), coverage, blocked list and
 [stable report](../docs/STABLE-NONDEFAULT-CONVARS.md) together. Edit durable JSON annotations, never
-generated prose. `nondefaults.py` uses the same snapshot and research date. It separates unknown defaults
-before comparing stock. Repeats count separately. Its optional `--ref`, `--upstream-ref`, `--date`,
-`--build` and paired `--dump FILE --stock FILE` verify the reviewed pin. They cannot relabel another build.
-Compare candidate evidence separately before changing the manifest.
+generated prose. The snapshot records the pinned file hashes. After a pin moves to a commit with identical files,
+plain `reference.py` updates the page offline. Changed files need `--refresh`.
+`nondefaults.py` uses the same snapshot. It separates unknown defaults before comparing stock. Repeats count
+separately. Its optional `--ref`, `--upstream-ref`, `--date`, `--build` and paired `--dump FILE --stock FILE`
+verify the reviewed pin. They cannot relabel another build. Compare candidate evidence separately before
+changing the manifest.
 
 ## Pinned audits and comparison
 
@@ -120,4 +123,4 @@ python3 utils/reference.py --refresh --source-dir DIR # verify local inputs inst
 Use full commits. Omitted upstream `--from` reads `upstream_adopted_commit` from the manifest. Omitted
 `--to` fetches main. The separate `upstream_commit` is the reference comparison pin. A comparison does
 not advance either. Download helpers cache files in ignored `utils/.cache/`. Use `--refresh` for mutable
-refs. Reference refresh reads the exact manifest URLs or local bytes and never selects a new head.
+refs. Reference refresh reads the exact pinned URLs or local bytes and never selects a new head.

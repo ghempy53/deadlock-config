@@ -29,7 +29,8 @@ Both configs use OptimizationLock **4.2** with the same settings. Experimental c
 | [After a patch](AFTER-GAME-UPDATE.md) | Reproducible source, default and flag refresh for both configs |
 | [Maintainer guidance](../AGENTS.md) | Local skills and owner rules, with an [editing and validation checklist](CLAUDE.md) |
 | [Utilities](../utils/README.md) | Commands, coverage, offline inputs, exit codes and tests |
-| [Source manifest](reference/sources.json) | Full commits, build and hashes of the pinned Valve and upstream data |
+| [Pinned sources](reference/generated/sources.md) | Links, build and check date of the pinned Valve and upstream data |
+| [Source manifest](reference/sources.json) | Full commits, paths and hashes behind those links |
 | [Coverage inventory](reference/coverage.json) | Every occurrence, state, source line and current config hash |
 
 Older material (the October 3 to 27 history, frozen v1.0 to v1.4 configs, the October audits and research notes)

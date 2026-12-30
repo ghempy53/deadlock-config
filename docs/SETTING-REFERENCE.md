@@ -103,7 +103,8 @@ CS2, Dota 2 and Source 1 behavior is not accepted as proof of Deadlock behavior.
 
 ## Sources and regeneration
 
-- [Source manifest](reference/sources.json): full commits, build, URLs and SHA-256 hashes.
+- [Source manifest](reference/sources.json): full commits, build, paths and SHA-256 hashes.
+  [Pinned sources](reference/generated/sources.md) links the main files at those commits.
 - [Pinned snapshot](reference/snapshot.json): relevant console metadata plus stock/upstream occurrences for offline regeneration.
 - Durable annotations: [core](reference/core.json), [rendering](reference/rendering.json), [runtime](reference/runtime.json).
   They hold setting-specific explanations and the four matching nondefault `local_readback_6842` values.
