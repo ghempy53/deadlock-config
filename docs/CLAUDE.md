@@ -7,8 +7,8 @@
 ## Before editing
 
 - Read the relevant [owner decisions](CONFIGS.md) and Git history. Capture the current diff and both config
-  hashes (`shasum -a 256 *-config/gameinfo.gi`). Run `python3 utils/validate.py`. It must pass. If the full pinned
-  inputs are available use `python3 utils/validate.py --source-dir DIR` for the ConVar and stock audits too.
+  hashes (`shasum -a 256 *-config/gameinfo.gi`). Run `python3 utils/validate.py`. It must pass. For the
+  ConVar and stock audits run `python3 utils/reference.py --download DIR`, then `validate.py --source-dir DIR`.
 - Compare the variants with `python3 utils/compare.py`. It reports differences, so inspect the output.
   A clean comparison doesn't establish byte identity. Compare against supplied stock or upstream files with
   the [utilities](../utils/README.md). Avoid commands that default to live branches for routine work.

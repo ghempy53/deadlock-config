@@ -10,7 +10,8 @@ Check for live Valve updates only on explicit request. Never schedule checks. Fo
 patch or a comparison, work with supplied files and report gaps. Leave repository pins and configs alone.
 
 1. Run `python3 utils/validate.py` before editing. It must pass. Record both SHA-256 hashes.
-   With all current inputs add `--source-dir OLD_DIR`. See [individual checks](../utils/README.md).
+   Run `python3 utils/reference.py --download OLD_DIR` and repeat with `--source-dir OLD_DIR`.
+   See [individual checks](../utils/README.md).
 2. For a requested live audit, resolve one full GameTracking commit and one OptimizationLock commit.
    Record UTC dates, client/server versions, source revision and URLs. Check [Steam announcements](https://store.steampowered.com/feeds/news/app/1422450/?l=english)
    and [Valve changelogs](https://forums.playdeadlock.com/forums/changelog.10/) separately. The mirror may lag.

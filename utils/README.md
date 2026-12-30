@@ -59,16 +59,21 @@ python3 utils/reference.py                     # regenerate all outputs offline
 python3 utils/reference.py --check             # detect stale outputs without writing
 python3 utils/nondefaults.py --stdout          # stable report only
 python3 utils/nondefaults.py --check
+python3 utils/reference.py --download DIR      # fetch the pinned files, for example into utils/.cache/pins
 python3 utils/validate.py --source-dir DIR     # complete offline checks with all pinned files
 ```
+
+`--download` reads only the commits in the manifest, so it isn't a live Valve check. It verifies every SHA-256, skips
+files already there and writes nothing after a failed transfer. It refuses a directory with a different version of a
+file. Keep one directory per pin.
 
 [Sources](../docs/reference/sources.json) records current filenames, repository paths, full commits, build,
 source revision, registration counts and SHA-256 values. URLs derive from the commits and paths. The generated
 [pinned sources](../docs/reference/generated/sources.md) page is the only one that repeats a pin, build or date.
-Supply all `files` and `supplementary_evidence` under their manifest names in one directory. `reference.py --check --source-dir DIR` verifies their bytes and
-rebuilds the snapshot in memory for comparison. Historical `comparison` hashes are separate. Without
-raw files, checks establish internal consistency only. The installer uses the exact config hashes in
-`coverage.json`. Regenerate it after **any** config edit, including comments.
+`reference.py --check --source-dir DIR` verifies the bytes of all `files` and `supplementary_evidence`, stored
+under their manifest names, and rebuilds the snapshot in memory for comparison. Historical `comparison` hashes
+are separate. Without raw files, checks establish internal consistency only. The installer uses the exact config
+hashes in `coverage.json`. Regenerate it after **any** config edit, including comments.
 
 The generator updates the [subsystem pages](../docs/SETTING-REFERENCE.md), coverage, blocked list and
 [stable report](../docs/STABLE-NONDEFAULT-CONVARS.md) together. Edit durable JSON annotations, never

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Generate the complete setting reference from pinned evidence and durable annotations.
 
-python3 utils/reference.py --lookup NAME  # one exact setting, offline
-python3 utils/reference.py --refresh  # fetch and hash-check the declared snapshots
-python3 utils/reference.py            # offline regeneration
-python3 utils/reference.py --check    # offline coverage and stale-output check
+python3 utils/reference.py --lookup NAME   # one exact setting, offline
+python3 utils/reference.py --download DIR  # fetch the pinned files into DIR and verify every SHA-256
+python3 utils/reference.py --refresh       # fetch and hash-check the declared snapshots
+python3 utils/reference.py                 # offline regeneration
+python3 utils/reference.py --check         # offline coverage and stale-output check
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -124,20 +126,54 @@ def check_build(manifest, steam):
             raise ValueError(f"steam.inf: {name} does not match manifest ({value})")
 
 
+def verified(name, data, sha256):
+    if not data.strip():
+        raise ValueError(f"{name}: empty source")
+    if digest(data) != sha256:
+        raise ValueError(f"{name}: SHA-256 mismatch; do not mix snapshots")
+    return data
+
+
+def fetch_pinned(manifest, names):
+    """Read files at the declared commits, never a moving branch. Any failure discards the whole batch."""
+    def get(name):
+        url = pinned_url(manifest, name, "raw")
+        try:
+            with urllib.request.urlopen(url, timeout=45) as response:
+                return verified(name, response.read(), entries(manifest)[name]["sha256"])
+        except OSError as error:
+            raise OSError(f"could not fetch {url}: {error}") from error
+
+    with ThreadPoolExecutor(8) as pool:
+        return dict(zip(names, pool.map(get, names)))
+
+
 def read_sources(manifest, local_dir=None):
-    sources = {}
-    for name, entry in entries(manifest).items():
-        if local_dir is not None:
-            data = (Path(local_dir) / name).read_bytes()
-        else:
-            with urllib.request.urlopen(pinned_url(manifest, name, "raw"), timeout=45) as response:
-                data = response.read()
-        if not data.strip():
-            raise ValueError(f"{name}: empty source")
-        if digest(data) != entry["sha256"]:
-            raise ValueError(f"{name}: SHA-256 mismatch; do not mix snapshots")
-        sources[name] = data.decode("utf-8")
-    return sources
+    files = entries(manifest)
+    if local_dir is None:
+        raw = fetch_pinned(manifest, files)
+    elif missing := [name for name in files if not (Path(local_dir) / name).is_file()]:
+        raise ValueError(f"{local_dir} lacks {', '.join(missing)}. "
+                         f"Fetch the pins with python3 utils/reference.py --download {local_dir}")
+    else:
+        raw = {name: verified(name, (Path(local_dir) / name).read_bytes(), entry["sha256"])
+               for name, entry in files.items()}
+    return {name: data.decode("utf-8") for name, data in raw.items()}
+
+
+def download(manifest, directory):
+    """Fetch the pinned files a directory lacks. Never replace a different file, it may belong to another pin."""
+    target, files = Path(directory), entries(manifest)
+    present = {name: digest((target / name).read_bytes()) for name in files if (target / name).exists()}
+    if other := [name for name, sha256 in present.items() if sha256 != files[name]["sha256"]]:
+        raise ValueError(f"{directory} holds a different {', '.join(other)}. Use a new directory for this pin")
+    fetched = fetch_pinned(manifest, [name for name in files if name not in present])
+    target.mkdir(parents=True, exist_ok=True)
+    for name, data in fetched.items():
+        partial = target / f"{name}.part"
+        partial.write_bytes(data)
+        partial.replace(target / name)
+    print(f"{len(files)} pinned files verified in {directory}, {len(fetched)} downloaded")
 
 
 def pinned_rows(text):
@@ -516,11 +552,16 @@ def main():
     mode.add_argument("--refresh", action="store_true", help="verify all sources and regenerate")
     mode.add_argument("--check", action="store_true", help="check generated files without writing")
     mode.add_argument("--lookup", metavar="NAME", help="show a setting by exact name or path, offline")
+    mode.add_argument("--download", metavar="DIR", type=gi.nonempty, help="fetch and verify the pinned files")
     parser.add_argument("--source-dir", type=gi.nonempty, help="verify local manifest inputs with --refresh or --check")
     args = parser.parse_args()
     if args.source_dir and not (args.refresh or args.check):
         parser.error("--source-dir requires --refresh or --check")
     manifest = load_json(MANIFEST)
+    if args.download is not None:
+        validate_manifest(manifest)
+        download(manifest, args.download)
+        return 0
     rebuild = args.refresh or args.source_dir is not None
     snapshot = make_snapshot(manifest, args.source_dir) if rebuild else load_json(SNAPSHOT)
     validate_snapshot(manifest, snapshot)

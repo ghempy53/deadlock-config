@@ -1,11 +1,14 @@
 """Coverage invariants for the full reference, including non-ConVar examples."""
+import contextlib
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import gi
@@ -133,6 +136,62 @@ class ReferenceTests(unittest.TestCase):
             file.write_bytes(b"different snapshot")
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 reference.read_sources(manifest, directory)
+
+
+class DownloadTests(unittest.TestCase):
+    """Every case uses a local stand-in for the network."""
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.target = Path(directory.name) / "new" / "pins"
+        self.remote = {"convars.txt": b"convars", "upstream-README.md": b"readme"}
+        self.manifest = {"valve_commit": "a" * 40, "upstream_commit": "b" * 40, "files": {
+            name: {"path": name.removeprefix("upstream-"), "sha256": hashlib.sha256(data).hexdigest()}
+            for name, data in self.remote.items()}}
+        self.requests = []
+
+    def download(self):
+        def urlopen(url, timeout):
+            self.requests.append(url)
+            data = self.remote["upstream-README.md" if url.endswith("README.md") else "convars.txt"]
+            if data is None:
+                raise OSError("offline")
+            return io.BytesIO(data)
+
+        with patch("urllib.request.urlopen", urlopen), contextlib.redirect_stdout(io.StringIO()) as out:
+            reference.download(self.manifest, self.target)
+        return out.getvalue()
+
+    def test_fetches_declared_commits_once_and_refresh_accepts_the_result(self):
+        self.assertIn("2 pinned files verified", self.download())
+        self.assertEqual(sorted(self.requests), [
+            f"https://raw.githubusercontent.com/Sqooky/OptimizationLock/{'b' * 40}/README.md",
+            f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/{'a' * 40}/convars.txt"])
+        self.assertEqual({path.name: path.read_bytes() for path in self.target.iterdir()}, self.remote)
+        self.assertEqual(reference.read_sources(self.manifest, self.target),
+                         {name: data.decode() for name, data in self.remote.items()})
+        self.assertIn("0 downloaded", self.download())
+        self.assertEqual(len(self.requests), 2)
+        (self.target / "convars.txt").unlink()
+        with self.assertRaisesRegex(ValueError, "lacks convars.txt.*--download"):
+            reference.read_sources(self.manifest, self.target)
+        self.assertIn("1 downloaded", self.download())
+
+    def test_a_failed_or_altered_transfer_writes_nothing(self):
+        for data, message in ((b"altered", "SHA-256 mismatch"), (b" ", "empty source"), (None, "could not fetch https")):
+            self.remote["convars.txt"] = data
+            with self.subTest(message=message), self.assertRaisesRegex((ValueError, OSError), message):
+                self.download()
+            self.assertFalse(self.target.exists())
+
+    def test_a_different_local_file_is_kept_and_nothing_is_fetched(self):
+        self.target.mkdir(parents=True)
+        (self.target / "convars.txt").write_bytes(b"another pin")
+        with self.assertRaisesRegex(ValueError, "different convars.txt"):
+            self.download()
+        self.assertEqual({path.name: path.read_bytes() for path in self.target.iterdir()}, {"convars.txt": b"another pin"})
+        self.assertEqual(self.requests, [])
 
 
 if __name__ == "__main__":
