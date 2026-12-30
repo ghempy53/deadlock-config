@@ -2,11 +2,12 @@
 """Check OptimizationLock main against the pins. Print a verdict, the changed settings and drafts to publish.
 
     python3 utils/sync.py            check the live upstream head
-    python3 utils/sync.py --record   also move the pins, regenerate, append the CHANGES entry and validate
+    python3 utils/sync.py --record   also record a setting change: pins, reference, CHANGES entry, validation
     python3 utils/sync.py --valve    first compare the pinned Valve files with the mirror head, only on request
     python3 utils/sync.py --valve --record   repin a changed Valve capture and validate, leaving upstream alone
 
 It never edits a config. While a change needs a decision it prints the merge commands instead and --record stops.
+Commits that change no setting are only reported. The comparison pin stays, so the next check lists them again.
 The adopted baseline moves only once the configs took every change that the owner decisions don't keep out.
 """
 from __future__ import annotations
@@ -233,8 +234,8 @@ def verdict(manifest, upstream, changes):
     if fresh:
         return f"KEEP OURS: {since} It changes {fresh} setting(s), none to adopt."
     if GAMEINFO in upstream.sha256:
-        return f"COMMENTS ONLY: {since} gameinfo.gi sets the same values. Nothing to adopt."
-    return f"NO GAMEINFO CHANGE: {since} Nothing to adopt."
+        return f"COMMENTS ONLY: {since} gameinfo.gi sets the same values. Nothing to adopt or record."
+    return f"NO GAMEINFO CHANGE: {since} Nothing to adopt or record."
 
 
 def draft_sync(manifest, upstream, changes):
@@ -379,7 +380,7 @@ def repin(manifest, capture):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--record", action="store_true", help="write the result and run validate.py")
+    parser.add_argument("--record", action="store_true", help="record a setting change or a repin, then run validate.py")
     parser.add_argument("--valve", action="store_true", help="first check the Valve mirror head")
     args = parser.parse_args()
     manifest = reference.load_json(reference.MANIFEST)
@@ -403,7 +404,7 @@ def main():
         print(f"  Upstream rewrote its history. {seen[:7]} is no longer an ancestor.")
     for sha, subject in upstream.commits[-12:]:
         print(f"  {sha[:7]}  {textwrap.shorten(subject, 100)}")
-    print(f"  Files: {listed(upstream.files)}")
+    print(f"  Files: {listed(upstream.files)}\n  Diff:  {UPSTREAM}/compare/{seen[:7]}...{head[:7]}")
     for change in changes:
         notes = [f"ours {shown(change.ours)}", kept.get(label(change.path)), None if change.fresh else "reviewed earlier"]
         print(f"  {change.status:<9}  {label(change.path):<45} {show(change.old)} -> {show(change.new)}   "
@@ -420,6 +421,8 @@ def main():
         for path in gi.ACTIVE_CONFIGS.values():
             print("git merge-file --ours " + " ".join(file.relative_to(gi.REPO).as_posix() for file in (path, *files)))
         return int(args.record)
+    if not any(change.fresh or change.status == "adopted" for change in changes):
+        return 0  # A PR would have nothing to review.
     draft = draft_sync(manifest, upstream, changes)
     if not args.record:
         print(f"\n--- docs/CHANGES.txt\n{draft.entry()}\n\n--- PR title\n{draft.title}\n\n--- PR body\n{draft.body('run it')}")

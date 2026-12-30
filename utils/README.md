@@ -56,7 +56,7 @@ git diff --check
 
 ```sh
 python3 utils/sync.py                    # verdict, changed settings and drafts for the live OptimizationLock head
-python3 utils/sync.py --record           # also move the pins, regenerate, append the CHANGES entry and validate
+python3 utils/sync.py --record           # also record a setting change: pins, reference, CHANGES entry, validation
 python3 utils/sync.py --valve            # first compare the pinned Valve files with the mirror head, only on request
 python3 utils/sync.py --valve --record   # repin a changed Valve capture and validate, leaving upstream alone
 ```
@@ -64,7 +64,8 @@ python3 utils/sync.py --valve --record   # repin a changed Valve capture and val
 | Verdict | Meaning |
 | --- | --- |
 | `UP TO DATE` | The head is still the comparison pin |
-| `NO GAMEINFO CHANGE`, `COMMENTS ONLY`, `KEEP OURS` | Nothing to adopt |
+| `NO GAMEINFO CHANGE`, `COMMENTS ONLY` | New commits, but no setting changed. Nothing to adopt or record |
+| `KEEP OURS` | Upstream changed settings, but none to adopt |
 | `DECIDE` | A config still has a value that upstream changed, or a merge replaced an owner decision |
 | `ADOPTED` | Both configs took what they should |
 
@@ -74,7 +75,8 @@ A value counts as ours when it differs from upstream at both pins, or when the s
 values adopted on this branch from values that were already there.
 
 `--record` writes `sources.json`, the generated reference and `CHANGES.txt`, never a config. Run it on a branch that
-starts from current `main`. When a pinned file changed, it also downloads the pins and runs the ConVar and stock audits.
+starts from current `main`. It writes nothing for commits that change no setting. The comparison pin stays, so the next
+check lists them again. When a pinned file changed, it also downloads the pins and runs the ConVar and stock audits.
 The PR body, those files and a changed Valve capture stay in the ignored `utils/.cache/`. Valve is contacted only with
 `--valve`. Its verdict is `VALVE UNCHANGED` or `VALVE CHANGED`. A repin reads the build, revision, capture time, counts and
 hashes from the capture. Reviewing what changed is part of the [refresh procedure](../docs/AFTER-GAME-UPDATE.md).
