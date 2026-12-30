@@ -61,13 +61,14 @@ python3 utils/sync.py --valve            # first compare the pinned Valve files 
 python3 utils/sync.py --valve --record   # repin a changed Valve capture and validate, leaving upstream alone
 ```
 
-| Verdict | Meaning | Next step |
-| --- | --- | --- |
-| `UP TO DATE` | The head is still the comparison pin | None |
-| `NO GAMEINFO CHANGE`, `COMMENTS ONLY`, `KEEP OURS` | Nothing to adopt | `--record` |
-| `DECIDE` | A config still has a value that upstream changed, or a merge replaced an owner decision | Run the printed merges or decline, then check again |
-| `ADOPTED` | Both configs took what they should | `--record`, then update CONFIGS.md and annotations |
+| Verdict | Meaning |
+| --- | --- |
+| `UP TO DATE` | The head is still the comparison pin |
+| `NO GAMEINFO CHANGE`, `COMMENTS ONLY`, `KEEP OURS` | Nothing to adopt |
+| `DECIDE` | A config still has a value that upstream changed, or a merge replaced an owner decision |
+| `ADOPTED` | Both configs took what they should |
 
+The [recipe](../.agents/skills/upstream-sync/SKILL.md) has the next step for each.
 A value counts as ours when it differs from upstream at both pins, or when the setting is in the
 [owner decisions](../docs/CONFIGS.md#owner-decisions-retained-in-both-files). Comparing with `origin/main` separates
 values adopted on this branch from values that were already there.

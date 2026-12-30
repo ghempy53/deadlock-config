@@ -2,6 +2,8 @@
 import contextlib
 import copy
 import io
+import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -95,6 +97,31 @@ class OfflineTests(unittest.TestCase):
             dated = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("#") and date.search(line)]
             self.assertEqual(dated, [], path.name)
 
+    def test_documented_commands_and_flags_exist(self):
+        """The recipes and guides give exact commands, so a renamed script or flag has to fail here."""
+        shared = (gi.REPO / "utils/gi.py").read_text(encoding="utf-8")  # Defines --config for every script.
+        guides = [gi.REPO / "AGENTS.md", gi.REPO / "utils/README.md", *(gi.REPO / "docs").glob("*.md"),
+                  *(gi.REPO / ".agents/skills").glob("*/SKILL.md")]
+        for path in guides:
+            for script, options in re.findall(r"python3 (utils/\w+\.py)([^`\n]*)", path.read_text(encoding="utf-8")):
+                source = shared + (gi.REPO / script).read_text(encoding="utf-8")
+                unknown = [flag for flag in re.findall(r"--[\w-]+", options) if f'"{flag}"' not in source]
+                self.assertEqual(unknown, [], f"{path.relative_to(gi.REPO)}: {script}{options}")
+
+    def test_both_agents_share_every_skill(self):
+        """A checkout without symlinks holds the target as text."""
+        source, links = gi.REPO / ".agents/skills", gi.REPO / ".claude/skills"
+        names = sorted(path.name for path in source.iterdir())
+        self.assertEqual(sorted(path.name for path in links.iterdir()), names)
+        rules = (gi.REPO / "AGENTS.md").read_text(encoding="utf-8")
+        for name in names:
+            link = links / name
+            self.assertTrue(link.is_symlink() or link.is_file(), f"{name} is a second copy, link .claude/skills to .agents/skills")
+            target = os.readlink(link) if link.is_symlink() else link.read_text(encoding="utf-8")
+            self.assertEqual(target, f"../../.agents/skills/{name}")
+            self.assertIn(f"\nname: {name}\n", (source / name / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertIn(f".agents/skills/{name}/SKILL.md", rules)
+
     def test_urls_derive_from_the_pin_and_quote_the_path(self):
         self.assertEqual(reference.pinned_url(self.manifest, "upstream-gameinfo.gi", "raw"),
                          gi.UPSTREAM_RAW.format(ref=self.manifest["upstream_commit"]))
@@ -125,11 +152,24 @@ class OfflineTests(unittest.TestCase):
             reference.lookup("fps_max", self.manifest, coverage, pages)
         self.assertIn("## `ConVars/fps_max`", out.getvalue())
         self.assertNotIn("## `ConVars/fps_max_ui`", out.getvalue())
+        file, number = re.search(r"annotation in (\S+):(\d+)\n", out.getvalue()).groups()
+        self.assertEqual((gi.REPO / file).read_text(encoding="utf-8").splitlines()[int(number) - 1], '  "ConVars/fps_max": {')
         with contextlib.redirect_stdout(io.StringIO()) as out:
             reference.lookup("rate", self.manifest, coverage, pages)
         self.assertIn("## `ConVars/rate/min`", out.getvalue())
         with self.assertRaisesRegex(ValueError, "project inventory"):
             reference.lookup("made_up_missing_example", self.manifest, coverage, pages)
+
+    def test_annotation_errors_name_the_setting_and_what_to_add(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for file in reference.annotation_files():
+                data = reference.load_json(file)
+                if record := data.pop("ConVars/fps_max", None):
+                    data["ConVars/made_up"] = record
+                (Path(tmp) / file.name).write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(reference, "DATA", Path(tmp)), self.assertRaises(ValueError) as error:
+                reference.outputs(self.manifest, self.snapshot)
+        self.assertRegex(str(error.exception), r"Add ConVars/fps_max with .*test_status.* Remove ConVars/made_up\.$")
 
     def test_empty_section_order_within_one_line(self):
         rows, _ = reference.inventory('GameInfo { ConVars { a 1 } Empty {} tail 3 }')

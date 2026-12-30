@@ -389,26 +389,36 @@ def blocked_report(snapshot, maps):
     return "\n".join(lines) + "\n"
 
 
+def annotation_files():
+    return [file for file in sorted(DATA.glob("*.json")) if file.name not in ("sources.json", "snapshot.json", "coverage.json")]
+
+
+def annotation(path):
+    """The FILE:LINE to edit for a setting."""
+    return next(f"{file.relative_to(ROOT).as_posix()}:{number}" for file in annotation_files()
+                for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1)
+                if line.lstrip().startswith(json.dumps(path) + ":"))
+
+
 def outputs(manifest, snapshot):
     current = {k: inventory(p.read_text(encoding="utf-8")) for k, p in CONFIGS.items()}
     paths = sorted({r["path"] for rows, _ in current.values() for r in rows})
     if len(set(map(anchor, paths))) != len(paths):
         raise ValueError("Two setting paths produce the same Markdown anchor")
     if paths != snapshot["covered_paths"]:
-        raise ValueError("Config inventory changed: refresh the pinned snapshot and annotations before generating")
+        raise ValueError("A setting was added or removed. Update its annotation, then run python3 utils/reference.py --refresh")
     metadata = {}
-    for file in sorted(DATA.glob("*.json")):
-        if file.name in ("sources.json", "snapshot.json", "coverage.json"):
-            continue
+    for file in annotation_files():
         for path, record in load_json(file).items():
             if path in metadata:
                 raise ValueError(f"Duplicate metadata for {path} in {file.name}")
             metadata[path] = record
-    extra = set(metadata) - set(paths)
-    missing = set(paths) - set(metadata)
-    if extra or missing:
-        raise ValueError(f"Metadata coverage: {len(missing)} missing {sorted(missing)[:20]}, {len(extra)} stale {sorted(extra)[:20]}")
     required = {"purpose", "rationale", "tradeoffs", "applicability", "confidence", "evidence", "test_status"}
+    missing, extra = sorted(set(paths) - set(metadata)), sorted(set(metadata) - set(paths))
+    if extra or missing:
+        raise ValueError("Annotations in docs/reference/{core,rendering,runtime}.json don't match the configs."
+                         + f" Add {', '.join(missing[:20])} with {', '.join(sorted(required))}." * bool(missing)
+                         + f" Remove {', '.join(extra[:20])}." * bool(extra))
     # Applicability may be empty: flag, scope, duplicate, disabled and restart caveats are generated per path.
     for path, record in metadata.items():
         if (not required <= record.keys()
@@ -542,7 +552,7 @@ def lookup(query, manifest, coverage, pages):
         file = DATA / "generated" / (group(path) + ".md")
         mark = f'## `{path}`'
         entry = pages[file].split(mark + "\n", 1)[1].split('\n<a id="', 1)[0]
-        print(f"\n{file.relative_to(ROOT)}#{anchor(path)}\n{mark}\n{entry.strip()}")
+        print(f"\n{file.relative_to(ROOT)}#{anchor(path)} · annotation in {annotation(path)}\n{mark}\n{entry.strip()}")
     return 0
 
 
