@@ -68,7 +68,7 @@ bottleneck in fights is the owner's working diagnosis, not a measurement.
 | --- | --- | --- | --- |
 | `citadel_unit_status_max_distance_scale` | 1 | 1.3 | Larger enemy health numbers at range |
 | `citadel_unit_status_offset_player_z_offset_adjustment` | 16 | 48 | Health bars and numbers higher |
-| `citadel_damage_text_height_offset_near` / `_far` | 130 / 200 | 134 / 214 | Damage numbers higher, offset for the raised bar |
+| `citadel_damage_text_height_offset_near` / `citadel_damage_text_height_offset_far` | 130 / 200 | 134 / 214 | Damage numbers higher, offset for the raised bar |
 | `citadel_damage_text_new_bullet_offset_x` | 30 | 45 | Damage numbers further right |
 | `citadel_damage_text_new_ability_offset_x` | 20 | 35 | Damage numbers further right |
 | `citadel_damage_text_new_melee_offset_x` | 20 | 35 | Damage numbers further right |

@@ -12,14 +12,14 @@ patch or a comparison, work with supplied files and report gaps. Leave repositor
 1. Run `python3 utils/validate.py` before editing. It must pass. Record both SHA-256 hashes.
    Run `python3 utils/reference.py --download OLD_DIR` and repeat with `--source-dir OLD_DIR`.
    See [individual checks](../utils/README.md).
-2. For a requested live audit, resolve one full GameTracking commit and one OptimizationLock commit.
+2. For a requested live audit run `python3 utils/sync.py --valve`. It resolves both heads, names the changed files
+   and saves the Valve candidate, `NEW_DIR` below.
    Record UTC dates, client/server versions, source revision and URLs. Check [Steam announcements](https://store.steampowered.com/feeds/news/app/1422450/?l=english)
    and [Valve changelogs](https://forums.playdeadlock.com/forums/changelog.10/) separately. The mirror may lag.
    Keep installed `steam.inf`, stock hash and renderer separate, or mark them unknown.
 3. Use the [manifest](reference/sources.json) as the checklist for raw inputs. Keep a directory per pin.
    Compare both console dumps, stock file, settings and Hero Testing layouts, localization, CSS,
-   presets, machine defaults and relevant module strings. Check upstream file, README, license and history.
-   Verify SHA-256 on raw bytes. Check registration counts independently, including that final records have help.
+   presets, machine defaults and relevant module strings. Verify SHA-256 on raw bytes. Check registration counts independently, including that final records have help.
 4. Compare both configs against the old and candidate inputs. Replace the path placeholders below.
 
 ```sh
@@ -27,7 +27,6 @@ python3 utils/convars.py --config both diff --old-file OLD_DIR/convars.txt --new
 python3 utils/convars.py --config both --dump NEW_DIR/convars.txt audit --pins
 python3 utils/stock_diff.py --config both --stock NEW_DIR/stock-gameinfo.gi
 python3 utils/compare.py OLD_DIR/stock-gameinfo.gi NEW_DIR/stock-gameinfo.gi
-python3 utils/upstream_diff.py --config both --old-file OLD_DIR/upstream-gameinfo.gi --new-file NEW_DIR/upstream-gameinfo.gi
 ```
 
 Review changes in help, defaults, ranges, flags and missing names. Look for command registrations and
@@ -42,8 +41,8 @@ For an authorized refresh, revise manifest pins, counts, build, dates and hashes
 comparisons tied to their original windows. `upstream_commit` tracks evidence. Only advance
 `upstream_adopted_commit` for a requested common adoption. Preserve rejected deltas and owner choices.
 
-1. Update durable annotations for changed paths. Run `python3 utils/reference.py --refresh --source-dir NEW_DIR`
-   or omit the directory for a requested download at the manifest pins. This regenerates all reports.
+1. Update durable annotations for changed paths. Complete the directory with `python3 utils/reference.py --download NEW_DIR`,
+   then run `python3 utils/reference.py --refresh --source-dir NEW_DIR`. This regenerates all reports.
    Review the snapshot, counts, links, annotations and changed classifications. Regenerate offline with
    `python3 utils/reference.py` after further annotation edits.
 2. Update the audit and current guidance. Record actual changes in [CHANGES.txt](CHANGES.txt).
