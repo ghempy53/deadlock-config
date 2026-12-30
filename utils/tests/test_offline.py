@@ -98,10 +98,10 @@ class OfflineTests(unittest.TestCase):
             self.assertEqual(dated, [], path.name)
 
     def test_documented_commands_and_flags_exist(self):
-        """The recipes and guides give exact commands, so a renamed script or flag has to fail here."""
+        """Recipes, guides and permissions hold exact commands, so a renamed script or flag has to fail here."""
         shared = (gi.REPO / "utils/gi.py").read_text(encoding="utf-8")  # Defines --config for every script.
-        guides = [gi.REPO / "AGENTS.md", gi.REPO / "utils/README.md", *(gi.REPO / "docs").glob("*.md"),
-                  *(gi.REPO / ".agents/skills").glob("*/SKILL.md")]
+        guides = [gi.REPO / "AGENTS.md", gi.REPO / "utils/README.md", gi.REPO / ".claude/settings.json",
+                  *(gi.REPO / "docs").glob("*.md"), *(gi.REPO / ".agents/skills").glob("*/SKILL.md")]
         for path in guides:
             for script, options in re.findall(r"python3 (utils/\w+\.py)([^`\n]*)", path.read_text(encoding="utf-8")):
                 source = shared + (gi.REPO / script).read_text(encoding="utf-8")
