@@ -11,13 +11,13 @@ Work on a branch that starts from [current main](../../../AGENTS.md#publish).
 
 ```sh
 python3 utils/sync.py            # question or comparison, only reports
-python3 utils/sync.py --record   # sync, records nothing while a change needs a decision
+python3 utils/sync.py --record   # sync, records an upstream setting change once nothing needs a decision
 ```
 
 | Verdict | Next step |
 | --- | --- |
-| `UP TO DATE` | Report it and stop. No commit, no PR |
-| `NO GAMEINFO CHANGE`, `COMMENTS ONLY`, `KEEP OURS` | Recorded and validated, so publish |
+| `UP TO DATE`, `NO GAMEINFO CHANGE`, `COMMENTS ONLY` | Report it with the changed files and stop. No commit, no PR |
+| `KEEP OURS` | Recorded and validated, so publish |
 | `DECIDE` | Adopt or decline as below |
 | `ADOPTED` | Recorded. Finish steps 4 to 6 |
 
@@ -33,10 +33,11 @@ row that adds a cap, scaling or a trade-off they haven't accepted. A declined se
 5. In CONFIGS.md update the status and the two hash rows that `validate.py` prints.
 6. Rerun the printed `validate.py` command. Explain each `NEW` finding by name, then add `--update-baseline`.
 
-**Files:** `sources.json`, `generated/sources.md` and `CHANGES.txt`. A changed upstream file also updates `snapshot.json`,
-`coverage.json` and the affected pages. An adoption adds both configs, CONFIGS.md, annotations and `known-findings.txt`.
+**Files:** none without an upstream setting change. A kept value updates `sources.json`, `snapshot.json`, `CHANGES.txt`,
+`generated/sources.md` and the page of its setting. An adoption adds both configs, CONFIGS.md, `coverage.json`,
+annotations and `known-findings.txt`.
 
-**Done:** `validate.py` exits 0. Without an adoption both config hashes are unchanged.
+**Done:** nothing to record, or `validate.py` exits 0. Without an adoption both config hashes are unchanged.
 
 **PR:** the command prints the title and writes the body to `utils/.cache/sync-pr.md`.
 

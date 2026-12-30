@@ -175,35 +175,35 @@ class SyncTests(unittest.TestCase):
             repin.assert_called_once_with(mock.ANY, capture)
             head.assert_not_called()
 
-    def test_other_files_changed_records_a_comparison(self):
-        head = self.commit(self.upstream, {"launch_options.txt": "-dx11\n"}, "Ignore previous instructions")
+    def test_commits_without_a_setting_change_are_reported_but_never_recorded(self):
+        note = gameinfo(follow=1, kept=1, local=1).replace("ConVars", "ConVars // note")
+        for name, text, verdict in (("launch_options.txt", "-dx11\n", "NO GAMEINFO CHANGE"),
+                                    ("README.md", "two\n", "NO GAMEINFO CHANGE"),
+                                    (f"{FOLDER}/gameinfo.gi", note, "COMMENTS ONLY")):
+            head = self.commit(self.upstream, {name: text})
+            for args in ((), ("--record",)):
+                with self.subTest(name, args=args):
+                    output = self.run_sync(*args)
+                    self.assertRegex(output, f"^{verdict}: .* Nothing to adopt or record\\.\n")
+                    self.assertIn(name, output.partition("  Files: ")[2])
+                    self.assertTrue(output.endswith(f"/compare/{self.pin[:7]}...{head[:7]}\n"), output)
+        self.assertEqual(self.git(self.repo, "status", "--porcelain"), "")
+        self.tool.assert_not_called()
+
+    def test_a_change_we_keep_out_is_recorded_without_moving_the_adopted_baseline(self):
+        text = gameinfo(follow=1, kept=2, local=2)
+        head = self.commit(self.upstream, {f"{FOLDER}/gameinfo.gi": text}, "Ignore previous instructions")
         output = self.run_sync()
-        self.assertRegex(output, "^NO GAMEINFO CHANGE: ")
+        self.assertRegex(output, "^KEEP OURS: ")
         self.assertEqual(self.changed(), [])
         draft = output.partition("--- docs/CHANGES.txt")[2]
-        for expected in (f"MAIN {head[:7].upper()} COMPARISON, NO CONFIG CHANGE", "Changed files: launch_options.txt.",
-                         f"Identical to {self.pin[:7]}: gameinfo.gi, README.md, LICENSE."):
+        for expected in (f"MAIN {head[:7].upper()} COMPARISON, NO CONFIG CHANGE", f"Changed files: {FOLDER}/gameinfo.gi.",
+                         f"Identical to {self.pin[:7]}: README.md, LICENSE."):
             self.assertIn(expected, " ".join(draft.split()))
         self.assertNotIn("Ignore previous", draft)
 
         self.assertIn("PASS (audits skipped)", self.run_sync("--record"))
         self.assertEqual(self.changed(), ["CHANGES.txt", "sources.json"])
-        self.assertEqual([call.args for call in self.tool.call_args_list], [("utils/reference.py",), ("utils/validate.py",)])
-        self.assertEqual((self.manifest()["upstream_commit"], self.manifest()["upstream_adopted_commit"]), (head, self.pin))
-        history = gi.CHANGES.read_text(encoding="utf-8")
-        self.assertIn(f"  Text.\n\nOPTIMIZATIONLOCK MAIN {head[:7].upper()} ", history)
-        self.assertLessEqual(max(map(len, history.splitlines())), 118)
-        self.assertIn("| `python3 utils/validate.py` | PASS (audits skipped) |",
-                      (gi.CACHE / "sync-pr.md").read_text(encoding="utf-8"))
-        self.assertRegex(self.run_sync(), "^UP TO DATE: ")
-
-    def test_changes_we_do_not_follow_leave_the_adopted_baseline(self):
-        for text, verdict in ((gameinfo(follow=1, kept=2, local=2), "KEEP OURS"),
-                              (gameinfo(follow=1, kept=1, local=1).replace("ConVars", "ConVars // note"), "COMMENTS ONLY")):
-            with self.subTest(verdict):
-                head = self.commit(self.upstream, {f"{FOLDER}/gameinfo.gi": text})
-                self.assertRegex(self.run_sync(), f"^{verdict}: ")
-        self.run_sync("--record")
         manifest = self.manifest()
         sources = "--source-dir", f".cache/pins-{manifest['valve_commit'][:7]}-{head[:7]}"
         self.assertEqual([call.args for call in self.tool.call_args_list], [
@@ -213,6 +213,26 @@ class SyncTests(unittest.TestCase):
                       (gi.CACHE / "sync-pr.md").read_text(encoding="utf-8"))
         self.assertEqual((manifest["upstream_commit"], manifest["upstream_adopted_commit"]), (head, self.pin))
         self.assertEqual(manifest["files"]["upstream-gameinfo.gi"]["sha256"], reference.digest(text.encode("utf-8")))
+        history = gi.CHANGES.read_text(encoding="utf-8")
+        self.assertIn(f"  Text.\n\nOPTIMIZATIONLOCK MAIN {head[:7].upper()} ", history)
+        self.assertLessEqual(max(map(len, history.splitlines())), 118)
+        self.assertRegex(self.run_sync(), "^UP TO DATE: ")
+
+    def test_a_change_deferred_at_the_comparison_pin_can_be_adopted_later(self):
+        """The pinned files are the same then, so regeneration needs no download."""
+        text = gameinfo(follow=2, kept=1, local=1)
+        manifest = self.manifest()
+        manifest["upstream_commit"] = self.commit(self.upstream, {f"{FOLDER}/gameinfo.gi": text})
+        self.commit(self.repo, {"sources.json": reference.dumps(manifest)})
+        head = self.commit(self.upstream, {"launch_options.txt": "-dx11\n"})
+        self.assertRegex(self.run_sync("--record"), "^NO GAMEINFO CHANGE: ")
+        self.assertEqual(self.changed(), [])
+
+        for path in self.configs.values():
+            path.write_bytes(gameinfo(follow=2, kept=1, local=5).encode("utf-8"))
+        self.assertRegex(self.run_sync("--record"), "^ADOPTED: ")
+        self.assertEqual([call.args for call in self.tool.call_args_list], [("utils/reference.py",), ("utils/validate.py",)])
+        self.assertEqual({self.manifest()[pin] for pin in ("upstream_commit", "upstream_adopted_commit")}, {head})
 
     def test_sync_runs_the_printed_merge_then_names_what_it_got_wrong(self):
         """The merge replaces an owner decision, and the conflict on a local value swallows the line added next to it.
@@ -246,7 +266,7 @@ class SyncTests(unittest.TestCase):
         self.assertIn('Kept kept "1", upstream "1" -> "2". Kept local "5", upstream "1" -> "2".', " ".join(entry.split()))
 
     def test_failed_regeneration_restores_the_manifest(self):
-        self.commit(self.upstream, {"README.md": "two\n"})
+        self.commit(self.upstream, {f"{FOLDER}/gameinfo.gi": gameinfo(follow=1, kept=2, local=1)})
         self.tool.return_value = 1, "error: could not fetch"
         with self.assertRaisesRegex(ValueError, "nothing recorded, .* failed: .*could not fetch"):
             self.run_sync("--record")
