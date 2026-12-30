@@ -335,3 +335,9 @@ INDEPENDENT AUDIT AND MAINTENANCE WORKFLOW (2026-12-20 UTC)
   Rechecked build 6913 and OptimizationLock 2358252. Both configs unchanged, shared adoption baseline 3829767.
   Corrected unknown-default accounting and historical evidence. See docs/AUDIT.md for findings and open tests.
   Added repository skills, offline checks and installer download verification. No in-game test.
+
+OPTIMIZATIONLOCK MAIN 9E77744 COMPARISON, NO CONFIG CHANGE (2026-12-30 UTC)
+  Upstream main 9e777449a61c23ce09e971f3833b78af54421e7d (December 30) adds cb8639c and 9e77744 after 2358252.
+  Both change only launch_options.txt and convars.txt; upstream gameinfo.gi, README and LICENSE are byte-identical
+  to 2358252, so there is nothing to adopt. Shared adoption baseline stays 3829767; comparison pin moved to 9e77744.
+  Valve capture not rechecked. Both configs unchanged. Line numbers unchanged.

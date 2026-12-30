@@ -8,18 +8,21 @@ The [complete setting reference](SETTING-REFERENCE.md) covers every active assig
 section and mod path. It keeps console registration defaults, stock file assignments and upstream values apart and
 records uncertainty rather than treating an inherited comment as proof.
 
-## Current status (checked 2026-12-20 UTC)
+## Current status (checked 2026-12-30 UTC)
 
 - Both files use the **4.2 baseline adopted December 12** from
   [`3829767`](https://github.com/Sqooky/OptimizationLock/tree/3829767a256503c70fdf41994157fa328d31fd8f)
   in [PR #115](https://github.com/ghempy53/deadlock-config/pull/115). This added
   `r_citadel_shader_quality 0` and stock `phys_cull_internal_mesh_contacts 1`.
   [Only comments differ](#variant-differences). See [change history](CHANGES.txt).
-- The **comparison pin** is [`2358252`](https://github.com/Sqooky/OptimizationLock/tree/235825230e0d1a2402fc4ce26ca2de7af5a38c0e).
-  [PR #117](https://github.com/ghempy53/deadlock-config/pull/117) checked its sole value change
-  (`r_aspectratio` 2.15 → 2.30) and kept 2.54. The engine sections match upstream.
+- The **comparison pin** is upstream head [`9e77744`](https://github.com/Sqooky/OptimizationLock/tree/9e777449a61c23ce09e971f3833b78af54421e7d)
+  (December 30). Since the adopted baseline, upstream's only `gameinfo.gi` change is `r_aspectratio`
+  2.15 → 2.30 in `2358252`, skipped in [PR #117](https://github.com/ghempy53/deadlock-config/pull/117) to keep 2.54.
+  The two later commits change only `launch_options.txt`, a bare list of option names that includes every option
+  in the owner's launch line, and a stray help line in `convars.txt`. The engine sections match upstream.
   Alongside the owner differences below, upstream has a disabled `this_is_an_example_comment` placeholder.
-- The latest public [capture](reference/sources.json) reports **6913**, source revision 11337474.
+- The latest public [capture](reference/sources.json) reports **6913**, source revision 11337474
+  (last checked December 20 UTC).
   [Audit and proposed comment corrections](AUDIT.md) cover 16 active names flagged against gameinfo,
   four other out-of-range requests and 38 active names absent from the ConVar dump, four also in stock.
   Installed version and current in-game behavior remain unverified.
