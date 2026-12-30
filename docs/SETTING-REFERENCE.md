@@ -1,7 +1,7 @@
 # Complete setting reference
 
 Checked **2026-12-20 UTC** against GameTracking’s public capture of build **6913**, source revision
-**11337474** (`f01138f`). The OptimizationLock **4.2** comparison uses `2358252`. See the
+**11337474** (`f01138f`). The OptimizationLock **4.2** comparison uses `9e77744`. See the
 [audit](AUDIT.md) for the update history and [owner decisions](CONFIGS.md) for what was adopted.
 The capture cannot identify the version installed on a particular PC.
 

@@ -5981,7 +5981,7 @@
     "type"
   ],
   "dump_total": 4919,
-  "manifest_sha256": "ccc147fcbb2a88a3791fdbacf4f5316c5e6322f68637d1730d6380d397547a1e",
+  "manifest_sha256": "0b56b2c27129f1a124321591bb3336841546a99f593cb646dba84b8a3c558d46",
   "presets": {
     "r_citadel_fog_quality": {
       "0": "0",

@@ -135,7 +135,7 @@ for these tags. Use the pinned audit to list every mismatch. Further examples fo
   matching stock + 62 equal + 38 unknown = 419**. All three visible groups in the regenerated
   [report](STABLE-NONDEFAULT-CONVARS.md) agree in order and value.
 - A changelog mention made the upstream tool start at the comparison head rather than the
-  [adopted baseline](CONFIGS.md#current-status-checked-2026-12-20-utc). The old grouped comparison
+  [adopted baseline](CONFIGS.md#current-status-checked-2026-12-30-utc). The old grouped comparison
   could hide reordered keys, disabled examples and empty sections. Its upstream summary omitted a
   commented placeholder. The only upstream value change since adoption was the declined aspect edit.
 - Six full-dump records include named enums. The parser counted their type names as flags.
